@@ -258,7 +258,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .oc-item .info p{font-size:11px;color:var(--t3);margin-top:4px}
 .oc-item .pr{flex:none;text-align:right;font-size:13px;font-weight:600}
 .oc-item .pr small{display:block;font-size:11px;color:var(--t3);font-weight:400;margin-top:4px}
-.oc-src{font-size:10px;color:var(--blue);background:#eaf2ff;border-radius:5px;padding:2px 7px;display:inline-block;margin-bottom:8px}
 .oc-total{display:flex;justify-content:flex-end;align-items:baseline;gap:5px;font-size:12px;color:var(--t2);padding:9px 0;border-top:1px solid var(--line)}
 .oc-total b{font-size:14px;color:var(--t1)}
 .oc-countdown{font-size:10px;color:var(--red);background:var(--red-l);border-radius:5px;padding:2px 6px;display:inline-block;margin-right:auto}
@@ -773,8 +772,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
               <div class="hm-hero" onclick="go('goods')">主推商品 · 平台banner 位（示意）</div>
               <div class="hm-sec"><b>精选商家</b><span>优质门店</span></div>
               <div class="hm-shops" id="hmShops"></div>
-              <div class="hm-sec" style="padding-top:14px"><b>猜你喜欢</b><span>为你推荐</span></div>
-              <div class="wf" id="homeWf"></div>
+              <div class="wf" id="homeWf" style="padding-top:14px"></div>
             </div></div>
             <div class="tabbar">
               <span class="tb on" onclick="go('home')"><i data-ic="home"></i>首页</span>
@@ -1270,9 +1268,9 @@ var ORDERS=[
    items:[{ic:'cup',n:'便携咖啡杯',spec:'米白 x1',p:'45.00',q:1}],
    sub:'45.00',freight:'0.00',coupon:null,pay:'45.00',   payWay:'微信支付',time:'2026-11-15 09:08',
    addr:ADDR_BUYER},
-  {id:'2026112100077',st:'待收货',shop:'优品生活旗舰店',src:'广告 · 爆款耳机带货',
+  {id:'2026112100077',st:'待收货',shop:'优品生活旗舰店',bj:true,bjName:'12月砍价活动',bjOff:'13.00',
    items:[{ic:'headphone',n:'无线蓝牙耳机 Pro',spec:'曜石黑 x1',p:'299.00',q:1}],
-   sub:'299.00',freight:'0.00',coupon:null,pay:'299.00',payWay:'微信支付',
+   sub:'299.00',freight:'0.00',coupon:null,pay:'286.00',payWay:'微信支付',
    pkg:[{co:'京东物流',no:'JD1029384756001'}],
    addr:ADDR_BUYER},
   {id:'2026111700002',st:'已关闭',shop:'优品生活旗舰店',
@@ -1455,17 +1453,19 @@ var RA_REASONS={
 
 /* ---------- C端首页 / 卡券包 / 店铺主页 演示数据 ---------- */
 /* 首页瀑布流商品（实物电商，带门店信息；h 为占位图高度，营造瀑布错落） */
+/* 首页瀑布流商品（实物电商，带门店信息；h 为占位图高度，营造瀑布错落）
+   sv=排序值（越大越靠前，sv 相同再按销量降序）；数组即按最终展示顺序排列 */
 var HOME_GOODS=[
-  {ic:'cup',n:'智能保温杯 500ml 316 不锈钢内胆',p:'89.00',sold:'已售 1.2万',shop:'优品生活旗舰店',h:150},
-  {ic:'tshirt',n:'冬季加绒卫衣 保暖加厚宽松',p:'159.00',sold:'已售 2.4万',shop:'优品生活旗舰店',h:170},
-  {ic:'camera',n:'复古胶片相机 学生入门款',p:'499.00',sold:'已售 486',shop:'优品数码专营店',h:130},
-  {ic:'headphone',n:'无线蓝牙耳机 Pro 主动降噪',p:'299.00',sold:'已售 5,632',shop:'优品数码专营店',h:160},
-  {ic:'coat',n:'新款羊毛混纺大衣 中长款直筒',p:'899.00',sold:'已售 320+',shop:'优品生活旗舰店',h:180},
-  {ic:'box',n:'旅行行李箱 20 寸登机箱',p:'359.00',sold:'已售 890',shop:'优品生活旗舰店',h:140}
+  {ic:'tshirt',n:'冬季加绒卫衣 保暖加厚宽松',p:'159.00',sold:'已售 2.4万',shop:'优品生活旗舰店',h:170,sv:100},
+  {ic:'coat',n:'新款羊毛混纺大衣 中长款直筒',p:'899.00',sold:'已售 320+',shop:'优品生活旗舰店',h:180,sv:95},
+  {ic:'cup',n:'智能保温杯 500ml 316 不锈钢内胆',p:'89.00',sold:'已售 1.2万',shop:'优品生活旗舰店',h:150,sv:90},
+  {ic:'headphone',n:'无线蓝牙耳机 Pro 主动降噪',p:'299.00',sold:'已售 5,632',shop:'优品数码专营店',h:160,sv:80},
+  {ic:'box',n:'旅行行李箱 20 寸登机箱',p:'359.00',sold:'已售 890',shop:'优品生活旗舰店',h:140,sv:70},
+  {ic:'camera',n:'复古胶片相机 学生入门款',p:'499.00',sold:'已售 486',shop:'优品数码专营店',h:130,sv:50}
 ];
-/* 首页精选商家（实物电商门店） */
+/* 首页精选商家（实物电商门店）：self=平台自营店铺（默认排第一），其余按原排序规则 */
 var SHOPS=[
-  {name:'优品生活旗舰店',tags:'在售 128 · 粉丝 2.1万'},
+  {name:'优品生活旗舰店',tags:'在售 128 · 粉丝 2.1万',self:true},
   {name:'优品数码专营店',tags:'在售 64 · 粉丝 8,932'},
   {name:'时光钟表专卖店',tags:'在售 23 · 粉丝 1,567'}
 ];
@@ -1523,12 +1523,10 @@ function renderNotes(id){
 }
 var NOTES={
   home:[
-    {t:'页面结构',g:'导航',p:'小程序首页（<b>当前仅实物电商</b>）。自上而下：<b>搜索栏 → 金刚区 → 福利专区 → 主推商品 → 精选商家 → 瀑布流商品</b>。主推商品 / 精选商家为线上已有功能，原型以示意块表达。'},
-    {t:'金刚区（2 行 × 3 列）',g:'导航',p:'搜索栏下方图标导航：<b>到店堂食 DINE IN · 点餐外卖 DELIVERY · 平台自营 SELF · 今日速提 PICKUP · 会员专区 VIP · 精选商家 FEATURED</b>（图标 + 中文名 + 英文小标，2 行 × 3 列）。<b>平台自营</b>不做跳转，点击 toast「进入平台自营的门店」（平台自营频道承接页后续规划）；其余 5 个为业务频道入口，点击演示提示（对应频道页后续接入：到店堂食 / 点餐外卖为本地生活业务，今日速提 / 会员专区 / 精选商家为电商业务）'},
+    {t:'金刚区（平台自营入口）',g:'导航',p:'金刚区「<b>平台自营</b>」（线上文案为「团购商超」）点击<b>进入公司自营门店主页</b>；其余频道入口维持演示提示。'},
+    {t:'主推商品 / 精选商家',g:'规则',p:'<b>主推商品</b>：支持链接<b>任意门店的任意商品</b>，点击进入商品详情页。<b>精选商家</b>：<b>平台自营店铺默认排第一个</b>（卡片带「平台自营」标识），其他店铺仍按原排序规则展示。'},
     {t:'搜索（商品 / 店铺）',g:'交互',p:'点击顶部搜索栏进入<b>搜索层</b>：默认展示<b>搜索历史</b>（点击标签直接搜、可清空，<b>最多保留最近 10 条，超出按时间挤掉最旧</b>）；输入后<b>同时搜索商品和店铺</b>，结果分「店铺」（门店卡 · 进店按钮 → 店铺主页）与「商品」（瀑布流卡片 → 商品详情）两个分区；「取消」关闭返回首页。'},
-    {t:'福利专区（活动入口）',g:'规则',p:'三个活动入口：<b>签到活动（每日签到领积分）· 助力砍价（邀请好友砍到底价）· 打卡活动（连续打卡赢好礼）</b>；本期原型仅示意入口，点击提示活动说明，不做活动页。'},
-    {t:'底部 tab 导航栏',g:'导航',p:'首页底部为<b>全局 tab 导航栏：首页 / 下单 / 购物车 / 订单 / 我的</b>。<b>下单</b>点击提示「逻辑与小程序现在保持一致」；购物车 tab 带<b>数量角标</b>（与购物车有效商品件数联动）；订单 → 订单列表；「我的」页不在本期原型范围。原型在<b>首页 / 购物车 / 订单列表</b>三个 tab 页展示 tabbar（订单列表 tab 高亮）。'},
-    {t:'瀑布流商品带门店信息',g:'规则',p:'两列瀑布流商品卡：<b>商品图 → 名称（两行截断）→ 价格 + 已售 → 门店行（店铺图标 + 门店名）</b>。<b>商品必须带门店信息</b>：点击门店名进店铺主页，点击卡片其他区域进商品详情。'},
+    {t:'瀑布流商品带门店信息',g:'规则',p:'两列瀑布流商品卡：<b>商品图 → 名称（两行截断）→ 价格 + 已售 → 门店行（店铺图标 + 门店名）</b>。<b>商品信息带店铺信息展示</b>：点击门店名进店铺主页，点击卡片其他区域进商品详情。<b>排序规则：按排序值降序（排序值越大越靠前），排序值相同按销量大小降序</b>；多店铺商品混合穿插不做分组，下架 / 缺货 / 暂停营业商品不进推荐池。'},
     {t:'跳转',g:'交互',p:'精选商家卡 / 瀑布流门店名 → 店铺主页；商品卡 → 商品详情。<b>首页运营弹窗（广告弹窗 / 助力砍价弹窗）由左侧导航「C端首页」子级打开，打开期间本页注释区切换为对应弹窗的说明，关闭弹窗后恢复首页注释。</b>'}
   ],
   /* 首页运营弹窗注释：仅在对应弹窗打开期间展示（navAdPop / navAdPopShop / navBjPop / #home-ad / #home-bj），关闭弹窗恢复 home 注释 */
@@ -1607,7 +1605,7 @@ var NOTES={
   orders:[
     {t:'页面结构',g:'导航',p:'由小程序「我的订单」或底部 tab「订单」进入。顶部为<b>状态 tab（全部 / 待支付 / 待发货 / 待收货 / 已完成 / 售后·退款）</b>；列表按下单时间倒序，点击订单卡进入订单详情。底部带<b>全局 tab 导航栏（订单 tab 高亮）</b>，口径与首页一致。'},
     {t:'售后/退款二级筛选（三段式）',g:'交互',p:'选中「售后 / 退款」tab 时，下方出现<b>三段式二级筛选 pills（全部 / 进行中 / 已完结），默认选中「全部」</b>——采用分段选中式而非"取消选中即查全部"：选中态可见、每次切换一次点击到位、无隐式筛选状态。<b>全部</b>＝有售后单的订单 + 已关闭订单（全量售后样例同屏）；<b>进行中</b>＝存在未完结售后单的订单（待审核 / 待寄回 / 已寄回）；<b>已完结</b>＝售后已完结（退款成功 / 商家已拒绝）或退款关闭的订单。切换回其他 tab 时二级筛选隐藏。<b>该 tab 只处理售后</b>：订单卡仅展示「售后详情」（有售后单时）与「再次购买」，<b>不出现确认收货、查看物流按钮</b>——物流与收货操作请回「待收货」tab 处理。<b>点击商品区域直接进入该售后单的售后详情</b>（订单卡其他区域仍进订单详情；线上按商品行匹配对应售后单）。'},
-    {t:'订单卡结构',g:'规则',p:'订单卡自上而下：<b>店铺行（店铺名 + 状态）→ 商品行（图 / 名称 / 规格 / 价格 × 数量）→ 合计行（共 N 件 · 实付款）→ 按状态按钮区</b>；带活动来源的订单在商品行下展示来源标签（广告 / 砍价 · 活动名）。<b>售后 / 退款 tab 下，状态行只展示「售后类型 · 流程环节」彩色标签（如「换货 · 待商家审核」「退货退款 · 已寄回」），不展示订单履约状态</b>——该 tab 聚焦售后进度，订单状态（待收货 / 已完成）并存易混淆且在此无对应操作（淘宝 / 拼多多售后列表同口径），订单全貌点卡片进订单详情查看；标签颜色按环节：<b>进行中＝橙 / 商家已拒绝＝红 / 退款成功 · 商家已寄出＝绿 / 已关闭＝灰</b>；其他 tab 展示订单状态 + 进行中售后时的橙色「售后中」简标。'},
+    {t:'订单卡结构',g:'规则',p:'订单卡自上而下：<b>店铺行（店铺名 + 状态）→ 商品行（图 / 名称 / 规格 / 价格 × 数量）→ 合计行（共 N 件 · 实付款）→ 按状态按钮区</b>；参与助力砍价活动的订单在<b>状态旁展示红色「砍价」标签</b>。<b>售后 / 退款 tab 下，状态行只展示「售后类型 · 流程环节」彩色标签（如「换货 · 待商家审核」「退货退款 · 已寄回」），不展示订单履约状态</b>——该 tab 聚焦售后进度，订单状态（待收货 / 已完成）并存易混淆且在此无对应操作（淘宝 / 拼多多售后列表同口径），订单全貌点卡片进订单详情查看；标签颜色按环节：<b>进行中＝橙 / 商家已拒绝＝红 / 退款成功 · 商家已寄出＝绿 / 已关闭＝灰</b>；其他 tab 展示订单状态 + 进行中售后时的橙色「售后中」简标。'},
     {t:'售后环节全景（研发对照状态机）',g:'规则',p:'售后四类型 × 各自全部环节，样例在「售后 / 退款」tab 全部可见（演示 rf1 ~ rf15，15 笔售后单 / 每笔独立售后单号）。<b>① 仅退款</b>（3 步：买家申请→商家审核→平台退款）：待商家审核 / 商家已拒绝 / 退款成功；<b>② 退货退款</b>（5 步：买家申请→商家审核→待买家寄回→买家已寄回→确认退款）：待商家审核 / 待寄回 / 已寄回 / 商家已拒绝 / 退款成功 / 已关闭（买家撤回）；<b>③ 换货</b>（5 步：买家申请→商家审核→待买家寄回→买家已寄回→商家寄出＝完结）：待商家审核 / 待寄回 / 已寄回 / 商家已寄出（终态）；<b>④ 补发</b>（3 步：买家申请→商家审核→商家补发寄出＝完结）：待商家审核 / 商家已寄出（终态）。<b>完结规则</b>：换货 / 补发<b>商家寄出即完结售后单</b>，不依赖物流签收回传；<b>通用规则</b>：待商家审核可撤回（撤回后已关闭）；商家已拒绝 / 已关闭为终止态、可再次申请；换货 / 补发为商品流转不产生退款，仅退款 / 退货退款展示退款金额（按实付款封顶）。'},
     {t:'按状态操作',g:'交互',p:'<b>待支付</b>＝继续支付 + 取消订单（展示支付倒计时）；<b>待发货</b>＝取消订单；<b>待收货</b>＝查看物流 + 确认收货；<b>已完成 / 已关闭</b>＝再次购买。订单存在进行中售后单（待审核 / 待寄回 / 已寄回）时，状态旁加<b>橙色「售后中」标签</b>，按钮区出现「售后详情」；售后完结后标签消失。'},
     {t:'再次购买（按原规格快速加购）',g:'交互',p:'点击「再次购买」<b>默认直接按原规格加入购物车</b>（不进商品详情，符合快速复购心智；新加购商品置于购物车全局第一、其店铺置顶，与购物车排序规则一致），toast 提示 + tab 角标联动；<b>原商品已下架 / 已售罄时无法静默加购</b>——toast 说明原因并跳转商品详情：<b>下架商品详情页仍可进入浏览</b>（页顶灰色提示条「该商品已下架，仅支持浏览」，底部加入购物车 / 立即购买置灰不可点），只是不可购买（演示：已关闭订单 T恤已下架）。'},
@@ -1620,8 +1618,8 @@ var NOTES={
     {t:'状态卡',g:'规则',p:'红底渐变卡展示当前状态与一句进展说明；<b>待支付状态卡展示秒级支付倒计时</b>（与订单列表「待支付」卡同一进度，30 分钟支付窗口），文案注明超时未支付订单自动关闭；<b>已关闭订单为灰底</b>，并在金额区下以灰色提示条标注关闭原因（超时未支付 / 买家取消 / 全额退款成功等）。'},
     {t:'物流信息（按包裹）',g:'交互',p:'已发货订单按包裹逐块展示<b>「包裹 N · 物流公司 · 运单号」</b>，运单号点击复制；单包裹展示「物流公司 / 运单号」两行样式；一笔订单最多 5 个包裹分开发货。'},
     {t:'店铺信息（商品清单卡顶店铺行）',g:'交互',p:'商品清单卡顶部展示<b>店铺行（店铺名 + 「进店 ›」）</b>，点击进店铺主页——与购物车点击门店名同口径；多商品订单共用一个店铺行（按门店拆单后每笔订单仅属一家门店）。'},
-    {t:'金额明细',g:'规则',p:'商品小计（<b>带「共 N 件」</b>）/ 运费 / <b>优惠券抵扣（用券订单展示，绿色负数，括注券名快照）</b>/ 实付款（红色加粗）。券名取下单用券快照，券后续改名 / 删除不影响已下单展示。'},
-    {t:'订单来源',g:'规则',p:'订单带活动来源时在<b>订单信息区块</b>展示来源行（<b>广告 / 砍价 · 活动名</b>）；无来源不展示该行。'},
+    {t:'金额明细',g:'规则',p:'商品小计（<b>带「共 N 件」</b>）/ 运费 / <b>其他优惠行（助力砍价订单展示，位于运费与实付款之间，绿色负数，括注下单时的活动名快照，活动后续改名不影响已下单展示）</b>/ <b>优惠券抵扣（用券订单展示，绿色负数，括注券名快照）</b>/ 实付款（红色加粗）。券名取下单用券快照，券后续改名 / 删除不影响已下单展示。'},
+    {t:'助力砍价订单标识',g:'规则',p:'参与助力砍价活动的订单：<b>订单列表状态旁与订单详情状态卡均展示红色「砍价」标签</b>；金额明细展示<b>「其他优惠（活动名快照）」绿色负数</b>（活动抵扣金额，已计入实付款）。'},
     {t:'订单备注',g:'规则',p:'下单时结算页「备注」填写的内容写入订单，在<b>订单信息区块展示「订单备注」行</b>；未填备注不展示该行（区别于空占位）。'},
     {t:'售后信息区块',g:'交互',p:'存在关联售后单时逐行列出该订单<b>全部售后单（单号 / 类型 / 状态）</b>，点击进入售后详情；无关联售后单时不展示本区块。'},
     {t:'按状态操作',g:'交互',p:'底部操作栏按状态展示：<b>待支付</b>＝继续支付 + 取消订单；<b>待发货</b>＝取消订单；<b>待收货</b>＝查看物流 + 申请售后 + 确认收货；<b>已完成</b>＝申请售后 + 再次购买；<b>已关闭</b>＝再次购买。「再次购买」<b>默认按原规格快速加购</b>；原商品下架 / 售罄时 toast 说明并跳转商品详情重新选购。确认收货需二次确认，确认后订单转「已完成」。'},
@@ -1918,10 +1916,9 @@ function orderCard(o){
      不展示订单履约状态——该 tab 聚焦售后进度，双状态并存易混淆且无对应操作（订单状态回订单详情 / 其他 tab 查看）；
      颜色按环节：进行中=橙 / 商家已拒绝=红 / 退款成功·商家已寄出=绿 / 已关闭=灰；其他 tab 维持「订单状态+售后中简标」 */
   var asPillCls={'商家已拒绝':'red','退款成功':'green','商家已寄出':'green','已关闭':'gray'}[asRf?asRf.r.st:'']||'orange';
-  var stRow=(ordFilter==='售后/退款'&&asRf?'<span class="pill '+asPillCls+'">'+asRf.r.type+' · '+asRf.r.st+'</span>':o.st+(ongAs?' <span class="pill orange">售后中</span>':''))+(o.kind==='local'&&o.st!=='已关闭'?' <span class="pill blue">到店核销</span>':'');
+  var stRow=(ordFilter==='售后/退款'&&asRf?'<span class="pill '+asPillCls+'">'+asRf.r.type+' · '+asRf.r.st+'</span>':o.st+(ongAs?' <span class="pill orange">售后中</span>':''))+(o.kind==='local'&&o.st!=='已关闭'?' <span class="pill blue">到店核销</span>':'')+(o.bj?' <span class="pill red">砍价</span>':'');
   return '<div class="order-card" onclick="openOrderDetail(\''+o.id+'\')">'
     +'<div class="oc-shop"><span class="s"><i data-ic="store"></i>'+o.shop+'</span><span class="st">'+stRow+'</span></div>'
-    +(o.src?'<div style="padding-top:9px"><span class="oc-src">来源：'+o.src+'</span></div>':'')
     +o.items.map(function(it){return '<div class="oc-item"'+(ordFilter==='售后/退款'&&asRf?' style="cursor:pointer" onclick="event.stopPropagation();openRf(\''+asRf.k+'\')"':'')+'><div class="thumb"><i data-ic="'+it.ic+'"></i></div><div class="info"><h4>'+it.n+'</h4><p>'+it.spec+'</p></div><div class="pr">¥'+it.p+'<small>× '+it.q+'</small></div></div>'}).join('')
     +'<div class="oc-total"><span>共 '+o.items.reduce(function(s,it){return s+it.q},0)+' 件 · 实付款</span><b>¥'+o.pay+'</b></div>'
     +(o.st==='待支付'?'':'<div class="oc-btns">'+btns+'</div>')
@@ -2008,7 +2005,7 @@ function odHeroDesc(o){
 function renderOrderDetail(){
   var o=findOrder(curOdId)||ORDERS[0];
   var ongOd=orderAsOngoing(o);
-  var h='<div class="od-hero'+(o.st==='已关闭'?' gray':'')+'"><h3>'+(o.st==='待收货'?'待收货':o.st)+(ongOd&&o.st!=='已关闭'?' <span class="pill orange" style="background:rgba(255,255,255,.2);color:#fff">售后中</span>':'')+'</h3><p>'+odHeroDesc(o)+'</p></div>';
+  var h='<div class="od-hero'+(o.st==='已关闭'?' gray':'')+'"><h3>'+(o.st==='待收货'?'待收货':o.st)+(ongOd&&o.st!=='已关闭'?' <span class="pill orange" style="background:rgba(255,255,255,.2);color:#fff">售后中</span>':'')+(o.bj?' <span class="pill red" style="background:rgba(255,255,255,.2);color:#fff">砍价</span>':'')+'</h3><p>'+odHeroDesc(o)+'</p></div>';
   if(o.kind==='local'){
     /* 本地生活券订单：核销信息 + 券码卡（无收货地址 / 物流） */
     var c=o.loc.codes[0];
@@ -2036,10 +2033,11 @@ function renderOrderDetail(){
   h+='<div class="card"><div class="sec-title">商品清单</div>'
     +'<div style="display:flex;align-items:center;gap:6px;padding:2px 0 10px;cursor:pointer" onclick="go(\'shop\')"><i data-ic="store"></i><span style="font-size:13px;font-weight:600;color:var(--t1)">'+o.shop+'</span><span style="color:var(--t3);font-size:12px;margin-left:auto">进店 ›</span></div>'
     +o.items.map(function(it){return '<div class="oc-item"><div class="thumb"><i data-ic="'+it.ic+'"></i></div><div class="info"><h4>'+it.n+'</h4><p>'+it.spec+'</p></div><div class="pr">¥'+it.p+'<small>× '+it.q+'</small></div></div>'}).join('')+'</div>';
-  /* 金额明细：商品小计带共 N 件；优惠券行展示券类型快照（不含商家券名）+ 抵扣金额（用券订单展示） */
+  /* 金额明细：商品小计带共 N 件；助力订单首行展示「其他优惠」并括注活动名快照；优惠券行展示券类型快照（不含商家券名）+ 抵扣金额（用券订单展示） */
   h+='<div class="card"><div class="sec-title">金额明细</div>'
     +'<div class="od-kv"><span class="k">商品小计<span style="color:var(--t3);font-weight:400;margin-left:4px">共 '+o.items.reduce(function(s,it){return s+it.q},0)+' 件</span></span><span class="v">¥'+o.sub+'</span></div>'
     +'<div class="od-kv"><span class="k">运费</span><span class="v">¥'+o.freight+'</span></div>'
+    +(o.bjOff?'<div class="od-kv"><span class="k">其他优惠（'+(o.bjName||'助力砍价活动')+'）</span><span class="v green">-¥'+o.bjOff+'</span></div>':'')
     +(o.coupon?'<div class="od-kv"><span class="k">优惠券抵扣'+(o.cpName?'（'+o.cpName+'）':'')+'</span><span class="v green">-¥'+o.coupon+'</span></div>':'')
     +'<div class="od-kv"><span class="k">实付款</span><span class="v red">¥'+o.pay+'</span></div>'
     +(o.close?'<div class="od-close-note">关闭原因：'+o.close+'</div>':'')
@@ -2050,7 +2048,6 @@ function renderOrderDetail(){
     +'<div class="od-kv"><span class="k">下单时间</span><span class="v">'+oidTime(o.id)+'</span></div>'
     +'<div class="od-kv"><span class="k">支付方式</span><span class="v">'+(o.payWay||'未支付')+'</span></div>'
     +(o.msg?'<div class="od-kv"><span class="k">订单备注</span><span class="v">'+o.msg+'</span></div>':'')
-    +(o.src?'<div class="od-kv"><span class="k">订单来源</span><span class="v">'+o.src+'</span></div>':'')
     +'</div>';
   /* 售后信息：动态列出该订单全部售后单（一笔订单可同时存在多笔，不同商品各自申请） */
   (function(){
@@ -2311,11 +2308,11 @@ function saveRfExpress(){
 }
 
 /* ---------- C端首页 / 卡券包 / 店铺主页 ---------- */
-/* 首页金刚区（2 行 × 3 列，图标 + 中文名 + 英文小标）：act 为定制点击文案，「平台自营」不做跳转、toast「进入平台自营的门店」 */
+/* 首页金刚区（2 行 × 3 列，图标 + 中文名 + 英文小标）：go=跳转目标，「平台自营」点击进入公司自营门店主页 */
 var HM_ICONS=[
   {ic:'hotpot',n:'到店堂食',en:'DINE IN'},
   {ic:'truck',n:'点餐外卖',en:'DELIVERY'},
-  {ic:'cart',n:'平台自营',en:'SELF',act:'进入平台自营的门店'},
+  {ic:'cart',n:'平台自营',en:'SELF',go:'shop'},
   {ic:'box',n:'今日速提',en:'PICKUP'},
   {ic:'crown',n:'会员专区',en:'VIP'},
   {ic:'store',n:'精选商家',en:'FEATURED'}
@@ -2329,8 +2326,8 @@ function wfCard(g,withShop){
     +'</div></div>';
 }
 function renderHome(){
-  $('hmIcons').innerHTML=HM_ICONS.map(function(t){return '<div class="it" onclick="toast(\''+(t.act||t.n+'频道（演示）')+'\')"><div class="ic"><i data-ic="'+t.ic+'"></i></div><b>'+t.n+'</b><small>'+t.en+'</small></div>'}).join('');
-  $('hmShops').innerHTML=SHOPS.map(function(s){return '<div class="hm-shop" onclick="go(\'shop\')"><div class="lg"><i data-ic="store"></i></div><h5>'+s.name+'</h5><p>'+s.tags+'</p></div>'}).join('');
+  $('hmIcons').innerHTML=HM_ICONS.map(function(t){return '<div class="it" onclick="'+(t.go?'go(\''+t.go+'\')':'toast(\''+(t.n+'频道（演示）')+'\')')+'"><div class="ic"><i data-ic="'+t.ic+'"></i></div><b>'+t.n+'</b><small>'+t.en+'</small></div>'}).join('');
+  $('hmShops').innerHTML=SHOPS.map(function(s){return '<div class="hm-shop" onclick="go(\'shop\')"><div class="lg"><i data-ic="store"></i></div><h5>'+s.name+(s.self?'<span class="pill blue" style="font-size:9px;padding:1px 6px;margin-left:5px">平台自营</span>':'')+'</h5><p>'+s.tags+'</p></div>'}).join('');
   $('homeWf').innerHTML=HOME_GOODS.map(function(g){return wfCard(g,true)}).join('');
   hydrateIcons();
 }

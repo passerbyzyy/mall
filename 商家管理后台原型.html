@@ -2052,7 +2052,7 @@ var NOTES={
     {t:'广告状态集合',g:'交互',p:'活动状态 6 种：<b>待审核（橙，仅商家可见、买家不可见） / 审核驳回（红，状态下方「查看原因」入口） / 待投放（审核通过未投放） / 投放中（买家可观看与参与） / 已结束 / 已终止（商家手动终止）</b>。<b>已结束含两种来源</b>：投放日期最后一天结束自动流转；或买家观看满时长后因<b>营销账户余额不足导致领奖失败</b>，系统强制结束。'},
     {t:'平台审核',g:'规则',p:'广告活动复审字段：<b>仅「活动名称」「活动图片」「广告视频」改动需重新提交平台审核</b>（三者是买家直接看到的展示物，审核对象为违禁词、绝对化用语、素材含水印或未授权品牌标识等）；<b>链接目标、投放位置、投放日期、观看时长与奖励金额改动保存即生效</b>，不重审、不打断正在跑的投放。<b>审核通过后进入「待投放」</b>，投放走列表「投放」操作。通用机制（新建必审、「改后复审」红标、驳回「查看原因」、改版审核中、无审核入口）见数据大屏「平台审核通用机制」。'},
     {t:'操作规则',g:'交互',p:'<b>待投放可「投放」</b>（买家端可见可观看，投放日期截止自动结束）与「删除」（二次确认，未投放无消耗）；<b>待审核、审核驳回与待投放可「编辑」「删除」</b>（均未投放、无曝光无消耗）；<b>投放中可「终止」</b>（二次确认，立即下线，剩余投放日期不再展示，已投放日期的展示记录保留）；<b>投放中 / 已结束 / 已终止且链接商品的广告提供「数据」入口</b>——进入「广告数据」二级页查看逐笔归因订单；其他情况（链接店铺主页 / 未上线）不提供「数据」，准入口径见「广告数据」页注释；行内「查看」打开数据概览抽屉（观看数据 + 商品归因汇总），修改配置走「编辑」。'},
-    {t:'创建表单要点',g:'表单',p:'活动名称 ≤20 字且不重复；活动图片上传后<b>内置裁剪适配 552×352</b>（单张）；<b>链接类型二选一</b>：店铺主页 / 商品——链接商品需选<b>由谁发货</b>（物流发货 / 门店发货，选项随入驻勾选的发货方式展示；门店发货时所选商品必须已开启门店选品）；<b>关联助力砍价（非必选）</b>——独立表单行、无论链接类型是店铺主页还是商品都始终展示，不与商品关联：点击弹窗单选「不关联」或店铺进行中的助力砍价活动，关联后买家点击广告直达该砍价活动页，未关联则按链接类型跳转。'},
+    {t:'创建表单要点',g:'表单',p:'活动名称 ≤20 字且不重复；活动图片上传后<b>内置裁剪适配 552×352</b>（单张）；<b>链接类型二选一</b>：店铺主页 / 商品——链接商品需选<b>由谁发货</b>（物流发货 / 门店发货，选项随入驻勾选的发货方式展示；门店发货时所选商品必须已开启门店选品，商品弹窗仅展示已开启门店选品的商品）；<b>切换由谁发货联动</b>：物流发货切为门店发货时可选集合收缩——已选商品未开启门店选品自动清空、已选门店清空待重选（切换时提示）；门店发货切回物流发货时可选集合放宽，已选门店与商品均保留（仍为合法子集，无需重选）；<b>关联助力砍价（非必选）</b>——独立表单行、无论链接类型是店铺主页还是商品都始终展示，不与商品关联：点击弹窗单选「不关联」或店铺进行中的助力砍价活动，关联后买家点击广告直达该砍价活动页，未关联则按链接类型跳转。'},
     {t:'投放位置与名额',g:'规则',p:'<b>首页 / 店铺主页 / 门店页</b>三项<b>多选、至少一项</b>；<b>店铺主页为商家自有页面不限广告位</b>；首页与门店页为平台广告位<b>每日各 2 个</b>，任一所选受限位置当日投满则该日期不可选；<b>投放日期为月历形式逐日勾选</b>（已满日期置灰虚线标「已满」），<b>最多投放 7 天</b>，过去日期不可选，已选日期可移除并实时统计；切换受限位置后，已选日期中变为已满的自动移除并提示。<b>勾选「门店页」须多选线下门店（至少一家）</b>：<b>「线下门店」为下拉多选控件</b>（触发框展示「已选 N 家：门店名」摘要，下拉面板内复选勾选，点击面板外自动收起）——广告展示在所选门店的门店页，列表投放位置列标注「门店页（N 家线下门店）」；<b>链接商品时各门店展示「已选品 / 未选品」标签，门店发货仅已开启门店选品的门店可选</b>（未选品门店复选框禁用置灰、勾选会被清空，提示「门店发货仅已开启门店选品的门店可选」）。'},
     {t:'广告视频与观看奖励',g:'表单',p:'视频<b>仅 MP4、最大 50MB、时长 ≤60 秒、仅 1 个</b>（重传覆盖）；<b>观看是否获得奖励</b>二选一：选「是」需填<b>用户观看时长（1-60 秒）</b>与<b>可获得奖励（0.01-5.00 元）</b>，观看满时长即得奖励（余额不足强制结束等异常流转见「广告状态集合」）。'},
     {t:'广告数据与商品归因下单',g:'数据',p:'两级数据入口：<b>①「查看」= 数据概览抽屉</b>：活动信息（投放位置 / 链接类型 / 日期 / 观看奖励 / 奖励支出）+ 观看数据（曝光次数 / 观看满时长 / 奖励支出），链接商品时再加<b>商品归因下单汇总</b>（归因下单用户 / 订单数 / 成交金额）；<b>②「数据」= 广告数据二级页</b>：链接商品的活动信息卡 + <b>下单订单 / 成交订单 / 成交金额</b>三项 + <b>逐笔归因订单列表</b>（可搜索、可查看单个订单）。<b>链接店铺主页时仅统计观看与主页访问提升，无归因下单</b>（「数据」入口准入口径见「广告数据」页注释）。'},
@@ -2094,8 +2094,8 @@ var NOTES={
   deco:[
     {t:'店铺装修与 C 端展示位',g:'结构',p:'<b>店铺装修页</b>维护 C 端店铺主页的展示位与领券中心入口，页内四个 <b>Tab：热卖商品 / 轮播图 / 横图 / 领券中心入口</b>；装修数据<b>按当前门店独立维护</b>（多门店各自装修互不影响，切换门店后本页刷新为所选门店的装修内容）。热卖商品展示在<b>C 端店铺主页顶部</b>，轮播图与横图为店铺主页内的<b>图片位</b>，两类图片位均须<b>关联商品</b>、买家点击图片直达对应商品详情；<b>领券中心入口</b>展示在<b>C 端领券中心顶部</b>（单图位、展示自动驱动，见下方专条）。'},
     {t:'热卖商品（商品横向滚动）',g:'规则',p:'仅可选择<b>本店上架售卖（在售）的商品</b>（选品列表按当前门店经营业务展示），<b>最多选择 20 个</b>，超出拦截提示；重复添加同一商品自动去重；列表支持<b>上移 / 下移调整顺序、移除</b>，页面顶部提供<b>横向滚动预览区</b>（即 C 端实际展示效果）；C 端按此顺序在店铺主页顶部<b>横向滚动展示</b>，变更保存后<b>同步生效</b>。'},
-    {t:'轮播图（关联商品）',g:'规则',p:'图片<b>宽度固定 750，最小高度 200、最大高度 400</b>，上传后进入<b>内置裁剪工具</b>自动适配尺寸（单张）；必须<b>关联本店在售商品</b>（未选择商品不可保存，买家点击图片直达商品详情）；<b>状态：展示 / 隐藏</b>（隐藏的图不进 C 端轮播，但不删除）；<b>排序：数值越大展示越靠前</b>，C 端店铺主页轮播位按排序值自动轮播；列表支持编辑 / 删除，保存后同步生效。'},
-    {t:'横图（关联商品）',g:'规则',p:'图片<b>宽度固定 359，最小支持高度 40、最大支持高度 460</b>，上传后进入<b>内置裁剪工具</b>自动适配（单张）；必须<b>关联本店在售商品</b>（未选择商品不可保存）；<b>状态：展示 / 隐藏</b>；<b>排序：数值越大展示越靠前</b>；C 端店铺主页在轮播图下方按排序纵向排列横图（点击图片直达关联商品详情）；列表支持编辑 / 删除，保存后同步生效。'},
+    {t:'轮播图（关联商品）',g:'规则',p:'图片<b>宽度固定 750，最小高度 200、最大高度 400</b>，上传后进入<b>内置裁剪工具</b>自动适配尺寸（单张）；<b>关联商品非必选</b>（仅上传图片也可保存；关联时须为本店在售商品，买家点击图片直达商品详情；未关联时点击不跳转）；<b>状态：展示 / 隐藏</b>（隐藏的图不进 C 端轮播，但不删除）；<b>排序：数值越大展示越靠前</b>，C 端店铺主页轮播位按排序值自动轮播；列表支持编辑 / 删除，保存后同步生效。'},
+    {t:'横图（关联商品）',g:'规则',p:'图片<b>宽度固定 359，最小支持高度 40、最大支持高度 460</b>，上传后进入<b>内置裁剪工具</b>自动适配（单张）；<b>关联商品非必选</b>（仅上传图片也可保存；关联时须为本店在售商品，买家点击图片直达商品详情；未关联时点击不跳转）；<b>状态：展示 / 隐藏</b>；<b>排序：数值越大展示越靠前</b>；C 端店铺主页在轮播图下方按排序纵向排列横图（点击图片直达关联商品详情）；列表支持编辑 / 删除，保存后同步生效。'},
     {t:'领券中心入口（单图位 · 展示自动驱动）',g:'规则',p:'C 端<b>领券中心顶部</b>的入口 banner，单图配置卡形态：<b>仅可上传 1 张</b>（无列表、无排序，重新上传即替换当前图片），建议尺寸 750×200，上传后进入内置裁剪工具自动适配。<b>无手动「状态」开关，展示由门店后台自动驱动</b>：店铺存在<b>进行中的店铺满减券或商品立减券</b>时入口自动展示；<b>副标实时汇总本店可领券</b>（如「满200减30 · 立减10」——满减券有门槛取「满X减Y」、无门槛取「减Y」，立减券取「立减Y」，多张进行中用「 · 」连接）；<b>两类券均未开启 / 已全部结束则不渲染该入口</b>（券过期、领完自动结束、停用都会实时反映）。买家点击入口直达领券中心；关注券不驱动此入口（关注券走店铺页关注券入口）；后台保存后 C 端同步生效。'}
   ],
   addr:[
@@ -4215,10 +4215,10 @@ function openProdPick(target){
   bgSpecRender();
 }
 var BGP_PHY=[
-  ['无线蓝牙耳机 Pro','ID:12','199-299','上架','数码配件 › 耳机',[['颜色',['曜石黑','星河白']],['版本',['标准版','降噪版']]]],
-  ['纯棉圆领短袖 T 恤','ID:13','69-99','上架','服饰鞋包 › 男装 › T恤',[['颜色',['白色','黑色','藏青']],['尺码',['S','M','L','XL']]]],
-  ['智能运动手表 S2','ID:14','799-899','上架','数码配件 › 智能穿戴',[['颜色',['曜石黑','银灰']],['表带',['硅胶','皮质']]]],
-  ['羊毛混纺围巾','ID:15','99-129','下架','服饰鞋包 › 配饰 › 围巾',[['颜色',['驼色','灰色']]]]
+  ['无线蓝牙耳机 Pro','ID:12','199-299','上架','数码配件 › 耳机',[['颜色',['曜石黑','星河白']],['版本',['标准版','降噪版']]],1],
+  ['纯棉圆领短袖 T 恤','ID:13','69-99','上架','服饰鞋包 › 男装 › T恤',[['颜色',['白色','黑色','藏青']],['尺码',['S','M','L','XL']]],1],
+  ['智能运动手表 S2','ID:14','799-899','上架','数码配件 › 智能穿戴',[['颜色',['曜石黑','银灰']],['表带',['硅胶','皮质']]],0],
+  ['羊毛混纺围巾','ID:15','99-129','下架','服饰鞋包 › 配饰 › 围巾',[['颜色',['驼色','灰色']]],0]
 ];
 var BGP_LOC=[
   ['优品轻食双人套餐','ID:21','98-128','上架','餐饮美食 › 轻食简餐'],
@@ -4295,6 +4295,8 @@ function bgPickRows(){
   var kw=(document.getElementById('bgPickKw').value||'').trim().toLowerCase();
   var st=document.getElementById('bgPickSt').value;
   var list=biz()==='phy'?BGP_PHY:BGP_LOC;
+  /* 广告链接商品在「门店发货」时，仅展示已开启门店选品的商品（门店侧需有该商品才能履约） */
+  if(PICK.target==='ad'&&adShipIsStore())list=list.filter(function(p){return !!p[6];});
   var h='',n=0;
   list.forEach(function(p){
     if(st!=='all'&&p[3]!==st)return;
@@ -4939,9 +4941,37 @@ function adLink(el){
   updateAdStores();
 }
 function adShip(el){
+  var prev=document.querySelector('#adShipRow .chip.on');
+  var prevTxt=prev?prev.textContent:'';
   el.parentNode.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});
   el.classList.add('on');
+  /* 由谁发货与选品/门店联动（对齐商家 APP）：物流→门店时可选集合收缩——已选商品未开启门店选品自动清空、已选门店清空待重选；门店→物流可选集合放宽，已选门店与商品均保留 */
+  var isProd=document.querySelector('#adLinkGrp .chip[data-v="prod"]').classList.contains('on');
+  var msgs=[];
+  if(isProd&&prevTxt==='物流发货'&&el.textContent==='门店发货'){
+    var box=document.getElementById('adProdBox');
+    var nm=box.getAttribute('data-name')||'';
+    if(nm&&!isStorePick(nm)){
+      box.removeAttribute('data-name');renderAdProd();
+      msgs.push('已选商品未开启门店选品，需重新选择');
+    }
+    if(adStorePicked()>0){
+      document.querySelectorAll('#adStorePanel .dd-item input').forEach(function(cb){cb.checked=false;});
+      msgs.push('已选门店需重新选择');
+    }
+  }
   updateAdStores();
+  if(msgs.length)toast('已切换为门店发货，'+msgs.join('，'));
+}
+/* 商品是否已开启门店选品（门店发货时的可选前提） */
+function isStorePick(name){
+  var base=(name||'').split('（')[0],list=biz()==='phy'?BGP_PHY:BGP_LOC,hit=false;
+  list.forEach(function(p){if(p[0]===base)hit=!!p[6];});
+  return hit;
+}
+function adShipIsStore(){
+  var c=document.querySelector('#adShipRow .chip.on');
+  return !!c&&c.textContent==='门店发货';
 }
 function adPos(el){
   el.classList.toggle('on');
@@ -5062,7 +5092,7 @@ function updateAdDates(){
     if(ADFULL[ADSEL[i]]){removed.push(ADSEL[i]);ADSEL.splice(i,1);}
   }
   buildAdDates();
-  if(removed.length)toast('投放位置已变更：'+removed.join('、')+' 的平台广告位已满，已选日期自动移除');
+  if(removed.length)toast('已选日期中 '+removed.length+' 天所选位置广告位已满，已自动移除，请重新选择');
 }
 function updateAdDateCnt(){
   document.getElementById('adDateCnt').textContent='已选 '+ADSEL.length+' 天 / 还可选 '+(7-ADSEL.length)+' 天 / 最多投放 7 天';
@@ -5153,6 +5183,7 @@ function adSave(){
   var linkProd=document.querySelector('#ov-ad .chip[data-v="prod"].on');
   var adProdName=document.getElementById('adProdBox').getAttribute('data-name')||'';
   if(linkProd&&!adProdName){toast('链接商品时商品必填');return;}
+  if(linkProd&&adProdName&&adShipIsStore()&&!isStorePick(adProdName)){toast('门店发货时，所选商品须已开启门店选品，请重新选择');return;}
   if(document.getElementById('adRewardBlk').style.display!=='none'){
     var w=parseFloat(document.getElementById('adWatch').value),r=parseFloat(document.getElementById('adRewardAmt').value);
     if(!(w>=1&&w<=60)){toast('观看时长须在 1-60 秒');return;}
@@ -5511,7 +5542,7 @@ function decoBnRender(){
   var h='';
   for(var i=0;i<DECO.bn.length;i++){
     var b=DECO.bn[i];
-    h+='<tr><td><span class="mini-thumb">'+b.img+'</span></td><td>'+b.prod+'</td><td><span class="pill '+(b.st?'green':'gray')+'">'+(b.st?'展示':'隐藏')+'</span></td><td>'+b.sort+'</td>'+
+    h+='<tr><td><span class="mini-thumb">'+b.img+'</span></td><td>'+(b.prod||'<span style="color:var(--t3)">未关联商品</span>')+'</td><td><span class="pill '+(b.st?'green':'gray')+'">'+(b.st?'展示':'隐藏')+'</span></td><td>'+b.sort+'</td>'+
       '<td class="op"><a onclick="decoForm(\'bn\','+i+')">编辑</a><a class="gray danger" onclick="decoDel(\'bn\','+i+')">删除</a></td></tr>';
   }
   if(!DECO.bn.length)h='<tr><td colspan="5" style="text-align:center;color:var(--t3)">暂无轮播图</td></tr>';
@@ -5521,7 +5552,7 @@ function decoHrRender(){
   var h='';
   for(var i=0;i<DECO.hr.length;i++){
     var b=DECO.hr[i];
-    h+='<tr><td><span class="mini-thumb">'+b.img+'</span></td><td>'+b.prod+'</td><td><span class="pill '+(b.st?'green':'gray')+'">'+(b.st?'展示':'隐藏')+'</span></td><td>'+b.sort+'</td>'+
+    h+='<tr><td><span class="mini-thumb">'+b.img+'</span></td><td>'+(b.prod||'<span style="color:var(--t3)">未关联商品</span>')+'</td><td><span class="pill '+(b.st?'green':'gray')+'">'+(b.st?'展示':'隐藏')+'</span></td><td>'+b.sort+'</td>'+
       '<td class="op"><a onclick="decoForm(\'hr\','+i+')">编辑</a><a class="gray danger" onclick="decoDel(\'hr\','+i+')">删除</a></td></tr>';
   }
   if(!DECO.hr.length)h='<tr><td colspan="5" style="text-align:center;color:var(--t3)">暂无横图</td></tr>';
@@ -5549,7 +5580,7 @@ function decoFormRender(){
   var h='<div class="frow"><label class="req">'+(isBn?'轮播图':'横图')+'</label><div class="fctl">'+
     '<div class="up-big'+(f.img?' filled':'')+'" id="decoUp" onclick="decoImgUp()">'+(f.img?('已上传 · '+f.img+'<br>点击重新上传'):'＋ 点击上传<br>'+sizeTxt)+'</div>'+
     '<span class="hint">'+sizeTxt+'</span></div></div>'+
-    '<div class="frow"><label class="req">选择商品</label><div class="fctl"><button class="btn btn-primary" style="padding:7px 16px" onclick="openProdPick(\''+(isBn?'decoBn':'decoHr')+'\')">选择商品</button></div></div>'+
+    '<div class="frow"><label>选择商品</label><div class="fctl"><button class="btn btn-primary" style="padding:7px 16px" onclick="openProdPick(\''+(isBn?'decoBn':'decoHr')+'\')">选择商品</button><span class="hint" style="margin-left:8px">非必选；未关联商品时买家点击图片不跳转</span></div></div>'+
     '<div class="frow"><label></label><div class="fctl" style="display:block"><table class="tbl" style="max-width:520px"><tr><th style="width:90px">图片</th><th>商品信息</th></tr>'+
     (f.prod?'<tr><td><span class="mini-thumb">商品图</span></td><td><b>'+f.prod+'</b></td></tr>':'<tr><td colspan="2" style="text-align:center;color:var(--t3)">暂无数据</td></tr>')+
     '</table></div></div>'+
@@ -5588,7 +5619,6 @@ function decoStep(d){
 function decoSave(){
   var f=DECO_FORM,err=document.getElementById('decoErr');
   if(!f.img){err.style.display='';err.textContent='请上传'+(f.t==='bn'?'轮播图':'横图')+'图片';return;}
-  if(!f.prod){err.style.display='';err.textContent='请选择关联商品（图片点击后直达商品详情）';return;}
   f.sort=document.getElementById('decoSort')?parseInt(document.getElementById('decoSort').value||1)||1:f.sort;
   var arr=DECO[f.t],item={img:f.img,prod:f.prod,st:f.st,sort:f.sort};
   if(DECO_EDIT<0){arr.push(item);toast((f.t==='bn'?'轮播图':'横图')+'已新增，C 端店铺主页同步生效');}
