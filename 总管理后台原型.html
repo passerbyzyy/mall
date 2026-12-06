@@ -53,7 +53,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .nav-group.closed .arr{transform:rotate(-90deg)}
 .nav-group.closed .nav-sub{display:none}
 .nav-sub .nav-item{padding-left:24px}
-.nav-subtitle{padding:10px 24px 4px;font-size:10px;color:#767c8c;letter-spacing:1px}
+.nav-subtitle{padding:10px 14px 4px 24px;font-size:10px;color:#767c8c;letter-spacing:1px;cursor:pointer;display:flex;align-items:center;user-select:none}
+.nav-subtitle:hover{color:#c3c8d4}
+.nav-subtitle .arr2{margin-left:auto;font-size:11px;color:#6a7180;transition:.2s}
+.nav-sub2.closed .arr2{transform:rotate(-90deg)}
+.nav-sub2.closed .nav-items{display:none}
 
 /* 主区 */
 .main{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--bg)}
@@ -581,7 +585,7 @@ textarea.in{width:100%;height:64px;resize:none}
             <div class="nav-group" id="g-audit">
               <div class="nav-group-h" onclick="togGroup(this)">商家管理<span class="arr">⌄</span></div>
               <div class="nav-sub">
-                <div class="nav-subtitle">审核管理</div>
+                <div class="nav-sub2" id="sg-audit"><div class="nav-subtitle" onclick="togSub(this)">审核管理<span class="arr2">⌄</span></div><div class="nav-items">
                 <div class="nav-item" data-pg="auditProduct" onclick="showPage('auditProduct',this)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg>商品审核
                 </div>
@@ -596,7 +600,7 @@ textarea.in{width:100%;height:64px;resize:none}
                 </div>
                 <div class="nav-item" data-pg="auditAd" onclick="showPage('auditAd',this)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 5.5 9v6l9 3.5z"/><path d="M17.5 9.2a4.8 4.8 0 0 1 0 5.6M20.3 7.2a8.3 8.3 0 0 1 0 9.6"/></svg>广告活动审核
-                </div><div class="nav-subtitle">商家经营</div>
+                </div></div></div><div class="nav-sub2" id="sg-biz"><div class="nav-subtitle" onclick="togSub(this)">商家经营<span class="arr2">⌄</span></div><div class="nav-items">
                 <div class="nav-item" data-pg="mord" onclick="showPage('mord',this)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg>商家订单
                 </div>
@@ -617,7 +621,7 @@ textarea.in{width:100%;height:64px;resize:none}
                 </div>
                 <div class="nav-item" data-pg="imp" onclick="showPage('imp',this)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 17.5v2A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-2"/></svg>导入记录
-                </div>
+                </div></div></div>
               </div>
             </div>
             <div class="nav-group" id="g-shop">
@@ -2172,6 +2176,7 @@ function biz(){return STORES[CURSTORE].biz;}
 function navEl(k){return document.querySelector('.nav-item[data-pg="'+k+'"]');}
 function pageName(k){return PAGE_NAMES_BASE[k];}
 function togGroup(el){el.parentNode.classList.toggle('closed');}
+function togSub(el){el.parentNode.classList.toggle('closed');}
 function showPage(k,el){
   CUR=k;
   var pgs=document.querySelectorAll('.page');
