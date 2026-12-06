@@ -1,0 +1,2913 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C端小程序 高保真原型 v1.0</title>
+<style>
+/* ============================================================
+   C端小程序原型 · 公共样式
+   token 与组件骨架取自商家APP原型（用户指定样式基准）
+   ============================================================ */
+:root{
+  --red:#e1251b;--red-d:#c81623;--red-l:#fdecea;
+  --bg:#f4f5f7;--card:#ffffff;
+  --t1:#1a1a1a;--t2:#5f6368;--t3:#9aa0a6;
+  --line:#ededed;--green:#07a160;--orange:#ff8f1f;--blue:#3b82f6;
+  --r:12px;--shadow:0 10px 40px rgba(0,0,0,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#e9ebef;color:var(--t1);display:flex;justify-content:center;min-height:100vh}
+.app-layout{display:flex;width:100%;max-width:1400px;gap:28px;padding:28px 24px 40px}
+
+/* 左侧导航 */
+.nav-panel{width:250px;flex:none;display:flex;flex-direction:column;gap:14px}
+.brand{padding:4px 6px 8px}
+.brand h1{font-size:20px;font-weight:700;letter-spacing:.3px}
+.brand h1 span{color:var(--red)}
+.brand p{font-size:12px;color:var(--t3);margin-top:6px;line-height:1.6}
+.nav-group{background:#fff;border-radius:14px;padding:8px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;cursor:pointer;font-size:13px;color:var(--t2);transition:.15s}
+.nav-item:hover{background:#f6f7f9;color:var(--t1)}
+.nav-item.active{background:var(--red-l);color:var(--red);font-weight:600}
+.nav-item .dot{width:7px;height:7px;border-radius:50%;background:var(--red);flex:none}
+.nav-item.lv1{color:var(--t1);font-weight:500}
+.nav-tw{margin-left:auto;font-size:11px;color:var(--t3);padding:2px 4px;cursor:pointer;transform:rotate(-90deg);transition:transform .15s;flex:none;line-height:1}
+.nav-tw.on{transform:rotate(0)}
+.nav-sub{display:none;padding:2px 0 6px 24px}
+.nav-sub.open{display:block}
+.nav-sub .nav-item{padding:7px 10px;font-size:12px;gap:8px;color:var(--t3)}
+.nav-sub .nav-item .dot{width:5px;height:5px;background:#c9ced6}
+.nav-sub .nav-item.active{color:var(--red)}
+.legend{background:#fff;border-radius:14px;padding:14px 16px;font-size:12px;color:var(--t2);line-height:1.9;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.legend b{color:var(--t1)}
+
+/* 舞台 */
+.stage{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+.stage-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;align-self:flex-start}
+.stage-head .live{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(7,161,96,.14)}
+.stage-head h2{font-size:14px;font-weight:600}
+.stage-body{display:flex;gap:22px;align-items:flex-start;width:100%;justify-content:center;flex-wrap:wrap}
+.notes-panel{flex:1 1 340px;min-width:320px;max-width:640px;position:relative;background:transparent;padding:16px 15px}
+.notes-head{display:flex;align-items:center;gap:8px;margin-bottom:13px}
+.notes-head h3{font-size:15px;color:#8a6a00;font-weight:700}
+.notes-head .pin{font-size:16px}
+.note{position:relative;background:#fff7c7;border:1px solid #f0dc84;border-left:3px solid #e2bf3a;border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.note:last-child{margin-bottom:0}
+.note h4{font-size:12px;color:#7a5c00;font-weight:700;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.note h4 .tag{font-size:9px;font-weight:600;padding:1px 6px;border-radius:4px;background:#f4e08a;color:#7a5c00}
+.note p{font-size:11px;color:#6b5a22;line-height:1.7}
+.note p b{color:#8a1c14}
+.note-empty{font-size:12px;color:#a1883c;text-align:center;padding:24px 8px;line-height:1.7}
+
+/* 手机 */
+.phone{width:375px;height:760px;background:#111;border-radius:44px;padding:10px;box-shadow:var(--shadow);position:relative;flex:none}
+.phone-inner{width:100%;height:100%;background:var(--bg);border-radius:36px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px;height:26px;background:#111;border-radius:0 0 16px 16px;z-index:30}
+.status{height:38px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:12px;font-weight:600;z-index:20}
+.status .icons{display:flex;gap:5px;align-items:center;font-size:11px}
+.battery{width:20px;height:10px;border:1.2px solid #1a1a1a;border-radius:3px;position:relative;padding:1px}
+.battery:after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:4px;background:#1a1a1a;border-radius:0 2px 2px 0}
+.battery i{display:block;height:100%;width:75%;background:#1a1a1a;border-radius:1px}
+.screens{flex:1;position:relative;overflow:hidden}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;display:none;background:var(--bg);scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.show{display:block}
+.pad{padding:0 16px 24px}
+
+/* toast */
+.toast{position:absolute;left:50%;top:46%;transform:translateX(-50%);background:rgba(0,0,0,.78);color:#fff;font-size:12px;line-height:1.5;padding:9px 14px;border-radius:8px;opacity:0;transition:.25s;z-index:90;pointer-events:none;max-width:78%;text-align:center}
+.toast.show{opacity:1}
+
+/* 通用 */
+.hd{height:50px;display:flex;align-items:center;justify-content:center;position:relative;font-size:16px;font-weight:600;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:15}
+.hd .back{position:absolute;left:6px;font-size:22px;color:var(--t1);cursor:pointer;line-height:1;padding:8px;z-index:2}
+.hd .right{position:absolute;right:14px;font-size:13px;color:var(--red);cursor:pointer}
+.card{background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.sec-title{font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}
+.muted{color:var(--t3);font-size:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:9px;font-size:14px;font-weight:600;padding:11px 18px;cursor:pointer;transition:.15s}
+.btn:active{opacity:.85}
+.btn-primary{background:var(--red);color:#fff;width:100%}
+.btn-ghost{background:#fff;color:var(--red);border:1px solid var(--red)}
+.btn-sm{padding:6px 14px;font-size:12px;border-radius:7px}
+.btn-gray{background:#f2f3f5;color:var(--t2)}
+.pill{font-size:11px;padding:3px 9px;border-radius:20px;font-weight:500;white-space:nowrap;display:inline-block}
+.pill.red{background:var(--red-l);color:var(--red)}
+.pill.green{background:#e8f7ef;color:var(--green)}
+.pill.orange{background:#fff3e6;color:var(--orange)}
+.pill.gray{background:#f2f3f5;color:var(--t2)}
+.pill.blue{background:#eaf2ff;color:var(--blue)}
+
+/* 统一单色线性图标 */
+[data-ic]{display:inline-flex;width:1em;height:1em;flex:none;vertical-align:-0.15em}
+[data-ic] svg{width:100%;height:100%;display:block}
+
+/* 弹窗 */
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:40;display:none;align-items:flex-end}
+.mask.show{display:flex}
+.sheet{width:100%;background:#fff;border-radius:18px 18px 0 0;padding:18px 18px 24px;animation:up .22s ease;max-height:86%;overflow-y:auto;scrollbar-width:none}
+.sheet::-webkit-scrollbar{display:none}
+@keyframes up{from{transform:translateY(40%)}to{transform:translateY(0)}}
+.sheet h3{font-size:16px;text-align:center;margin-bottom:14px}
+.sheet .sub{font-size:12px;color:var(--t3);text-align:center;margin:-8px 0 14px}
+.mask.center{align-items:center;justify-content:center}
+.mask.center .sheet{width:86%;max-width:320px;border-radius:16px;animation:pop .18s ease}
+@keyframes pop{from{transform:scale(.85);opacity:.5}to{transform:scale(1);opacity:1}}
+.mask.center .sheet h3{margin-bottom:10px}
+.cf-body{font-size:13px;color:var(--t2);line-height:1.7;text-align:center;margin-bottom:18px}
+.cf-btns{display:flex;gap:10px}
+.cf-btns .btn{flex:1;width:auto}
+.sheet-close{position:absolute;top:14px;right:14px;font-size:18px;color:var(--t3);cursor:pointer;padding:4px;line-height:1}
+
+/* 商品详情（预览页样式，与商家APP预览页一致） */
+.pv-gallery{position:relative;height:250px;background:#f0f0f0;overflow:hidden}
+.pv-gal-track{display:flex;height:100%;transition:transform .25s}
+.pv-gal-slide{flex:0 0 100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8f96a3;gap:6px}
+.pv-gal-slide .em{font-size:72px;line-height:1}
+.pv-gal-video{background:#22262c;color:#fff;position:relative;cursor:pointer}
+.pv-play{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);color:#fff;display:flex;align-items:center;justify-content:center}
+.pv-gal-badge{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;padding:4px 9px;border-radius:12px;z-index:2}
+.pv-gal-dur{position:absolute;right:10px;bottom:10px;font-size:10px;background:rgba(0,0,0,.5);padding:1px 6px;border-radius:4px;color:#fff}
+.pv-gal-arrow{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:20px;z-index:3;line-height:1}
+.pv-gal-arrow.l{left:10px}.pv-gal-arrow.r{right:10px}
+.pv-gal-dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:2}
+.pv-gal-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.65)}
+.pv-gal-dots i.on{background:#fff;width:15px;border-radius:3px}
+.pv-sec{background:#fff;margin-bottom:10px;padding:14px}
+.pv-price-row{display:flex;align-items:baseline;gap:8px}
+.pv-price{color:var(--red);font-size:25px;font-weight:700;line-height:1}
+.pv-price small{font-size:13px}
+.pv-origin{color:var(--t3);font-size:12px;text-decoration:line-through}
+.pv-sales{color:var(--t3);font-size:11px;margin-left:auto}
+.pv-brand{display:flex;align-items:baseline;gap:6px;margin-top:10px}
+.pv-brand b{font-size:12px;font-weight:600;color:var(--t2)}
+.pv-brand span{font-size:10px;color:var(--t3);letter-spacing:.5px}
+.pv-name{font-size:15px;font-weight:600;line-height:1.5;margin-top:6px;color:var(--t1)}
+.pv-slogan{font-size:12px;color:var(--red);margin-top:5px}
+.pv-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pv-tag{font-size:10px;color:var(--red);border:1px solid #ffd7d2;background:#fff5f4;padding:2px 6px;border-radius:4px}
+.pv-sec-hd{font-size:13px;font-weight:600;margin-bottom:11px;color:var(--t1)}
+/* 领券入口条 */
+.cp-bar{display:flex;align-items:center;gap:8px;background:#fff;margin-bottom:10px;padding:12px 14px;cursor:pointer}
+.cp-bar .cp-ic{color:var(--red);font-size:16px;flex:none}
+.cp-bar .cp-txt{flex:1;min-width:0;font-size:12px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-bar .cp-txt b{color:var(--red);font-weight:600}
+.cp-bar .cp-go{color:var(--t3);font-size:13px;flex:none}
+/* 券卡 */
+.cp-card{display:flex;align-items:center;gap:12px;border:1px solid #ffd7d2;background:#fffafa;border-radius:10px;padding:12px;margin-bottom:10px}
+.cp-card .cp-face{flex:none;text-align:center;color:var(--red);min-width:64px}
+.cp-card .cp-face .f{font-size:22px;font-weight:700;line-height:1.1}
+.cp-card .cp-face .f small{font-size:12px;font-weight:600}
+.cp-card .cp-face .c{font-size:10px;margin-top:3px;color:var(--t2)}
+.cp-card .cp-info{flex:1;min-width:0}
+.cp-card .cp-info h5{font-size:13px;font-weight:600;color:var(--t1)}
+.cp-card .cp-info p{font-size:11px;color:var(--t3);margin-top:4px;line-height:1.6}
+.cp-claim{flex:none;font-size:12px;font-weight:600;border:none;border-radius:15px;padding:6px 14px;background:var(--red);color:#fff;cursor:pointer}
+.cp-claim.got{background:#f2f3f5;color:var(--t3);cursor:default}
+/* 店铺卡 / 参数 / 详情 */
+.pv-store{display:flex;align-items:center;gap:10px}
+.pv-store-logo{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#ff7a45,#e8340c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex:none}
+.pv-store-info{flex:1;min-width:0}
+.pv-store-info b{display:block;font-size:13px;font-weight:600;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv-store-info span{display:block;font-size:11px;color:var(--t3);margin-top:3px}
+.pv-store-btn{flex:none;font-size:11px;color:var(--t2);border:1px solid var(--line);border-radius:13px;padding:5px 11px}
+.pv-attr{display:flex;font-size:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.pv-attr:last-child{border-bottom:none}
+.pv-attr .k{color:var(--t3);width:88px;flex:none}
+.pv-attr .v{color:var(--t1);flex:1}
+.pv-fab{position:absolute;right:10px;bottom:calc(100% + 10px);width:76px;height:96px;border-radius:10px;background:linear-gradient(160deg,#3a4048,#1e2228);box-shadow:0 4px 14px rgba(0,0,0,.22);cursor:pointer;overflow:hidden;touch-action:none;user-select:none}
+.pv-fab.dragging{z-index:30;box-shadow:0 8px 22px rgba(0,0,0,.32);opacity:.92}
+.pv-fab .pv-fab-tag{position:absolute;left:5px;top:5px;font-size:9px;line-height:1;color:#fff;background:rgba(232,52,12,.92);border-radius:3px;padding:2px 4px}
+.pv-fab .pv-fab-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff}
+.pv-fab .pv-fab-play i{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center}
+.pv-fab .pv-fab-dur{position:absolute;right:5px;bottom:5px;font-size:9px;line-height:1;color:#fff;background:rgba(0,0,0,.45);border-radius:3px;padding:2px 4px}
+.pv-vidcard{position:relative;width:100%;height:150px;border-radius:8px;background:#22262c;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
+.pv-vidcard .dur{position:absolute;right:8px;bottom:8px;font-size:10px;background:rgba(0,0,0,.5);padding:1px 5px;border-radius:4px}
+.pv-dt-h{font-size:12px;font-weight:600;color:var(--t1);margin:2px 0 7px}
+.pv-dt-p{font-size:12px;color:var(--t2);line-height:1.9;margin-bottom:10px}
+.pv-dt-table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:10px}
+.pv-dt-table th,.pv-dt-table td{border:1px solid var(--line);padding:5px 4px;text-align:center;color:var(--t2)}
+.pv-dt-table th{background:#fafbfc;color:var(--t3);font-weight:600}
+.pv-detail-img{height:92px;border-radius:8px;background:#f2f4f7;border:1px dashed #dfe3e8;color:#9aa0a8;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin-bottom:8px}
+.pv-bottom{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:9px 12px;z-index:10}
+/* 商品下架态：底部购买按钮置灰不可点 */
+.pv-bottom.off .pv-cart,.pv-bottom.off .pv-buy{background:#d8dadd;color:#fff;pointer-events:none}
+.pv-bottom.off .pv-cart{background:#e3e5e8;color:var(--t3)}
+.goods-off-bar{display:flex;align-items:center;gap:6px;background:#f4f5f7;color:var(--t2);font-size:12px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.goods-off-bar i{font-size:14px}
+.goods-off-bar.off{background:var(--red-l);color:var(--red)}
+/* 店铺暂停营业提示条 */
+.shop-closed-bar{display:flex;align-items:center;gap:6px;background:var(--red-l);color:var(--red);font-size:12px;padding:9px 12px}
+.shop-closed-bar i{font-size:14px;flex:none}
+/* 店铺页「关注券」入口卡 */
+.sh-fcp{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(120deg,#fff3ee,#fff);border:1px solid #ffd9cf;border-radius:10px;padding:10px 12px;margin-top:12px}
+.sh-fcp .f{min-width:0}
+.sh-fcp .f b{display:inline-block;background:var(--red);color:#fff;font-size:10px;font-weight:500;border-radius:4px;padding:1px 6px;margin-bottom:4px}
+.sh-fcp .f h5{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-fcp .f p{font-size:10px;color:var(--t3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-fcp .fbtn{flex:none;background:var(--red);color:#fff;font-size:12px;font-weight:500;border-radius:15px;padding:6px 14px;cursor:pointer}
+.sh-fcp .fbtn.got{background:#e3e5e8;color:var(--t3);cursor:default}
+.pv-ico{font-size:10px;color:var(--t2);text-align:center;flex:none;width:40px;cursor:pointer;position:relative}
+.pv-ico b{display:block;font-size:18px;margin-bottom:1px;line-height:1}
+.pv-ico .cart-badge{position:absolute;top:-6px;right:2px;min-width:15px;height:15px;border-radius:8px;background:var(--red);color:#fff;font-size:9px;line-height:15px;text-align:center;padding:0 3px;font-weight:600}
+.pv-cart,.pv-buy{flex:1;border:none;border-radius:22px;padding:11px 0;font-size:13px;font-weight:600;cursor:pointer}
+.pv-cart{background:#ff8f1f;color:#fff}
+.pv-buy{background:var(--red);color:#fff}
+/* SKU 弹窗 */
+.sku-sum{display:flex;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.sku-sum .thumb{width:64px;height:64px;border-radius:9px;background:#f4f5f7;display:flex;align-items:center;justify-content:center;font-size:28px;color:#8f96a3;flex:none}
+.sku-sum .sp{flex:1;min-width:0}
+.sku-sum .sp .pr{color:var(--red);font-size:19px;font-weight:700}
+.sku-sum .sp .sl{font-size:11px;color:var(--t3);margin-top:5px}
+.spec-group{padding:6px 0 12px;border-bottom:1px solid var(--line)}
+.spec-group:last-of-type{border-bottom:none}
+.pv-spec-name{font-size:12px;color:var(--t2);margin-bottom:8px}
+.pv-spec-vals{display:flex;flex-wrap:wrap;gap:8px}
+.pv-spec-val{font-size:12px;padding:6px 14px;border:1px solid var(--line);border-radius:6px;color:var(--t2);cursor:pointer;background:#fafafa}
+/* SKU 缺货规格：置灰 + 缺货小标，不可选中 */
+.pv-spec-val.dis{color:#c1c4c9;background:#f4f5f7;border-style:dashed;cursor:not-allowed}
+.pv-spec-val.dis small{display:block;font-size:9px;color:#c1c4c9;line-height:1;margin-top:2px}
+.pv-spec-val.on{border-color:var(--red);color:var(--red);background:#fff5f4;font-weight:600}
+.sku-qty{display:flex;align-items:center;justify-content:space-between;padding:14px 0 4px}
+.sku-qty .l{font-size:13px;color:var(--t1)}
+.sku-qty .l small{font-size:11px;color:var(--t3);margin-left:6px}
+.qty-step{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.qty-step span{width:30px;height:28px;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;color:var(--t1);background:#fafbfc;user-select:none}
+.qty-step span.dis{color:#c9ced6;cursor:default}
+.qty-step b{min-width:34px;text-align:center;font-size:13px;font-weight:600}
+
+/* 订单列表 */
+.ord-tabs{flex:none;display:flex;background:#fff;border-bottom:1px solid var(--line)}
+.ord-tabs span{flex:1;text-align:center;font-size:12px;color:var(--t2);padding:11px 0 9px;cursor:pointer;position:relative;white-space:nowrap}
+.ord-tabs span.on{color:var(--red);font-weight:600}
+.ord-tabs span.on:after{content:'';position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:22px;height:3px;background:var(--red);border-radius:3px}
+.ord-subtabs{flex:none;display:flex;gap:8px;background:#fff;padding:9px 14px;border-bottom:1px solid var(--line)}
+.ord-subtabs span{font-size:11px;color:var(--t2);background:var(--bg2);border-radius:999px;padding:5px 14px;cursor:pointer}
+.ord-subtabs span.on{color:var(--red);background:var(--red-l);font-weight:600}
+.order-card{background:#fff;border-radius:12px;padding:12px 14px;margin:12px 0}
+.oc-shop{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.oc-shop .s{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.oc-shop .s i{font-size:15px;color:var(--t1)}
+.oc-shop .st{font-size:12px;color:var(--red);font-weight:600;display:flex;align-items:center;gap:6px}
+.oc-item{display:flex;gap:10px;padding:11px 0}
+.oc-item .thumb{width:56px;height:56px;border-radius:8px;background:#f4f5f7;color:#8f96a3;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.oc-item .info{flex:1;min-width:0}
+.oc-item .info h4{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oc-item .info p{font-size:11px;color:var(--t3);margin-top:4px}
+.oc-item .pr{flex:none;text-align:right;font-size:13px;font-weight:600}
+.oc-item .pr small{display:block;font-size:11px;color:var(--t3);font-weight:400;margin-top:4px}
+.oc-src{font-size:10px;color:var(--blue);background:#eaf2ff;border-radius:5px;padding:2px 7px;display:inline-block;margin-bottom:8px}
+.oc-total{display:flex;justify-content:flex-end;align-items:baseline;gap:5px;font-size:12px;color:var(--t2);padding:9px 0;border-top:1px solid var(--line)}
+.oc-total b{font-size:14px;color:var(--t1)}
+.oc-countdown{font-size:10px;color:var(--red);background:var(--red-l);border-radius:5px;padding:2px 6px;display:inline-block;margin-right:auto}
+.oc-btns{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding-top:4px}
+.oc-btn{font-size:12px;border-radius:16px;padding:6px 15px;cursor:pointer;white-space:nowrap}
+.oc-btn.ghost{border:1px solid var(--line);background:#fff;color:var(--t2)}
+.oc-btn.red{border:1px solid var(--red);background:#fff;color:var(--red);font-weight:600}
+.oc-btn.solid{border:1px solid var(--red);background:var(--red);color:#fff;font-weight:600}
+.empty{padding:64px 0 40px;text-align:center;color:var(--t3);font-size:13px}
+.empty .em{font-size:44px;margin-bottom:12px;opacity:.5}
+
+/* 订单详情 */
+.od-hero{background:linear-gradient(135deg,#e1251b,#d32f2f);color:#fff;border-radius:0 0 16px 16px;margin:-12px -16px 12px;padding:18px 16px 20px}
+.od-hero.gray{background:linear-gradient(135deg,#8a8f98,#6d727b)}
+.od-hero h3{font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px}
+.od-hero p{font-size:12px;opacity:.85;margin-top:7px;line-height:1.6}
+.od-kv{display:flex;justify-content:space-between;gap:12px;font-size:12px;padding:7px 0}
+.od-kv .k{color:var(--t3);flex:none}
+.od-kv .v{color:var(--t1);text-align:right;min-width:0;word-break:break-all}
+.od-kv .v.red{color:var(--red);font-weight:700;font-size:13px}
+.od-kv .v.green{color:var(--green)}
+.od-kv .copy{color:var(--red);font-size:11px;margin-left:6px;cursor:pointer}
+.addr-row{display:flex;gap:10px;align-items:flex-start}
+.addr-row .aic{color:var(--red);font-size:18px;flex:none;margin-top:1px}
+.addr-row h4{font-size:13px;font-weight:600}
+.addr-row p{font-size:12px;color:var(--t2);margin-top:4px;line-height:1.6}
+.pkg{padding:10px 0;border-bottom:1px solid var(--line)}
+.pkg:last-child{border-bottom:none;padding-bottom:0}
+.pkg .pt{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding-bottom:7px}
+.pkg .pt i{color:var(--red);font-size:15px}
+.pkg .pt .pc{font-size:10px;color:var(--t3);font-weight:400;background:#f2f3f5;border-radius:5px;padding:1px 7px}
+.pkg .pv2{display:flex;justify-content:space-between;font-size:12px;color:var(--t2);padding:3px 0}
+.pkg .pv2 .no{cursor:pointer}
+.pkg .pv2 .copy{color:var(--red);font-size:11px;margin-left:6px;cursor:pointer}
+.as-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.as-row:last-child{border-bottom:none;padding-bottom:0}
+.as-row .l{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t1);min-width:0}
+.as-row .l .no{color:var(--t3);font-size:11px}
+.od-close-note{background:#f2f3f5;border-radius:9px;padding:9px 12px;font-size:11px;color:var(--t2);line-height:1.6;margin-top:10px}
+.od-bottom{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:9px 14px;z-index:10}
+
+/* 申请售后 */
+.ra-goods{display:flex;gap:10px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.ra-goods .thumb{width:52px;height:52px;border-radius:8px;background:#f4f5f7;color:#8f96a3;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.ra-goods .g{flex:1;min-width:0}
+.ra-goods .g h4{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ra-goods .g p{font-size:11px;color:var(--t3);margin-top:4px}
+.ra-types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ra-qty{display:flex;align-items:center;justify-content:space-between;padding:10px 0 4px}
+.ra-qty-max{font-size:11px;color:var(--t3)}
+.ra-select{width:100%;font-size:12px;color:var(--t1);background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;outline:none;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'><path d='m6 9 6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 10px center;background-size:14px}
+.ra-type{border:1.5px solid var(--line);border-radius:10px;padding:12px 10px;cursor:pointer;transition:.15s}
+.ra-type.on{border-color:var(--red);background:#fffafa}
+.ra-type .tic{width:34px;height:34px;border-radius:9px;background:#f4f5f7;color:var(--t2);display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:8px}
+.ra-type.on .tic{background:var(--red-l);color:var(--red)}
+.ra-type h5{font-size:13px;font-weight:600;color:var(--t1)}
+.ra-type p{font-size:10px;color:var(--t3);margin-top:4px;line-height:1.55}
+.ra-reasons{display:flex;flex-wrap:wrap;gap:8px}
+.ra-reasons span{font-size:12px;padding:6px 13px;border:1px solid var(--line);border-radius:16px;color:var(--t2);cursor:pointer;background:#fff}
+.ra-reasons span.on{border-color:var(--red);color:var(--red);background:var(--red-l);font-weight:600}
+.ra-amt{display:flex;align-items:center;justify-content:space-between;padding:12px 0 2px;font-size:13px}
+.ra-amt .l{color:var(--t1)}
+.ra-amt .l small{display:block;font-size:11px;color:var(--t3);margin-top:3px;font-weight:400}
+.ra-amt input{border:none;outline:none;text-align:right;font-size:16px;font-weight:700;color:var(--red);width:110px;background:transparent}
+.ra-note-hint{font-size:11px;color:var(--t3);background:#f7f8fa;border-radius:8px;padding:8px 10px;line-height:1.6;margin-top:8px}
+.ra-ta{width:100%;border:none;outline:none;resize:none;font-size:13px;color:var(--t1);background:transparent;min-height:64px;line-height:1.7;margin-top:8px}
+.ra-counter{font-size:10px;color:var(--t3);text-align:right;margin-top:4px}
+
+/* 售后详情 */
+.rf-hero{background:linear-gradient(135deg,#e1251b,#d32f2f);color:#fff;border-radius:0 0 16px 16px;margin:-12px -16px 12px;padding:18px 16px 20px;text-align:center}
+.rf-hero.gray{background:linear-gradient(135deg,#8a8f98,#6d727b)}
+.rf-hero .hic{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 10px}
+.rf-hero h3{font-size:16px;font-weight:700}
+.rf-hero p{font-size:12px;opacity:.88;margin-top:7px;line-height:1.6}
+/* 时间线 */
+.tl{padding:4px 0 2px}
+.tl-step{display:flex;gap:12px;position:relative;padding-bottom:18px}
+.tl-step:last-child{padding-bottom:2px}
+.tl-step:before{content:'';position:absolute;left:7px;top:18px;bottom:0;width:2px;background:var(--line)}
+.tl-step:last-child:before{display:none}
+.tl-step.done:before{background:#f3b6b1}
+.tl-dot{width:16px;height:16px;border-radius:50%;border:2px solid #c9ced6;background:#fff;flex:none;margin-top:2px;z-index:1;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff}
+.tl-step.done .tl-dot{border-color:#f3b6b1;background:var(--red)}
+.tl-step.cur .tl-dot{border-color:var(--red);background:var(--red);box-shadow:0 0 0 4px rgba(225,37,27,.12)}
+.tl-step.stop .tl-dot{border-color:#c9ced6;background:#c9ced6}
+.tl-body{flex:1;min-width:0;padding-top:-2px}
+.tl-body h5{font-size:13px;font-weight:600;color:var(--t3)}
+.tl-step.done h5,.tl-step.cur h5{color:var(--t1)}
+.tl-step.cur h5{color:var(--red)}
+.tl-body p{font-size:11px;color:var(--t3);margin-top:4px;line-height:1.6}
+.tl-step.stop h5{color:var(--red)}
+.tl-step.stop.graystop h5{color:var(--t2)}
+.tl-step.stop.graystop:before{background:var(--line)}
+.tl-step.stop.graystop .tl-dot{border-color:#c9ced6;background:#c9ced6}
+/* 卫衣换货待审核样例（订单售后信息区块进入，不进左侧导航） */
+/* 寄回物流弹窗 */
+.ex-co{display:flex;align-items:center;justify-content:space-between;background:#f7f8fa;border:1px solid var(--line);border-radius:9px;padding:11px 12px;font-size:13px;cursor:pointer;margin-bottom:10px}
+.ex-co .ph{color:var(--t3)}
+.ex-co .go{color:var(--t3);font-size:13px}
+.ex-co.picked{border-color:#f3b6b1;background:#fffafa}
+.ex-co.picked .ph{color:var(--t1);font-weight:600}
+.ex-co.picked .go{color:var(--t3)}
+.ex-row{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;padding:0 12px;margin-bottom:6px}
+.ex-row input{flex:1;min-width:0;border:none;outline:none;font-size:13px;padding:11px 0;background:transparent;color:var(--t1)}
+.ex-row .scan{color:var(--t2);font-size:16px;cursor:pointer;flex:none;padding:6px}
+.co-item{display:flex;align-items:center;justify-content:space-between;padding:12px 4px;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer;color:var(--t1)}
+.co-item:last-child{border-bottom:none}
+.co-item .ck{color:var(--red);font-size:14px;font-weight:700}
+.co-empty{text-align:center;color:var(--t3);font-size:12px;padding:22px 0}
+.co-search{display:flex;align-items:center;gap:8px;background:#f4f5f7;border-radius:9px;padding:9px 12px;margin-bottom:6px;color:var(--t3);font-size:13px}
+.co-search input{border:none;outline:none;flex:1;min-width:0;font-size:13px;background:transparent;color:var(--t1)}
+
+@media(max-width:860px){
+  .notes-panel{flex:none;width:100%;max-width:560px}
+}
+@media(max-width:900px){
+  .app-layout{flex-direction:column;align-items:center;padding:16px 10px}
+  .nav-panel{width:100%;order:2}.stage{order:1}
+  .notes-panel{order:3;flex:none;width:100%;max-width:560px}
+  .nav-group{display:block}
+  .nav-group h3{grid-column:1/-1}.legend,.brand{display:none}
+  .stage-head{align-self:center}
+}
+
+/* ---------- C端首页 ---------- */
+.hm-top{background:linear-gradient(160deg,#e1251b,#ff6f3c);padding:12px 12px 16px}
+.hm-search{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 12px;font-size:12px;color:var(--t3);position:relative;cursor:pointer}
+.hm-search-btn{position:absolute;right:4px;top:4px;bottom:4px;background:var(--red);color:#fff;border-radius:999px;padding:0 14px;display:flex;align-items:center;font-size:12px}
+/* 金刚区：2 行 × 3 列（图标 + 中文名 + 英文小标，对齐设计稿样式） */
+.hm-icons{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;background:#fff;border-radius:12px;padding:14px 4px 12px;margin:10px 0}
+.hm-icons .it{text-align:center;cursor:pointer}
+.hm-icons .it .ic{width:44px;height:44px;margin:0 auto 6px;border-radius:50%;background:var(--red-l);color:var(--red);display:flex;align-items:center;justify-content:center;font-size:21px}
+.hm-icons .it b{display:block;font-size:12px;font-weight:500;color:var(--t1);line-height:1.2}
+.hm-icons .it small{display:block;font-size:8px;color:#c8cdd6;letter-spacing:.06em;margin-top:2px}
+.hm-sec{display:flex;align-items:baseline;gap:8px;padding:8px 2px 8px}
+.hm-sec b{font-size:15px}
+.hm-sec span{font-size:11px;color:var(--t3)}
+.hm-welfare{display:flex;gap:8px}
+.hm-welfare .wl{flex:1;border-radius:10px;padding:10px 8px;color:#fff;cursor:pointer;text-align:center}
+.hm-welfare .wl h5{font-size:13px;margin-bottom:3px;white-space:nowrap}
+.hm-welfare .wl p{font-size:10px;opacity:.9;white-space:nowrap}
+.hm-welfare .wl.a{background:linear-gradient(150deg,#ff7a45,#e1251b)}
+.hm-welfare .wl.b{background:linear-gradient(150deg,#ffb03a,#ff7a00)}
+.hm-welfare .wl.c{background:linear-gradient(150deg,#ff5f7a,#e1251b)}
+.hm-hero{height:88px;border-radius:12px;background:linear-gradient(120deg,#e1251b,#ff6f3c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer}
+.hm-shops{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.hm-shop{flex:none;width:124px;background:#fff;border-radius:10px;padding:12px 10px;text-align:center;cursor:pointer}
+.hm-shop .lg{width:38px;height:38px;border-radius:8px;background:var(--red-l);color:var(--red);display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-size:18px}
+.hm-shop h5{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-shop p{font-size:10px;color:var(--t3);margin-top:3px}
+/* 瀑布流（首页 / 店铺主页共用） */
+.wf{column-count:2;column-gap:10px;padding:6px 0 10px}
+.wg{break-inside:avoid;background:#fff;border-radius:10px;overflow:hidden;margin-bottom:10px;cursor:pointer}
+.wg .th{display:flex;align-items:center;justify-content:center;color:#8f96a3;font-size:36px;background:#f4f5f7}
+.wg .bd{padding:8px 10px 10px}
+.wg h4{font-size:12px;font-weight:500;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wg .pr{display:flex;align-items:baseline;justify-content:space-between;padding-top:6px}
+.wg .pr b{color:var(--red);font-size:14px;font-weight:700}
+.wg .pr small{font-size:10px;color:var(--t3);font-weight:400}
+.wg .shop{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--t2);border-top:1px solid var(--line);margin-top:8px;padding-top:7px}
+.wg .shop i{font-size:12px;flex:none}
+.wg .shop span{flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+/* ---------- 优惠券（卡券包） ---------- */
+.cw-card{display:flex;background:#fff;border-radius:12px;margin:12px 0;overflow:hidden;position:relative}
+.cw-face{width:104px;flex:none;background:linear-gradient(160deg,#e1251b,#ff6f3c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:12px 6px}
+.cw-face .f{font-size:24px;font-weight:700}
+.cw-face .f small{font-size:12px;font-weight:500}
+.cw-face .c{font-size:10px;opacity:.92;text-align:center;line-height:1.4}
+.cw-info{flex:1;min-width:0;padding:11px 12px}
+.cw-info h5{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cp-tag{font-size:9px;font-weight:400;color:var(--red);background:var(--red-l);border-radius:4px;padding:1px 6px;white-space:nowrap}
+/* 指定商品券适用范围标识（替代原券名传递的适用信息，如「羊毛大衣专用」） */
+.cp-goods{font-size:9px;font-weight:400;color:var(--red);border:1px solid var(--red);border-radius:4px;padding:0 5px;white-space:nowrap}
+.cw-shop{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--red);padding:5px 0 3px;cursor:pointer}
+.cw-shop i{font-size:13px}
+.cw-days{font-size:10px;color:var(--t3);line-height:1.6}
+.cw-use{align-self:center;margin:0 12px;flex:none;background:var(--red);color:#fff;font-size:12px;padding:7px 14px;border-radius:999px;cursor:pointer}
+.cw-card.off .cw-face{background:linear-gradient(160deg,#c9ccd4,#aeb2bb)}
+.cw-card.off .cw-info,.cw-card.off .cw-face{opacity:.72}
+.cw-card.off .cw-shop{color:var(--t3);cursor:default}
+.cw-stamp{position:absolute;right:14px;top:12px;border:1.5px solid #aeb2bb;color:#aeb2bb;border-radius:5px;padding:2px 8px;font-size:11px;font-weight:600;transform:rotate(-10deg)}
+/* ---------- 店铺主页 ---------- */
+.sh-head{display:flex;align-items:center;gap:10px;background:#fff;padding:12px 14px;border-bottom:1px solid var(--line)}
+.sh-logo{width:44px;height:44px;border-radius:10px;background:var(--red-l);color:var(--red);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.sh-info{flex:1;min-width:0}
+.sh-info h4{font-size:15px;font-weight:700}
+.sh-info p{font-size:11px;color:var(--t3);margin-top:3px}
+.sh-search{width:32px;height:32px;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;color:var(--t2);cursor:pointer;flex:none}
+.sh-follow{flex:none;font-size:12px;font-weight:600;color:#fff;background:var(--red);border-radius:999px;padding:6px 14px;cursor:pointer}
+.sh-follow.on{color:var(--t2);background:var(--bg2)}
+.sh-sec{font-size:15px;font-weight:700;padding:14px 2px 8px;display:flex;gap:8px;align-items:baseline}
+.sh-sec span{font-size:10px;color:var(--t3);font-weight:400}
+.sh-hot{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.sh-hot .hi{flex:none;width:104px;background:#fff;border-radius:10px;overflow:hidden;cursor:pointer}
+.sh-hot .hi .th{height:96px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#8f96a3;background:#f4f5f7}
+.sh-hot .hi h5{font-size:11px;font-weight:500;padding:6px 8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-hot .hi p{font-size:12px;color:var(--red);font-weight:700;padding:3px 8px 8px}
+.sh-banner{height:130px;border-radius:12px;background:linear-gradient(120deg,#3a4048,#1e2228);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:4px 0 10px;position:relative;cursor:pointer;font-size:13px}
+.sh-dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:5px}
+.sh-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}
+.sh-dots i.on{background:#fff}
+.sh-wide{height:70px;border-radius:12px;background:linear-gradient(120deg,#ff7a45,#e1251b);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;margin-bottom:10px;cursor:pointer}
+.sh-wide.alt{background:linear-gradient(120deg,#ffb03a,#ff7a00)}
+/* ---------- 券可用商品（店铺二级页） ---------- */
+.cg-hero{display:flex;align-items:center;gap:14px;background:linear-gradient(160deg,#e1251b,#ff6f3c);color:#fff;border-radius:12px;padding:16px 14px}
+.cg-hero .f{font-size:30px;font-weight:700;flex:none;min-width:74px;text-align:center}
+.cg-hero .f small{font-size:14px;font-weight:500}
+.cg-hero .t{flex:1;min-width:0}
+.cg-hero .t h4{font-size:14px;font-weight:700}
+.cg-hero .t p{font-size:10px;opacity:.92;margin-top:3px;line-height:1.5}
+
+/* ---------- 底部 tab 导航栏 ---------- */
+/* tab 页（首页/购物车/订单列表）：flex 纵向布局，滚动区独立，tabbar 与结算条固定不随内容滚动 */
+.screen.tbs{flex-direction:column}
+.screen.show.tbs{display:flex}
+.tbs-scr{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.tbs-scr::-webkit-scrollbar{display:none}
+/* ---------- 底部 tab 导航栏 ---------- */
+.tabbar{flex:none;display:flex;background:#fff;border-top:1px solid var(--line);z-index:12;padding:5px 0 7px}
+.tabbar .tb{flex:1;text-align:center;font-size:10px;color:var(--t3);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+.tabbar .tb i{font-size:20px}
+.tabbar .tb.on{color:var(--red);font-weight:600}
+.tb-badge{position:absolute;top:-4px;left:calc(50% + 6px);min-width:15px;height:15px;border-radius:999px;background:var(--red);color:#fff;font-size:9px;line-height:15px;padding:0 4px;font-weight:400;display:none}
+.tb-badge.show{display:block}
+/* ---------- 购物车 ---------- */
+.ct-shop{display:flex;align-items:center;gap:8px;padding:12px 2px 6px;font-size:13px;font-weight:600}
+.ct-shop .s{display:flex;align-items:center;gap:5px;cursor:pointer}
+.ct-shop .s-arr{font-style:normal;font-weight:400;color:var(--t3);font-size:15px;margin-left:-1px}
+.ct-shop .s i{font-size:15px;color:var(--t1)}
+.ct{display:flex;gap:10px;background:#fff;border-radius:10px;padding:10px;margin-bottom:10px;align-items:flex-start}
+.ct .thumb{width:72px;height:72px;border-radius:8px;background:#f4f5f7;color:#8f96a3;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.ct-info{flex:1;min-width:0}
+.ct-info h4{font-size:13px;font-weight:500;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ct-spec{display:inline-block;font-size:11px;color:var(--t3);background:var(--bg2);border-radius:5px;padding:3px 8px;margin-top:5px;cursor:pointer;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-row{display:flex;align-items:center;justify-content:space-between;padding-top:7px}
+.ct-p{color:var(--red);font-size:14px;font-weight:700}
+.ct-qty{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ct-qty b{width:26px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:400;color:var(--t1);cursor:pointer;font-size:14px}
+.ct-qty b.dis{color:#c9ccd4;cursor:default}
+.ct-qty i{width:30px;height:24px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.ct-del{align-self:center;flex:none;font-size:12px;color:var(--red);border:1px solid var(--red);border-radius:999px;padding:5px 12px;cursor:pointer}
+.ct.off{background:#f7f8fa;opacity:.75}
+.ct.off .thumb{color:#c9ccd4}
+.ct-off-tag{display:inline-block;font-size:10px;color:var(--t2);background:#e8eaee;border-radius:4px;padding:1px 6px;margin-top:5px}
+.ct-off-tip{font-size:10px;color:var(--t3);margin-top:5px}
+/* 失效商品门店信息：仅作识别展示，不可点击 */
+.ct-off-shop{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--t2);margin-top:6px}
+.ct-off-shop i{font-size:12px}
+.ct-off-h{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 8px;font-size:13px;font-weight:600}
+.ct-off-h span{font-size:12px;color:var(--t2);font-weight:400;cursor:pointer}
+.cart-bar{flex:none;display:flex;align-items:center;gap:10px;background:#fff;border-top:1px solid var(--line);padding:9px 12px;z-index:11}
+.cart-bar .ck{margin-right:-2px}
+.cart-bar .sum{flex:1;text-align:right;font-size:12px;color:var(--t1)}
+.cart-bar .sum b{color:var(--red);font-size:17px;font-weight:700}
+.cart-btn{flex:none;background:var(--red);color:#fff;font-size:13px;padding:9px 22px;border-radius:999px;cursor:pointer}
+.cart-btn.dis{background:#c9ccd4}
+.cart-btn.ghost{background:#fff;color:var(--red);border:1px solid var(--red)}
+/* 确认订单（下单结算页） */
+.co-addr{display:flex;align-items:center;gap:10px;cursor:pointer}
+.co-addr i{color:var(--red);font-size:16px;flex:none}
+.co-addr .a{flex:1;min-width:0}
+.co-addr .a p{font-size:13px;font-weight:600;color:var(--t1)}
+.co-addr .a span{display:block;font-size:11px;color:var(--t2);margin-top:3px}
+.co-addr .arr{flex:none;color:var(--t3);font-size:14px}
+.co-shop{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;margin-bottom:10px}
+.co-shop i{font-size:14px}
+.co-item{display:flex;gap:10px;padding:6px 0}
+.co-item .thumb{width:64px;height:64px;border-radius:8px;background:#f4f5f7;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none;color:var(--t3)}
+.co-item .info{flex:1;min-width:0}
+.co-item h4{font-size:12px;font-weight:500;color:var(--t1);line-height:1.4}
+.co-specs{margin-top:4px}
+.co-specs i{display:inline-block;font-style:normal;font-size:10px;color:var(--t2);background:var(--bg2);border-radius:4px;padding:1px 6px;margin:0 4px 4px 0}
+.co-tag{display:inline-block;font-size:10px;color:#0a7d43;background:#e8f7ef;border-radius:4px;padding:1px 6px;margin-bottom:4px}
+.co-pr{display:flex;align-items:baseline;gap:6px;margin-top:2px}
+.co-pr .pp{color:var(--red);font-size:13px;font-weight:700}
+.co-pr del{font-size:10px;color:var(--t3)}
+.co-pr .qt{margin-left:auto;font-size:11px;color:var(--t2)}
+.co-row{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0 2px;margin-top:6px;font-size:12px}
+/* 运费行：满额包邮门槛内展示绿色「包邮」，未达门槛展示具体运费金额 */
+.co-free{color:var(--green);font-weight:500}
+.co-row .k{color:var(--t2)}
+.co-row .v{color:var(--t1)}
+.co-row .v.mut{color:var(--t3)}
+/* 结算页优惠券行（每店可选 1 张） */
+.co-cp-link{color:var(--red);cursor:pointer}
+/* 结算页价格明细（商品总价 / 优惠共减 / 合计金额） */
+.co-sum{margin-top:10px;padding-bottom:2px}
+.co-row2{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--t2);padding:6px 0}
+.co-row2 span i{font-style:normal;font-size:11px;color:var(--t3)}
+.co-row2 .dec{color:var(--green);font-weight:500}
+.co-row2.total{border-top:1px solid var(--line);margin-top:4px;padding-top:10px;font-size:13px;color:var(--t1);font-weight:600}
+.co-row2.total .big{color:var(--red);font-size:15px;font-weight:700}
+/* 结算页选券弹窗（半屏） */
+.co-cp-it{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 12px 10px;cursor:pointer}
+.co-cp-it .f{flex:none;width:52px;height:34px;border-radius:6px;background:var(--red-l);color:var(--red);display:flex;align-items:baseline;justify-content:center;font-size:16px;font-weight:700;padding-top:6px}
+.co-cp-it .f small{font-size:9px;margin-right:1px}
+.co-cp-it .f.nodis{background:#f4f5f7;color:var(--t3);font-size:10px;font-weight:500;align-items:center;padding-top:0}
+.co-cp-it .in{flex:1;min-width:0}
+.co-cp-it .in h5{font-size:12px;font-weight:600;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.co-cp-it .in p{font-size:10px;color:var(--t3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.co-cp-it .in em{font-style:normal;font-size:10px;color:var(--orange)}
+.co-cp-it .rdio{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid #c9ccd4;box-sizing:border-box}
+.co-cp-it .rdio.on{border:5px solid var(--red)}
+.co-cp-it.dis{opacity:.55;cursor:default}
+.co-bar{flex:none;background:#fff;border-top:1px solid var(--line);padding:9px 12px}
+.co-pay{width:100%;background:var(--red);color:#fff;border:none;border-radius:999px;font-size:14px;font-weight:600;padding:11px 0;cursor:pointer}
+/* 领券中心 */
+/* 领券中心 banner（门店后台开启店铺满减券 / 商品立减券后自动展示，无进行中券不渲染） */
+.sh-cc-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(105deg,#ff6a3d,var(--red));border-radius:10px;padding:12px 14px;margin-top:12px;color:#fff;cursor:pointer;box-shadow:0 4px 10px rgba(225,37,27,.18)}
+.sh-cc-banner .l{min-width:0}
+.sh-cc-banner .l b{display:inline-block;background:rgba(255,255,255,.22);color:#fff;font-size:10px;font-weight:500;border-radius:4px;padding:1px 6px;margin-bottom:4px}
+.sh-cc-banner .l h5{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-cc-banner .l p{font-size:10px;color:rgba(255,255,255,.85);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-cc-banner .btn{flex:none;background:#fff;color:var(--red);font-size:12px;font-weight:600;border-radius:15px;padding:6px 14px}
+.ck{width:16px;height:16px;border-radius:50%;border:1.5px solid #c9ccd4;flex:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;margin-top:28px}
+.ck.center{margin-top:0}
+.ck.on{background:var(--red);border-color:var(--red)}
+.ck.on:after{content:'✓'}
+
+/* ---------- 购物车搜索条 ---------- */
+.cart-search{flex:none;display:flex;align-items:center;gap:10px;background:#fff;padding:8px 12px;border-bottom:1px solid var(--line)}
+.cart-search input{flex:1;background:var(--bg2);border:none;border-radius:999px;padding:8px 14px;font-size:12px;outline:none;color:var(--t1)}
+.cart-search input::placeholder{color:var(--t3)}
+.cs-cancel{font-size:12px;color:var(--t2);cursor:pointer;flex:none}
+/* ---------- 购物车滑动删除 ---------- */
+.ct-wrap{position:relative;overflow:hidden;border-radius:10px;margin-bottom:10px}
+.ct-wrap .ct{margin-bottom:0;transition:transform .18s ease;touch-action:pan-y;will-change:transform;position:relative;z-index:1}
+.ct-wrap .ct.no-t{transition:none}
+.ct-swipe-btn{position:absolute;top:0;bottom:0;right:0;width:72px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;z-index:0}
+.ct-wrap.off-wrap .ct-swipe-btn{background:#aeb2bb}
+
+/* ---------- 首页搜索层（商品 / 店铺） ---------- */
+.hs-bar{display:flex;align-items:center;gap:10px;background:#fff;padding:10px 12px;border-bottom:1px solid var(--line);flex:none}
+.hs-input{flex:1;display:flex;align-items:center;gap:7px;background:var(--bg2);border-radius:999px;padding:8px 12px;color:var(--t3)}
+.hs-input input{flex:1;border:none;background:none;outline:none;font-size:12px;color:var(--t1)}
+.hs-cancel{font-size:13px;color:var(--t2);cursor:pointer;flex:none}
+.hs-body{flex:1;overflow-y:auto;padding:14px 14px 20px;scrollbar-width:none}
+.hs-lab{display:flex;align-items:center;justify-content:space-between;padding:4px 0 10px}
+.hs-lab b{font-size:13px}
+.hs-lab span{font-size:11px;color:var(--t3);cursor:pointer}
+.hs-chips{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px}
+.hs-chips i{font-style:normal;font-size:12px;color:var(--t2);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+.hs-shop{display:flex;align-items:center;gap:10px;background:#fff;border-radius:10px;padding:12px;margin-bottom:10px;cursor:pointer}
+.hs-shop .lg{width:40px;height:40px;border-radius:8px;background:var(--red-l);color:var(--red);display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+.hs-shop h5{font-size:13px;font-weight:600}
+.hs-shop p{font-size:11px;color:var(--t3);margin-top:3px}
+.hs-shop .go{margin-left:auto;font-size:11px;color:var(--red);border:1px solid var(--red);border-radius:999px;padding:5px 12px;flex:none}
+
+/* ---------- 申请售后：商品行选择 / 原因必填标签 / 上传凭证 ---------- */
+.ra-goods.ra-pick{border:1.5px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;cursor:pointer;background:#fff}
+.ra-goods.ra-pick:last-child{margin-bottom:0}
+.ra-goods.ra-pick.on{border-color:var(--red);background:var(--red-l)}
+.ra-radio{width:16px;height:16px;border-radius:50%;border:1.5px solid #c9ccd4;flex:none;display:flex;align-items:center;justify-content:center}
+.ra-radio.on{border-color:var(--red);background:var(--red)}
+.ra-radio.on:after{content:'';width:6px;height:6px;border-radius:50%;background:#fff}
+.ra-req{font-size:9px;font-weight:600;padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:2px}
+.ra-req:after{content:'必填'}
+.ra-req.opt:after{content:'选填'}
+.ra-req{background:var(--red-l);color:var(--red)}
+.ra-req.opt{background:var(--bg2);color:var(--t3)}
+.ra-evi{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ra-evi .tile{aspect-ratio:1;border-radius:8px;background:#f4f5f7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;color:var(--t2);cursor:pointer;position:relative}
+/* 视频凭证：右上角 ▶ 角标 */
+.ra-evi .tile .vtag{position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:8px;display:flex;align-items:center;justify-content:center;font-style:normal}
+.ra-evi .tile i{font-size:20px;color:#8f96a3}
+.ra-evi .tile.add{border:1.5px dashed #c9ccd4;background:#fff;color:var(--t3)}
+/* ---------- 首页运营弹窗（广告弹窗 / 助力砍价弹窗，左侧导航「C端首页」子级打开） ---------- */
+.pop-x{position:absolute;top:8px;right:10px;font-size:15px;color:#fff;opacity:.8;cursor:pointer;z-index:2}
+.pop-x.dark{color:#9a6a2f}
+/* 广告弹窗：红色渐变头 + 奖励 pill + 视频位 + 商品卡（已下架演示） */
+.ad-pop{position:relative;padding:0 0 14px;overflow:hidden}
+.ad-head{background:linear-gradient(135deg,#ff6034,#e1251b);border-radius:16px 16px 0 0;padding:16px 16px 14px;color:#fff}
+.ad-head h3{font-size:18px;display:flex;align-items:center;gap:6px}
+.ad-head p{font-size:11px;opacity:.9;margin-top:4px}
+.ad-body{padding:12px 16px 0}
+.ad-pill{display:inline-block;background:#fff;border-radius:999px;padding:5px 12px;color:var(--red);font-size:11px;font-weight:600;box-shadow:0 2px 6px rgba(225,37,27,.15)}
+.ad-video{height:150px;border-radius:14px;background:linear-gradient(160deg,#ffb56b 0%,#ff7e5f 45%,#2b5aa7 100%);display:flex;align-items:center;justify-content:center;margin-top:12px;cursor:pointer}
+.ad-play{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--red);display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 4px 10px rgba(0,0,0,.18);font-style:normal}
+.ad-goods{position:relative;display:flex;gap:10px;align-items:center;border:1px solid #f0e4e2;border-radius:12px;padding:10px;margin-top:14px;cursor:pointer;background:#fff}
+.ad-gtag{position:absolute;top:-8px;left:8px;background:var(--red);color:#fff;font-size:10px;padding:1px 8px;border-radius:999px}
+.ad-gimg{width:52px;height:52px;border-radius:8px;background:linear-gradient(135deg,#dbe7ff,#f3e7ff);display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.ad-ginfo{flex:1;min-width:0}
+.ad-ginfo h5{font-size:13px;font-weight:600}
+.ad-ginfo p{font-size:11px;color:var(--t2);margin-top:2px}
+.ad-gbot{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.ad-gbot b{color:var(--red);font-size:15px}
+.ad-off{background:#e8e8e8;color:#999;font-size:10px;padding:2px 8px;border-radius:999px}
+/* 助力砍价弹窗：橙色渐变 + 活动信息 + 商品位 + 砍价曲线（原价→底价） */
+.bj-pop{position:relative;background:linear-gradient(180deg,#fff3d6 0%,#ffd591 45%,#ff9d4d 100%);border-radius:16px;padding:16px;overflow:hidden;text-align:center}
+.bj-pop h3{font-size:20px;color:#3d2200;font-weight:800;margin-top:10px}
+.bj-tag{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:10px;padding:2px 8px;border-radius:999px 999px 999px 2px}
+.bj-sub{font-size:11px;color:#7a4a12;margin-top:4px}
+.bj-img{height:150px;border-radius:14px;margin-top:12px;background:radial-gradient(circle at 50% 35%,#fff 0%,#eef4ff 60%,#dfe9ff 100%);display:flex;align-items:center;justify-content:center;font-size:64px}
+.bj-curve{position:relative;height:80px;margin-top:6px}
+/* 原价标签：展示在砍价曲线左上角起点 */
+.bj-start{position:absolute;left:2px;top:-4px;background:#fff;color:#7a4a12;font-size:10px;font-weight:600;padding:2px 8px;border-radius:999px;box-shadow:0 1px 4px rgba(122,74,18,.15)}
+/* 助力砍价弹窗 · 主办门店行（弱化：居中小字一行，点击进店铺主页） */
+.bj-shop{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:9px;font-size:11px;color:#8a5a20;cursor:pointer}
+.bj-go{color:#ff5722;font-size:11px;font-weight:600;white-space:nowrap}
+.bj-curve svg{width:100%;height:100%}
+.bj-floor{position:absolute;right:4px;top:36px;background:linear-gradient(135deg,#ffb648,#ff7a1f);color:#fff;border-radius:14px 14px 14px 3px;padding:4px 10px;transform:rotate(-6deg);box-shadow:0 3px 8px rgba(255,122,31,.4)}
+.bj-floor i{font-style:normal;font-size:10px;display:block;opacity:.95}
+.bj-floor b{display:block;font-size:13px}
+.bj-btn{width:100%;margin-top:8px;border:none;border-radius:999px;padding:11px 0;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(90deg,#ffa53c,#ff6a1f);cursor:pointer}
+/* 广告弹窗（店铺版）底卡：进店入口 */
+.ad-simg{background:linear-gradient(135deg,#ffe3d0,#ffd9e2);font-size:26px}
+.ad-go{color:var(--t2);font-size:11px}
+/* 广告退出确认弹窗：居中小卡（完成观看可获取奖励 / 继续观看 · 仍然退出） */
+.ad-quit{width:78%;border-radius:14px;padding:18px 16px 14px;text-align:center}
+.ad-quit h3{font-size:15px;font-weight:700}
+.ad-quit p{font-size:11px;color:var(--t2);margin-top:8px;line-height:1.7}
+.ad-quit p b{color:var(--red)}
+.ad-quit-btns{display:flex;gap:10px;margin-top:12px}
+.ad-quit-btns button{flex:1;border-radius:8px;padding:9px 0;font-size:13px;cursor:pointer}
+.ad-quit-btns .b1{border:none;background:var(--red);color:#fff}
+.ad-quit-btns .b2{border:1px solid #d9dbe1;background:#fff;color:var(--t2)}
+/* 视频播放页（广告弹窗视频位进入）：全屏黑底 + 返回 + 进度/奖励角标 + 视频区 + 底栏（商品/店铺随来源） */
+.vid-scr{background:#131313;color:#fff;display:none;flex-direction:column}
+.vid-scr.show{display:flex}
+.vid-back{position:absolute;top:10px;left:10px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.vid-badges{position:absolute;top:16px;left:46px;display:flex;gap:6px;z-index:2}
+.vid-badges .vb{background:#1f7bd8;color:#fff;font-size:10px;padding:2px 8px;border-radius:4px}
+.vid-badges .vb.r{background:#e69b1f}
+.vid-stage{flex:1;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#3a3a3a 0%,#131313 75%);cursor:pointer}
+.vid-play{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-style:normal}
+/* 播放页底栏：与广告弹窗内容一致（商品/店铺卡 + 助力砍价活动条），白色面板包裹 */
+.vid-panel{background:#fff;border-radius:16px 16px 0 0;padding:10px 14px 12px;flex:none}
+.vid-panel .bj-banner{margin-top:10px}
+/* 广告弹窗商品卡 · 正常可购状态：红色「购买」按钮 */
+.ad-buy{border:none;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:4px 14px;cursor:pointer}
+/* 广告关联的助力砍价活动条（广告弹窗商品/店铺卡下方 + 视频播放页底栏共用）：点击文字直接进入活动并自动参加 */
+.bj-banner{display:flex;align-items:center;gap:8px;margin-top:12px;background:linear-gradient(90deg,#fff3e2,#ffe3c2);border-radius:999px;padding:5px 6px 5px 5px}
+.bj-bn-flame{background:linear-gradient(135deg,#ff9a3c,#ff5722);color:#fff;font-size:10px;font-weight:700;padding:4px 8px;border-radius:8px 8px 8px 2px;white-space:nowrap}
+.bj-bn-txt{font-size:11px;color:#7a4a12;flex:1;min-width:0;cursor:pointer;white-space:nowrap}
+.bj-bn-price{border:1px solid #ff7a1f;color:#ff5722;font-size:11px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap;cursor:pointer;background:#fff}
+
+</style>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="nav-panel">
+    <div class="brand">
+      <h1>C端<span>小程序</span> 原型</h1>
+    </div>
+    <div class="nav-group" id="nav">
+      <div class="nav-item lv1" data-go="home"><span class="dot"></span>C端首页<span class="nav-tw" data-sub="ns-home" onclick="navTw(event,'ns-home')">▸</span></div>
+      <div class="nav-sub" id="ns-home">
+        <div class="nav-item" data-act="navAdPop" data-sec="home"><span class="dot"></span>首页广告弹窗（商品）</div>
+        <div class="nav-item" data-act="navAdPopShop" data-sec="home"><span class="dot"></span>首页广告弹窗（店铺）</div>
+        <div class="nav-item" data-act="navBjPop" data-sec="home"><span class="dot"></span>首页助力砍价弹窗</div>
+      </div>
+      <div class="nav-item lv1" data-go="coupons"><span class="dot"></span>优惠券</div>
+      <div class="nav-item lv1" data-go="cart"><span class="dot"></span>购物车</div>
+      <div class="nav-item lv1" data-go="goods"><span class="dot"></span>商品详情<span class="nav-tw" data-sub="ns-goods" onclick="navTw(event,'ns-goods')">▸</span></div>
+      <div class="nav-sub" id="ns-goods">
+        <div class="nav-item" data-go="goods"><span class="dot"></span>正常态</div>
+        <div class="nav-item" data-act="navGoodsOff" data-sec="goods"><span class="dot"></span>下架态（仅浏览）</div>
+        <div class="nav-item" data-act="navGoodsClosed" data-sec="goods"><span class="dot"></span>暂停营业门店商品</div>
+      </div>
+      <div class="nav-item lv1" data-go="shop"><span class="dot"></span>店铺主页<span class="nav-tw" data-sub="ns-shop" onclick="navTw(event,'ns-shop')">▸</span></div>
+      <div class="nav-sub" id="ns-shop">
+        <div class="nav-item" data-go="shop"><span class="dot"></span>正常营业</div>
+        <div class="nav-item" data-act="navShopClosed" data-sec="shop"><span class="dot"></span>暂停营业（演示）</div>
+      </div>
+      <div class="nav-item lv1" data-go="orders"><span class="dot"></span>订单管理<span class="nav-tw" data-sub="ns-order" onclick="navTw(event,'ns-order')">▸</span></div>
+      <div class="nav-sub" id="ns-order">
+        <div class="nav-item" data-go="orders"><span class="dot"></span>订单列表</div>
+        <div class="nav-item" data-act="odDemo" data-sec="order-detail"><span class="dot"></span>订单详情（演示：待支付）</div>
+      </div>
+      <div class="nav-item lv1" data-go="refund-apply"><span class="dot"></span>申请售后</div>
+      <div class="nav-item lv1" data-go="refund-detail"><span class="dot"></span>售后详情<span class="nav-tw" data-sub="ns-rf" onclick="navTw(event,'ns-rf')">▸</span></div>
+      <div class="nav-sub" id="ns-rf">
+        <div class="nav-item" data-act="rf1" data-sec="refund-detail"><span class="dot"></span>仅退款 · 待商家审核</div>
+        <div class="nav-item" data-act="rf2" data-sec="refund-detail"><span class="dot"></span>仅退款 · 退款成功</div>
+        <div class="nav-item" data-act="rf3" data-sec="refund-detail"><span class="dot"></span>退货退款 · 待寄回</div>
+        <div class="nav-item" data-act="rf4" data-sec="refund-detail"><span class="dot"></span>退货退款 · 商家已拒绝</div>
+        <div class="nav-item" data-act="rf8" data-sec="refund-detail"><span class="dot"></span>换货 · 待商家审核</div>
+        <div class="nav-item" data-act="rf5" data-sec="refund-detail"><span class="dot"></span>换货 · 商家已寄出</div>
+        <div class="nav-item" data-act="rf6" data-sec="refund-detail"><span class="dot"></span>补发 · 商家已寄出</div>
+        <div class="nav-item" data-act="rf7" data-sec="refund-detail"><span class="dot"></span>售后已关闭 · 买家撤回</div>
+      </div>
+    </div>
+    <div class="legend">
+      <b>原型说明</b><br>
+      左侧导航切换页面：一级菜单点击自动展开下级，点击其他一级菜单自动收起上一组；点子级菜单只跳页不收起（手风琴交互）。<br>
+      黄色便签为本页注释，仅原型评审用，不属于页面内容。
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div class="stage-head"><span class="live"></span><h2 id="stageTitle">商品详情</h2></div>
+    <div class="stage-body">
+    <div class="phone">
+      <div class="phone-inner">
+        <div class="notch"></div>
+        <div class="status"><span>9:41</span><div class="icons"><span>▮▮▮</span><span>Wi-Fi</span><span class="battery"><i></i></span></div></div>
+        <div class="screens" id="screens">
+          <!-- 00a C端首页 -->
+          <section class="screen tbs" id="home">
+            <div class="hm-top">
+              <div class="hm-search" onclick="openHomeSearch()"><i data-ic="search"></i>搜索 商品 / 店铺<span class="hm-search-btn">搜索</span></div>
+            </div>
+            <div class="tbs-scr"><div class="pad" style="padding-top:0">
+              <div class="hm-icons" id="hmIcons"></div>
+              <div class="hm-sec"><b>福利专区</b><span>签到 · 砍价 · 打卡</span></div>
+              <div class="hm-welfare">
+                <div class="wl a" onclick="toast('签到活动：每天签到领积分，积分兑换好物（演示）')"><h5>签到活动</h5><p>每日签到领积分</p></div>
+                <div class="wl b" onclick="toast('助力砍价：邀请好友助力砍到底价（演示）')"><h5>助力砍价</h5><p>好友助力砍到底</p></div>
+                <div class="wl c" onclick="toast('打卡活动：连续打卡赢好礼（演示）')"><h5>打卡活动</h5><p>连续打卡赢好礼</p></div>
+              </div>
+              <div class="hm-sec"><b>主推商品</b><span>平台精选 · 每日更新</span></div>
+              <div class="hm-hero" onclick="go('goods')">主推商品 · 平台banner 位（示意）</div>
+              <div class="hm-sec"><b>精选商家</b><span>优质门店</span></div>
+              <div class="hm-shops" id="hmShops"></div>
+              <div class="hm-sec" style="padding-top:14px"><b>猜你喜欢</b><span>为你推荐</span></div>
+              <div class="wf" id="homeWf"></div>
+            </div></div>
+            <div class="tabbar">
+              <span class="tb on" onclick="go('home')"><i data-ic="home"></i>首页</span>
+              <span class="tb" onclick="toast('下单：逻辑与小程序现在保持一致')"><i data-ic="edit"></i>下单</span>
+              <span class="tb" onclick="go('cart')"><i data-ic="cart"></i>购物车<span class="tb-badge tb-badge-home">2</span></span>
+              <span class="tb" onclick="go('orders')"><i data-ic="doc"></i>订单</span>
+              <span class="tb" onclick="toast('「我的」页不在本期原型范围')"><i data-ic="user"></i>我的</span>
+            </div>
+          </section>
+
+          <!-- 00d 购物车 -->
+          <section class="screen tbs" id="cart">
+            <div class="hd"><span class="back" onclick="goBack('home')">‹</span>购物车<span class="right" style="right:12px;display:flex;align-items:center;gap:12px"><i data-ic="search" style="font-size:17px;color:var(--t2);font-style:normal" onclick="toggleCartSearch()"></i><span id="cartEditBtn" onclick="toggleCartEdit()">管理</span></span></div>
+            <div class="cart-search" id="cartSearchBar" style="display:none"><input id="cartKw" placeholder="搜索购物车内的商品" oninput="renderCart()"><span class="cs-cancel" onclick="clearCartSearch()">取消</span></div>
+            <div class="tbs-scr"><div class="pad" id="cartBody" style="padding-top:0;padding-bottom:16px"></div></div>
+            <div class="cart-bar" id="cartBar"></div>
+            <div class="tabbar">
+              <span class="tb" onclick="go('home')"><i data-ic="home"></i>首页</span>
+              <span class="tb" onclick="toast('下单：逻辑与小程序现在保持一致')"><i data-ic="edit"></i>下单</span>
+              <span class="tb on" onclick="go('cart')"><i data-ic="cart"></i>购物车<span class="tb-badge tb-badge-cart">2</span></span>
+              <span class="tb" onclick="go('orders')"><i data-ic="doc"></i>订单</span>
+              <span class="tb" onclick="toast('「我的」页不在本期原型范围')"><i data-ic="user"></i>我的</span>
+            </div>
+          </section>
+
+          <!-- 00e 确认订单（下单结算页） -->
+          <section class="screen tbs" id="checkout">
+            <div class="hd"><span class="back" onclick="goBack('cart')">‹</span>确认订单</div>
+            <div class="tbs-scr"><div class="pad" id="coBody" style="padding-top:12px"></div></div>
+            <div class="co-bar"><button class="co-pay" id="coPay" onclick="coPay()">立即支付</button></div>
+          </section>
+
+          <!-- 00b 优惠券（卡券包） -->
+          <section class="screen" id="coupons">
+            <div class="hd">优惠券</div>
+            <div class="ord-tabs" id="cwTabs">
+              <span class="on" data-cf="未使用">未使用</span><span data-cf="已使用">已使用</span><span data-cf="已过期">已过期</span><span data-cf="已失效">已失效</span>
+            </div>
+            <div class="pad" id="cwList" style="padding-top:0"></div>
+          </section>
+
+          <!-- 00c 店铺主页 -->
+          <section class="screen" id="shop">
+            <div class="hd"><span class="back" onclick="goBack('home')">‹</span>商家店铺</div>
+            <div class="sh-head">
+              <div class="sh-logo"><i data-ic="store"></i></div>
+              <div class="sh-info"><h4><span id="shName">优品生活旗舰店</span><span class="pill red" id="shClosedPill" style="display:none;margin-left:6px">暂停营业</span></h4><p id="shMeta">在售 128 · 粉丝 2.1万</p></div>
+              <span class="sh-follow" id="shFollow" onclick="toggleShopFollow()">关注</span>
+              <span class="sh-search" onclick="toast('店内搜索（演示）')"><i data-ic="search"></i></span>
+            </div>
+            <div class="shop-closed-bar" id="shopClosedBar" style="display:none"><i data-ic="info"></i>门店暂停营业中，恢复营业前暂无法下单，可继续浏览商品</div>
+            <div class="pad" style="padding-top:0">
+              <div class="sh-fcp" id="shFcp" style="display:none"></div>
+              <div class="sh-cc-banner" id="shCc" onclick="openCpSheet()" style="display:none">
+                <div class="l"><b>领券中心</b><h5>店铺优惠券 · 领取后到账卡券包</h5><p id="shCcSub">店铺满减券 / 商品立减券 · 领取后 7 天内可用</p></div>
+                <span class="btn">去领取</span>
+              </div>
+              <div class="sh-sec" id="shHotSec">热卖商品<span>门店后台「店铺装修」勾选</span></div>
+              <div class="sh-hot" id="shHot"></div>
+              <div class="sh-banner" onclick="toast('轮播图跳转活动页（演示）')">轮播图 · 装修模块（示意）<div class="sh-dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+              <div class="sh-wide" onclick="toast('活动图跳转（演示）')">横图 1 · 活动图（装修模块示意）</div>
+              <div class="sh-wide alt" onclick="toast('活动图跳转（演示）')">横图 2 · 活动图（装修模块示意）</div>
+              <div class="sh-sec">全部商品<span>瀑布流 · 本店在售</span></div>
+              <div class="wf" id="shopWf"></div>
+            </div>
+          </section>
+
+          <!-- 00d 券可用商品（店铺二级页：指定商品券「立即使用」进入） -->
+          <section class="screen" id="coupon-goods">
+            <div class="hd"><span class="back" onclick="goBack('coupons')">‹</span>券可用商品</div>
+            <div class="pad" id="cgBody" style="padding-top:12px"></div>
+          </section>
+
+          <!-- 01 商品详情 -->
+          <section class="screen" id="goods">
+            <div class="hd"><span class="back" onclick="goBack('home')">‹</span>商品详情</div>
+            <div class="goods-off-bar" id="goodsOffBar" style="display:none"><i data-ic="info"></i>该商品已下架，仅支持浏览，暂不可购买</div>
+            <div style="padding-bottom:8px">
+              <div class="pv-gallery">
+                <div class="pv-gal-track" id="galTrack">
+                  <div class="pv-gal-slide pv-gal-video" onclick="toast('播放商品视频（演示）')"><div class="pv-play"><i data-ic="play"></i></div><span class="cp">商品视频</span><span class="pv-gal-dur">00:36</span></div>
+                  <div class="pv-gal-slide"><span class="em">🧥</span><span class="cp">商品图 1</span></div>
+                  <div class="pv-gal-slide"><span class="em">🧥</span><span class="cp">商品图 2</span></div>
+                  <div class="pv-gal-slide"><span class="em">🧥</span><span class="cp">商品图 3</span></div>
+                </div>
+                <span class="pv-gal-arrow l" onclick="galMove(-1)">‹</span>
+                <span class="pv-gal-arrow r" onclick="galMove(1)">›</span>
+                <div class="pv-gal-dots" id="galDots"></div>
+              </div>
+              <div class="pv-sec">
+                <div class="pv-price-row"><span class="pv-price"><small>¥</small>899<small>.00</small></span><span class="pv-origin">¥1299.00</span><span class="pv-sales">已售 320+</span></div>
+                <div class="pv-brand"><b>简衣</b><span>JANY</span></div>
+                <div class="pv-name">新款羊毛混纺大衣</div>
+                <div class="pv-slogan">通勤百搭 · 简约高级感</div>
+                <div class="pv-tags"><span class="pv-tag">正品保障</span><span class="pv-tag">极速发货</span></div>
+              </div>
+              <div class="cp-bar" onclick="openCpSheet()">
+                <span class="cp-ic"><i data-ic="ticket"></i></span>
+                <span class="cp-txt" id="cpBarTxt">领券</span>
+                <span class="cp-go">›</span>
+              </div>
+              <div class="pv-sec">
+                <div class="pv-store">
+                  <div class="pv-store-logo">优</div>
+                  <div class="pv-store-info"><b>优品生活旗舰店</b><span>在售商品 128 件 · 粉丝 2.1万</span></div>
+                  <span class="pv-store-btn" onclick="go('shop')">进店</span>
+                </div>
+              </div>
+              <div class="pv-sec">
+                <div class="pv-sec-hd">商品参数</div>
+                <div id="pvAttrs"></div>
+              </div>
+              <div class="pv-sec">
+                <div class="pv-sec-hd">商品详情视频</div>
+                <div class="pv-vidcard" onclick="toast('播放详情视频（演示）')"><i data-ic="play" style="font-size:26px"></i><span class="dur">01:12</span></div>
+              </div>
+              <div class="pv-sec">
+                <div class="pv-sec-hd">商品详情</div>
+                <div class="pv-dt-p">90%羊毛混纺面料，手感细腻挺括，秋冬穿着保暖不臃肿。直筒中长版型，通勤约会两相宜，成衣 经过预缩处理，机洗不易变形。</div>
+                <div class="pv-detail-img"><i data-ic="image" style="font-size:18px"></i>详情图 1</div>
+                <div class="pv-detail-img"><i data-ic="image" style="font-size:18px"></i>详情图 2</div>
+                <table class="pv-dt-table">
+                  <tr><th>尺码</th><th>衣长</th><th>胸围</th><th>袖长</th></tr>
+                  <tr><td>S</td><td>92cm</td><td>96cm</td><td>57cm</td></tr>
+                  <tr><td>M</td><td>94cm</td><td>100cm</td><td>58cm</td></tr>
+                  <tr><td>L</td><td>96cm</td><td>104cm</td><td>59cm</td></tr>
+                </table>
+                <div class="pv-dt-p" style="font-size:11px;color:var(--t3)">温馨提示：尺码为平铺测量，误差 1-2cm 属正常范围；因显示器差异，实物颜色以收到货为准。</div>
+              </div>
+              <div class="pv-bottom" id="pvBar">
+                <span class="pv-ico" onclick="go('shop')"><b><i data-ic="store"></i></b>店铺</span>
+                <span class="pv-ico" onclick="go('cart')"><b><i data-ic="list"></i></b>购物车<span class="cart-badge" id="cartBadge">2</span></span>
+                <button class="pv-cart" onclick="openSku('cart')">加入购物车</button>
+                <button class="pv-buy" onclick="openSku('buy')">立即购买</button>
+                <div class="pv-fab" id="pvFab"><span class="pv-fab-tag">讲解</span><span class="pv-fab-play"><i><i data-ic="play"></i></i></span><span class="pv-fab-dur">02:18</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 02 订单列表 -->
+          <section class="screen tbs" id="orders">
+            <div class="hd">我的订单</div>
+            <div class="ord-tabs" id="ordTabs">
+              <span class="on" data-f="全部">全部</span><span data-f="待支付">待支付</span><span data-f="待发货">待发货</span><span data-f="待收货">待收货</span><span data-f="已完成">已完成</span><span data-f="售后/退款">售后/退款</span>
+            </div>
+            <div class="ord-subtabs" id="ordSubTabs" style="display:none">
+              <span class="on" data-sf="全部">全部</span><span data-sf="进行中">进行中</span><span data-sf="已完结">已完结</span>
+            </div>
+            <div class="tbs-scr"><div class="pad" id="ordList" style="padding-top:0;padding-bottom:16px"></div></div>
+            <div class="tabbar">
+              <span class="tb" onclick="go('home')"><i data-ic="home"></i>首页</span>
+              <span class="tb" onclick="toast('下单：逻辑与小程序现在保持一致')"><i data-ic="edit"></i>下单</span>
+              <span class="tb" onclick="go('cart')"><i data-ic="cart"></i>购物车<span class="tb-badge tb-badge-orders">2</span></span>
+              <span class="tb on" onclick="go('orders')"><i data-ic="doc"></i>订单</span>
+              <span class="tb" onclick="toast('「我的」页不在本期原型范围')"><i data-ic="user"></i>我的</span>
+            </div>
+          </section>
+
+          <!-- 03 订单详情 -->
+          <section class="screen" id="order-detail">
+            <div class="hd"><span class="back" onclick="goBack('orders')">‹</span>订单详情</div>
+            <div class="pad" id="odBody" style="padding-top:12px"></div>
+          </section>
+
+          <!-- 04 申请售后（第一步：选择售后类型） -->
+          <section class="screen" id="refund-apply">
+            <div class="hd"><span class="back" onclick="raBack()">‹</span>选择售后类型</div>
+            <div class="pad" id="raBody" style="padding-top:12px"></div>
+          </section>
+
+          <!-- 04b 申请售后（第二步：标题随类型申请仅退款/申请退货退款/申请换货/申请补发） -->
+          <section class="screen" id="refund-apply2">
+            <div class="hd"><span class="back" onclick="raBack2()">‹</span><span id="ra2Title">申请售后</span></div>
+            <div class="pad" id="ra2Body" style="padding-top:12px"></div>
+          </section>
+
+          <!-- 05 售后详情 -->
+          <section class="screen" id="refund-detail">
+            <div class="hd"><span class="back" onclick="rfBack()">‹</span>售后详情</div>
+            <div class="pad" id="rfBody" style="padding-top:12px"></div>
+          </section>
+
+          <!-- 首页搜索（商品 / 店铺） -->
+          <div class="mask" id="hsMask" style="align-items:stretch;background:var(--bg)">
+            <div style="display:flex;flex-direction:column;width:100%">
+              <div class="hs-bar">
+                <div class="hs-input"><i data-ic="search"></i><input id="hsKw" placeholder="搜索商品 / 店铺" oninput="renderHs()"></div>
+                <span class="hs-cancel" onclick="closeHomeSearch()">取消</span>
+              </div>
+              <div class="hs-body" id="hsBody"></div>
+            </div>
+          </div>
+
+          <!-- 领券中心弹窗（商品详情页领券入口 / 店铺页「领券中心」banner 共用） -->
+          <div class="mask" id="cpMask">
+            <div class="sheet" style="position:relative">
+              <span class="sheet-close" onclick="closeMask('cpMask')">✕</span>
+              <h3>领券中心</h3>
+              <div id="cpSheetList"></div>
+            </div>
+          </div>
+
+          <!-- 首页广告弹窗（链接商品 · 看视频得奖励）：红色头部 + 奖励提示 + 视频位 + 商品卡（正常可购）+ 关联助力砍价活动条；✕ 触发退出确认（有奖励时） -->
+          <div class="mask center" id="adMask">
+            <div class="sheet ad-pop">
+              <span class="pop-x" onclick="adClose('adMask')">✕</span>
+              <div class="ad-head"><h3>看视频得奖励 <span>🎁</span></h3><p>快来看视频解锁~</p></div>
+              <div class="ad-body">
+                <span class="ad-pill">观看 10 秒，可领取奖励 ¥ 0.50</span>
+                <div class="ad-video" onclick="openVid('goods')"><span class="ad-play">▶</span></div>
+                <div class="ad-goods" onclick="closeAdPop('adMask');NAV_ACT.navGoods()">
+                  <span class="ad-gtag">热卖推荐</span>
+                  <div class="ad-gimg">🐯</div>
+                  <div class="ad-ginfo"><h5>测试批量商品</h5><p>月销 0</p><div class="ad-gbot"><b>¥ 3.00</b><button class="ad-buy">购买</button></div></div>
+                </div>
+                <div class="bj-banner"><span class="bj-bn-flame">🔥 助力</span><span class="bj-bn-txt" onclick="toast('进入助力砍价活动，已直接参加（演示）')">参与助力砍价活动</span><span class="bj-bn-price" onclick="toast('前往参与助力砍价活动')">底价 ¥0.05 购买</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 首页广告弹窗（链接店铺主页）：结构同上，底部为店铺卡 + 关联助力砍价活动条，点击进店铺主页 -->
+          <div class="mask center" id="adMask2">
+            <div class="sheet ad-pop">
+              <span class="pop-x" onclick="adClose('adMask2')">✕</span>
+              <div class="ad-head"><h3>看视频得奖励 <span>🎁</span></h3><p>快来看视频解锁~</p></div>
+              <div class="ad-body">
+                <span class="ad-pill">观看 10 秒，可领取奖励 ¥ 0.50</span>
+                <div class="ad-video" onclick="openVid('shop')"><span class="ad-play">▶</span></div>
+                <div class="ad-goods" onclick="closeAdPop('adMask2');NAV_ACT.navShop()">
+                  <span class="ad-gtag">热卖推荐</span>
+                  <div class="ad-gimg ad-simg">🏬</div>
+                  <div class="ad-ginfo"><h5>优品生活旗舰店</h5><p>在售 128 · 粉丝 2.1万</p><div class="ad-gbot"><b>进店逛逛</b><span class="ad-go">进入店铺 ›</span></div></div>
+                </div>
+                <div class="bj-banner"><span class="bj-bn-flame">🔥 助力</span><span class="bj-bn-txt" onclick="toast('进入助力砍价活动，已直接参加（演示）')">参与助力砍价活动</span><span class="bj-bn-price" onclick="toast('前往参与助力砍价活动')">底价 ¥0.05 购买</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 首页助力砍价弹窗：橙色渐变 + 活动信息 + 商品位 + 砍价曲线（原价→底价） -->
+          <div class="mask center" id="bjMask">
+            <div class="sheet bj-pop">
+              <span class="pop-x dark" onclick="closeMask('bjMask')">✕</span>
+              <span class="bj-tag">专享优惠</span>
+              <div class="bj-img">🐰</div>
+              <h3>12月砍价活动</h3>
+              <p class="bj-sub">超多奖品惊喜多，超低门槛轻松拿</p>
+              <div class="bj-curve">
+                <span class="bj-start">原价 ¥1.00</span>
+                <svg viewBox="0 0 240 90" preserveAspectRatio="none">
+                  <defs><linearGradient id="bjg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#ff5722"/></linearGradient></defs>
+                  <path d="M8 18 C 80 22, 150 58, 206 72" fill="none" stroke="url(#bjg)" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="206" cy="72" r="4" fill="#ff5722"/>
+                </svg>
+                <span class="bj-floor"><i>底价</i><b>¥0.01</b></span>
+              </div>
+              <div class="bj-shop" onclick="closeMask('bjMask');NAV_ACT.navShop()">🏬 优品生活旗舰店<span class="bj-go">进店 ›</span></div>
+              <button class="bj-btn" onclick="toast('前往参与助力砍价活动')">立即查看</button>
+            </div>
+          </div>
+
+          <!-- 视频播放页（广告弹窗视频位进入）：全屏黑底，返回 + 观看进度/奖励角标 + 视频区 + 底栏（随弹窗来源展示商品 / 店铺） -->
+          <section class="screen vid-scr" id="video-ad">
+            <span class="vid-back" onclick="vidBack()">‹</span>
+            <div class="vid-badges" id="vidBadges"></div>
+            <div class="vid-stage"><span class="vid-play">▶</span></div>
+            <div id="vidBar"></div>
+          </section>
+
+          <!-- 广告退出确认弹窗（有观看奖励时：✕ 关闭广告弹窗 / 播放页返回 触发；广告未设置观看奖励则直接退出不提示） -->
+          <div class="mask center" id="adQuitMask">
+            <div class="sheet ad-quit">
+              <h3>完成观看可获取奖励</h3>
+              <p id="adQuitTxt"></p>
+              <div class="ad-quit-btns">
+                <button class="b1" onclick="adQuitStay()">继续观看</button>
+                <button class="b2" onclick="adQuitLeave()">仍然退出</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 结算页选券弹窗（确认订单页每店「优惠券」行） -->
+          <div class="mask" id="coCpMask">
+            <div class="sheet" style="position:relative">
+              <span class="sheet-close" onclick="closeMask('coCpMask')">✕</span>
+              <h3>选择优惠券</h3>
+              <div id="coCpList"></div>
+            </div>
+          </div>
+
+          <!-- SKU 规格弹窗 -->
+          <div class="mask" id="skuMask">
+            <div class="sheet" style="position:relative">
+              <span class="sheet-close" onclick="closeMask('skuMask')">✕</span>
+              <div class="sku-sum">
+                <div class="thumb">🧥</div>
+                <div class="sp">
+                  <div class="pr" id="skuPrice">¥899.00</div>
+                  <div class="sl" id="skuSel">请选择 颜色 尺码</div>
+                </div>
+              </div>
+              <div class="spec-group">
+                <div class="pv-spec-name">颜色</div>
+                <div class="pv-spec-vals" id="skuColors"></div>
+              </div>
+              <div class="spec-group">
+                <div class="pv-spec-name">尺码</div>
+                <div class="pv-spec-vals" id="skuSizes"></div>
+              </div>
+              <div class="sku-qty">
+                <span class="l">购买数量<small>库存 38 件</small></span>
+                <span class="qty-step"><span id="qtyMinus" onclick="qtyStep(-1)">−</span><b id="qtyNum">1</b><span id="qtyPlus" onclick="qtyStep(1)">＋</span></span>
+              </div>
+              <div style="padding-top:12px"><button class="btn btn-primary" id="skuOk" onclick="skuConfirm()">确定</button></div>
+            </div>
+          </div>
+
+          <!-- 填写寄回物流弹窗 -->
+          <div class="mask" id="rfExprMask">
+            <div class="sheet" style="position:relative">
+              <span class="sheet-close" onclick="closeMask('rfExprMask')">✕</span>
+              <h3>填写寄回物流</h3>
+              <div class="sub">寄出后请如实填写物流信息，便于商家及时确认收货</div>
+              <div class="ex-co" id="rfCoRow" onclick="openCoPick()"><span class="ph" id="rfCoTxt">请选择物流公司</span><span class="go">›</span></div>
+              <div class="ex-row"><input id="rfNoInput" maxlength="30" placeholder="运单号"><span class="scan" onclick="scanWaybill()"><i data-ic="scan"></i></span></div>
+              <div style="padding-top:10px"><button class="btn btn-primary" onclick="saveRfExpress()">确认寄出</button></div>
+            </div>
+          </div>
+
+          <!-- 物流公司选择弹窗 -->
+          <div class="mask" id="coMask">
+            <div class="sheet" style="position:relative">
+              <span class="sheet-close" onclick="closeMask('coMask')">✕</span>
+              <h3>选择物流公司</h3>
+              <div class="co-search"><i data-ic="search"></i><input id="coSearchInput" placeholder="搜索物流公司" oninput="renderCoList()"></div>
+              <div id="coList"></div>
+            </div>
+          </div>
+
+          <!-- 通用二次确认弹窗 -->
+          <div class="mask center" id="cfMask">
+            <div class="sheet" style="position:relative">
+              <h3 id="cfTitle">确认操作</h3>
+              <div class="cf-body" id="cfBody"></div>
+              <div class="cf-btns"><button class="btn btn-gray" onclick="closeMask('cfMask')">取消</button><button class="btn btn-primary" style="width:auto" id="cfOk">确认</button></div>
+            </div>
+          </div>
+
+        </div>
+        <div class="toast" id="toast"></div>
+      </div>
+    </div>
+    <div class="notes-panel">
+      <div class="notes-head"><span class="pin">📌</span><h3>原型注释</h3></div>
+      <div id="notesBody"></div>
+    </div>
+    </div>
+  </main>
+</div>
+<script>
+/* ---------- 统一单色线性图标集（与商家APP原型同一套，24×24 线性 SVG，currentColor） ---------- */
+var ICONS={
+  user:'<circle cx="12" cy="8" r="3.6"/><path d="M5.5 19.5c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/>',
+  lock:'<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+  phone:'<rect x="7" y="3.5" width="10" height="17" rx="2.5"/><path d="M10.5 17.5h3"/>',
+  mail:'<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/>',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="m15.8 15.8 4.7 4.7"/>',
+  image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="9.5" r="1.7"/><path d="m5.5 17.5 4.5-4.5 3 3 3-3 2.5 2.5"/>',
+  camera:'<path d="M8.5 7 10 4.5h4L15.5 7"/><rect x="3.5" y="7" width="17" height="12" rx="2.5"/><circle cx="12" cy="13" r="3.2"/>',
+  doc:'<path d="M7 3.5h6.5L18 8v11.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z"/><path d="M13.5 3.5V8H18"/><path d="M9.5 12.5h5M9.5 16h5"/>',
+  shield:'<path d="M12 3.5 19 6v6.2c0 4.3-2.9 7.2-7 8.3-4.1-1.1-7-4-7-8.3V6z"/>',
+  refresh:'<path d="M19.5 12a7.5 7.5 0 1 1-2.1-5.2"/><path d="M19.7 3.8v4h-4"/>',
+  chat:'<path d="M20 6.5A2.5 2.5 0 0 0 17.5 4h-11A2.5 2.5 0 0 0 4 6.5V21l5-4h8.5a2.5 2.5 0 0 0 2.5-2.5z"/>',
+  info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11.5V16"/><circle cx="12" cy="8.3" r=".7" fill="currentColor" stroke="none"/>',
+  pin:'<path d="M12 21c-4-3.6-6.5-7-6.5-10.3a6.5 6.5 0 0 1 13 0C18.5 14 16 17.4 12 21z"/><circle cx="12" cy="10.5" r="2.3"/>',
+  home:'<path d="M5 10.2 12 4.5l7 5.7V19a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/>',
+  list:'<path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/>',
+  store:'<path d="M4.5 9.5V20h15V9.5"/><path d="M3.5 9.5 5 4.5h14l1.5 5"/><path d="M9.5 20v-5h5v5"/>',
+  headphone:'<path d="M4.5 14a7.5 7.5 0 0 1 15 0"/><rect x="3.5" y="13.5" width="4" height="6" rx="1.8"/><rect x="16.5" y="13.5" width="4" height="6" rx="1.8"/>',
+  tshirt:'<path d="M9 4a3 3 0 0 0 6 0l4.5 3.5-2.3 3-1.7-1.2V20H8.5V9.3l-1.7 1.2-2.3-3z"/>',
+  coat:'<path d="M9 4.5 4.5 6.5 3 12l3 .8V20h12v-7.2l3-.8-1.5-5.5L15 4.5"/><path d="m9 4.5 3 3.5 3-3.5"/><path d="M12 8v12"/>',
+  cup:'<path d="M5 8.5h11V14a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.3a2.6 2.6 0 0 1 0 5.2H16"/>',
+  hotpot:'<path d="M4 11.5h16V15a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2.5 11.5h19"/><path d="M9.5 8.5V6.8M14.5 8.5V6.8"/>',
+  ticket:'<path d="M3.5 8.5A1.5 1.5 0 0 1 5 7h14a1.5 1.5 0 0 1 1.5 1.5v1.8a2.2 2.2 0 0 0 0 4.4v1.8A1.5 1.5 0 0 1 19 17.5H5a1.5 1.5 0 0 1-1.5-1.5v-1.8a2.2 2.2 0 0 0 0-4.4z"/><path d="M15 8v1.6M15 11.2v1.6M15 14.4V16"/>',
+  truck:'<path d="M14 18V6a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h2"/><path d="M14 18h2"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 10H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+  box:'<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>',
+  edit:'<path d="M12 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6"/><path d="M17.3 3.3a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/>',
+  play:'<path d="M8 5.5v13l11-6.5z"/>',
+  video:'<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>',
+  scan:'<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M4.5 12h15"/>',
+  bolt:'<path d="M13 3 5 13.5h5L11 21l8-11.5h-5z"/>',
+  warn:'<path d="M10.7 5 3.8 17a1.5 1.5 0 0 0 1.3 2.2h13.8a1.5 1.5 0 0 0 1.3-2.2L13.3 5a1.5 1.5 0 0 0-2.6 0z"/><path d="M12 10v4"/><circle cx="12" cy="16.6" r=".7" fill="currentColor" stroke="none"/>',
+  refresh2:'<path d="M19.5 12a7.5 7.5 0 1 1-2.1-5.2"/><path d="M19.7 3.8v4h-4"/>',
+  cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3.5 4.5h2.3l2.5 11h10.3l2.2-8.2H6.7"/>',
+  watch:'<circle cx="12" cy="12" r="5"/><path d="M12 10v2.2l1.5 1"/><path d="M9 7.3 9.5 3h5L15 7.3M9 16.7 9.5 21h5l.5-4.3"/>',
+  cake:'<path d="M4 20h16v-6a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3z"/><path d="M4 14.5c1.3 1 2.7 1 4 0s2.7-1 4 0 2.7 1 4 0 2.7-1 4 0"/><path d="M12 11V8.5"/><path d="M12 5.5v.01"/>',
+  noodle:'<path d="M4 11.5h16c0 5-3.6 8.5-8 8.5s-8-3.5-8-8.5z"/><path d="M8 11.5V5M12 11.5V4.5M16 11.5V5"/><path d="M8.5 3.2 8 4.8M12.5 2.7l-.5 1.6M16.5 3.2l-.5 1.6"/>',
+  crown:'<path d="m4 8.5 4 2.8 4-5.8 4 5.8 4-2.8-1.6 9H5.6z"/><path d="M6 20.5h12"/>'
+};
+function ic(n,s){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:'+(s?s+'px':'1em')+';height:'+(s?s+'px':'1em')+';display:inline-block;vertical-align:-0.15em;flex:none">'+(ICONS[n]||'')+'</svg>';
+}
+function hydrateIcons(){
+  var els=document.querySelectorAll('[data-ic]');
+  for(var i=0;i<els.length;i++){
+    var el=els[i];
+    if(el.getAttribute('data-ic-done'))continue;
+    el.innerHTML=ic(el.getAttribute('data-ic'));
+    el.setAttribute('data-ic-done','1');
+  }
+}
+
+/* ---------- 演示数据：商品 / 优惠券 / 订单 / 售后（与商家APP演示口径一致） ---------- */
+/* 商品详情演示商品：与商家APP「商品预览」演示一致 */
+var GOODS={
+  n:'新款羊毛混纺大衣',price:'899.00',old:'1299.00',ic:'coat',origin:'浙江 杭州',
+  brand:'简衣',brandEn:'JANY',
+  skus:{colors:['米灰','雾蓝','黑色'],sizes:['S','M','L'],offSizes:['L'],stock:38}
+};
+/* 商品详情页可领优惠券（进行中的店铺满减券 / 商品立减券，领券中心共用数据）
+   C端不展示领取渠道（chan 仅留档）；goods=指定商品可用券（mk=适用商品关键词，领取到账后保留）；
+   wname=领取到账后的券全名称（仅商家侧可见）；
+   类型组合覆盖：满减 / 立减券 ×「有门槛 / 无门槛」×「全店 / 指定商品」；店铺关注券不在领券中心展示（店铺页入口领取） */
+var COUPONS=[
+  {id:'c1',type:'店铺满减券',face:'30',cond:'满 200 元可用',days:'领取后 7 天内可用',limit:'每人限领 1 张',end:'2026-12-20 23:59 截止领取',got:false,short:'满200减30',chan:'商品详情页领券入口 · 店铺页「领券中心」banner',wname:'优品生活满200减30券'},
+  {id:'c2',type:'商品立减券',face:'10',cond:'下单立减（无门槛）',days:'领取后 7 天内可用',limit:'每人限领 1 张',end:'2026-12-25 23:59 截止领取',got:false,short:'立减10',goods:true,mk:'大衣',chan:'店铺页「领券中心」banner · 商品详情页领券入口同步展示',wname:'羊毛大衣专享立减10券'},
+  {id:'c3',type:'店铺满减券',face:'15',cond:'下单立减（无门槛）',days:'领取后 7 天内可用',limit:'每人限领 1 张',end:'2026-12-22 23:59 截止领取',got:false,short:'立减15',chan:'商品详情页领券入口 · 店铺页「领券中心」banner',wname:'优品生活立减15券'},
+  {id:'c4',type:'店铺满减券',face:'30',cond:'满 500 元可用',days:'领取后 7 天内可用',limit:'每人限领 1 张',end:'2026-12-28 23:59 截止领取',got:false,short:'满500减30',goods:true,mk:'大衣',chan:'商品详情页领券入口 · 店铺页「领券中心」banner',wname:'优品生活满500减30券'},
+  {id:'c5',type:'店铺满减券',face:'20',cond:'下单立减（无门槛）',days:'领取后 7 天内可用',limit:'每人限领 1 张',end:'2026-12-30 23:59 截止领取',got:false,short:'立减20',goods:true,mk:'大衣',chan:'商品详情页领券入口 · 店铺页「领券中心」banner',wname:'优品生活立减20券'}
+];
+var cartCount=2;
+/* 购物车（门店分组演示：优品生活旗舰店 + 优选家居专营店两家门店有效商品，便于演示多门店同时结算；
+   ok=false 为失效商品） */
+var CART=[
+  {id:'c1',ic:'coat',n:'新款羊毛混纺大衣',spec:'米灰 · S',color:'米灰',size:'S',p:'899.00',q:1,shop:'优品生活旗舰店',ok:true,sel:false},
+  {id:'c2',ic:'cup',n:'智能保温杯 500ml 316 不锈钢内胆',spec:'白色',p:'89.00',q:2,shop:'优品生活旗舰店',ok:true,sel:false},
+  {id:'c7',ic:'cup',n:'陶瓷马克杯礼盒 节日送礼',spec:'白色礼盒装',p:'79.00',q:1,shop:'优选家居专营店',ok:true,sel:false},
+  {id:'c8',ic:'cup',n:'白瓷茶碟六件套',spec:'白色',p:'39.00',q:1,shop:'优选家居专营店',ok:true,sel:false},
+  {id:'c3',ic:'tshirt',n:'纯棉圆领 T 恤',spec:'白色 · L',p:'89.00',q:1,shop:'优品生活旗舰店',ok:false,tag:'已下架',off:'商品已下架，建议重新挑选'},
+  {id:'c4',ic:'watch',n:'轻奢石英腕表 经典款',spec:'黑带 · 银壳',p:'459.00',q:1,shop:'时光钟表专卖店',ok:false,tag:'已售罄',off:'商品已售罄，建议重新挑选'},
+  {id:'c5',ic:'cake',n:'手工芝士蛋糕 6 寸生日款',spec:'原味',p:'168.00',q:1,shop:'甜时光烘焙·文一西路店',ok:false,tag:'门店暂停营业',off:'门店暂停营业，恢复营业后可重新购买'},
+  {id:'c6',ic:'headphone',n:'无线蓝牙耳机 Pro 主动降噪',spec:'白色',p:'299.00',q:1,shop:'优品数码专营店',ok:false,tag:'门店闭店',off:'商家已闭店，商品无法购买'}
+];
+/* 运费模板（演示，与门店后台「运费模板」配置对应）：
+   运费与收货地址挂钩——地址决定配送区域与计费规则，按各店运费模板计算；
+   freeOver=满额包邮门槛，fee=不满门槛时按模板首重收取的基础运费 */
+var FREIGHT_TPL={
+  '优品生活旗舰店':{freeOver:99,fee:6.00},
+  '优选家居专营店':{freeOver:199,fee:8.00}
+};
+/* 确认订单（下单结算页）：收货地址为测试数据 */
+var CO_ADDR={addr:'xx市xx区xxxx街道xxxx（测试地址）',name:'张三',tel:'18888888888'};
+/* 确认订单演示数据（#checkout 直达时展示）：按店铺分组 + 各店运费模板 */
+var CO_SHOPS=[
+  {shop:'优品生活旗舰店',items:[
+    {ic:'coat',n:'新款羊毛混纺大衣 90%羊毛混纺 直筒型中长款',specs:['颜色：米灰','尺码：S'],p:'899.00',old:'1299.00',q:1},
+    {ic:'cup',n:'智能保温杯 500ml 316 不锈钢内胆',specs:['颜色：白色'],p:'89.00',old:'128.00',q:2}
+  ]},
+  {shop:'优选家居专营店',items:[
+    {ic:'cup',n:'陶瓷马克杯礼盒 节日送礼',specs:['规格：白色礼盒装'],p:'79.00',old:'99.00',q:1},
+    {ic:'cup',n:'白瓷茶碟六件套',specs:['规格：白色'],p:'39.00',old:'49.00',q:1}
+  ]}
+];
+/* C端订单池（买家视角）：当前仅实物电商订单；售后关联由 REFUNDS.oid 反向挂接（订单侧动态扫描） */
+var ADDR_BUYER={n:'李晓',tel:'139****6201',addr:'浙江省 杭州市 西湖区 文一西路 128 号 湖畔天成 6 幢 2 单元 1802'};
+var ORDERS=[
+  {id:'2026120100033',st:'待支付',shop:'优品生活旗舰店',
+   items:[{ic:'coat',n:'新款羊毛混纺大衣',spec:'米灰 · S x1',p:'899.00',q:1}],
+   sub:'899.00',freight:'0.00',coupon:'20.00',cpName:'店铺满减券 满100减20',pay:'879.00',payWay:null,cd:true,
+   msg:'周末配送，请提前电话联系',
+   addr:ADDR_BUYER},
+  {id:'2026111900077',st:'待发货',shop:'优品生活旗舰店',
+   items:[{ic:'hotpot',n:'多功能破壁机',spec:'米白 x1',p:'399.00',q:1}],
+   sub:'399.00',freight:'0.00',coupon:null,pay:'399.00',payWay:'微信支付',
+   msg:'工作日白天家里没人，请放丰巢柜',
+   addr:ADDR_BUYER},
+  {id:'2026111800056',st:'待收货',shop:'优品生活旗舰店',
+   items:[{ic:'tshirt',n:'冬季加绒卫衣',spec:'灰色 · L x1',p:'159.00',q:1}],
+   sub:'159.00',freight:'0.00',coupon:null,pay:'159.00',payWay:'微信支付',
+   pkg:[{co:'圆通速运',no:'YT5566778899001'}],
+   addr:ADDR_BUYER},
+  {id:'2026111600038',st:'待收货',shop:'优品生活旗舰店',
+   items:[{ic:'cup',n:'智能保温杯 500ml',spec:'白色 x1',p:'89.00',q:1}],
+   sub:'89.00',freight:'0.00',coupon:null,pay:'89.00',payWay:'微信支付',
+   msg:'请发货前电话联系，谢谢',
+   pkg:[{co:'顺丰速运',no:'SF1029384756102'}],
+   addr:ADDR_BUYER},
+  {id:'2026111700045',st:'待收货',shop:'优品生活旗舰店',
+   items:[{ic:'cup',n:'陶瓷马克杯礼盒',spec:'白色礼盒装 x1',p:'79.00',q:1},{ic:'cup',n:'白瓷茶碟六件套',spec:'白色 x1',p:'39.00',q:1}],
+   sub:'118.00',freight:'0.00',coupon:null,pay:'118.00',payWay:'微信支付',
+   pkg:[{co:'中通快递',no:'ZT7788123456789'},{co:'顺丰速运',no:'SF1234567890123'}],
+   addr:ADDR_BUYER},
+  {id:'2026111500091',st:'已完成',shop:'优品生活旗舰店',
+   items:[{ic:'cup',n:'便携咖啡杯',spec:'米白 x1',p:'45.00',q:1}],
+   sub:'45.00',freight:'0.00',coupon:null,pay:'45.00',   payWay:'微信支付',time:'2026-11-15 09:08',
+   addr:ADDR_BUYER},
+  {id:'2026112100077',st:'待收货',shop:'优品生活旗舰店',src:'广告 · 爆款耳机带货',
+   items:[{ic:'headphone',n:'无线蓝牙耳机 Pro',spec:'曜石黑 x1',p:'299.00',q:1}],
+   sub:'299.00',freight:'0.00',coupon:null,pay:'299.00',payWay:'微信支付',
+   pkg:[{co:'京东物流',no:'JD1029384756001'}],
+   addr:ADDR_BUYER},
+  {id:'2026111700002',st:'已关闭',shop:'优品生活旗舰店',
+   items:[{ic:'tshirt',n:'纯棉圆领 T 恤',spec:'白色 · L x2',p:'89.00',q:2,off:'已下架'}],
+   sub:'178.00',freight:'0.00',coupon:null,pay:'178.00',payWay:'微信支付',time:'2026-11-17 14:22',
+   close:'全额退款成功（仅退款），钱款已原路退回，订单自动关闭',
+   addr:ADDR_BUYER},
+  /* —— 售后环节全景样例的关联订单（每笔售后单 oid 对应一笔订单；售后/退款 tab 按「类型 · 环节」逐一展示） —— */
+  {id:'2026101400021',st:'已完成',shop:'优品生活旗舰店',
+   items:[{ic:'headphone',n:'无线蓝牙耳机 Pro',spec:'釉白 · 白 x1',p:'129.00',q:1}],
+   sub:'129.00',freight:'0.00',coupon:null,pay:'129.00',payWay:'微信支付',time:'2026-10-14 20:12',
+   addr:ADDR_BUYER},
+  {id:'2026111400025',st:'已完成',shop:'优品生活旗舰店',
+   items:[{ic:'user',n:'智能体温计',spec:'白色 x1',p:'129.00',q:1}],
+   sub:'129.00',freight:'0.00',coupon:null,pay:'129.00',payWay:'微信支付',time:'2026-11-13 18:40',
+   addr:ADDR_BUYER},
+  {id:'2026111600088',st:'待收货',shop:'优品生活旗舰店',
+   items:[{ic:'box',n:'儿童积木桌套装',spec:'原木色 x1',p:'299.00',q:1}],
+   sub:'299.00',freight:'0.00',coupon:null,pay:'299.00',payWay:'微信支付',
+   pkg:[{co:'中通快递',no:'ZT5566443322110'}],
+   addr:ADDR_BUYER},
+  {id:'2026111900041',st:'待收货',shop:'优品生活旗舰店',
+   items:[{ic:'cup',n:'桌面加湿器',spec:'白色 x1',p:'89.00',q:1}],
+   sub:'89.00',freight:'0.00',coupon:null,pay:'89.00',payWay:'微信支付',
+   pkg:[{co:'京东物流',no:'JD7788990011223'}],
+   addr:ADDR_BUYER},
+  {id:'2026111100022',st:'已完成',shop:'优品生活旗舰店',
+   items:[{ic:'box',n:'车载香薰摆件',spec:'黑色 x1',p:'39.00',q:1}],
+   sub:'39.00',freight:'0.00',coupon:null,pay:'39.00',payWay:'微信支付',time:'2026-11-11 11:05',
+   addr:ADDR_BUYER},
+  {id:'2026112300044',st:'已完成',shop:'优品生活旗舰店',
+   items:[{ic:'image',n:'亚克力相框 6 寸',spec:'横版 x1',p:'29.00',q:1}],
+   sub:'29.00',freight:'0.00',coupon:null,pay:'29.00',payWay:'微信支付',time:'2026-11-23 09:18',
+   addr:ADDR_BUYER},
+  {id:'2026112000077',st:'待收货',shop:'优品生活旗舰店',
+   items:[{ic:'box',n:'304 不锈钢保鲜盒三件套',spec:'银色 x1',p:'59.00',q:1}],
+   sub:'59.00',freight:'0.00',coupon:null,pay:'59.00',payWay:'微信支付',
+   pkg:[{co:'顺丰速运',no:'SF8899001122334'}],
+   addr:ADDR_BUYER},
+  {id:'2026111200029',st:'已完成',shop:'优品生活旗舰店',
+   items:[{ic:'cake',n:'大豆蜡香薰蜡烛',spec:'白茶味 x1',p:'49.00',q:1}],
+   sub:'49.00',freight:'0.00',coupon:null,pay:'49.00',payWay:'微信支付',time:'2026-11-12 15:33',
+   addr:ADDR_BUYER},
+  {id:'2026112100055',st:'待收货',shop:'优品生活旗舰店',
+   items:[{ic:'hotpot',n:'儿童保温饭盒 不锈钢',spec:'粉色 x1',p:'79.00',q:1}],
+   sub:'79.00',freight:'0.00',coupon:null,pay:'79.00',payWay:'微信支付',
+   pkg:[{co:'圆通速运',no:'YT9988776655443'}],
+   addr:ADDR_BUYER},
+  {id:'2026112000031',st:'待收货',shop:'优品生活旗舰店',
+   items:[{ic:'cup',n:'玻璃冷水壶 1.2L',spec:'透明 x1',p:'69.00',q:1}],
+   sub:'69.00',freight:'0.00',coupon:null,pay:'69.00',payWay:'微信支付',
+   pkg:[{co:'中通快递',no:'ZT1122334455667'}],
+   addr:ADDR_BUYER},
+  {id:'2026112300066',st:'已完成',shop:'优品生活旗舰店',
+   items:[{ic:'noodle',n:'304 不锈钢餐具四件套',spec:'银色 x1',p:'35.00',q:1}],
+   sub:'35.00',freight:'0.00',coupon:null,pay:'35.00',payWay:'微信支付',time:'2026-11-23 16:52',
+   addr:ADDR_BUYER},
+  {id:'2026110800077',st:'已完成',shop:'优品生活旗舰店',
+   items:[{ic:'box',n:'全棉四件套 1.8m 床品',spec:'浅灰 x1',p:'199.00',q:1}],
+   sub:'199.00',freight:'0.00',coupon:null,pay:'199.00',payWay:'微信支付',time:'2026-11-07 20:10',
+   addr:ADDR_BUYER},
+  {id:'2026110600018',st:'已完成',shop:'优品生活旗舰店',
+   items:[{ic:'cup',n:'玻璃水壶杯盖配件',spec:'通用款 x1',p:'15.00',q:1}],
+   sub:'15.00',freight:'0.00',coupon:null,pay:'15.00',payWay:'微信支付',time:'2026-11-05 19:22',
+   addr:ADDR_BUYER}
+];
+/* 售后四流程时间线（与商家APP一致） */
+var RF_STEPS={
+  '仅退款':['买家申请','商家审核','平台退款'],
+  '退货退款':['买家申请','商家审核','待买家寄回','买家已寄回','确认退款'],
+  '换货':['买家申请','商家审核','待买家寄回','买家已寄回','商家寄出（完结）'],
+  '补发':['买家申请','商家审核','商家补发寄出（完结）']
+};
+/* 售后演示样例（键即左侧导航 rf1 ~ rf8；rf9 ~ rf15 为「售后环节全景」补充样例，
+   与 rf1 ~ rf8 合计覆盖：四类售后 × 各自全部环节 + 终止态（商家已拒绝 / 已关闭），
+   全部在订单列表「售后 / 退款」tab 按「售后类型 · 流程环节」逐一可见，供研发对照状态机） */
+var REFUNDS={
+  rf1:{id:'SH202611190001',type:'仅退款',st:'待商家审核',
+    goods:{ic:'headphone',n:'无线蓝牙耳机 Pro',spec:'釉白 · 白 x1'},amt:'129.00',
+    reason:'不想要了',msg:'收到还没拆，帮我看下能退吗',time:'2026-11-19 10:21',oid:'2026101400021'},
+  rf2:{id:'SH202611170009',type:'仅退款',st:'退款成功',
+    goods:{ic:'tshirt',n:'纯棉圆领 T 恤',spec:'白色 · L x2'},amt:'178.00',
+    reason:'拍错尺码',msg:'还没发货，帮我把订单整单退了吧',time:'2026-11-19 20:10',oid:'2026111700002',
+    doneInfo:'2026-11-19 21:40 全额退款 ¥178.00 已原路退回，请注意查收'},
+  rf3:{id:'SH202611180003',type:'退货退款',st:'待寄回',
+    goods:{ic:'cup',n:'智能保温杯 500ml',spec:'白色 x1'},amt:'89.00',
+    reason:'收到商品有瑕疵',msg:'地址发我，今天寄出',time:'2026-11-18 15:40',oid:'2026111600038',
+    pushAddr:{name:'优品生活退货部',tel:'010-8888 6666',addr:'北京市 北京市 朝阳区 望京街道广顺北大街 88 号院 3 号仓'}},
+  rf4:{id:'SH202611140006',type:'退货退款',st:'商家已拒绝',
+    goods:{ic:'user',n:'智能体温计',spec:'白色 x1'},amt:'129.00',
+    reason:'不想要了',msg:'没用过，退了吧',time:'2026-11-14 13:20',oid:'2026111400025',
+    rejNote:'商品已拆封使用且影响二次销售，不符合退货条件，无法办理退货退款'},
+  rf5:{id:'SH202611160009',type:'换货',st:'商家已寄出',
+    goods:{ic:'box',n:'儿童积木桌套装',spec:'原木色 x1'},amt:null,
+    reason:'缺件较多，申请整件换新',msg:'等新件中',time:'2026-11-16 14:30',oid:'2026111600088',
+    out:{title:'换货物流',co:'京东物流',no:'JD6688776655001'},
+    doneInfo:'2026-11-17 10:20 商家已寄出，换货自动完成；新商品物流可正常跟踪'},
+  rf6:{id:'SH202611220018',type:'补发',st:'商家已寄出',
+    goods:{ic:'cup',n:'便携咖啡杯',spec:'米白 x1 · 配件'},amt:null,
+    reason:'少件漏发',msg:'杯盖漏发了，麻烦补发一个',time:'2026-11-22 09:30',oid:'2026111500091',
+    out:{title:'补发物流',co:'中通快递',no:'ZT8899776655441'},
+    doneInfo:'2026-11-22 15:05 商家已寄出，补发自动完成'},
+  rf7:{id:'SH202611190012',type:'退货退款',st:'已关闭',
+    goods:{ic:'cup',n:'桌面加湿器',spec:'白色 x1'},amt:'89.00',
+    reason:'误操作',msg:'',time:'2026-11-19 14:05',oid:'2026111900041',
+    closeInfo:'买家主动撤回售后申请，售后关闭；订单继续正常履约'},
+  rf8:{id:'SH202611180005',type:'换货',st:'待商家审核',
+    goods:{ic:'tshirt',n:'冬季加绒卫衣',spec:'灰色 · L x1'},amt:null,
+    reason:'尺码不合适',msg:'换个码就行，不用退款',time:'2026-11-19 08:45',oid:'2026111800056'},
+  rf9:{id:'SH202611110002',type:'仅退款',st:'商家已拒绝',
+    goods:{ic:'box',n:'车载香薰摆件',spec:'黑色 x1'},amt:'39.00',
+    reason:'商品与描述不符',msg:'香味和页面写的不一样',time:'2026-11-11 12:00',oid:'2026111100022',
+    rejNote:'商品已拆封使用且香味属个人主观感受，不符合仅退款条件，建议协商换货'},
+  rf10:{id:'SH202611230004',type:'退货退款',st:'待商家审核',
+    goods:{ic:'image',n:'亚克力相框 6 寸',spec:'横版 x1'},amt:'29.00',
+    reason:'不想要了',msg:'边角有磕碰，申请退货',time:'2026-11-23 10:02',oid:'2026112300044'},
+  rf11:{id:'SH202611200007',type:'退货退款',st:'已寄回',
+    goods:{ic:'box',n:'304 不锈钢保鲜盒三件套',spec:'银色 x1'},amt:'59.00',
+    reason:'尺寸不合适',msg:'比想象的小，已寄回',time:'2026-11-20 14:22',oid:'2026112000077',
+    pushAddr:{name:'优品生活退货部',tel:'010-8888 6666',addr:'北京市 北京市 朝阳区 望京街道广顺北大街 88 号院 3 号仓'},
+    express:{co:'顺丰速运',no:'SF5544332211009'}},
+  rf12:{id:'SH202611120002',type:'退货退款',st:'退款成功',
+    goods:{ic:'cake',n:'大豆蜡香薰蜡烛',spec:'白茶味 x1'},amt:'49.00',
+    reason:'商品与描述不符',msg:'味道很淡，退货',time:'2026-11-12 16:30',oid:'2026111200029',
+    express:{co:'中通快递',no:'ZT6677889900112'},
+    doneInfo:'2026-11-17 10:05 商家确认收货，退款 ¥49.00 已原路退回，请注意查收'},
+  rf13:{id:'SH202611210005',type:'换货',st:'待寄回',
+    goods:{ic:'hotpot',n:'儿童保温饭盒 不锈钢',spec:'粉色 x1'},amt:null,
+    reason:'外观瑕疵',msg:'杯身划痕，申请换新',time:'2026-11-21 09:15',oid:'2026112100055',
+    pushAddr:{name:'优品生活退货部',tel:'010-8888 6666',addr:'北京市 北京市 朝阳区 望京街道广顺北大街 88 号院 3 号仓'}},
+  rf14:{id:'SH202611200003',type:'换货',st:'已寄回',
+    goods:{ic:'cup',n:'玻璃冷水壶 1.2L',spec:'透明 x1'},amt:null,
+    reason:'外观瑕疵',msg:'壶嘴有裂纹，已按地址寄回',time:'2026-11-20 11:40',oid:'2026112000031',
+    pushAddr:{name:'优品生活退货部',tel:'010-8888 6666',addr:'北京市 北京市 朝阳区 望京街道广顺北大街 88 号院 3 号仓'},
+    express:{co:'圆通速运',no:'YT1122334455667'}},
+  rf15:{id:'SH202611230006',type:'补发',st:'待商家审核',
+    goods:{ic:'noodle',n:'304 不锈钢餐具四件套',spec:'银色 x1'},amt:null,
+    reason:'少件漏发',msg:'少了一把勺子，麻烦补发',time:'2026-11-23 17:20',oid:'2026112300066'}
+};
+/* 物流公司标准字典（与商家APP发货弹窗同一套，9 家常用） */
+var EXPRESS=['顺丰速运','京东物流','中通快递','圆通速运','韵达快递','EMS','极兔速运','申通快递','邮政快递包裹'];
+/* 售后申请原因 */
+/* 售后原因集：与总管理后台「售后原因配置」同一套数据——四类售后分开维护、仅取启用原因、按排序值倒序展示；
+   d=必填说明（1=买家必须填写问题描述）、p=必传凭证（1=买家必须上传凭证图片） */
+var RA_REASONS={
+  '仅退款':[
+    {n:'商品未收到 / 物流长时间未更新',d:1,p:1},
+    {n:'商品与描述不符',d:1,p:1},
+    {n:'卖家发错货',d:1,p:1},
+    {n:'商品破损 / 少件',d:1,p:1},
+    {n:'不想要了',d:0,p:0},
+    {n:'其他原因',d:1,p:0}
+  ],
+  '退货退款':[
+    {n:'7 天无理由退货',d:0,p:0},
+    {n:'商品质量问题',d:1,p:1},
+    {n:'商品与描述不符',d:1,p:1},
+    {n:'卖家发错货 / 发错规格',d:1,p:1},
+    {n:'尺寸 / 颜色等不合适',d:0,p:0},
+    {n:'收到商品破损',d:1,p:1},
+    {n:'其他原因',d:1,p:0}
+  ],
+  '换货':[
+    {n:'商品破损 / 有瑕疵',d:1,p:1},
+    {n:'卖家发错货 / 发错规格',d:1,p:1},
+    {n:'尺码不合适',d:0,p:0},
+    {n:'颜色 / 款式不喜欢',d:0,p:0},
+    {n:'商品功能异常',d:1,p:1},
+    {n:'其他原因',d:1,p:0}
+  ],
+  '补发':[
+    {n:'商品少件 / 漏发',d:1,p:1},
+    {n:'商品破损需补寄',d:1,p:1},
+    {n:'卖家发错货',d:1,p:1},
+    {n:'赠品未发',d:1,p:0},
+    {n:'配件缺失',d:1,p:1},
+    {n:'其他原因',d:1,p:0}
+  ]
+};
+
+/* ---------- C端首页 / 卡券包 / 店铺主页 演示数据 ---------- */
+/* 首页瀑布流商品（实物电商，带门店信息；h 为占位图高度，营造瀑布错落） */
+var HOME_GOODS=[
+  {ic:'cup',n:'智能保温杯 500ml 316 不锈钢内胆',p:'89.00',sold:'已售 1.2万',shop:'优品生活旗舰店',h:150},
+  {ic:'tshirt',n:'冬季加绒卫衣 保暖加厚宽松',p:'159.00',sold:'已售 2.4万',shop:'优品生活旗舰店',h:170},
+  {ic:'camera',n:'复古胶片相机 学生入门款',p:'499.00',sold:'已售 486',shop:'优品数码专营店',h:130},
+  {ic:'headphone',n:'无线蓝牙耳机 Pro 主动降噪',p:'299.00',sold:'已售 5,632',shop:'优品数码专营店',h:160},
+  {ic:'coat',n:'新款羊毛混纺大衣 中长款直筒',p:'899.00',sold:'已售 320+',shop:'优品生活旗舰店',h:180},
+  {ic:'box',n:'旅行行李箱 20 寸登机箱',p:'359.00',sold:'已售 890',shop:'优品生活旗舰店',h:140}
+];
+/* 首页精选商家（实物电商门店） */
+var SHOPS=[
+  {name:'优品生活旗舰店',tags:'在售 128 · 粉丝 2.1万'},
+  {name:'优品数码专营店',tags:'在售 64 · 粉丝 8,932'},
+  {name:'时光钟表专卖店',tags:'在售 23 · 粉丝 1,567'}
+];
+/* 卡券包券列表（实物电商：满减 / 立减券，均为单店券展示门店名）
+   name=券全名称（商家后台自拟，C端不直接展示，仅供商家侧查看）；
+   C端券卡以「券类型标签 + 面额 + 门槛 + 适用范围」结构化组合展示；
+   type=券类型；goods=指定商品可用券（mk=适用商品关键词，用于进店联动筛选） */
+var WALLET_COUPONS=[
+  {id:'w1',st:'未使用',name:'优品生活满100减20券',type:'店铺满减券',face:'20',cond:'满 100 元可用',shop:'优品生活旗舰店',days:'有效期至 2026-12-20 23:59',note:'本店全场通用'},
+  {id:'w2',st:'未使用',name:'羊毛大衣专用立减50券',type:'商品立减券',face:'50',cond:'',goods:true,mk:'大衣',shop:'优品生活旗舰店',days:'有效期至 2026-12-25 23:59',note:'限指定商品使用'},
+  {id:'w5',st:'已使用',name:'优品生活满100减20券',type:'店铺满减券',face:'20',cond:'满 100 元可用',shop:'优品生活旗舰店',days:'2026-11-02 已使用',note:'本店全场通用'},
+  {id:'w6',st:'已过期',name:'优品生活满200减30券',type:'店铺满减券',face:'30',cond:'满 200 元可用',shop:'优品生活旗舰店',days:'2026-11-15 已过期',note:'有效期结束自动过期'},
+  {id:'w7',st:'已失效',name:'优品生活立减50券',type:'商品立减券',face:'50',cond:'',shop:'优品生活旗舰店',days:'2026-11-08 已失效',note:'活动已停用，券失效'},
+  {id:'w9',st:'未使用',name:'优选家居满99减5券',type:'店铺满减券',face:'5',cond:'满 99 元可用',shop:'优选家居专营店',days:'有效期至 2026-12-18 23:59',note:'本店全场通用'},
+  {id:'w11',st:'未使用',name:'优品生活立减15券',type:'店铺满减券',face:'15',cond:'',shop:'优品生活旗舰店',days:'有效期至 2026-12-22 23:59',note:'本店全场通用'},
+  {id:'w12',st:'未使用',name:'优品生活满500减30券',type:'店铺满减券',face:'30',cond:'满 500 元可用',goods:true,mk:'大衣',shop:'优品生活旗舰店',days:'有效期至 2026-12-28 23:59',note:'限指定商品使用'},
+  {id:'w13',st:'未使用',name:'优品生活立减20券',type:'店铺满减券',face:'20',cond:'',goods:true,mk:'大衣',shop:'优品生活旗舰店',days:'有效期至 2026-12-30 23:59',note:'限指定商品使用'},
+  {id:'w14',st:'未使用',name:'优品生活关注有礼立减券',type:'店铺关注券',face:'5',cond:'',shop:'优品生活旗舰店',days:'有效期至 2026-12-15 23:59',note:'关注券 · 本店全场通用'}
+];
+/* 店铺主页（对应门店后台「店铺装修」配置渲染）
+   follow=是否已关注；fCoupon=门店后台「店铺关注券」活动（C端在店铺页「关注券」入口领取：
+   未关注先引导关注、关注成功后到账，已关注直接领取；每活动每人限领 1 张，不开放配置）
+   cc=领券中心 banner：门店后台开启店铺满减券 / 商品立减券活动后自动展示（on=true），
+   两类券均未开启或全部结束时 C端不渲染该 banner（演示：改为 false 隐藏） */
+var SHOP={
+  name:'优品生活旗舰店',onsale:128,fans:'2.1万',follow:false,
+  cc:{on:true},
+  fCoupon:{act:'关注有礼',name:'优品生活关注有礼立减券',face:'5',days:7,claimed:false},
+  hot:[{ic:'coat',n:'新款羊毛混纺大衣',p:'899.00'},{ic:'tshirt',n:'冬季加绒卫衣',p:'159.00'},{ic:'cup',n:'智能保温杯 500ml',p:'89.00'},{ic:'headphone',n:'无线蓝牙耳机 Pro',p:'299.00'}],
+  goods:[
+    {ic:'cup',n:'智能保温杯 500ml 316 不锈钢内胆',p:'89.00',sold:'已售 1.2万',h:150},
+    {ic:'tshirt',n:'冬季加绒卫衣 保暖加厚宽松',p:'159.00',sold:'已售 2.4万',h:170},
+    {ic:'coat',n:'新款羊毛混纺大衣 中长款直筒',p:'899.00',sold:'已售 320+',h:180},
+    {ic:'headphone',n:'无线蓝牙耳机 Pro 主动降噪',p:'299.00',sold:'已售 5,632',h:140},
+    {ic:'cup',n:'陶瓷马克杯礼盒 节日送礼',p:'79.00',sold:'已售 864',h:130},
+    {ic:'box',n:'儿童积木桌套装 原木色',p:'299.00',sold:'已售 217',h:160}
+  ]
+};
+
+/* ---------- 页面标题与便签注释（注释只出现在手机区域外，按页面归属展示） ---------- */
+var TITLES={home:'C端首页',coupons:'优惠券',shop:'店铺主页','coupon-goods':'券可用商品',cart:'购物车',checkout:'确认订单',goods:'商品详情',orders:'订单列表','order-detail':'订单详情','refund-apply':'选择售后类型','refund-apply2':'申请售后','refund-detail':'售后详情','video-ad':'视频播放'};
+/* 注释正文按句读换行，便于阅读定位 */
+function fmtNote(p){
+  return p.replace(/([；。])<br>/g,'$1@@K@@')
+    .replace(/([；。])/g,'$1<br>')
+    .replace(/@@K@@/g,'<br>')
+    .replace(/<br>$/,'');
+}
+function renderNotes(id){
+  var box=document.getElementById('notesBody');if(!box)return;
+  var list=NOTES[id]||[];
+  box.innerHTML=list.length
+    ? list.map(function(n){return '<div class="note"><h4>'+n.t+' <span class="tag">'+n.g+'</span></h4><p>'+fmtNote(n.p)+'</p></div>'}).join('')
+    : '<div class="note-empty">本页暂无补充说明</div>';
+}
+var NOTES={
+  home:[
+    {t:'页面结构',g:'导航',p:'小程序首页（<b>当前仅实物电商</b>）。自上而下：<b>搜索栏 → 金刚区 → 福利专区 → 主推商品 → 精选商家 → 瀑布流商品</b>。主推商品 / 精选商家为线上已有功能，原型以示意块表达。'},
+    {t:'金刚区（2 行 × 3 列）',g:'导航',p:'搜索栏下方图标导航：<b>到店堂食 DINE IN · 点餐外卖 DELIVERY · 平台自营 SELF · 今日速提 PICKUP · 会员专区 VIP · 精选商家 FEATURED</b>（图标 + 中文名 + 英文小标，2 行 × 3 列）。<b>平台自营</b>不做跳转，点击 toast「进入平台自营的门店」（平台自营频道承接页后续规划）；其余 5 个为业务频道入口，点击演示提示（对应频道页后续接入：到店堂食 / 点餐外卖为本地生活业务，今日速提 / 会员专区 / 精选商家为电商业务）'},
+    {t:'搜索（商品 / 店铺）',g:'交互',p:'点击顶部搜索栏进入<b>搜索层</b>：默认展示<b>搜索历史</b>（点击标签直接搜、可清空，<b>最多保留最近 10 条，超出按时间挤掉最旧</b>）；输入后<b>同时搜索商品和店铺</b>，结果分「店铺」（门店卡 · 进店按钮 → 店铺主页）与「商品」（瀑布流卡片 → 商品详情）两个分区；「取消」关闭返回首页。'},
+    {t:'福利专区（活动入口）',g:'规则',p:'三个活动入口：<b>签到活动（每日签到领积分）· 助力砍价（邀请好友砍到底价）· 打卡活动（连续打卡赢好礼）</b>；本期原型仅示意入口，点击提示活动说明，不做活动页。'},
+    {t:'底部 tab 导航栏',g:'导航',p:'首页底部为<b>全局 tab 导航栏：首页 / 下单 / 购物车 / 订单 / 我的</b>。<b>下单</b>点击提示「逻辑与小程序现在保持一致」；购物车 tab 带<b>数量角标</b>（与购物车有效商品件数联动）；订单 → 订单列表；「我的」页不在本期原型范围。原型在<b>首页 / 购物车 / 订单列表</b>三个 tab 页展示 tabbar（订单列表 tab 高亮）。'},
+    {t:'瀑布流商品带门店信息',g:'规则',p:'两列瀑布流商品卡：<b>商品图 → 名称（两行截断）→ 价格 + 已售 → 门店行（店铺图标 + 门店名）</b>。<b>商品必须带门店信息</b>：点击门店名进店铺主页，点击卡片其他区域进商品详情。'},
+    {t:'跳转',g:'交互',p:'精选商家卡 / 瀑布流门店名 → 店铺主页；商品卡 → 商品详情。<b>首页运营弹窗（广告弹窗 / 助力砍价弹窗）由左侧导航「C端首页」子级打开，打开期间本页注释区切换为对应弹窗的说明，关闭弹窗后恢复首页注释。</b>'}
+  ],
+  /* 首页运营弹窗注释：仅在对应弹窗打开期间展示（navAdPop / navAdPopShop / navBjPop / #home-ad / #home-bj），关闭弹窗恢复 home 注释 */
+  'home-ad':[
+    {t:'广告弹窗（链接商品 / 店铺 / 助力砍价活动）',g:'运营弹窗',p:'广告弹窗挂载：<b>① 链接商品</b> / <b>② 链接店铺主页</b>——<b>二选一（后台必选）</b>：挂载商品时点击商品卡直接进入商品详情页，挂载店铺时点击店铺卡进入店铺主页；<b>③ 链接助力砍价活动</b>——<b>可选挂载（后台非必选）</b>：挂载后商品卡 / 店铺卡下方展示「参与助力砍价活动」活动条，点击后直接进入活动并自动参加（无需再报名），活动条右侧「底价 ¥0.05 购买」为活动底价购买入口。'},
+    {t:'弹出范围',g:'规则',p:'广告弹窗除首页外，还会在<b>店铺主页及门店页面</b>弹出。'},
+    {t:'视频播放页与关闭交互',g:'规则',p:'点击视频位进入<b>全屏播放页</b>，页内内容与交互和广告弹窗<b>完全一致</b>（商品卡 / 店铺卡 + 助力砍价活动条），另带观看进度与奖励角标。<b>关闭交互</b>：广告配置了观看奖励时，弹窗 ✕ 与播放页返回均弹「完成观看可获取奖励」确认（继续观看 / 仍然退出）；<b>未设置观看奖励则直接退出，不弹确认</b>。'}
+  ],
+  'home-bj':[
+    {t:'助力砍价活动 · 店铺信息展示',g:'规则',p:'助力砍价活动相关页面包括：<b>助力砍价活动弹窗、助力砍价活动列表（进行中的活动、参与过的活动）、助力活动页面、获取参与资格页面、助力详情页、好友助力页</b>。以上所有页面，<b>凡是商家端创建的助力砍价活动，都需要展示店铺信息，并且支持点击进入店铺主页</b>。'},
+    {t:'助力砍价活动 · 指定商品购买条件',g:'规则',p:'若活动设置了购买门槛：<b>① 参与者需购买指定商品才能创建（参与）活动</b>，或 <b>② 好友需购买指定商品才能助力</b>——点击后进入<b>对应商品详情页</b>下单，<b>支付完成后通过支付结果页的弹窗再次返回活动页 / 助力页</b>，继续参与活动或完成助力。'}
+  ],
+  'video-ad':[
+    {t:'页面说明',g:'说明',p:'广告视频<b>全屏播放页</b>，由广告弹窗视频位进入。页内商品卡 / 店铺卡 / 助力砍价活动条<b>内容与交互和广告弹窗完全一致</b>；返回按钮交互同弹窗 ✕：<b>有观看奖励弹「完成观看可获取奖励」确认，未设置奖励直接返回</b>。'}
+  ],
+  cart:[
+    {t:'页面结构',g:'导航',p:'底部 tab「购物车」进入。自上而下：<b>按店铺分组的商品卡（勾选 / 图 / 名称 / 规格 / 价格 / 数量步进）→ 失效商品区 → 底部结算条（全选 / 合计 / 结算）</b>；右上角「搜索 + 管理 / 完成」。<b>结算条与底部 tab 栏固定在页面底部，不随商品列表上下滚动</b>。'},
+    {t:'购物车展示规则',g:'规则',p:'<b>1. 以店铺为单位分组</b>；<b>2. 以加入购物车时间倒序排序</b>——如店铺已存在商品在购物车，再次加购该店铺的商品时，<b>会将该店铺排在第一，并且新加购的商品也排在第一位</b>。例：排序为「甲（A、B）→ 乙（C）→ 丙（D）」时，将店铺丙的商品 E 加入购物车，排序变为「丙（E、D）→ 甲（A、B）→ 乙（C）」。'},
+    {t:'选择与结算',g:'交互',p:'<b>进入购物车默认不勾选任何商品</b>。门店级<b>全选框</b>（单店全选）与底部<b>全选</b>联动；合计实时按<b>勾选商品 ¥单价 × 数量</b>求和（不含运费）；「结算(n)」进入<b>「确认订单」页</b>（确认收货地址 / 运费 / 备注后支付，见确认订单页注释），<b>未勾选商品时结算按钮置灰</b>并拦截提示。<b>多门店商品可同时勾选结算</b>：结算后按门店拆分为多张独立订单（按门店拆单，见确认订单页注释）。'},
+    {t:'数量与规格',g:'交互',p:'数量步进<b>最小 1</b>，加减实时联动合计与 tab 角标；点击<b>规格 chip 弹出规格选择弹窗</b>（复用商品详情 SKU 弹窗，回显当前规格），确定后更新购物车规格。'},
+    {t:'管理（批量删除）',g:'交互',p:'右上角「管理」进入批量模式：<b>底部合计金额隐藏</b>，结算条变为「全选 + 删除(n)」；商品卡出现「删除」按钮，<b>单个删除 / 批量删除</b>均弹二次确认（删除后不可恢复）；点「完成」退出。'},
+    {t:'左滑删除',g:'交互',p:'普通模式下商品卡<b>向左滑动</b>露出红色「删除」按钮，点击删除（二次确认）；松手吸附回弹 / 点其他卡片自动收起。纵向滑动不影响页面滚动。'},
+    {t:'搜索',g:'交互',p:'右上角<b>搜索图标</b>展开搜索条，可按<b>商品名称 / 店铺名</b>实时过滤购物车内容；「取消」收起并清空。'},
+    {t:'失效商品',g:'规则',p:'失效商品独立分区展示，覆盖四类失效场景：<b>商品已下架 / 商品已售罄 / 门店暂停营业 / 门店已闭店</b>；卡片灰化 + 失效类型标签 + <b>门店信息（仅作识别展示，不带「›」箭头、不可点击）</b> + 原因说明。<b>失效商品整卡不支持点击，点击无任何响应</b>（不跳转商品详情 / 店铺主页），也不可勾选、不参与合计；仅「删除」「清空失效商品」与左滑删除可操作。'},
+    {t:'门店跳转与商品卡点击',g:'交互',p:'点击<b>门店名称（带「›」箭头标识）进店铺主页</b>；<b>有效商品整卡可点击进商品详情</b>（勾选框 / 规格 chip / 数量步进 / 删除按钮各自拦截不冒泡）；左滑后松手已产生滑动位移时拦截跳转，防误触。<b>失效商品门店行不带箭头、整卡点击无响应</b>。'},
+    {t:'空态与角标',g:'交互',p:'购物车为空时展示<b>空空如也空态 +「去逛逛」回首页</b>；tab「购物车」角标 = 有效商品件数（失效不计入），与商品详情加购、删除、数量修改实时联动。'},
+    {t:'演示数据',g:'说明',p:'两家门店有效商品（默认均未勾选）：优品生活旗舰店（大衣 米灰·S ×1 可改规格 + 保温杯 白色 ×2）、优选家居专营店（马克杯礼盒 ×1 + 白瓷茶碟 ×1，用于演示<b>多门店同时结算</b>与<b>按门店拆单</b>）；失效 4 类：T恤（已下架）、腕表（已售罄）、蛋糕（门店暂停营业）、耳机（商家闭店）。#cart-edit 可直达管理模式。'}
+  ],
+  checkout:[
+    {t:'页面结构',g:'导航',p:'由购物车勾选商品点「结算(n)」或商品详情<b>「立即购买」</b>进入。自上而下：<b>收货地址卡（地址 + 收件人 / 电话，点击管理地址）→ 按店铺分组的商品清单（图 / 名称 / 规格标签 / 服务标签 / 券后价 + 划线价 × 数量）→ 每店运费 / 优惠券 / 备注行 → 价格明细模块（商品总价 / 优惠共减 / 合计金额）→ 底部「立即支付 ¥合计」固定栏</b>。'},
+    {t:'收货地址（测试数据）',g:'说明',p:'地址卡为<b>测试收货地址：张三 18888888888 · xx市xx区xxxx街道xxxx</b>；点击地址卡 toast 提示「<b>收货地址沿用当前的</b>」（收货地址管理不在本期范围）。'},
+    {t:'服务标签固定口径',g:'规则',p:'商品行绿色服务标签固定展示「<b>极速退款 7天无理由退换</b>」——属平台服务能力标签，全店实物商品默认参与，<b>原型固定写死</b>、不随商品配置变化；若后续按商品 / 店铺服务配置差异化展示，再由后台下发。'},
+    {t:'运费（与收货地址挂钩 · 按运费模板计算）',g:'规则',p:'每店商品清单下展示<b>「运费」行</b>（原「配送」行移除，不再展示「快递 包邮，可加价顺丰」文案）：<b>运费直接和配送地址挂钩</b>——收货地址决定配送区域与计费规则，按门店后台配置的<b>运费模板</b>计算（演示：优品生活旗舰店满 99 包邮 / 优选家居专营店满 199 包邮，未达门槛按模板首重收基础运费）；<b>达门槛展示绿色「包邮」，未达门槛展示具体运费金额（如 ¥8.00）</b>。地址变更后运费需重新按模板计算。'},
+    {t:'按门店拆单（每店一张独立订单）',g:'规则',p:'<b>多门店商品可同时结算</b>：结算页按店铺分组展示各自商品与运费，<b>提交订单后按门店直接拆分为多张独立订单</b>——A 店商品甲乙 → A 店一张订单（商品甲乙），B 店商品丙丁 → B 店另一张订单（商品丙丁），<b>没有主订单 / 子订单概念</b>：每张订单有独立订单号、独立发货与包裹物流、独立售后单，C端订单列表直接按这些门店订单展示（与「单笔订单最多 5 个包裹」口径一致）；运费、优惠券按各店订单分别计算与核销。<b>同店发货方式不同也拆单</b>：商家创建商品时需选择发货方式（<b>自行发货 / 平台发货</b>），同一门店购物车多商品结算时，若所选商品发货方式不同，<b>按「门店 + 发货方式」再拆分</b>——如 A 店商品甲（自行发货）+ 乙（平台发货）→ 拆为 A 店两张独立订单（甲一张、乙一张）：两种方式的履约主体与仓配链路不同（平台发货由平台仓统一打包发货、自行发货由商家仓发货），合并一单无法同时承载两种履约；拆单后各自独立运费计算（按各自运费模板）、独立包裹物流与售后。'},
+    {t:'结算选券（每店一张 · 默认自动用券）',g:'交互',p:'每店商品清单下展示<b>「优惠券」行</b>：点击打开<b>「选择优惠券」半屏弹窗</b>（仅展示该店可用的卡券包「未使用」券 +「不使用优惠券」选项）；<b>每店最多选用 1 张</b>，选中后行内展示<b>结构化简称（满100减20 / 立减50，不引用商家券名）</b>，<b>券门槛（满 N 元可用）按该店商品小计判断，未达门槛的券置灰不可选</b>；指定商品券仅当该店含其适用商品时可选。<b>多门店按门店拆单后每店一张独立订单，券随各自订单核销</b>（一券一订单）。<b>弹窗内券排序</b>：可用券在前、不可用券（未达门槛 / 不适用）置灰排在最后；组内按<b>面额从大到小 → 面额相同先到期在前 → 到期日相同使用门槛低在前</b>排序，方便买家优先看到抵扣最多的券。'},
+    {t:'默认用券（自动匹配最优券）',g:'规则',p:'进入确认订单时<b>默认自动使用优惠券</b>（行业主流做法，降低下单流失）：每店自动匹配<b>「最优可用券」</b>，匹配规则与选券弹窗排序一致——<b>① 抵扣金额（面额）最大优先；② 面额相同时先到期（有效期最近）的优先</b>（尽快核销、避免券过期浪费）；<b>③ 到期日也相同时使用门槛更低的优先</b>。价格明细「优惠共减」与支付金额同步扣减；<b>用户手动换券或选择「不使用优惠券」后以用户选择为准，不再自动改动</b>；未达门槛 / 指定商品不适用的券不参与默认匹配；离开结算页再次进入时重新自动匹配。'},
+    {t:'价格明细',g:'规则',p:'商品清单下方为<b>价格明细模块</b>：<b>商品总价（共 N 件商品）→ 优惠共减（已选券抵扣合计，绿色 -¥xx，未选券展示 -¥0.00）→ 合计金额（即支付金额 = 商品总价 - 优惠共减 + 各店运费）</b>；底部「立即支付」金额与合计金额一致。'},
+    {t:'支付口径',g:'规则',p:'商品行价格展示<b>「券后价」+ 划线原价</b>（满足用券条件时按所选券核销）；<b>立即支付金额 = 商品总价 - 优惠共减 + 各店运费合计</b>；点击「立即支付」跳转收银台（演示）。'},
+    {t:'演示数据',g:'说明',p:'两店四件：优品生活旗舰店（大衣 ¥899 ×1 + 保温杯 ¥89 ×2，满 99 包邮）+ 优选家居专营店（马克杯礼盒 ¥79 + 茶碟 ¥39，未达 199 门槛收运费 ¥8.00），商品合计 ¥1195.00 + 运费 ¥8.00；默认自动用券（大衣专用立减50 + 满99减5，共减 ¥55.00）后立即支付 ¥1148.00，手动改选「满100减20」共减 ¥25.00 → ¥1178.00；#checkout 可直达本页。'}
+  ],
+  coupons:[
+    {t:'页面结构',g:'导航',p:'「我的」-优惠券进入。顶部<b>状态 tab：未使用 / 已使用 / 已过期 / 已失效</b>（与线上现有页面一致），下方券卡列表；无券时展示空态。'},
+    {t:'券卡结构（券类型 + 面额 + 门槛 + 适用范围）',g:'规则',p:'<b>券名称不直接展示给顾客</b>——名称为商家后台自拟（仅商家自己查看），C端一律以<b>「券类型标签 + 面额 + 门槛 + 适用范围」结构化组合</b>展示：信息区首行为<b>红色券类型标签</b>（店铺满减券 / 商品立减券），<b>指定商品券追加「限指定商品」标识</b>（替代原靠券名传递的适用信息）；其下依次为<b>适用门店（可点击进店铺主页）→ 有效期 → 使用说明</b>。<b>面额区展示 ¥面额 + 门槛文案（按券配置）</b>：满减券显示「满 N 元可用」，<b>无门槛立减券不展示门槛文案</b>；口径与选券弹窗 / 订单金额明细统一，避免商家命名不一致导致展示混乱。'},
+    {t:'状态着色',g:'交互',p:'未使用券红色面额区 + 可用「立即使用」；<b>已使用 / 已过期 / 已失效</b>整卡灰化，面额区变灰并加盖斜置状态水印章；已过期门店券说明保留「到期未核销自动原路退款」。'},
+    {t:'指定商品券 · 券可用商品二级页',g:'交互',p:'点击「立即使用」：<b>全场券</b>直接进店铺主页浏览全部商品；<b>指定商品可用券</b>进入<b>「券可用商品」店铺二级页</b>——页顶<b>券信息卡</b>（面额 / <b>券类型 +「限指定商品」标识</b> / 门店 / 有效期 / 使用说明，不展示券名），下方<b>瀑布流仅展示该券可用的商品</b>，点击商品进详情正常下单用券。<b>不在店铺主页上做筛选/隐藏装修模块</b>：店铺主页是商家装修的门面（热卖 / 轮播 / 横图），在其上隐藏模块易让用户迷失，独立列表页为主流电商常规做法（券商品专区 / 领券商品列表）。'},
+    {t:'店铺关注券',g:'规则',p:'<b>买家在店铺页「关注券」入口领取</b>：未关注点「关注领取」先引导关注、关注成功后券到账；<b>已关注直接「领取」</b>；<b>每活动每人限领 1 张（不开放配置）</b>、限量领完即止、限领按「用户 × 活动」去重（跨活动可再领）、<b>已领券不因取关回收</b>，按券自身有效期到期失效；有效期口径「<b>领取后 N 天内可用</b>」（与满减 / 立减券统一）。到账后在<b>「未使用」列表正常展示</b>，券类型标签「店铺关注券」；商品详情领券弹窗不展示关注券。'},
+    {t:'领券中心（领取入口与分流）',g:'规则',p:'可领券统一在<b>「领券中心」弹窗</b>领取（<b>不展示领取渠道</b>，券卡仅展示面额、门槛 / 适用范围、领取规则与<b>领取截止时间——精确到年月日 时:分</b>），<b>卡券包页不放领券入口</b>——这里只管理已领的券，入口共两处：<b>① 商品详情页领券入口</b>（价格行下方领券条）；<b>② 店铺页「领券中心」banner</b>。按商家后台配置分流：<b>店铺满减券</b>＝商品详情页领券入口 + 店铺页「领券中心」banner；<b>商品立减券</b>＝店铺页「领券中心」banner + 商品详情页领券入口同步展示可快捷领取。领取后<b>到账卡券包「未使用」列表</b>；<b>店铺关注券不在领券中心展示</b>，仅在店铺页「关注券」入口领取。'},
+    {t:'演示数据',g:'说明',p:'10 张券覆盖类型组合：未使用 7 张（店铺满减券：有门槛+全店「满100减20」/ 无门槛+全店「立减15」/ 有门槛+指定商品「满500减30」/ 无门槛+指定商品「立减20」；商品立减券：无门槛+指定商品「立减50」；店铺关注券「立减5」；另有优选家居「满99减5」）、已使用 1 张、已过期 1 张、已失效 1 张，均为实物电商券。#coupon-goods 可直达券可用商品二级页，#ccSheet 直达领券中心（可领券含满减券类型组合）。'}
+  ],
+  'coupon-goods':[
+    {t:'页面结构（店铺二级页）',g:'导航',p:'由优惠券「立即使用」（指定商品可用券）进入；<b>左上角返回按进入路径回上一页</b>（导航历史栈，无来路时回优惠券列表）。自上而下：<b>券信息卡（¥面额 + 券类型 +「限指定商品」标识 / 适用门店 / 有效期 / 使用说明，不展示券名）→ 可用商品瀑布流（N 件 · 均可使用该券下单）</b>；无可用商品时展示空态。'},
+    {t:'为什么不做店铺内筛选',g:'决策',p:'店铺主页是商家装修的门面（热卖 / 轮播 / 横图由门店后台配置），在其上隐藏模块做筛选<b>易让用户迷失、且非常规</b>；主流电商（淘宝 / 京东 / 美团）均以<b>独立「券商品」列表页</b>承接，页顶放券信息、下方纯商品列表。本页即该方案。'},
+    {t:'下单用券',g:'规则',p:'点击商品进商品详情正常下单；满足用券条件时收银台自动核销该券。全场券「立即使用」不进本页，直接进店铺主页。'}
+  ],
+  shop:[
+    {t:'页面结构',g:'导航',p:'首页商品卡门店行 / 精选商家 / 券卡门店名进入。自上而下（对应门店后台<b>「店铺装修」</b>配置项）：<b>店铺头 → 热卖商品（横滑）→ 轮播图 → 横图 1 → 横图 2 → 瀑布流商品</b>；模块顺序与开关由商家在门店后台配置，C端按配置渲染。'},
+    {t:'店铺头',g:'规则',p:'店铺头像 + 店铺名（暂停营业时店名旁加<b>红色「暂停营业」标签</b>）+ <b>在售商品数 · 粉丝数</b> + <b>关注按钮</b> + 店内搜索按钮；下方瀑布流展示本店全部在售商品。'},
+    {t:'关注与店铺关注券（入口领取）',g:'交互',p:'点击<b>「关注」</b>成为店铺粉丝（粉丝数联动），关注本身<b>不再自动发券</b>。店铺头下方有<b>「关注券」入口卡</b>（对应商家后台优惠券「场景设计：店铺页关注券入口」）：点击「<b>关注领取</b>」——<b>未关注先引导关注、关注成功后券到账</b>；<b>已关注直接「领取」</b>到账；已领取按钮置灰「已领取」。规则（与商家后台同步）：<b>领取后 N 天内可用</b>（后台配置，与满减 / 立减券口径统一）、<b>每活动每人限领 1 张（不开放配置）</b>、限量发放领完即止、限领按「用户 × 活动」去重（跨活动可再领）、<b>已领券不因取关回收</b>，按券自身有效期到期失效；商品详情领券弹窗不展示关注券。到账后在<b>优惠券「未使用」列表正常展示</b>，券类型标签「店铺关注券」。'},
+    {t:'门店暂停营业态',g:'规则',p:'门店后台将店铺置为「暂停营业」后：店名旁展示<b>红色「暂停营业」标签</b> + 页顶红色提示条<b>「门店暂停营业中，恢复营业前暂无法下单，可继续浏览商品」</b>；商品仍可浏览，点击商品（热卖 / 瀑布流均可）进详情后<b>详情页顶部同步展示暂停营业提示、底部加入购物车 / 立即购买置灰不可点</b>（可看不可买）；返回店铺恢复正常浏览。演示入口：左侧导航<b>「店铺主页 → 暂停营业（演示）」</b>，或 #shop-closed / #goods-closed 直达。'},
+    {t:'领券中心 banner（自动展示）',g:'交互',p:'店铺头下方为<b>「领券中心」banner</b>（渐变红营销 banner 位，点击打开领券中心弹窗领取，到账卡券包「未使用」）。<b>由门店后台自动驱动</b>：店铺开启<b>店铺满减券或商品立减券</b>活动后 banner 自动展示，副标实时汇总本店可领券（如「满200减30 · 立减10」）；两类券均未开启 / 已全部结束则<b>不渲染该入口</b>；券领完后副标改为「已领取全部可用优惠券，可在卡券包查看」。与「关注券」入口卡并列——<b>关注券仅在此前「关注券」入口领取，不在领券中心展示</b>。'},
+    {t:'装修模块',g:'交互',p:'<b>热卖商品</b>＝商家后台勾选的商品横滑卡，点击进商品详情；<b>轮播图 / 横图 1 / 横图 2</b>＝全宽图位，点击跳转活动页或商品详情；<b>瀑布流</b>＝本店在售商品两列卡片（价格 / 已售；店内商品不重复展示门店行）。'},
+    {t:'跳转',g:'交互',p:'<b>左上角返回按进入路径回上一页</b>（导航历史栈，无来路时回首页）；热卖 / 瀑布流商品卡 → 商品详情；搜索 → 店内搜索（演示提示）。店铺主页始终按商家装修完整展示，<b>券可用商品不在本页筛选</b>，由「券可用商品」二级页承接（见优惠券页注释）。'}
+  ],
+  goods:[
+    {t:'页面结构',g:'导航',p:'由商城首页商品卡或广告点击进入；<b>左上角返回按进入路径回上一页</b>（可从首页 / 店铺主页 / 券可用商品 / 购物车等多入口进入，返回到进入前的页面）。自上而下：<b>图集轮播（视频占首位）→ 价格行 → 品牌行（中文名 + 英文名）→ 名称 / 标语 / 服务标签 → 领券入口 → 店铺卡 → 商品参数 → 详情视频 → 图文详情 → 底部操作栏</b>。'},
+    {t:'图集与视频',g:'交互',p:'轮播首位为商品视频，带播放按钮与时长徽标；其余为商品图。支持左右箭头切换与圆点指示，点击视频位播放商品视频。'},
+    {t:'价格与划线价',g:'规则',p:'价格行展示<b>销售价 + 划线价</b>：市场价大于销售价时展示划线价，否则不展示；右侧展示「已售」数量。服务标签固定为<b>正品保障 / 极速发货</b>。'},
+    {t:'领券入口与弹窗（领券中心）',g:'交互',p:'价格行下方为领券入口条，汇总展示可领券的面额与门槛，点击打开<b>「领券中心」弹窗</b>。弹窗内券卡展示<b>面额、门槛 / 适用范围、使用天数、每人限领、领取截止时间（精确到年月日 时:分，不展示领取渠道）</b>；点击「领取」即时到账卡券包「未使用」、按钮变「已领取」。进行中的<b>店铺满减券 / 商品立减券</b>在此领取（店铺满减券＝本入口 + 店铺页领券中心；商品立减券＝领券中心主动领取，本入口同步展示）；关注券不在此领取，在店铺页「关注券」入口领取；已结束与已停用的券不展示。'},
+    {t:'品牌行（标题区主展示位）',g:'规则',p:'价格行下方、商品名称上方展示<b>品牌行：中文品牌名（加粗小字）+ 英文名（灰色小字、中英对照一行）</b>——品牌是信任锚点与购买决策因素，放标题区曝光最高（京东 / 天猫同惯例，标题上方品牌小字）。来源为商家创建商品时选择 / 填写的品牌（中文名 + 英文名）；<b>未选品牌不展示该行</b>。不采用标题内嵌「【品牌】」写法（挤占标题字数且杂乱）。'},
+    {t:'店铺卡与商品参数',g:'规则',p:'店铺卡展示店铺名与<b>在售商品数 · 粉丝数</b>，点「进店」进店铺主页。商品参数<b>首行展示「发货地」</b>——来源为<b>商家创建商品时填写的发货地字段</b>（省 + 市，随商品信息下发 C端展示，买家据此判断发货省份与到货时效预期）；<b>品牌行展示「中文名 + 英文名」对照值</b>（发布时选择了品牌才展示）与逐行属性，值留空展示「—」。'},
+    {t:'SKU 规格选择',g:'交互',p:'点击「加入购物车 / 立即购买」拉起规格弹窗：<b>颜色 / 尺码单选</b>，未选完整点击「确定」拦截提示；数量步进 1 起、上限为库存；金额随规格与数量联动。<b>「立即购买」确认后直接进入确认订单（结算）页</b>（与购物车结算共用下单链路，运费按店铺模板计算）；「加入购物车」确认后角标 +1。<b>库存不足的规格 chip 置灰并带「缺货」小标</b>，点击提示「该规格库存不足，请选择其他规格」，不可选中。'},
+    {t:'商品下架态',g:'规则',p:'商品下架 / 售罄后详情页<b>仍可进入浏览</b>（订单「再次购买」兜底等入口），页顶展示灰色 / 红色提示条「<b>该商品已下架，仅支持浏览，暂不可购买</b>」，底部加入购物车 / 立即购买<b>置灰不可点</b>；来源店铺暂停营业时详情页顶部提示「<b>门店暂停营业中，恢复营业前暂无法下单</b>」并同样置灰购买按钮。演示入口：左侧导航<b>「商品详情 → 下架态（仅浏览）/ 暂停营业门店商品」</b>，或 #goods-off / #goods-closed 直达。'},
+    {t:'底部操作栏',g:'交互',p:'左侧「店铺 / 购物车」两个图标入口（购物车带角标数量），右侧「加入购物车（橙）+ 立即购买（红）」双按钮；右下角悬浮商品讲解视频入口。'},
+    {t:'演示数据',g:'说明',p:'演示商品为「新款羊毛混纺大衣」，与商家APP商品预览页演示一致；划线价 1299 元、已售 320+、店铺数据均为演示值。'}
+  ],
+  orders:[
+    {t:'页面结构',g:'导航',p:'由小程序「我的订单」或底部 tab「订单」进入。顶部为<b>状态 tab（全部 / 待支付 / 待发货 / 待收货 / 已完成 / 售后·退款）</b>；列表按下单时间倒序，点击订单卡进入订单详情。底部带<b>全局 tab 导航栏（订单 tab 高亮）</b>，口径与首页一致。'},
+    {t:'售后/退款二级筛选（三段式）',g:'交互',p:'选中「售后 / 退款」tab 时，下方出现<b>三段式二级筛选 pills（全部 / 进行中 / 已完结），默认选中「全部」</b>——采用分段选中式而非"取消选中即查全部"：选中态可见、每次切换一次点击到位、无隐式筛选状态。<b>全部</b>＝有售后单的订单 + 已关闭订单（全量售后样例同屏）；<b>进行中</b>＝存在未完结售后单的订单（待审核 / 待寄回 / 已寄回）；<b>已完结</b>＝售后已完结（退款成功 / 商家已拒绝）或退款关闭的订单。切换回其他 tab 时二级筛选隐藏。<b>该 tab 只处理售后</b>：订单卡仅展示「售后详情」（有售后单时）与「再次购买」，<b>不出现确认收货、查看物流按钮</b>——物流与收货操作请回「待收货」tab 处理。<b>点击商品区域直接进入该售后单的售后详情</b>（订单卡其他区域仍进订单详情；线上按商品行匹配对应售后单）。'},
+    {t:'订单卡结构',g:'规则',p:'订单卡自上而下：<b>店铺行（店铺名 + 状态）→ 商品行（图 / 名称 / 规格 / 价格 × 数量）→ 合计行（共 N 件 · 实付款）→ 按状态按钮区</b>；带活动来源的订单在商品行下展示来源标签（广告 / 砍价 · 活动名）。<b>售后 / 退款 tab 下，状态行只展示「售后类型 · 流程环节」彩色标签（如「换货 · 待商家审核」「退货退款 · 已寄回」），不展示订单履约状态</b>——该 tab 聚焦售后进度，订单状态（待收货 / 已完成）并存易混淆且在此无对应操作（淘宝 / 拼多多售后列表同口径），订单全貌点卡片进订单详情查看；标签颜色按环节：<b>进行中＝橙 / 商家已拒绝＝红 / 退款成功 · 商家已寄出＝绿 / 已关闭＝灰</b>；其他 tab 展示订单状态 + 进行中售后时的橙色「售后中」简标。'},
+    {t:'售后环节全景（研发对照状态机）',g:'规则',p:'售后四类型 × 各自全部环节，样例在「售后 / 退款」tab 全部可见（演示 rf1 ~ rf15，15 笔售后单 / 每笔独立售后单号）。<b>① 仅退款</b>（3 步：买家申请→商家审核→平台退款）：待商家审核 / 商家已拒绝 / 退款成功；<b>② 退货退款</b>（5 步：买家申请→商家审核→待买家寄回→买家已寄回→确认退款）：待商家审核 / 待寄回 / 已寄回 / 商家已拒绝 / 退款成功 / 已关闭（买家撤回）；<b>③ 换货</b>（5 步：买家申请→商家审核→待买家寄回→买家已寄回→商家寄出＝完结）：待商家审核 / 待寄回 / 已寄回 / 商家已寄出（终态）；<b>④ 补发</b>（3 步：买家申请→商家审核→商家补发寄出＝完结）：待商家审核 / 商家已寄出（终态）。<b>完结规则</b>：换货 / 补发<b>商家寄出即完结售后单</b>，不依赖物流签收回传；<b>通用规则</b>：待商家审核可撤回（撤回后已关闭）；商家已拒绝 / 已关闭为终止态、可再次申请；换货 / 补发为商品流转不产生退款，仅退款 / 退货退款展示退款金额（按实付款封顶）。'},
+    {t:'按状态操作',g:'交互',p:'<b>待支付</b>＝继续支付 + 取消订单（展示支付倒计时）；<b>待发货</b>＝取消订单；<b>待收货</b>＝查看物流 + 确认收货；<b>已完成 / 已关闭</b>＝再次购买。订单存在进行中售后单（待审核 / 待寄回 / 已寄回）时，状态旁加<b>橙色「售后中」标签</b>，按钮区出现「售后详情」；售后完结后标签消失。'},
+    {t:'再次购买（按原规格快速加购）',g:'交互',p:'点击「再次购买」<b>默认直接按原规格加入购物车</b>（不进商品详情，符合快速复购心智；新加购商品置于购物车全局第一、其店铺置顶，与购物车排序规则一致），toast 提示 + tab 角标联动；<b>原商品已下架 / 已售罄时无法静默加购</b>——toast 说明原因并跳转商品详情：<b>下架商品详情页仍可进入浏览</b>（页顶灰色提示条「该商品已下架，仅支持浏览」，底部加入购物车 / 立即购买置灰不可点），只是不可购买（演示：已关闭订单 T恤已下架）。'},
+    {t:'演示数据',g:'说明',p:'21 笔实物订单覆盖各状态与售后全景：待支付（大衣 · 用券）、待发货（破壁机）、待收货、已完成、已关闭（仅退款退款成功后关闭）等；<b>售后 / 退款 tab 下 15 笔售后样例逐一可见</b>——仅退款 3 环节（待商家审核 / 商家已拒绝 / 退款成功）、退货退款 6 环节（待商家审核 / 待寄回 / 已寄回 / 商家已拒绝 / 退款成功 / 已关闭）、换货 4 环节（待商家审核 / 待寄回 / 已寄回 / 商家已寄出＝完结）、补发 2 环节（待商家审核 / 商家已寄出＝完结）。「订单详情（演示：待支付）」可从左侧导航直达；左侧导航「售后详情」子级提供 8 个代表性样例直达，其余样例从本 tab 点击进入。'},
+    {t:'取消订单',g:'规则',p:'<b>待支付取消</b>未扣款、订单即时关闭；<b>待发货取消</b>即时原路退款、秒级关闭，均<b>不经商家审核</b>。点击「取消订单」弹出二次确认弹窗（说明退款规则），确认后订单转「已关闭」。'},
+    {t:'空态',g:'交互',p:'当前筛选下无订单时展示空态提示（如「暂无待支付订单」）。'}
+  ],
+  'order-detail':[
+    {t:'页面结构',g:'导航',p:'由订单列表点击订单卡进入；<b>左上角返回按进入路径回上一页</b>（导航历史栈，无来路时回订单列表）。自上而下：<b>状态卡 → 收货地址 → 物流信息（按包裹）→ 商品清单（卡顶店铺行）→ 金额明细 → 订单信息（含订单备注）→ 售后信息（有关联售后单时）→ 底部操作栏</b>。'},
+    {t:'状态卡',g:'规则',p:'红底渐变卡展示当前状态与一句进展说明；<b>待支付状态卡展示秒级支付倒计时</b>（与订单列表「待支付」卡同一进度，30 分钟支付窗口），文案注明超时未支付订单自动关闭；<b>已关闭订单为灰底</b>，并在金额区下以灰色提示条标注关闭原因（超时未支付 / 买家取消 / 全额退款成功等）。'},
+    {t:'物流信息（按包裹）',g:'交互',p:'已发货订单按包裹逐块展示<b>「包裹 N · 物流公司 · 运单号」</b>，运单号点击复制；单包裹展示「物流公司 / 运单号」两行样式；一笔订单最多 5 个包裹分开发货。'},
+    {t:'店铺信息（商品清单卡顶店铺行）',g:'交互',p:'商品清单卡顶部展示<b>店铺行（店铺名 + 「进店 ›」）</b>，点击进店铺主页——与购物车点击门店名同口径；多商品订单共用一个店铺行（按门店拆单后每笔订单仅属一家门店）。'},
+    {t:'金额明细',g:'规则',p:'商品小计（<b>带「共 N 件」</b>）/ 运费 / <b>优惠券抵扣（用券订单展示，绿色负数，括注券名快照）</b>/ 实付款（红色加粗）。券名取下单用券快照，券后续改名 / 删除不影响已下单展示。'},
+    {t:'订单来源',g:'规则',p:'订单带活动来源时在<b>订单信息区块</b>展示来源行（<b>广告 / 砍价 · 活动名</b>）；无来源不展示该行。'},
+    {t:'订单备注',g:'规则',p:'下单时结算页「备注」填写的内容写入订单，在<b>订单信息区块展示「订单备注」行</b>；未填备注不展示该行（区别于空占位）。'},
+    {t:'售后信息区块',g:'交互',p:'存在关联售后单时逐行列出该订单<b>全部售后单（单号 / 类型 / 状态）</b>，点击进入售后详情；无关联售后单时不展示本区块。'},
+    {t:'按状态操作',g:'交互',p:'底部操作栏按状态展示：<b>待支付</b>＝继续支付 + 取消订单；<b>待发货</b>＝取消订单；<b>待收货</b>＝查看物流 + 申请售后 + 确认收货；<b>已完成</b>＝申请售后 + 再次购买；<b>已关闭</b>＝再次购买。「再次购买」<b>默认按原规格快速加购</b>；原商品下架 / 售罄时 toast 说明并跳转商品详情重新选购。确认收货需二次确认，确认后订单转「已完成」。'},
+    {t:'售后与订单联动',g:'规则',p:'<b>全额退款成功订单自动关闭，不区分发货前后</b>；部分退款 / 换货 / 补发不改变订单状态，订单继续正常履约；退款明细在售后单中查询。'}
+  ],
+  'refund-apply':[
+    {t:'页面结构（两步流程 · 第一步）',g:'导航',p:'由订单详情 / 订单列表「申请售后」进入，顶部返回箭头回来源页，<b>页面标题「选择售后类型」</b>。<b>申请售后为两步流程</b>：第一步<b>选择商品（多商品订单）+ 选择售后类型（四卡单选）→ 底部「下一步」</b>；第二步填写申请原因 / 售后数量 / 退款金额 / 问题描述 / 上传凭证，点<b>「提交申请」</b>提交。'},
+    {t:'选择商品（按商品行申请）',g:'规则',p:'多商品订单先<b>勾选要申请售后的商品行</b>（单选，每次提交针对一个商品行）；<b>一笔订单支持同时存在多笔售后单</b>：不同商品可各自申请，<b>同一商品同一时间仅允许一笔进行中售后</b>，重复申请拦截；各售后单独立编号、独立状态机，在订单详情「售后信息」区块分别展示。'},
+    {t:'售后类型',g:'规则',p:'四类：<b>仅退款</b>（未收到货 / 未发货商品，商家同意后平台原路退款，无退货环节）、<b>退货退款</b>（需寄回商品，商家确认收货后退款）、<b>换货</b>（尺码 / 破损等换新，寄回后商家寄出新商品，不涉及退款）、<b>补发</b>（少件 / 漏发配件，商家补寄商品，无需寄回）。'},
+    {t:'下一步（拦截）',g:'交互',p:'<b>未选择售后类型点击「下一步」拦截提示</b>；选中后进入第二步（返回箭头固定回第一步，可重新选择商品 / 类型，已填信息清空重置）。第一步的返回按进入路径回上一页（导航历史栈）。'}
+  ],
+  'refund-apply2':[
+    {t:'页面结构（两步流程 · 第二步）',g:'导航',p:'由第一步「下一步」进入，<b>页面标题随类型展示「申请仅退款 / 申请退货退款 / 申请换货 / 申请补发」</b>；页顶展示<b>所申请商品 + 售后类型标签</b>；自上而下：<b>申请原因（下拉选择）→ 售后数量 → 退款金额（仅退款 / 退货退款展示，换货补发不展示金额区块）→ 问题描述 → 上传凭证 → 底部「提交申请」</b>。'},
+    {t:'申请原因（下拉）',g:'交互',p:'申请原因以<b>下拉框选择</b>，选项为<b>该售后类型下的原因集</b>，与<b>总管理后台「售后原因配置」同一套数据</b>：四类原因在后台分开维护，C 端只展示<b>启用状态</b>的原因、按后台排序值倒序排列。'},
+    {t:'售后数量',g:'规则',p:'数量步进选择本次申请售后的件数，<b>上限 = 该商品购买数量，行内标注「最多可售后 N 件」</b>（线上口径为购买数量减去已售出 / 已售后数量）；步进超上限时「+」置灰。售后单在售后详情展示「售后数量」。'},
+    {t:'退款金额',g:'规则',p:'仅退款 / 退货退款展示退款金额输入，<b>默认 = 单价 × 售后数量，并按订单实付款封顶</b>（订单用券等优惠分摊后，实付低于商品原价合计时默认取实付可退金额）；换数量自动重算；一笔订单多笔退款类售后<b>累计退款金额不超过订单实付款</b>，超出拦截。换货 / 补发为商品流转，<b>不展示金额</b>，展示「商品流转售后，不产生退款」说明。'},
+    {t:'说明与凭证（按原因配置）',g:'规则',p:'选中原因后展示「问题描述」与「上传凭证」：<b>两项的必填 / 选填由后台按原因配置</b>（如「不想要了」均为选填，「商品与描述不符」必填说明 + 必传凭证）；凭证<b>支持图片 / 视频，最多 9 个</b>（视频凭证缩略图带 ▶ 角标），点击缩略图可删除；<b>格式与大小限制</b>：图片支持 JPG / PNG / WebP、单张 ≤ 10MB，视频支持 MP4、单个 ≤ 50MB 且时长 ≤ 60 秒——选择超限文件时前端即时拦截并 toast 提示（如「视频超过 50MB，请压缩后上传」），数量超出 9 个时「上传」入口隐藏；提交时<b>必填说明为空 / 必传凭证为空均拦截提示</b>。'},
+    {t:'提交规则',g:'规则',p:'提交后进入售后详情，状态「待商家审核」，售后信息区展示<b>申请原因 / 售后数量 / 问题描述 / 售后凭证张数</b>；被拒绝 / 已关闭 / 已完结后可再次申请。'},
+    {t:'演示数据',g:'说明',p:'演示入口携带「新款羊毛混纺大衣」订单（可退全额 ¥899.00）；#ra-need / #ra-need2 直达第二步「申请退货退款」必填联动态。'}
+  ],
+  'refund-detail':[
+    {t:'页面结构',g:'导航',p:'由售后申请提交后或订单详情售后信息区块进入；<b>左上角返回按进入路径回上一页</b>（提交后进入的返回会跳过申请两步页；无来路时回订单详情）。自上而下：<b>状态卡 → 处理进度时间线 → 商品信息 → 售后信息 → 退货地址 / 物流卡（按状态）→ 操作按钮区</b>。'},
+    {t:'处理进度时间线',g:'流程',p:'按类型步数：<b>仅退款 3 步</b>（买家申请 → 商家审核 → 平台退款）、<b>退货退款 5 步</b>（买家申请 → 商家审核 → 待买家寄回 → 买家已寄回 → 确认退款）、<b>换货 5 步</b>（买家申请 → 商家审核 → 待买家寄回 → 买家已寄回 → 商家寄出＝完结）、<b>补发 3 步</b>（买家申请 → 商家审核 → 商家补发寄出＝完结）。当前步红色高亮；已拒绝 / 已关闭为终止式时间线，后续步骤不展示。'},
+    {t:'商品信息',g:'交互',p:'商品信息卡<b>整卡可点击，进入商品详情</b>（卡内右侧带「›」提示）。'},
+    {t:'待寄回',g:'交互',p:'展示商家推送的<b>退货地址卡</b>（收件人 / 电话 / 详细地址，可复制）；点击「填写寄回物流」弹窗选择物流公司（支持搜索）与运单号，扫码图标模拟扫码自动填入单号；确认寄出后进入「商家确认退款」。'},
+    {t:'寄回与寄出物流',g:'规则',p:'买家寄出后展示「我寄出的」物流卡（物流公司 + 运单号）；换货 / 补发寄出新商品后分别展示<b>「换货物流 / 补发物流」</b>卡——寄出即完结售后单，新商品物流走正常订单物流跟踪，买家无需任何操作。'},
+    {t:'寄出即完结机制（换货 / 补发闭环）',g:'规则',p:'换货 / 补发的售后单<b>在商家寄出（后台发货操作）时即转终态「商家已寄出」，绿色完结态，C端不提供确认按钮</b>：不再依赖物流签收回传，减少「寄出→签收」等待环节与回调异常兜底成本。完结后<b>新商品物流照常配送</b>，在订单物流中正常跟踪（与普通订单一致）；若新商品配送异常（丢失 / 拒收），售后单已完结、按正常物流问题处理，买家可再次申请补发售后，商家后台也可主动跟进。'},
+    {t:'撤回申请',g:'交互',p:'「待商家审核」状态展示撤回按钮，点击弹二次确认；确认后售后关闭（可再次发起），订单继续正常履约。'},
+    {t:'已拒绝与已关闭',g:'规则',p:'<b>已拒绝</b>展示商家填写的拒绝说明，可再次申请；<b>已关闭</b>展示关闭原因（买家撤回），订单继续正常履约，可再次申请。'},
+    {t:'演示样例',g:'说明',p:'左侧导航 8 个代表性样例覆盖四类型与各状态：仅退款（待商家审核 / 退款成功）、退货退款（待寄回 / 商家已拒绝）、换货（待商家审核 / 商家已寄出＝完结）、补发（商家已寄出＝完结）、售后已关闭（买家撤回）；<b>全部 15 笔样例（含退货退款·待商家审核 / 已寄回 / 退款成功、仅退款·商家已拒绝、换货·待寄回 / 已寄回、补发·待商家审核）在订单列表「售后 / 退款」tab 按「类型 · 环节」逐一可见</b>，可从此处点击进入对应售后详情。'}
+  ]
+};
+
+/* ---------- 核心路由 / 通用组件 ---------- */
+function $(id){return document.getElementById(id)}
+var curPage='';
+function markNav(el){
+  var items=document.querySelectorAll('#nav .nav-item');
+  for(var i=0;i<items.length;i++)items[i].classList.remove('active');
+  if(el)el.classList.add('active');
+}
+/* 导航历史栈：进入下级页面时记录来路，返回按钮回上一个访问的页面 */
+var NAV_HIS=[];
+function go(id,navEl,noHist){
+  /* 切页时关闭所有浮层（搜索层 / 弹窗等），防止浮层残留在新页面上 */
+  document.querySelectorAll('.mask.show').forEach(function(m){m.classList.remove('show')});
+  /* 记录来路：当前页入栈（连续去同一页不重复记录，goBack 回跳不入栈） */
+  if(!noHist&&curPage&&curPage!==id&&NAV_HIS[NAV_HIS.length-1]!==curPage){NAV_HIS.push(curPage);if(NAV_HIS.length>40)NAV_HIS.shift()}
+  var screens=document.querySelectorAll('.screen');
+  for(var i=0;i<screens.length;i++)screens[i].classList.remove('show');
+  var sec=$(id);if(sec){sec.classList.add('show');sec.scrollTop=0}
+  curPage=id;
+  $('stageTitle').textContent=TITLES[id]||'';
+  markNav(navEl||document.querySelector('#nav .nav-item[data-go="'+id+'"]'));
+  if(id==='orders')renderOrders();
+  else if(id==='order-detail')renderOrderDetail();
+  else if(id==='refund-apply')renderRa();
+  else if(id==='refund-apply2')renderRa2();
+  else if(id==='refund-detail'){if(!curRfKey)curRfKey='rf1';renderRf()}
+  else if(id==='home')renderHome();
+  else if(id==='coupons')renderCoupons();
+  else if(id==='shop')renderShop();
+  else if(id==='coupon-goods')renderCpGoods();
+  else if(id==='cart')renderCart();
+  else if(id==='checkout')renderCo();
+  if(id==='goods')applyGoodsState();
+  else if(id!=='shop'){goodsOff=false;shopClosed=false}
+  if(id!=='checkout')coCtx=null; /* 离开结算页重置结算数据源（购物车勾选 / 立即购买 / 演示） */
+  renderNotes(id);
+}
+/* 左侧手风琴导航：展开某一子级时自动收起其他子级，箭头状态同步（参考商家后台导航分组） */
+function closeAllSub(exceptId){
+  document.querySelectorAll('#nav .nav-sub').forEach(function(s){if(s.id!==exceptId)s.classList.remove('open')});
+  document.querySelectorAll('#nav .nav-tw').forEach(function(t){if(t.getAttribute('data-sub')!==exceptId)t.classList.remove('on')});
+}
+function openSub(subId){
+  closeAllSub(subId);
+  var s=$(subId);if(s)s.classList.add('open');
+  var tw=document.querySelector('#nav .nav-tw[data-sub="'+subId+'"]');if(tw)tw.classList.add('on');
+}
+function navTw(e,subId){
+  e.stopPropagation();
+  var s=$(subId);
+  if(s.classList.contains('open')){s.classList.remove('open');e.currentTarget.classList.remove('on')}
+  else openSub(subId);
+}
+/* 通用返回：弹出历史栈顶回上一页；栈空时回退到该页默认上级 fallback */
+function goBack(fallback){
+  while(NAV_HIS.length&&NAV_HIS[NAV_HIS.length-1]===curPage)NAV_HIS.pop();
+  var to=NAV_HIS.pop();
+  go(to||fallback,null,true);
+}
+var toastTimer=null;
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2000)}
+function closeMask(id){$(id).classList.remove('show')}
+function openConfirm(title,body,okText,fn){$('cfTitle').textContent=title;$('cfBody').innerHTML=body;var b=$('cfOk');b.textContent=okText||'确认';b.onclick=function(){closeMask('cfMask');fn()};$('cfMask').classList.add('show')}
+function copyTxt(t){toast('已复制'+(t.length>18?'':'：'+t))}
+function oidTime(id){return id.slice(0,4)+'-'+id.slice(4,6)+'-'+id.slice(6,8)+' 21:36'}
+function money(v){return '¥'+(Math.round(v*100)/100).toFixed(2)}
+
+/* ---------- 商品详情 ---------- */
+var galIdx=0,GAL_N=4;
+function renderGalDots(){var h='';for(var i=0;i<GAL_N;i++)h+='<i class="'+(i===galIdx?'on':'')+'"></i>';$('galDots').innerHTML=h}
+function galMove(d){galIdx=(galIdx+d+GAL_N)%GAL_N;$('galTrack').style.transform='translateX(-'+(galIdx*100)+'%)';renderGalDots()}
+function renderPvAttrs(){
+  /* 发货地为商家创建商品时填写的字段，随商品下发在 C端商品参数区展示 */
+  var rows=[['发货地',GOODS.origin],['品牌',GOODS.brand+' '+GOODS.brandEn],['材质','90%羊毛混纺'],['款式','直筒型'],['衣长','中长款'],['袖长','长袖'],['厚薄','常规']];
+  $('pvAttrs').innerHTML=rows.map(function(r){return '<div class="pv-attr"><span class="k">'+r[0]+'</span><span class="v">'+(r[1]||'—')+'</span></div>'}).join('');
+}
+function cpShort(c){return c.short||((c.type==='店铺满减券'?'满100减':'立减')+c.face)}
+function updateCpBar(){
+  var left=COUPONS.filter(function(c){return !c.got});
+  $('cpBarTxt').innerHTML=left.length
+    ? '领券 <b>'+left.map(cpShort).join(' · ')+'</b>'
+    : '已领取全部可用优惠券，可在「卡券包」查看';
+}
+function openCpSheet(){renderCpSheet();$('cpMask').classList.add('show')}
+/* 领券中心弹窗（共用：商品详情页领券入口 / 店铺页「领券中心」banner）
+   券卡展示面额、门槛与领取规则（不展示领取渠道）；领取后到账卡券包「未使用」 */
+function renderCpSheet(){
+  $('cpSheetList').innerHTML=COUPONS.map(function(c){
+    return '<div class="cp-card"><div class="cp-face"><div class="f"><small>¥</small>'+c.face+'</div><div class="c">'+cpShort(c)+'</div></div>'
+      +'<div class="cp-info"><h5>'+c.type+(c.goods?' · 限指定商品':'')+'</h5><p>'+c.cond+'<br>'+c.days+' · '+c.limit+'<br>'+c.end+'</p></div>'
+      +(c.got?'<button class="cp-claim got">已领取</button>':'<button class="cp-claim" onclick="claimCoupon(\''+c.id+'\')">领取</button>')+'</div>';
+  }).join('');
+}
+function claimCoupon(id){
+  var gotOne=null;
+  COUPONS.forEach(function(c){if(c.id===id&&!c.got){c.got=true;gotOne=c}});
+  if(gotOne){
+    var dup=false;
+    for(var i=0;i<WALLET_COUPONS.length;i++)if(WALLET_COUPONS[i].id==='cc'+id)dup=true;
+    if(!dup){
+      /* 到账口径与 C端展示统一：门槛仅截取「满 N 元可用」（无门槛不落文案）；指定商品券保留适用范围（mk）；有效期到时分 */
+      var cm=(gotOne.cond||'').match(/满\s*\d+\s*元可用/);
+      WALLET_COUPONS.unshift({id:'cc'+id,st:'未使用',name:gotOne.wname,type:gotOne.type,face:gotOne.face,cond:cm?cm[0]:'',goods:gotOne.goods||false,mk:gotOne.mk||'',shop:'优品生活旗舰店',days:'有效期至 2026-12-27 23:59',note:'领取后 7 天内可用 · 每人限领 1 张'});
+    }
+    renderCoupons();
+  }
+  renderCpSheet();updateCpBar();toast('领取成功，可在「卡券包」查看使用');
+}
+/* SKU */
+var sku={color:null,size:null,qty:1,mode:'cart'};
+function openSku(mode,editIdx){
+  sku.mode=mode;sku.editIdx=editIdx;
+  if(mode==='edit'){var it=CART[editIdx];sku.color=it.color||null;sku.size=it.size||null}
+  else{sku.color=sku.color||null}
+  renderSku();updateSkuSum();
+  $('skuMask').classList.add('show');
+}
+function renderSku(){
+  var off=GOODS.skus.offSizes||[];
+  $('skuColors').innerHTML=GOODS.skus.colors.map(function(v){return '<span class="pv-spec-val'+(sku.color===v?' on':'')+'" onclick="pickSku(\'color\',\''+v+'\')">'+v+'</span>'}).join('');
+  $('skuSizes').innerHTML=GOODS.skus.sizes.map(function(v){
+    var isOff=off.indexOf(v)>-1;
+    return '<span class="pv-spec-val'+(isOff?' dis':(sku.size===v?' on':''))+'" onclick="pickSku(\'size\',\''+v+'\')">'+v+(isOff?'<small>缺货</small>':'')+'</span>';
+  }).join('');
+}
+function pickSku(k,v){
+  if(k==='size'&&(GOODS.skus.offSizes||[]).indexOf(v)>-1){toast('该规格库存不足，请选择其他规格');return}
+  sku[k]=v;renderSku();updateSkuSum();
+}
+function updateSkuSum(){
+  var amt=899*sku.qty;
+  $('skuPrice').textContent='¥'+amt.toFixed(2);
+  $('skuSel').textContent=(sku.color&&sku.size)?('已选：'+sku.color+' / '+sku.size+' × '+sku.qty):'请选择 颜色 / 尺码';
+  $('qtyNum').textContent=sku.qty;
+  $('qtyMinus').classList.toggle('dis',sku.qty<=1);
+  $('qtyPlus').classList.toggle('dis',sku.qty>=GOODS.skus.stock);
+}
+function qtyStep(d){sku.qty=Math.min(GOODS.skus.stock,Math.max(1,sku.qty+d));updateSkuSum()}
+/* 讲解视频悬浮窗：可拖动（按下后位移超过 6px 视为拖动，可拖至手机框内任意位置），原地点击播放 */
+function initFabDrag(){
+  var fab=$('pvFab');if(!fab)return;
+  var drag=false,moved=false,sx=0,sy=0,ox=0,oy=0;
+  function bounds(){return document.querySelector('.phone-inner').getBoundingClientRect()}
+  fab.addEventListener('pointerdown',function(e){
+    drag=true;moved=false;sx=e.clientX;sy=e.clientY;
+    var r=fab.getBoundingClientRect();ox=r.left;oy=r.top;
+    try{fab.setPointerCapture(e.pointerId)}catch(err){}
+    e.preventDefault();
+  });
+  fab.addEventListener('pointermove',function(e){
+    if(!drag)return;
+    var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(!moved&&Math.abs(dx)+Math.abs(dy)>6){moved=true;fab.classList.add('dragging')}
+    if(!moved)return;
+    var b=bounds(),r=fab.getBoundingClientRect();
+    var nx=Math.max(b.left+4,Math.min(b.right-r.width-4,ox+dx));
+    var ny=Math.max(b.top+4,Math.min(b.bottom-r.height-4,oy+dy));
+    fab.style.position='fixed';fab.style.left=nx+'px';fab.style.top=ny+'px';fab.style.right='auto';fab.style.bottom='auto';
+  });
+  fab.addEventListener('pointerup',function(){
+    drag=false;fab.classList.remove('dragging');
+    if(!moved)toast('播放讲解视频（演示）');
+  });
+}
+function skuConfirm(){
+  if(!sku.color||!sku.size){toast('请选择颜色和尺码');return}
+  closeMask('skuMask');
+  if(sku.mode==='edit'){
+    var it=CART[sku.editIdx];
+    if(it){it.color=sku.color;it.size=sku.size;it.spec=sku.color+' · '+sku.size}
+    renderCart();toast('规格已修改');return;
+  }
+  if(sku.mode==='cart'){
+    var nc={id:'c'+(new Date()).getTime(),ic:GOODS.ic,n:GOODS.n,spec:sku.color+' · '+sku.size,color:sku.color,size:sku.size,p:GOODS.price,q:sku.qty,shop:'优品生活旗舰店',ok:true,sel:false};
+    CART.unshift(nc);
+    /* 排序规则：新加购商品置于全局第一，其所属店铺整体提到最前（组内保持加购时间倒序） */
+    var mine=CART.filter(function(c){return c.shop===nc.shop});
+    var others=CART.filter(function(c){return c.shop!==nc.shop});
+    CART.length=0;mine.forEach(function(c){CART.push(c)});others.forEach(function(c){CART.push(c)});
+    updateCartBadge();toast('已加入购物车');
+  }
+  else{
+    /* 立即购买：直接进确认订单页结算（与购物车结算共用下单链路），运费按店铺模板计算 */
+    coCtx={mode:'buynow',group:{shop:'优品生活旗舰店',items:[
+      {ic:GOODS.ic,n:GOODS.n,specs:['颜色：'+sku.color,'尺码：'+sku.size],p:GOODS.price,old:GOODS.old,q:sku.qty}
+    ]}};
+    go('checkout');
+  }
+}
+function updateCartBadge(){
+  cartCount=CART.filter(function(c){return c.ok}).reduce(function(s,c){return s+c.q},0);
+  var b=$('cartBadge');if(b){b.textContent=cartCount;b.style.display=cartCount?'':'none'}
+  var tbs=document.querySelectorAll('.tb-badge');
+  for(var i=0;i<tbs.length;i++){tbs[i].textContent=cartCount;tbs[i].classList.toggle('show',cartCount>0)}
+}
+
+/* ---------- 订单列表 ---------- */
+var ordFilter='全部';
+/* 售后/退款 tab 的二级筛选：三段式分段控件（全部 / 进行中 / 已完结），默认「全部」——
+   选中态可见、切换一次点击到位（相比"取消选中即查全部"的 toggle 方式，无隐式状态、不易误触）：
+   全部＝该店有售后单的订单 + 已关闭订单；进行中＝存在未完结售后；已完结＝退款成功 / 商家已寄出（换货补发寄出即完结） / 已拒绝 / 已关闭 */
+var ordSub='全部';
+var AS_ONGOING={'待商家审核':1,'待寄回':1,'已寄回':1};
+function asOngoing(st){return !!AS_ONGOING[st]}
+/* 订单的全部售后单：动态扫 REFUNDS（提交新售后 / 撤回改状态后，订单列表 / 详情联动展示） */
+function orderRfs(o){
+  var out=[];for(var k in REFUNDS)if(REFUNDS[k].oid===o.id)out.push({k:k,r:REFUNDS[k]});
+  return out;
+}
+function orderAsOngoing(o){
+  var l=orderRfs(o);for(var i=0;i<l.length;i++)if(asOngoing(l[i].r.st))return l[i];
+  return null;
+}
+function setOrdTab(f){
+  ordFilter=f;
+  var tabs=$('ordTabs').querySelectorAll('span');
+  for(var j=0;j<tabs.length;j++)tabs[j].classList.toggle('on',tabs[j].getAttribute('data-f')===f);
+  renderOrders();
+}
+function setOrdSub(s){
+  ordSub=s;
+  var subs=$('ordSubTabs').querySelectorAll('span');
+  for(var j=0;j<subs.length;j++)subs[j].classList.toggle('on',subs[j].getAttribute('data-sf')===s);
+  renderOrders();
+}
+function bindOrdTabs(){
+  var tabs=$('ordTabs').querySelectorAll('span');
+  for(var i=0;i<tabs.length;i++)tabs[i].addEventListener('click',function(){setOrdTab(this.getAttribute('data-f'))});
+  var subs=$('ordSubTabs').querySelectorAll('span');
+  for(var k=0;k<subs.length;k++)subs[k].addEventListener('click',function(){setOrdSub(this.getAttribute('data-sf'))});
+}
+function stPill(st){return '<span class="pill '+({'待支付':'red','待使用':'orange','待发货':'orange','待收货':'blue','已完成':'green','已关闭':'gray'}[st]||'gray')+'">'+st+'</span>'}
+/* 状态 tab 按下表映射筛选；售后/退款 再按二级筛选（进行中 / 已完结）细分 */
+function matchOrdFilter(o){
+  if(ordFilter==='全部')return true;
+  if(ordFilter==='待发货')return o.st==='待发货';
+  if(ordFilter==='售后/退款'){
+    if(ordSub==='全部')return o.st==='已关闭'||orderRfs(o).length>0;
+    if(o.st==='已关闭')return ordSub==='已完结';
+    var ong=orderAsOngoing(o);
+    if(!ong&&!orderRfs(o).length)return false;
+    return ordSub==='进行中'?!!ong:!ong;
+  }
+  return o.st===ordFilter;
+}
+var FILTER_LABEL={'售后/退款':'售后 / 退款'};
+function hasLiveAs(o){return orderRfs(o).length>0}
+function orderCard(o){
+  var btns='';
+  var ongAs=orderAsOngoing(o),allAs=orderRfs(o);
+  /* 有进行中售后 → 跳该笔；仅完结售后 → 跳完结那笔（订单卡单按钮，多笔在详情「售后信息」区逐笔查看） */
+  var asRf=ongAs||(allAs.length?allAs[0]:null);
+  var asBtn=asRf?'<span class="oc-btn ghost" onclick="event.stopPropagation();openRf(\''+asRf.k+'\')">售后详情</span>':'';
+  if(o.st==='待支付')btns='<span class="oc-countdown">请在 <span class="cd-live">'+cdTxt()+'</span> 内完成支付</span><span class="oc-btn ghost" onclick="event.stopPropagation();cancelOrder(\''+o.id+'\')">取消订单</span><span class="oc-btn solid" onclick="event.stopPropagation();toast(\'即将跳转收银台（演示）\')">继续支付</span>';
+  else if(o.st==='待发货')btns='<span class="oc-btn ghost" onclick="event.stopPropagation();cancelOrder(\''+o.id+'\')">取消订单</span>';
+  else if(o.st==='待使用')btns='<span class="oc-btn ghost" onclick="event.stopPropagation();refundLocal(\''+o.id+'\')">申请退款</span><span class="oc-btn solid" onclick="event.stopPropagation();openOrderDetail(\''+o.id+'\')">查看券码</span>';
+  else if(o.st==='待收货')btns=(ordFilter==='售后/退款'?asBtn:asBtn+'<span class="oc-btn ghost" onclick="event.stopPropagation();toast(\'物流跟踪不在本期原型范围\')">查看物流</span><span class="oc-btn solid" onclick="event.stopPropagation();confirmReceipt(\''+o.id+'\')">确认收货</span>');
+  else if(o.st==='已完成')btns=asBtn+'<span class="oc-btn ghost" onclick="event.stopPropagation();buyAgain(\''+o.id+'\')">再次购买</span>';
+  else if(o.st==='已关闭')btns='<span class="oc-btn ghost" onclick="event.stopPropagation();buyAgain(\''+o.id+'\')">再次购买</span>';
+  /* 售后/退款 tab：状态行只展示「售后类型 · 流程环节」彩色标签（对齐商家后台售后列表口径），
+     不展示订单履约状态——该 tab 聚焦售后进度，双状态并存易混淆且无对应操作（订单状态回订单详情 / 其他 tab 查看）；
+     颜色按环节：进行中=橙 / 商家已拒绝=红 / 退款成功·商家已寄出=绿 / 已关闭=灰；其他 tab 维持「订单状态+售后中简标」 */
+  var asPillCls={'商家已拒绝':'red','退款成功':'green','商家已寄出':'green','已关闭':'gray'}[asRf?asRf.r.st:'']||'orange';
+  var stRow=(ordFilter==='售后/退款'&&asRf?'<span class="pill '+asPillCls+'">'+asRf.r.type+' · '+asRf.r.st+'</span>':o.st+(ongAs?' <span class="pill orange">售后中</span>':''))+(o.kind==='local'&&o.st!=='已关闭'?' <span class="pill blue">到店核销</span>':'');
+  return '<div class="order-card" onclick="openOrderDetail(\''+o.id+'\')">'
+    +'<div class="oc-shop"><span class="s"><i data-ic="store"></i>'+o.shop+'</span><span class="st">'+stRow+'</span></div>'
+    +(o.src?'<div style="padding-top:9px"><span class="oc-src">来源：'+o.src+'</span></div>':'')
+    +o.items.map(function(it){return '<div class="oc-item"'+(ordFilter==='售后/退款'&&asRf?' style="cursor:pointer" onclick="event.stopPropagation();openRf(\''+asRf.k+'\')"':'')+'><div class="thumb"><i data-ic="'+it.ic+'"></i></div><div class="info"><h4>'+it.n+'</h4><p>'+it.spec+'</p></div><div class="pr">¥'+it.p+'<small>× '+it.q+'</small></div></div>'}).join('')
+    +'<div class="oc-total"><span>共 '+o.items.reduce(function(s,it){return s+it.q},0)+' 件 · 实付款</span><b>¥'+o.pay+'</b></div>'
+    +(o.st==='待支付'?'':'<div class="oc-btns">'+btns+'</div>')
+    +(o.st==='待支付'?'<div class="oc-btns">'+btns+'</div>':'')
+    +'</div>';
+}
+function renderOrders(){
+  $('ordSubTabs').style.display=ordFilter==='售后/退款'?'flex':'none';
+  var list=ORDERS.filter(matchOrdFilter);
+  $('ordList').innerHTML=list.length
+    ? list.map(orderCard).join('')
+    : '<div class="empty"><div class="em">🛍️</div>暂无'+(FILTER_LABEL[ordFilter]||ordFilter)+'订单</div>';
+  hydrateIcons();
+}
+function findOrder(id){for(var i=0;i<ORDERS.length;i++)if(ORDERS[i].id===id)return ORDERS[i];return null}
+var curOdId='';
+function openOrderDetail(id){curOdId=id;go('order-detail')}
+/* 再次购买：默认按原规格快速加购（与购物车排序规则一致）；原商品下架 / 售罄时无法静默加购——
+   引导进商品详情浏览（下架商品详情页仍可进入查看，但不可购买：底部按钮置灰 + 页顶下架提示条） */
+/* 商品详情提示态：goodsOff=商品下架（再次购买兜底 / #goods-off）；shopClosed=来源店铺暂停营业（#shop-closed 后点商品） */
+var goodsOff=false;
+function applyGoodsState(){
+  var bar=$('goodsOffBar'),txt='';
+  if(goodsOff)txt='该商品已下架，仅支持浏览，暂不可购买';
+  else if(shopClosed)txt='门店暂停营业中，恢复营业前暂无法下单，可继续浏览商品';
+  if(bar){
+    bar.style.display=txt?'':'none';
+    if(txt)bar.innerHTML='<i data-ic="info"></i>'+txt;
+    bar.classList[txt?'add':'remove']('off');
+  }
+  var pb=$('pvBar');if(pb)pb.classList[(goodsOff||shopClosed)?'add':'remove']('off');
+  hydrateIcons();
+}
+function buyAgain(oid){
+  var o=findOrder(oid);if(!o)return;
+  var offItem=null;
+  o.items.forEach(function(it){if(it.off&&!offItem)offItem=it});
+  if(offItem){goodsOff=true;toast('原商品'+offItem.off+'，无法按原规格加购，可进商品详情浏览');go('goods');return}
+  o.items.forEach(function(it){
+    CART.unshift({id:'cb'+Date.now()+'_'+Math.random().toString(36).slice(2,6),ic:it.ic,n:it.n,spec:it.spec,p:it.p,q:it.q,shop:o.shop,ok:true,sel:false});
+  });
+  updateCartBadge();
+  toast('已按原规格加入购物车');
+}
+function cancelOrder(id){
+  var o=findOrder(id);if(!o)return;
+  var wasUnpaid=o.st==='待支付';
+  openConfirm('取消订单',wasUnpaid?'订单尚未支付，取消后订单将关闭。':'取消后将全额原路退款，退款秒级到账，该操作不经商家审核。','取消订单',function(){
+    o.st='已关闭';o.close=wasUnpaid?'买家取消订单（未扣款），订单自动关闭':'买家取消订单，退款已原路退回，订单自动关闭';
+    if(curPage==='order-detail'&&curOdId===id)renderOrderDetail();else renderOrders();
+    toast('订单已关闭'+(wasUnpaid?'':'，退款已原路退回'));
+  });
+}
+function confirmReceipt(id){
+  openConfirm('确认收货','请确认已收到全部商品且商品完好。确认后订单交易完成。','确认收货',function(){
+    var o=findOrder(id);if(o){o.st='已完成'}
+    if(curPage==='order-detail'&&curOdId===id)renderOrderDetail();else renderOrders();
+    toast('订单已完成');
+  });
+}
+/* 本地生活券订单：未核销随时退，全额原路退款、券作废，不经商家审核 */
+function refundLocal(id){
+  var o=findOrder(id);if(!o)return;
+  openConfirm('申请退款','本券尚未核销，支持随时退；确认后全额原路退款，券码作废，该操作不经商家审核。','申请退款',function(){
+    o.st='已关闭';o.close='券未核销，买家申请退款成功，钱款已原路退回，券码作废';
+    if(curPage==='order-detail'&&curOdId===id)renderOrderDetail();else renderOrders();
+    toast('退款成功，钱款已原路退回');
+  });
+}
+
+/* ---------- 订单详情 ---------- */
+/* 待支付倒计时（演示：30 分钟支付窗口，秒级走动；订单列表「待支付」卡与订单详情状态卡共用同一进度。
+   线上口径：超时未支付订单由服务端定时任务自动关闭；演示归零后停在 00:00，不模拟自动关闭） */
+var CD_END=Date.now()+30*60*1000;
+function cdTxt(){
+  var s=Math.max(0,Math.floor((CD_END-Date.now())/1000));
+  return ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2);
+}
+setInterval(function(){var l=document.querySelectorAll('.cd-live');for(var i=0;i<l.length;i++)l[i].textContent=cdTxt()},1000);
+function odHeroDesc(o){
+  if(o.kind==='local')return {'待使用':'支付成功，请到店出示券码核销','已完成':'核销完成，感谢您的光临','已关闭':'订单已关闭'}[o.st]||'';
+  return {'待支付':'订单已提交，请在 <span class="cd-live">'+cdTxt()+'</span> 内完成支付，超时未支付订单将自动关闭','待发货':'支付成功，商家将尽快安排发货','待收货':'商品已发出，请注意查收','已完成':'交易完成，感谢您的购买','已关闭':'订单已关闭'}[o.st]||'';
+}
+function renderOrderDetail(){
+  var o=findOrder(curOdId)||ORDERS[0];
+  var ongOd=orderAsOngoing(o);
+  var h='<div class="od-hero'+(o.st==='已关闭'?' gray':'')+'"><h3>'+(o.st==='待收货'?'待收货':o.st)+(ongOd&&o.st!=='已关闭'?' <span class="pill orange" style="background:rgba(255,255,255,.2);color:#fff">售后中</span>':'')+'</h3><p>'+odHeroDesc(o)+'</p></div>';
+  if(o.kind==='local'){
+    /* 本地生活券订单：核销信息 + 券码卡（无收货地址 / 物流） */
+    var c=o.loc.codes[0];
+    h+='<div class="card"><div class="sec-title">核销门店</div><div class="addr-row"><span class="aic"><i data-ic="store"></i></span><div><h4>'+o.loc.store+'</h4><p>'+o.loc.addr+'</p></div></div>'
+      +'<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px"><div class="od-kv"><span class="k">使用有效期</span><span class="v">'+o.loc.days+'</span></div></div></div>';
+    h+='<div class="card"><div class="sec-title">券码</div>'
+      +'<div style="text-align:center;padding:6px 0 10px"><div style="font-size:26px;font-weight:700;letter-spacing:3px;color:'+(c.st==='已核销'?'var(--t2)':'var(--red)')+'">'+c.no+'</div>'
+      +(c.used?'<div style="font-size:12px;color:var(--t3);padding-top:4px">'+c.used+'</div>':'<div style="padding-top:6px"><span class="pill blue">'+c.st+' · 到店出示给店员核销</span></div>')+'</div>'
+      +'<div style="background:var(--bg2);border-radius:9px;padding:9px 12px;font-size:12px;color:var(--t2);line-height:1.7">使用规则：每桌限用 1 张 · 不可与门店其他优惠同享 · 未核销支持随时退</div>'
+      +(c.st==='未核销'?'<div style="text-align:center;padding-top:10px"><span class="copy" style="color:var(--red);cursor:pointer" onclick="copyTxt(\'券码 '+c.no+'\')">复制券码</span>　<span class="copy" style="color:var(--red);cursor:pointer" onclick="toast(\'已调起扫码核销（演示）\')">门店扫码核销</span></div>':'')
+      +'</div>';
+  }else{
+  /* 收货地址 */
+  h+='<div class="card"><div class="sec-title">收货地址</div><div class="addr-row"><span class="aic"><i data-ic="pin"></i></span><div><h4>'+o.addr.n+' '+o.addr.tel+'</h4><p>'+o.addr.addr+'</p></div></div></div>';
+  /* 物流信息 */
+  if(o.pkg){
+    h+='<div class="card"><div class="sec-title">物流信息</div>'+o.pkg.map(function(p,i){
+      return '<div class="pkg"><div class="pt"><i data-ic="truck"></i>'+(o.pkg.length>1?'包裹 '+(i+1)+' · ':'')+p.co+(o.pkg.length>1?'<span class="pc">包裹 '+(i+1)+'</span>':'')+'</div><div class="pv2"><span>运单号</span><span class="no" onclick="copyTxt(\''+p.no+'\')">'+p.no+'<span class="copy">复制</span></span></div></div>';
+    }).join('')+'</div>';
+  }else if(o.st!=='待支付'&&o.st!=='待发货'&&o.st!=='已关闭'){
+    h+='<div class="card"><div class="sec-title">物流信息</div><div class="muted">暂无物流信息</div></div>';
+  }
+  }
+  /* 商品清单（卡顶店铺行：店铺名 + 进店入口，点击进店铺主页，与购物车门店名同口径） */
+  h+='<div class="card"><div class="sec-title">商品清单</div>'
+    +'<div style="display:flex;align-items:center;gap:6px;padding:2px 0 10px;cursor:pointer" onclick="go(\'shop\')"><i data-ic="store"></i><span style="font-size:13px;font-weight:600;color:var(--t1)">'+o.shop+'</span><span style="color:var(--t3);font-size:12px;margin-left:auto">进店 ›</span></div>'
+    +o.items.map(function(it){return '<div class="oc-item"><div class="thumb"><i data-ic="'+it.ic+'"></i></div><div class="info"><h4>'+it.n+'</h4><p>'+it.spec+'</p></div><div class="pr">¥'+it.p+'<small>× '+it.q+'</small></div></div>'}).join('')+'</div>';
+  /* 金额明细：商品小计带共 N 件；优惠券行展示券类型快照（不含商家券名）+ 抵扣金额（用券订单展示） */
+  h+='<div class="card"><div class="sec-title">金额明细</div>'
+    +'<div class="od-kv"><span class="k">商品小计<span style="color:var(--t3);font-weight:400;margin-left:4px">共 '+o.items.reduce(function(s,it){return s+it.q},0)+' 件</span></span><span class="v">¥'+o.sub+'</span></div>'
+    +'<div class="od-kv"><span class="k">运费</span><span class="v">¥'+o.freight+'</span></div>'
+    +(o.coupon?'<div class="od-kv"><span class="k">优惠券抵扣'+(o.cpName?'（'+o.cpName+'）':'')+'</span><span class="v green">-¥'+o.coupon+'</span></div>':'')
+    +'<div class="od-kv"><span class="k">实付款</span><span class="v red">¥'+o.pay+'</span></div>'
+    +(o.close?'<div class="od-close-note">关闭原因：'+o.close+'</div>':'')
+    +'</div>';
+  /* 订单信息（含订单备注：下单时结算页「备注」写入，无备注不展示该行） */
+  h+='<div class="card"><div class="sec-title">订单信息</div>'
+    +'<div class="od-kv"><span class="k">订单号</span><span class="v">'+o.id+'<span class="copy" onclick="copyTxt(\''+o.id+'\')">复制</span></span></div>'
+    +'<div class="od-kv"><span class="k">下单时间</span><span class="v">'+oidTime(o.id)+'</span></div>'
+    +'<div class="od-kv"><span class="k">支付方式</span><span class="v">'+(o.payWay||'未支付')+'</span></div>'
+    +(o.msg?'<div class="od-kv"><span class="k">订单备注</span><span class="v">'+o.msg+'</span></div>':'')
+    +(o.src?'<div class="od-kv"><span class="k">订单来源</span><span class="v">'+o.src+'</span></div>':'')
+    +'</div>';
+  /* 售后信息：动态列出该订单全部售后单（一笔订单可同时存在多笔，不同商品各自申请） */
+  (function(){
+    var rfs=orderRfs(o);
+    if(rfs.length){
+      h+='<div class="card"><div class="sec-title">售后信息</div>'
+        +rfs.map(function(x){return '<div class="as-row" onclick="openRf(\''+x.k+'\')"><span class="l"><span class="no">'+x.r.id+'</span><span class="pill blue">'+x.r.type+'</span></span><span style="display:flex;align-items:center;gap:8px"><span class="pill '+({'待商家审核':'red','待寄回':'orange','已寄回':'orange','商家已寄出':'green','退款成功':'green'}[x.r.st]||'gray')+'">'+x.r.st+'</span><span style="color:var(--t3)">›</span></span></div>'}).join('')
+        +'</div>';
+    }
+  })();
+  /* 底部操作 */
+  var b='';
+  if(o.st==='待支付')b='<span class="oc-btn ghost" onclick="cancelOrder(\''+o.id+'\')">取消订单</span><span class="oc-btn solid" onclick="toast(\'即将跳转收银台（演示）\')">继续支付</span>';
+  else if(o.st==='待发货')b='<span class="oc-btn ghost" onclick="cancelOrder(\''+o.id+'\')">取消订单</span>';
+  else if(o.st==='待使用')b='<span class="oc-btn ghost" onclick="refundLocal(\''+o.id+'\')">申请退款</span><span class="oc-btn solid" onclick="toast(\'已调起扫码核销（演示）\')">门店扫码核销</span>';
+  else if(o.st==='待收货')b='<span class="oc-btn ghost" onclick="toast(\'物流跟踪不在本期原型范围\')">查看物流</span><span class="oc-btn ghost" onclick="openRa(\''+o.id+'\')">申请售后</span><span class="oc-btn solid" onclick="confirmReceipt(\''+o.id+'\')">确认收货</span>';
+  else if(o.st==='已完成')b='<span class="oc-btn ghost" onclick="openRa(\''+o.id+'\')">申请售后</span><span class="oc-btn solid" onclick="buyAgain(\''+o.id+'\')">再次购买</span>';
+  else if(o.st==='已关闭')b='<span class="oc-btn solid" onclick="buyAgain(\''+o.id+'\')">再次购买</span>';
+  if(b)h+='<div class="od-bottom">'+b+'</div>';
+  $('odBody').innerHTML=h;
+  hydrateIcons();
+}
+function openOrderAs(asId){ /* 兼容旧调用：按售后单号定位（新代码直接用 openRf(key)） */
+  var rfKey=null;for(var k in REFUNDS)if(REFUNDS[k].id===asId)rfKey=k;
+  if(rfKey)openRf(rfKey);else toast('该售后单为演示口径，未配置详情样例');
+}
+
+/* ---------- 申请售后（两步：第一步选商品+类型 → 第二步填原因/数量/金额/说明/凭证后提交） ---------- */
+var raType='',raReason='',raMsg='',raFrom='order-detail',raIt=0,raImgs=[],raQty=1;
+var RA_TYPES=[
+  {k:'仅退款',ic:'bolt',d:'未收到货 / 未发货商品，商家同意后平台原路退款，无退货环节'},
+  {k:'退货退款',ic:'box',d:'需寄回商品，商家确认收货后退款'},
+  {k:'换货',ic:'refresh',d:'尺码 / 破损等换新，寄回后商家寄出新商品，不涉及退款'},
+  {k:'补发',ic:'truck',d:'少件 / 漏发配件，商家补寄商品，无需寄回'}
+];
+function openRa(oid,from){raFrom=from||curPage||'order-detail';raType='';raReason='';raMsg='';raIt=0;raImgs=[];raQty=1;raOid=oid||curOdId||ORDERS[0].id;go('refund-apply')}
+var raOid='';
+function raBack(){goBack(raFrom)}
+function raBack2(){go('refund-apply',null,true)}
+function raRender(){if(curPage==='refund-apply2')renderRa2();else renderRa()}
+function raCurReason(){var set=RA_REASONS[raType]||[];for(var i=0;i<set.length;i++)if(set[i].n===raReason)return set[i];return null}
+/* 第一步：选择商品行 + 售后类型 → 下一步 */
+function renderRa(){
+  var o=findOrder(raOid)||ORDERS[0];
+  var it=o.items[raIt]||o.items[0];
+  var h='';
+  /* 多商品订单：按商品行选择申请对象（同一商品同时仅一笔进行中售后） */
+  if(o.items.length>1){
+    h+='<div class="card"><div class="sec-title">选择商品<small style="font-size:10px;color:var(--t3);font-weight:400">按商品行申请 · 同一商品同时仅可有一笔进行中的售后</small></div>'
+      +o.items.map(function(g,i){return '<div class="ra-goods ra-pick'+(i===raIt?' on':'')+'" onclick="pickRaIt('+i+')"><span class="ra-radio'+(i===raIt?' on':'')+'"></span><div class="thumb"><i data-ic="'+g.ic+'"></i></div><div class="g"><h4>'+g.n+'</h4><p>'+g.spec+'</p></div><div class="pr" style="font-size:13px;font-weight:600;flex:none">¥'+g.p+'<small>× '+g.q+'</small></div></div>'}).join('')+'</div>';
+  }else{
+    h+='<div class="card"><div class="ra-goods"><div class="thumb"><i data-ic="'+it.ic+'"></i></div><div class="g"><h4>'+it.n+'</h4><p>'+it.spec+' · 订单 '+o.id+'</p></div><div class="pr" style="font-size:13px;font-weight:600;flex:none">¥'+it.p+'</div></div></div>';
+  }
+  h+='<div class="card"><div class="sec-title">选择售后类型</div><div class="ra-types">'+RA_TYPES.map(function(t){return '<div class="ra-type'+(raType===t.k?' on':'')+'" onclick="pickRaType(\''+t.k+'\')"><div class="tic"><i data-ic="'+t.ic+'"></i></div><h5>'+t.k+'</h5><p>'+t.d+'</p></div>'}).join('')+'</div></div>';
+  h+='<div style="padding:6px 0 4px"><button class="btn btn-primary" onclick="raNext()">下一步</button></div>';
+  $('raBody').innerHTML=h;
+  hydrateIcons();
+}
+function pickRaIt(i){raIt=i;raType='';raReason='';raMsg='';raImgs=[];raQty=1;renderRa()}
+function pickRaType(t){raType=t;raReason='';raMsg='';raImgs=[];raQty=1;renderRa()}
+function raNext(){
+  if(!raType){toast('请先选择售后类型');return}
+  /* 同一商品同一时间仅允许一笔进行中的售后：重复申请拦截 */
+  var o=findOrder(raOid)||ORDERS[0];
+  var it=o.items[raIt]||o.items[0];
+  var dup=orderRfs(o).some(function(x){return asOngoing(x.r.st)&&x.r.goods.n===it.n});
+  if(dup){toast('该商品已有进行中的售后单，请等待处理完成后再申请');return}
+  go('refund-apply2');
+}
+/* 第二步：申请原因（下拉）+ 售后数量 + 退款金额 + 说明凭证 → 提交申请 */
+function renderRa2(){
+  var o=findOrder(raOid)||ORDERS[0];
+  var it=o.items[raIt]||o.items[0];
+  var refundable=(raType==='仅退款'||raType==='退货退款');
+  var rc=raCurReason();
+  var t='申请'+raType;
+  $('ra2Title').textContent=t;$('stageTitle').textContent=t;
+  var h='';
+  /* 页顶：所申请商品 + 售后类型 */
+  h+='<div class="card"><div class="ra-goods"><div class="thumb"><i data-ic="'+it.ic+'"></i></div><div class="g"><h4>'+it.n+'</h4><p>'+it.spec+' · 订单 '+o.id+'</p></div><span class="pill red" style="flex:none">'+raType+'</span></div></div>';
+  /* 申请原因：下拉选择（原因集由平台在总管理后台按售后类型配置，此处为 C 端展示层） */
+  h+='<div class="card"><div class="sec-title">申请原因</div><select class="ra-select" id="raReasonSel" onchange="raReasonPick(this.value)">'
+    +'<option value="">请选择申请原因</option>'
+    +RA_REASONS[raType].map(function(r){return '<option value="'+r.n+'"'+(raReason===r.n?' selected':'')+'>'+r.n+'</option>'}).join('')
+    +'</select></div>';
+  /* 售后数量：上限 = 商品购买数量（线上口径为购买数量减去已售后数量） */
+  h+='<div class="card"><div class="sec-title">售后数量</div><div class="ra-qty"><span class="ct-qty"><b class="'+(raQty<=1?'dis':'')+'" onclick="raQtySet(-1)">−</b><i>'+raQty+'</i><b class="'+(raQty>=it.q?'dis':'')+'" onclick="raQtySet(1)">+</b></span><span class="ra-qty-max">最多可售后 '+it.q+' 件</span></div></div>';
+  /* 退款金额：仅退款 / 退货退款展示，默认按实付款封顶；换货 / 补发为商品流转不展示金额区块 */
+  if(refundable){
+    h+='<div class="card"><div class="ra-amt"><span class="l">退款金额<small>按商品行申请 · 累计退款不可超过订单实付款 ¥'+o.pay+'（用券等优惠分摊后，默认按实付款封顶）</small></span><span>¥ <input id="raAmt" value="'+Math.min(parseFloat(it.p)*raQty,parseFloat(o.pay)).toFixed(2)+'"></span></div></div>';
+  }
+  /* 问题描述与上传凭证：按所选原因的后台配置决定必填 / 选填；凭证支持图片 / 视频 */
+  if(raReason){
+    h+='<div class="card"><div class="sec-title" style="padding-bottom:6px">问题描述<span class="ra-req'+(rc&&rc.d?'':' opt')+'"></span></div>'
+      +'<textarea class="ra-ta" id="raMsg" maxlength="200" placeholder="'+(rc&&rc.d?'请填写问题描述（必填），说明商品问题、期望的处理方式等':'补充说明（选填，可描述问题描述、期望的处理方式等）')+'" oninput="$(\'raCnt\').textContent=this.value.length+\'/200 字\'">'+raMsg+'</textarea><div class="ra-counter" id="raCnt">'+raMsg.length+'/200 字</div>'
+      +'<div style="border-top:1px solid var(--line);margin-top:4px;padding:10px 0 2px"><div class="sec-title" style="padding:0 0 8px">上传凭证<span class="ra-req'+(rc&&rc.p?'':' opt')+'"></span><small style="font-size:10px;color:var(--t3);font-weight:400;margin-left:6px">图片≤10MB · 视频≤50MB，最多 9 个</small></div><div class="ra-evi">'
+      +raImgs.map(function(t,i){return t==='video'
+        ?'<div class="tile" onclick="raDelImg('+i+')"><i data-ic="camera"></i><span>凭证'+(i+1)+'</span><b class="vtag">▶</b></div>'
+        :'<div class="tile" onclick="raDelImg('+i+')"><i data-ic="camera"></i><span>凭证'+(i+1)+'</span></div>'}).join('')
+      +(raImgs.length<9?'<div class="tile add" onclick="raAddImg()"><i data-ic="camera"></i>上传</div>':'')
+      +'</div></div></div>';
+  }
+  h+='<div style="padding:6px 0 4px"><button class="btn btn-primary" onclick="submitRa()">提交申请</button></div>';
+  $('ra2Body').innerHTML=h;
+  hydrateIcons();
+}
+function pickRaReason(r){raReason=r;raRender()}
+function raReasonPick(v){raReason=v;raRender()}
+function raQtySet(d){
+  var o=findOrder(raOid)||ORDERS[0];
+  var it=o.items[raIt]||o.items[0];
+  raQty=Math.max(1,Math.min(it.q,raQty+d));
+  renderRa2();
+}
+/* 上传凭证：演示交替添加图片 / 视频凭证（线上由用户在相册 / 拍摄中选择类型） */
+function raAddImg(){if(raImgs.length>=9){toast('凭证最多上传 9 个');return}raImgs.push(raImgs.length%2?'video':'img');raRender()}
+function raDelImg(i){raImgs.splice(i,1);raRender()}
+function submitRa(){
+  if(!raType){toast('请选择售后类型');return}
+  if(!raReason){toast('请选择申请原因');return}
+  var rc=raCurReason();
+  if(rc&&rc.d&&!$('raMsg').value.trim()){toast('该原因需填写问题描述');return}
+  if(rc&&rc.p&&!raImgs.length){toast('该原因需上传售后凭证，至少 1 个');return}
+  var refundable=(raType==='仅退款'||raType==='退货退款');
+  var amt='';
+  if(refundable){
+    var v=parseFloat($('raAmt').value);
+    if(!v||v<=0){toast('请填写退款金额');return}
+    var o=findOrder(raOid);
+    if(v>parseFloat(o.pay)){toast('退款金额不可超过订单实付款');return}
+    amt=v.toFixed(2);
+  }
+  var it=findOrder(raOid).items[raIt]||findOrder(raOid).items[0];
+  REFUNDS.rfNew={id:'SH202612030001',type:raType,st:'待商家审核',goods:{ic:it.ic,n:it.n,spec:it.spec},cnt:raQty+' 件',amt:amt||null,reason:raReason,msg:$('raMsg').value,imgs:raImgs.length,time:'2026-12-03 21:25',oid:raOid,isNew:true};
+  toast('售后申请已提交，等待商家审核');
+  openRf('rfNew');
+}
+
+/* ---------- 售后详情 ---------- */
+var curRfKey='';
+function openRf(k){curRfKey=k;go('refund-detail')}
+function rfBack(){
+  var r=REFUNDS[curRfKey];
+  /* 栈顶若是申请售后两步页（提交后进入的来路），跳过它们，返回上一实际页面 */
+  while(NAV_HIS.length&&(NAV_HIS[NAV_HIS.length-1]==='refund-apply'||NAV_HIS[NAV_HIS.length-1]==='refund-apply2'))NAV_HIS.pop();
+  if(r)curOdId=r.oid;
+  goBack(r?'order-detail':'orders');
+}
+function rfHeroDesc(st){
+  return {'待商家审核':'商家正在审核，一般 48 小时内处理','退款成功':'退款已原路退回支付账户，请注意查收','待寄回':'商家已同意，请按退货地址寄回商品并填写寄回物流','已寄回':'寄回商品在途，商家确认收货后退款','商家已拒绝':'商家拒绝了本次售后申请，可查看拒绝说明','商家已寄出':'商家已寄出商品，换货 / 补发即告完成，新商品物流可正常跟踪','已关闭':'售后已关闭'}[st]||'';
+}
+/* 各样例的步骤进度：done 数 / 当前步下标 / 终止式（与 RF_STEPS 状态机一一对应，
+   四类型通用：待商家审核 / 商家已拒绝 / 已关闭；分类型：各流程环节） */
+function rfProgress(r){
+  var d;
+  if(r.st==='待商家审核')d={done:1,cur:1};
+  else if(r.st==='商家已拒绝')d={terminal:['买家申请','商家审核','商家拒绝（流程终止）'],stop:'red'};
+  else if(r.st==='已关闭')d={terminal:['买家申请','商家审核','买家撤回申请（售后关闭）'],stop:'gray'};
+  else if(r.type==='仅退款')d=(r.st==='退款成功')?{done:3,cur:-1}:{done:1,cur:1};
+  else if(r.type==='退货退款'){
+    if(r.st==='待寄回')d={done:2,cur:2};
+    else if(r.st==='已寄回')d={done:3,cur:3};
+    else d={done:5,cur:-1};
+  }
+  else if(r.type==='换货'){
+    if(r.st==='待寄回')d={done:2,cur:2};
+    else if(r.st==='已寄回')d={done:3,cur:3};
+    else if(r.st==='商家已寄出')d={done:5,cur:-1};
+    else d={done:2,cur:2};
+  }
+  /* 商家已寄出＝售后单终态（寄出即完结，不依赖物流签收回传）；新商品物流走正常订单物流跟踪 */
+  else if(r.type==='补发')d=(r.st==='商家已寄出')?{done:3,cur:-1}:{done:2,cur:2};
+  return d;
+}
+function renderRf(){
+  var r=REFUNDS[curRfKey];if(!r){$('rfBody').innerHTML='<div class="empty"><div class="em">📄</div>请从左侧导航选择售后样例</div>';return}
+  var prog=rfProgress(r);
+  var steps=prog.terminal||RF_STEPS[r.type];
+  var tl='';
+  for(var i=0;i<steps.length;i++){
+    var cls='tl-step';
+    if(prog.terminal){if(i<steps.length-1)cls+=' done';else cls+=' stop'+(prog.stop==='gray'?' graystop':'')}
+    else{if(i<prog.done)cls+=' done';else if(i===prog.cur)cls+=' cur'}
+    var desc='';
+    if(i===0)desc=r.time+' 提交申请';
+    else if(prog.terminal&&i===steps.length-1)desc=(prog.stop==='gray'?'本次售后已结束，订单继续正常履约':'可查看商家拒绝说明，如需继续处理可再次申请');
+    else if(!prog.terminal&&i===prog.cur)desc={'待寄回':'请按退货地址寄回商品并填写寄回物流','已寄回':'寄回商品在途，商家确认后推进流程','待商家审核':'请耐心等待商家审核，期间可撤回申请'}[r.st]||'';
+    tl+='<div class="'+cls+'"><span class="tl-dot"></span><div class="tl-body"><h5>'+steps[i]+'</h5>'+(desc?'<p>'+desc+'</p>':'')+'</div></div>';
+  }
+  var h='<div class="rf-hero'+(r.st==='已关闭'?' gray':'')+'"><div class="hic"><i data-ic="'+(r.st==='已关闭'||r.st==='商家已拒绝'?'info':'shield')+'"></i></div><h3>'+r.st+'</h3><p>'+rfHeroDesc(r.st)+'</p></div>';
+  h+='<div class="card"><div class="sec-title">处理进度</div><div class="tl">'+tl+'</div></div>';
+  /* 商品信息（点击进商品详情） */
+  h+='<div class="card"><div class="sec-title">商品信息<span style="font-size:10px;color:var(--t3);font-weight:400;margin-left:6px">点击查看商品</span></div><div class="oc-item" style="padding-top:2px;cursor:pointer" onclick="go(\'goods\')"><div class="thumb"><i data-ic="'+r.goods.ic+'"></i></div><div class="info"><h4>'+r.goods.n+'</h4><p>'+r.goods.spec+'</p></div><span style="flex:none;color:var(--t3);font-size:14px">›</span></div></div>';
+  /* 售后信息 */
+  h+='<div class="card"><div class="sec-title">售后信息</div>'
+    +'<div class="od-kv"><span class="k">售后单号</span><span class="v">'+r.id+'<span class="copy" onclick="copyTxt(\''+r.id+'\')">复制</span></span></div>'
+    +'<div class="od-kv"><span class="k">售后类型</span><span class="v">'+r.type+'</span></div>'
+    +(r.cnt?'<div class="od-kv"><span class="k">售后数量</span><span class="v">'+r.cnt+'</span></div>':'')
+    +'<div class="od-kv"><span class="k">关联订单</span><span class="v">'+r.oid+'</span></div>'
+    +'<div class="od-kv"><span class="k">申请原因</span><span class="v">'+r.reason+'</span></div>'
+    +(r.msg?'<div class="od-kv"><span class="k">申请说明</span><span class="v">'+r.msg+'</span></div>':'')
+    +(r.imgs?'<div class="od-kv"><span class="k">售后凭证</span><span class="v">'+r.imgs+' 个（图片 / 视频）</span></div>':'')
+    +'<div class="od-kv"><span class="k">申请时间</span><span class="v">'+r.time+'</span></div>'
+    +(r.amt?'<div class="od-kv"><span class="k">退款金额</span><span class="v red">¥'+r.amt+'</span></div>':'<div class="od-kv"><span class="k">退款金额</span><span class="v muted" style="color:var(--t3)">商品流转售后，不产生退款</span></div>')
+    +(r.doneInfo?'<div class="od-kv"><span class="k">'+(r.type==='仅退款'||r.type==='退货退款'?'退款结果':'处理结果')+'</span><span class="v green">'+r.doneInfo+'</span></div>':'')
+    +'</div>';
+  /* 已拒绝：拒绝说明 */
+  if(r.rejNote)h+='<div class="card"><div class="sec-title">商家拒绝说明</div><div style="background:var(--red-l);border-radius:9px;padding:10px 12px;font-size:12px;color:var(--red);line-height:1.7">'+r.rejNote+'</div></div>';
+  /* 已关闭：关闭原因 */
+  if(r.closeInfo)h+='<div class="od-close-note" style="margin:0 0 12px">'+r.closeInfo+'</div>';
+  /* 待寄回：退货地址卡 */
+  if(r.pushAddr){
+    h+='<div class="card"><div class="sec-title">退货地址<span style="font-size:11px;color:var(--t3);font-weight:400;margin-left:6px">商家推送</span></div><div class="addr-row"><span class="aic"><i data-ic="pin"></i></span><div><h4>'+r.pushAddr.name+' '+r.pushAddr.tel+'</h4><p>'+r.pushAddr.addr+'</p></div></div><div style="text-align:right;padding-top:8px"><span class="copy" style="font-size:11px;color:var(--red);cursor:pointer" onclick="copyTxt(\''+r.pushAddr.addr+'\')">复制地址</span></div></div>';
+  }
+  /* 已寄回（买家寄出）/ 已寄出（商家寄出）物流卡 */
+  if(r.express)h+='<div class="card"><div class="sec-title">我寄出的</div><div class="od-kv"><span class="k">物流公司</span><span class="v">'+r.express.co+'</span></div><div class="od-kv"><span class="k">运单号</span><span class="v">'+r.express.no+'<span class="copy" onclick="copyTxt(\''+r.express.no+'\')">复制</span></span></div></div>';
+  if(r.out)h+='<div class="card"><div class="sec-title">'+r.out.title+'</div><div class="od-kv"><span class="k">物流公司</span><span class="v">'+r.out.co+'</span></div><div class="od-kv"><span class="k">运单号</span><span class="v">'+r.out.no+'<span class="copy" onclick="copyTxt(\''+r.out.no+'\')">复制</span></span></div></div>';
+  /* 操作按钮 */
+  var b='';
+  if(r.st==='待商家审核')b='<button class="btn btn-ghost" style="width:100%" onclick="withdrawRf()">撤回申请</button>';
+  else if(r.st==='待寄回')b='<button class="btn btn-primary" onclick="openRfExpress()">填写寄回物流</button>';
+  else if(r.st==='商家已拒绝'||r.st==='已关闭')b='<button class="btn btn-ghost" style="width:100%" onclick="openRa()">再次申请</button>';
+  if(b)h+='<div style="padding:6px 0 4px">'+b+'</div>';
+  $('rfBody').innerHTML=h;
+  hydrateIcons();
+}
+function withdrawRf(){
+  openConfirm('撤回申请','撤回后本次售后将关闭，可再次发起售后申请；订单继续正常履约。','撤回申请',function(){
+    var r=REFUNDS[curRfKey];if(!r)return;
+    r.st='已关闭';r.closeInfo='买家主动撤回售后申请，售后关闭；订单继续正常履约';
+    renderRf();toast('售后已关闭，可再次发起申请');
+  });
+}
+/* 寄回物流弹窗 */
+var rfCo='';
+function openRfExpress(){rfCo='';$('rfCoTxt').textContent='请选择物流公司';$('rfCoTxt').className='ph';$('rfCoRow').classList.remove('picked');$('rfNoInput').value='';$('rfExprMask').classList.add('show')}
+function scanWaybill(){$('rfNoInput').value='SF1234567890001';toast('已识别快递面单，运单号已填入')}
+function openCoPick(){$('coSearchInput').value='';renderCoList();$('coMask').classList.add('show')}
+function renderCoList(){
+  var kw=($('coSearchInput').value||'').trim();
+  var list=EXPRESS.filter(function(c){return !kw||c.indexOf(kw)>-1});
+  $('coList').innerHTML=list.length
+    ? list.map(function(c){return '<div class="co-item" onclick="pickCo(\''+c+'\')"><span>'+c+'</span>'+(rfCo===c?'<span class="ck">✓</span>':'')+'</div>'}).join('')
+    : '<div class="co-empty">未找到「'+kw+'」相关物流公司</div>';
+}
+function pickCo(c){
+  rfCo=c;$('rfCoTxt').textContent=c;$('rfCoTxt').className='';$('rfCoRow').classList.add('picked');closeMask('coMask');
+}
+function saveRfExpress(){
+  if(!rfCo){toast('请选择物流公司');return}
+  var no=($('rfNoInput').value||'').trim();
+  if(!no){toast('请填写运单号');return}
+  closeMask('rfExprMask');
+  var r=REFUNDS[curRfKey];if(!r)return;
+  r.express={co:rfCo,no:no};
+  r.st='已寄回';
+  renderRf();toast('寄回物流已提交，等待商家确认收货');
+}
+
+/* ---------- C端首页 / 卡券包 / 店铺主页 ---------- */
+/* 首页金刚区（2 行 × 3 列，图标 + 中文名 + 英文小标）：act 为定制点击文案，「平台自营」不做跳转、toast「进入平台自营的门店」 */
+var HM_ICONS=[
+  {ic:'hotpot',n:'到店堂食',en:'DINE IN'},
+  {ic:'truck',n:'点餐外卖',en:'DELIVERY'},
+  {ic:'cart',n:'平台自营',en:'SELF',act:'进入平台自营的门店'},
+  {ic:'box',n:'今日速提',en:'PICKUP'},
+  {ic:'crown',n:'会员专区',en:'VIP'},
+  {ic:'store',n:'精选商家',en:'FEATURED'}
+];
+/* 瀑布流商品卡（withShop=带门店行，门店名点击进店铺主页） */
+function wfCard(g,withShop){
+  return '<div class="wg" onclick="go(\'goods\')">'
+    +'<div class="th" style="height:'+(g.h||150)+'px"><i data-ic="'+g.ic+'"></i></div>'
+    +'<div class="bd"><h4>'+g.n+'</h4><div class="pr"><b>¥'+g.p+'</b><small>'+g.sold+'</small></div>'
+    +(withShop?'<div class="shop"><i data-ic="store"></i><span onclick="event.stopPropagation();go(\'shop\')">'+g.shop+'</span>'+(g.local?'<span class="pill blue" style="font-size:9px;padding:1px 6px">到店核销</span>':'')+'</div>':'')
+    +'</div></div>';
+}
+function renderHome(){
+  $('hmIcons').innerHTML=HM_ICONS.map(function(t){return '<div class="it" onclick="toast(\''+(t.act||t.n+'频道（演示）')+'\')"><div class="ic"><i data-ic="'+t.ic+'"></i></div><b>'+t.n+'</b><small>'+t.en+'</small></div>'}).join('');
+  $('hmShops').innerHTML=SHOPS.map(function(s){return '<div class="hm-shop" onclick="go(\'shop\')"><div class="lg"><i data-ic="store"></i></div><h5>'+s.name+'</h5><p>'+s.tags+'</p></div>'}).join('');
+  $('homeWf').innerHTML=HOME_GOODS.map(function(g){return wfCard(g,true)}).join('');
+  hydrateIcons();
+}
+/* 卡券包 */
+var cwFilter='未使用';
+function bindCwTabs(){
+  var tabs=$('cwTabs').querySelectorAll('span');
+  for(var i=0;i<tabs.length;i++)tabs[i].addEventListener('click',function(){
+    cwFilter=this.getAttribute('data-cf');
+    for(var j=0;j<tabs.length;j++)tabs[j].classList.remove('on');
+    this.classList.add('on');renderCoupons();
+  });
+}
+function cwCard(c){
+  var off=c.st!=='未使用';
+  return '<div class="cw-card'+(off?' off':'')+'">'
+    +'<div class="cw-face"><div class="f"><small>¥</small>'+c.face+'</div>'+(c.cond?'<div class="c">'+c.cond+'</div>':'')+'</div>'
+    /* C端不展示券名（商家后台自拟名称仅内部可见），首行用券类型标签 + 指定商品标识组合展示 */
+    +'<div class="cw-info"><h5><span class="cp-tag">'+c.type+'</span>'+(c.goods?'<span class="cp-goods">限指定商品</span>':'')+'</h5>'
+    +'<div class="cw-shop" onclick="go(\'shop\')"><i data-ic="store"></i>'+c.shop+'</div>'
+    +'<div class="cw-days">'+c.days+' · '+c.note+'</div></div>'
+    +(off?'<span class="cw-stamp">'+c.st+'</span>':'<span class="cw-use" onclick="useCp(\''+c.id+'\')">立即使用</span>')
+    +'</div>';
+}
+/* 立即使用：全场券直接进店；指定商品券进「券可用商品」二级页（页顶券信息 + 可用商品瀑布流） */
+function useCp(id){
+  var c=null;
+  for(var i=0;i<WALLET_COUPONS.length;i++)if(WALLET_COUPONS[i].id===id)c=WALLET_COUPONS[i];
+  if(c&&c.goods){cpUse=c;go('coupon-goods')}
+  else go('shop');
+}
+function renderCoupons(){
+  var list=WALLET_COUPONS.filter(function(c){return c.st===cwFilter});
+  $('cwList').innerHTML=list.length
+    ? list.map(cwCard).join('')
+    : '<div class="empty"><div class="em">🎟️</div>暂无'+cwFilter+'优惠券</div>';
+  hydrateIcons();
+}
+/* 店铺主页（shopClosed：门店暂停营业演示态，#shop-closed 直达） */
+var shopClosed=false;
+function renderShop(){
+  $('shName').textContent=SHOP.name;
+  $('shMeta').textContent='在售 '+SHOP.onsale+' · 粉丝 '+SHOP.fans;
+  $('shClosedPill').style.display=shopClosed?'':'none';
+  $('shopClosedBar').style.display=shopClosed?'':'none';
+  var fb=$('shFollow');
+  if(SHOP.follow){fb.textContent='已关注';fb.classList.add('on')}
+  else{fb.textContent='关注';fb.classList.remove('on')}
+  /* 店铺页「关注券」入口（对应商家后台优惠券「场景设计：店铺页关注券入口」）：
+     未关注点领取 → 先引导关注，关注成功后到账；已关注直接领取；每活动每人限领 1 张 */
+  var f=SHOP.fCoupon,fc=$('shFcp');
+  if(f){
+    fc.style.display='';
+    fc.innerHTML='<div class="f"><b>关注券</b><h5>立减 ¥'+f.face+'（无门槛）</h5><p>'+f.act+' · 领取后 '+f.days+' 天内可用</p></div>'
+      +(f.claimed?'<span class="fbtn got">已领取</span>':'<span class="fbtn" onclick="claimFollowCp()">'+(SHOP.follow?'领取':'关注领取')+'</span>');
+  }else fc.style.display='none';
+  /* 领券中心 banner：门店后台开启店铺满减券 / 商品立减券后自动展示；
+     副标实时汇总本店可领券，领完后引导回卡券包查看 */
+  var cc=$('shCc');
+  if(SHOP.cc&&SHOP.cc.on){
+    cc.style.display='';
+    var left=COUPONS.filter(function(c){return !c.got});
+    $('shCcSub').textContent=left.length
+      ? left.map(cpShort).join(' · ')+' · 领取后到账卡券包'
+      : '已领取全部可用优惠券，可在卡券包查看';
+  }else cc.style.display='none';
+  $('shHot').innerHTML=SHOP.hot.map(function(g){
+    return '<div class="hi" onclick="go(\'goods\')"><div class="th"><i data-ic="'+g.ic+'"></i></div><h5>'+g.n+'</h5><p>¥'+g.p+'</p></div>';
+  }).join('');
+  $('shopWf').innerHTML=SHOP.goods.map(function(g){return wfCard(g,false)}).join('');
+  hydrateIcons();
+}
+/* 关注券入口领取：未关注先引导关注（关注成功后券到账），已关注直接领取；限领按「用户 × 活动」去重 */
+function claimFollowCp(){
+  var f=SHOP.fCoupon;if(!f||f.claimed)return;
+  if(!SHOP.follow){
+    SHOP.follow=true;
+    f.claimed=true;
+    WALLET_COUPONS.unshift({id:'w8',st:'未使用',name:f.name,type:'店铺关注券',face:f.face,cond:'',shop:SHOP.name,days:'领取后 '+f.days+' 天内可用',note:f.act+' · 每活动每人限领 1 张 · 不因取关回收，按券有效期到期失效'});
+    toast('关注成功，关注券已到账');
+  }else{
+    f.claimed=true;
+    WALLET_COUPONS.unshift({id:'w8',st:'未使用',name:f.name,type:'店铺关注券',face:f.face,cond:'',shop:SHOP.name,days:'领取后 '+f.days+' 天内可用',note:f.act+' · 每活动每人限领 1 张 · 不因取关回收，按券有效期到期失效'});
+    toast('领取成功，关注券已到账');
+  }
+  renderShop();
+}
+/* 关注 / 取消关注店铺：仅处理关注关系；关注券由店铺页「关注券」入口领取（非自动发放），
+   已领取的券不因取关回收，按券自身有效期到期失效 */
+function toggleShopFollow(){
+  if(!SHOP.follow){
+    SHOP.follow=true;
+    renderShop();toast('关注成功，可在店铺页「关注券」入口领取关注券');
+  }else{
+    openConfirm('取消关注','取消后将不再接收该店铺动态；已领取的优惠券不收回，仍可正常使用（按券自身有效期到期失效）。','取消关注',function(){
+      SHOP.follow=false;renderShop();toast('已取消关注');
+    });
+  }
+}
+/* 券可用商品（店铺二级页：页顶券信息 + 可用商品瀑布流） */
+var cpUse=null;
+function renderCpGoods(){
+  var c=cpUse||WALLET_COUPONS[1];
+  var goods=SHOP.goods.filter(function(g){return g.n.indexOf(c.mk)>-1});
+  var h='<div class="cg-hero"><div class="f"><small>¥</small>'+c.face+'</div><div class="t"><h4>'+c.type+(c.goods?' · 限指定商品':'')+'</h4><p>'+c.shop+'</p><p>'+c.days+' · '+c.note+'</p></div></div>';
+  h+='<div class="sh-sec" style="padding-top:4px">'+(c.goods?'可用商品':'本店商品')+'<span>'+goods.length+' 件 · 均可使用该券下单</span></div>';
+  h+='<div class="wf">'+(goods.length?goods.map(function(g){return wfCard(g,false)}).join(''):'<div class="empty" style="padding:40px 0"><div class="em">🎟️</div>暂无该券可用的商品</div>')+'</div>';
+  $('cgBody').innerHTML=h;
+  hydrateIcons();
+}
+
+/* ---------- 购物车 ---------- */
+var cartEdit=false,cartSwipeOpen=null;
+function cartFilterList(){
+  var kw=($('cartKw')&&$('cartKw').value.trim())||'';
+  if(!kw)return CART;
+  return CART.filter(function(c){return c.n.indexOf(kw)>-1||c.shop.indexOf(kw)>-1});
+}
+function renderCart(){
+  var list=cartFilterList();
+  var ok=list.filter(function(c){return c.ok});
+  var off=list.filter(function(c){return !c.ok});
+  cartSwipeOpen=null;
+  var h='';
+  if(!CART.length){
+    h='<div class="empty" style="padding-top:80px"><div class="em">🛒</div>购物车空空如也~</div><div style="text-align:center"><button class="btn btn-ghost" style="width:160px" onclick="go(\'home\')">去逛逛</button></div>';
+    $('cartBody').innerHTML=h;
+    $('cartBar').style.display='none';
+    $('cartEditBtn').style.display='none';
+    hydrateIcons();return;
+  }
+  $('cartBar').style.display='';$('cartEditBtn').style.display='';
+  if(!list.length){
+    h='<div class="empty" style="padding-top:60px"><div class="em">🔍</div>未找到与「'+$('cartKw').value.trim()+'」相关的商品</div>';
+  }
+  /* 有效商品（按店铺分组；门店名带「›」箭头标识可点击进店铺主页） */
+  var shops={};ok.forEach(function(c){(shops[c.shop]=shops[c.shop]||[]).push(c)});
+  for(var s in shops){
+    h+='<div class="ct-shop"><span class="ck center'+(shops[s].every(function(c){return c.sel})?' on':'')+'" onclick="toggleCartShop(\''+s+'\')"></span><span class="s" onclick="go(\'shop\')"><i data-ic="store"></i>'+s+'<em class="s-arr">›</em></span></div>';
+    h+=shops[s].map(function(c){return cartItem(c)}).join('');
+  }
+  /* 失效商品（已下架 / 授权过期 / 门店暂停营业 / 门店闭店） */
+  if(off.length){
+    h+='<div class="ct-off-h">失效商品<span onclick="clearOffCart()">清空失效商品</span></div>';
+    h+=off.map(function(c){return cartItem(c)}).join('');
+  }
+  $('cartBody').innerHTML=h;
+  /* 底部条：管理模式只保留全选 + 批量删除（隐藏合计金额） */
+  var sel=ok.filter(function(c){return c.sel});
+  var allSel=sel.length===ok.length&&ok.length>0;
+  var bar='<span class="ck center'+(allSel?' on':'')+'" onclick="toggleCartAll()"></span><span style="font-size:12px">全选</span>';
+  if(cartEdit){
+    bar+='<span class="sum"></span><span class="cart-btn ghost" onclick="delSelCart()">删除'+(sel.length?'('+sel.length+')':'')+'</span>';
+  }else{
+    var sum=sel.reduce(function(s,c){return s+parseFloat(c.p)*c.q},0);
+    bar+='<span class="sum">合计：<b>¥'+money(sum).slice(1)+'</b><small style="display:block;font-size:10px;color:var(--t3);text-align:right">不含运费</small></span>'
+      +'<span class="cart-btn'+(sel.length?'':' dis')+'" onclick="cartCheckout()">'+(sel.length?'结算('+sel.length+')':'结算')+'</span>';
+  }
+  $('cartBar').innerHTML=bar;
+  hydrateIcons();
+  bindCartSwipe();
+}
+function cartItem(c){
+  var idx=CART.indexOf(c);
+  if(!c.ok){
+    return '<div class="ct-wrap off-wrap" data-cid="'+c.id+'"><div class="ct off"><div class="thumb"><i data-ic="'+c.ic+'"></i></div><div class="ct-info"><h4>'+c.n+'</h4><span class="ct-off-tag">'+c.tag+'</span><div class="ct-off-shop"><i data-ic="store"></i>'+c.shop+'</div><div class="ct-off-tip">'+c.off+'</div></div><span class="ct-del" onclick="delCartItem(\''+c.id+'\')">删除</span></div><div class="ct-swipe-btn" onclick="delCartItem(\''+c.id+'\')">删除</div></div>';
+  }
+  return '<div class="ct-wrap" data-cid="'+c.id+'"><div class="ct" onclick="go(\'goods\')"><span class="ck'+(c.sel?' on':'')+'" onclick="event.stopPropagation();toggleCartSel(\''+c.id+'\')"></span>'
+    +'<div class="thumb"><i data-ic="'+c.ic+'"></i></div>'
+    +'<div class="ct-info"><h4>'+c.n+'</h4>'
+    +(c.color?'<span class="ct-spec" onclick="event.stopPropagation();editCartSpec('+idx+')">'+c.spec+' ›</span>':'<span class="ct-spec" onclick="event.stopPropagation();toast(\'该商品规格修改（演示）\')">'+c.spec+' ›</span>')
+    +'<div class="ct-row"><span class="ct-p">¥'+c.p+'</span><span class="ct-qty"><b class="'+(c.q<=1?'dis':'')+'" onclick="event.stopPropagation();cartQty('+idx+',-1)">−</b><i>'+c.q+'</i><b onclick="event.stopPropagation();cartQty('+idx+',1)">+</b></span></div></div>'
+    +(cartEdit?'<span class="ct-del" onclick="event.stopPropagation();delCartItem(\''+c.id+'\')">删除</span>':'')
+    +'</div><div class="ct-swipe-btn" onclick="delCartItem(\''+c.id+'\')">删除</div></div>';
+}
+/* 左滑删除：横向拖动露出删除按钮，松手超过一半吸附打开；纵向滑动不拦截 */
+function bindCartSwipe(){
+  var ws=document.querySelectorAll('#cartBody .ct-wrap');
+  for(var i=0;i<ws.length;i++)(function(w){
+    var card=w.querySelector('.ct');
+    var sx=0,sy=0,dx=0,drag=false,moved=false;
+    card.addEventListener('pointerdown',function(e){
+      if(e.target.closest('.ct-qty')||e.target.closest('.ct-spec')||e.target.closest('.ck')||e.target.closest('.ct-del'))return;
+      sx=e.clientX;sy=e.clientY;dx=0;drag=true;moved=false;card.classList.add('no-t');
+    });
+    card.addEventListener('pointermove',function(e){
+      if(!drag)return;
+      var x=e.clientX-sx,y=e.clientY-sy;
+      if(!moved){
+        if(Math.abs(x)<6&&Math.abs(y)<6)return;
+        if(Math.abs(y)>Math.abs(x)){drag=false;card.classList.remove('no-t');return}
+        moved=true;
+      }
+      e.preventDefault();
+      dx=Math.max(-84,Math.min(0,Math.min(x,dx<0?dx:0)));
+      card.style.transform='translateX('+dx+'px)';
+    });
+    function up(){
+      if(!drag)return;drag=false;card.classList.remove('no-t');
+      if(moved){
+        if(dx<-42){cartSwipeOpen=w;card.style.transform='translateX(-72px)'}
+        else{dx=0;card.style.transform=''}
+        suppressClick();
+      }else if(cartSwipeOpen&&cartSwipeOpen!==w){closeSwipe()}
+    }
+    card.addEventListener('pointerup',up);
+    card.addEventListener('pointercancel',up);
+  })(ws[i]);
+}
+function closeSwipe(){
+  if(!cartSwipeOpen)return;
+  var c=cartSwipeOpen.querySelector('.ct');if(c)c.style.transform='';
+  cartSwipeOpen=null;
+}
+function suppressClick(){
+  document.addEventListener('click',function f(e){
+    e.stopPropagation();e.preventDefault();
+    document.removeEventListener('click',f,true);
+  },true);
+}
+function cartFind(id){for(var i=0;i<CART.length;i++)if(CART[i].id===id)return CART[i];return null}
+function toggleCartSel(id){closeSwipe();var c=cartFind(id);if(c)c.sel=!c.sel;renderCart()}
+function toggleCartShop(shop){
+  var list=CART.filter(function(c){return c.ok&&c.shop===shop});
+  var all=list.every(function(c){return c.sel});
+  list.forEach(function(c){c.sel=!all});renderCart();
+}
+function toggleCartAll(){
+  var ok=CART.filter(function(c){return c.ok});
+  var all=ok.every(function(c){return c.sel});
+  ok.forEach(function(c){c.sel=!all});renderCart();
+}
+function cartQty(idx,d){
+  var c=CART[idx];if(!c||!c.ok)return;
+  c.q=Math.max(1,c.q+d);updateCartBadge();renderCart();
+}
+function toggleCartEdit(){cartEdit=!cartEdit;$('cartEditBtn').textContent=cartEdit?'完成':'管理';renderCart()}
+function toggleCartSearch(){
+  var bar=$('cartSearchBar');
+  var show=bar.style.display==='none';
+  bar.style.display=show?'flex':'none';
+  if(show){$('cartKw').focus()}else{clearCartSearch()}
+}
+function clearCartSearch(){if($('cartKw'))$('cartKw').value='';renderCart()}
+function editCartSpec(idx){var c=CART[idx];if(c&&c.color)openSku('edit',idx);else toast('该商品规格修改（演示）')}
+function delCartItem(id){
+  openConfirm('删除商品','确定删除该商品吗？删除后不可恢复。','删除',function(){
+    var i=CART.indexOf(cartFind(id));if(i>-1)CART.splice(i,1);
+    updateCartBadge();renderCart();toast('已删除');
+  });
+}
+function clearOffCart(){
+  openConfirm('清空失效商品','确定清空全部失效商品吗？','清空',function(){
+    for(var i=CART.length-1;i>=0;i--)if(!CART[i].ok)CART.splice(i,1);
+    renderCart();toast('失效商品已清空');
+  });
+}
+function delSelCart(){
+  var sel=CART.filter(function(c){return c.ok&&c.sel});
+  if(!sel.length){toast('请先选择要删除的商品');return}
+  openConfirm('删除商品','确定删除选中的 '+sel.length+' 件商品吗？删除后不可恢复。','删除',function(){
+    for(var i=CART.length-1;i>=0;i--)if(CART[i].ok&&CART[i].sel)CART.splice(i,1);
+    updateCartBadge();renderCart();toast('已删除');
+  });
+}
+function cartCheckout(){
+  var sel=CART.filter(function(c){return c.ok&&c.sel});
+  if(!sel.length){toast('请先选择要结算的商品');return}
+  coCtx={mode:'cart'};
+  go('checkout');
+}
+
+/* ---------- 确认订单（下单结算页）：地址卡 → 店铺分组商品 → 运费 / 备注 → 立即支付
+   数据源三入口：① 购物车勾选结算（mode=cart，按店铺分组）；② 商品详情「立即购买」（mode=buynow，单品）；
+   ③ #checkout 直达（演示数据 CO_SHOPS）。
+   运费与收货地址挂钩，按各店运费模板（FREIGHT_TPL）计算：满额包邮门槛展示「包邮」，
+   未达门槛展示具体运费金额；立即支付金额 = 商品合计 + 各店运费。
+   多门店同时结算时按门店拆单：每店生成一张独立订单（无主/子订单概念），独立履约（发货 / 包裹 / 物流）与售后；
+   同店多商品若发货方式不同（自行发货 / 平台发货，商家创建商品时选择），支付后按「门店 + 发货方式」再拆分为两张独立订单 ---------- */
+var coCtx=null;
+function coFreight(shop,sub){
+  var t=FREIGHT_TPL[shop];
+  if(!t||sub>=t.freeOver)return {fee:0,free:true};
+  return {fee:t.fee,free:false};
+}
+/* 结算页选券：券门槛（满 N 元可用）按该店商品小计判断，未达门槛置灰不可选；
+   指定商品券仅当该店含其适用商品时可选；每店最多选用 1 张，拆单后券随各自订单核销。
+   排序：可用券在前（不可用置灰在后）；组内按面额从大到小 → 面额相同先到期在前 → 到期相同门槛低在前 */
+function cpThreshold(cond){var m=(cond||'').match(/满\s*(\d+)/);return m?parseFloat(m[1]):0}
+function cpExpire(c){var m=(c.days||'').match(/(\d{4}-\d{2}-\d{2})/);return m?m[1]:'9999-12-31'}
+function cpCmp(a,b){
+  var d=parseFloat(b.face)-parseFloat(a.face);
+  if(d)return d;
+  d=cpExpire(a).localeCompare(cpExpire(b));
+  if(d)return d;
+  return cpThreshold(a.cond)-cpThreshold(b.cond);
+}
+function coShopCoupons(shop,sub,items){
+  var list=WALLET_COUPONS.filter(function(c){
+    return c.st==='未使用'&&c.shop===shop&&(!c.mk||items.some(function(g){return g.n.indexOf(c.mk)>-1}));
+  }).map(function(c){
+    var th=cpThreshold(c.cond);
+    return {c:c,ok:th<=sub};
+  });
+  list.sort(function(a,b){
+    if(a.ok!==b.ok)return a.ok?-1:1;
+    return cpCmp(a.c,b.c);
+  });
+  return list;
+}
+/* 结算页券行摘要（结构化简称，不引用券名）：有门槛「满100减20」/ 无门槛「立减50」 */
+function cpCoShort(c){var m=(c.cond||'').match(/满\s*(\d+)/);return m?'满'+m[1]+'减'+parseFloat(c.face):'立减'+parseFloat(c.face)}
+function openCoCp(shop){
+  renderCoCp(shop);
+  $('coCpMask').classList.add('show');
+}
+function renderCoCp(shop){
+  var groups=coCtx&&coCtx.groups||[];
+  var g=null;groups.forEach(function(x){if(x.shop===shop)g=x});
+  var sub=0;if(g)g.items.forEach(function(i){sub+=parseFloat(i.p)*i.q});
+  var list=coShopCoupons(shop,sub,g?g.items:[]);
+  var sel=coCtx&&coCtx.cpsel&&coCtx.cpsel[shop];
+  /* 「不使用优惠券」选项固定置顶，其后可用券在前、不可用置灰在后（组内面额降序） */
+  var h='<div class="co-cp-it" onclick="pickCoCp(\''+shop+'\',null)"><div class="f nodis">不用</div><div class="in"><h5>不使用优惠券</h5></div><span class="rdio'+(sel?'':' on')+'"></span></div>';
+  list.forEach(function(o){
+    var c=o.c;
+    h+='<div class="co-cp-it'+(o.ok?'':' dis')+'" onclick="'+(o.ok?'pickCoCp(\''+shop+'\',\''+c.id+'\')':'toast(\'未满足用券门槛（'+c.cond+'）\')')+'">'
+      +'<div class="f"><small>¥</small>'+c.face+'</div><div class="in"><h5>'+c.type+(c.goods?' · 限指定商品':'')+'</h5><p>'+(c.cond?c.cond+' · ':'')+c.days+'</p>'+(o.ok?'':'<em>未达用券门槛</em>')+'</div>'
+      +'<span class="rdio'+(sel===c.id?' on':'')+'"></span></div>';
+  });
+  $('coCpList').innerHTML=h;
+}
+function pickCoCp(shop,id){
+  if(!coCtx.cpsel)coCtx.cpsel={};
+  if(id)coCtx.cpsel[shop]=id;else delete coCtx.cpsel[shop];
+  closeMask('coCpMask');
+  renderCo();
+}
+function buildCoFromCart(){
+  var sel=CART.filter(function(c){return c.ok&&c.sel}),shops=[],map={};
+  sel.forEach(function(c){
+    if(!map[c.shop]){map[c.shop]=[];shops.push({shop:c.shop,items:map[c.shop]})}
+    map[c.shop].push({ic:c.ic,n:c.n,specs:['规格：'+c.spec],p:c.p,old:c.old||null,q:c.q});
+  });
+  return shops;
+}
+function renderCo(){
+  if(!coCtx)coCtx={mode:'demo'};
+  var groups=coCtx.mode==='cart'?buildCoFromCart():(coCtx.mode==='buynow'?[coCtx.group]:CO_SHOPS);
+  if(!coCtx.cpsel)coCtx.cpsel={};
+  coCtx.groups=groups;
+  /* 默认用券：进入确认订单时每店自动匹配「最优可用券」——列表已排序（面额降序 → 先到期 → 低门槛），取首张可用券；
+     即面额最大优先，面额相同先到期优先（尽快核销避免过期），到期日相同门槛低优先；
+     用户在选券弹窗手动选择后以用户为准（autoDone 置位，不再自动改动） */
+  if(!coCtx.autoDone){
+    groups.forEach(function(s){
+      var sub=0;s.items.forEach(function(g){sub+=parseFloat(g.p)*g.q});
+      var best=null;
+      coShopCoupons(s.shop,sub,s.items).forEach(function(o){if(!best&&o.ok)best=o.c});
+      if(best)coCtx.cpsel[s.shop]=best.id;
+    });
+    coCtx.autoDone=true;
+  }
+  var goodsTotal=0,freightTotal=0,couponTotal=0,qty=0,h='';
+  h+='<div class="card co-addr" onclick="toast(\'收货地址沿用当前的\')">'
+    +'<i data-ic="pin"></i><div class="a"><p>'+CO_ADDR.addr+'</p><span>'+CO_ADDR.name+'  '+CO_ADDR.tel+'</span></div><span class="arr">›</span></div>';
+  groups.forEach(function(s){
+    var sub=0;
+    h+='<div class="card"><div class="co-shop"><i data-ic="store"></i>'+s.shop+'</div>';
+    s.items.forEach(function(g){
+      var amt=parseFloat(g.p)*g.q;sub+=amt;goodsTotal+=amt;qty+=g.q;
+      h+='<div class="co-item"><div class="thumb"><i data-ic="'+g.ic+'"></i></div><div class="info"><h4>'+g.n+'</h4>'
+        +'<div class="co-specs">'+g.specs.map(function(t){return '<i>'+t+'</i>'}).join('')+'</div>'
+        +'<span class="co-tag">极速退款 7天无理由退换</span>'
+        +'<div class="co-pr"><span class="pp">券后价¥'+g.p+'</span>'+(g.old?'<del>¥'+g.old+'</del>':'')+'<span class="qt">× '+g.q+'</span></div></div></div>';
+    });
+    /* 运费行：与收货地址挂钩，按门店运费模板计算（满额包邮展示「包邮」，否则展示运费金额） */
+    var fr=coFreight(s.shop,sub);freightTotal+=fr.fee;
+    /* 优惠券行：每店可选 1 张（卡券包「未使用」中本店券），点击打开选券弹窗 */
+    var avail=coShopCoupons(s.shop,sub,s.items),selId=coCtx.cpsel[s.shop],selCp=null;
+    avail.forEach(function(o){if(o.c.id===selId)selCp=o.c});
+    var cpHtml;
+    if(selCp){couponTotal+=parseFloat(selCp.face);cpHtml='<span class="v co-cp-link" onclick="openCoCp(\''+s.shop+'\')">'+cpCoShort(selCp)+' ›</span>'}
+    else if(avail.length){cpHtml='<span class="v co-cp-link" onclick="openCoCp(\''+s.shop+'\')">可用 '+avail.length+' 张 ›</span>'}
+    else cpHtml='<span class="v mut">暂无可用</span>';
+    h+='<div class="co-row"><span class="k">运费</span><span class="v">'+(fr.free?'<span class="co-free">包邮</span>':'¥'+fr.fee.toFixed(2))+'</span></div>'
+      +'<div class="co-row"><span class="k">优惠券</span>'+cpHtml+'</div>'
+      +'<div class="co-row"><span class="k">备注</span><span class="v mut" onclick="toast(\'订单备注填写（演示）\')">无备注 ›</span></div></div>';
+  });
+  /* 价格明细：商品总价（共 N 件）+ 优惠共减（券抵扣合计）+ 合计金额（=支付金额，含运费、减券抵扣） */
+  var pay=goodsTotal-couponTotal+freightTotal;
+  h+='<div class="card co-sum"><div class="co-row2"><span>商品总价<i>（共 '+qty+' 件商品）</i></span><span>¥'+goodsTotal.toFixed(2)+'</span></div>'
+    +'<div class="co-row2"><span>优惠共减</span><span class="dec">-¥'+couponTotal.toFixed(2)+'</span></div>'
+    +'<div class="co-row2 total"><span>合计金额</span><span class="big">¥'+pay.toFixed(2)+'</span></div></div>';
+  $('coBody').innerHTML=h;
+  $('coPay').textContent='立即支付 ¥'+pay.toFixed(2);
+  hydrateIcons();
+}
+function coPay(){toast('即将跳转收银台（演示）')}
+
+/* ---------- 导航动作 ---------- */
+var NAV_ACT={
+  odDemo:function(el){curOdId='2026120100033';go('order-detail',el)},
+  rf1:function(el){openRf('rf1');markNav(el)},
+  rf2:function(el){openRf('rf2');markNav(el)},
+  rf3:function(el){openRf('rf3');markNav(el)},
+  rf4:function(el){openRf('rf4');markNav(el)},
+  rf5:function(el){openRf('rf5');markNav(el)},
+  rf6:function(el){openRf('rf6');markNav(el)},
+  rf7:function(el){openRf('rf7');markNav(el)},
+  rf8:function(el){openRf('rf8');markNav(el)},
+  /* 左侧导航「商品详情 / 店铺主页」子级演示入口（下架态 / 暂停营业态） */
+  navGoodsOff:function(el){goodsOff=true;shopClosed=false;go('goods',el)},
+  navGoodsClosed:function(el){shopClosed=true;goodsOff=false;go('goods',el)},
+  navShopClosed:function(el){shopClosed=true;goodsOff=false;go('shop',el)},
+  /* 左侧导航「C端首页」子级演示入口：首页运营弹窗（广告弹窗·商品 / 广告弹窗·店铺 / 助力砍价弹窗）
+     弹窗打开期间右侧注释只展示该弹窗的说明（首页完整注释在弹窗关闭后恢复） */
+  navAdPop:function(el){go('home',el);$('adMask').classList.add('show');renderNotes('home-ad')},
+  navAdPopShop:function(el){go('home',el);$('adMask2').classList.add('show');renderNotes('home-ad')},
+  navBjPop:function(el){go('home',el);$('bjMask').classList.add('show');renderNotes('home-bj')},
+  navShop:function(el){go('shop',el)},
+  navGoods:function(el){go('goods',el)}
+};
+
+/* ---------- 首页广告弹窗：视频播放页 + 退出确认 ---------- */
+/* 广告跳转上下文：src=弹窗链接来源（goods=链接商品 / shop=链接店铺主页，决定播放页底栏展示）
+   reward=是否配置观看奖励（true 时 ✕ 关闭广告 / 播放页返回 都弹退出确认；未设置奖励则直接退出不提示） */
+var vidCtx={src:'goods',reward:true,sec:12,total:30,quitFrom:''};
+var vidTimer=null;
+/* 广告弹窗关闭：关闭后恢复首页完整注释（弹窗注释只在弹窗打开期间展示） */
+function closeAdPop(maskId){closeMask(maskId);if(curPage==='home')renderNotes('home')}
+/* 广告弹窗 ✕：有观看奖励先弹确认，未设置奖励直接关闭 */
+function adClose(maskId){
+  if(!vidCtx.reward){closeAdPop(maskId);return}
+  vidCtx.quitFrom=maskId;
+  $('adQuitTxt').innerHTML='当前已观看 <b>'+vidCtx.sec+'/'+vidCtx.total+'秒</b><br>关闭将无法领取 ¥ 0.50 奖励';
+  $('adQuitMask').classList.add('show');
+}
+/* 广告关联的助力砍价活动条（广告弹窗 / 视频播放页共用）：点击直接进入活动并自动参加 */
+function bjBannerHtml(){return '<div class="bj-banner"><span class="bj-bn-flame">🔥 助力</span><span class="bj-bn-txt" onclick="toast(\'进入助力砍价活动，已直接参加（演示）\')">参与助力砍价活动</span><span class="bj-bn-price" onclick="toast(\'前往参与助力砍价活动\')">底价 ¥0.05 购买</span></div>'}
+/* 进入视频播放页：底栏按广告链接来源渲染（商品 / 店铺） */
+function openVid(src){
+  vidCtx.src=src;vidCtx.sec=12;
+  go('video-ad');renderVid();startVid();
+}
+function renderVid(){
+  /* 与广告弹窗内容完全一致：商品卡 / 店铺卡 + 助力砍价活动条（点击商品/店铺退出播放页跳对应页面） */
+  var card;
+  if(vidCtx.src==='shop'){
+    card='<div class="ad-goods" onclick="vidLeaveGo(function(){go(\'shop\')})"><span class="ad-gtag">热卖推荐</span><div class="ad-gimg ad-simg">🏬</div><div class="ad-ginfo"><h5>优品生活旗舰店</h5><p>在售 128 · 粉丝 2.1万</p><div class="ad-gbot"><b>进店逛逛</b><span class="ad-go">进入店铺 ›</span></div></div></div>';
+  }else{
+    card='<div class="ad-goods" onclick="vidLeaveGo(function(){go(\'goods\')})"><span class="ad-gtag">热卖推荐</span><div class="ad-gimg">🐯</div><div class="ad-ginfo"><h5>测试批量商品</h5><p>月销 0</p><div class="ad-gbot"><b>¥ 3.00</b><button class="ad-buy" onclick="event.stopPropagation();vidLeaveGo(function(){go(\'goods\')})">购买</button></div></div></div>';
+  }
+  $('vidBar').innerHTML='<div class="vid-panel">'+card+bjBannerHtml()+'</div>';
+  renderVidBadges();
+}
+function renderVidBadges(){
+  /* 奖励未设置时仅展示返回按钮，不展示进度 / 奖励角标 */
+  $('vidBadges').innerHTML=vidCtx.reward?'<span class="vb">'+vidCtx.sec+'/'+vidCtx.total+'秒</span><span class="vb r">奖励 ¥0.50</span>':'';
+}
+function startVid(){
+  clearInterval(vidTimer);
+  vidTimer=setInterval(function(){
+    vidCtx.sec++;
+    if(vidCtx.sec>=vidCtx.total){vidCtx.sec=vidCtx.total;clearInterval(vidTimer);toast('观看完成，奖励 ¥0.50 已到账（演示）')}
+    renderVidBadges();
+  },1000);
+}
+/* 播放页返回按钮：有观看奖励弹退出确认，未设置奖励直接返回 */
+function vidBack(){
+  if(!vidCtx.reward){vidLeaveGo(function(){goBack('home')});return}
+  vidCtx.quitFrom='video';
+  $('adQuitTxt').innerHTML='当前已观看 <b>'+vidCtx.sec+'/'+vidCtx.total+'秒</b><br>关闭将无法领取 ¥ 0.50 奖励';
+  $('adQuitMask').classList.add('show');
+}
+/* 「继续观看」：仅关闭确认弹窗 */
+function adQuitStay(){closeMask('adQuitMask')}
+/* 「仍然退出」：来源=广告弹窗则关闭弹窗留在首页；来源=播放页则停止计时返回上一页 */
+function adQuitLeave(){
+  closeMask('adQuitMask');
+  if(vidCtx.quitFrom==='video'){vidLeaveGo(function(){goBack('home')})}
+  else{clearInterval(vidTimer);closeAdPop(vidCtx.quitFrom)}
+}
+/* 退出播放页：停计时 + 执行跳转 */
+function vidLeaveGo(fn){clearInterval(vidTimer);fn()}
+
+/* ---------- 首页搜索（商品 / 店铺） ---------- */
+/* 搜索历史最多保留最近 10 条：超出按时间挤掉最旧的一条（hsAdd 内实现） */
+var HS_HISTORY=['保温杯','卫衣','大衣'];
+var HS_MAX=10;
+function hsAdd(t){
+  var i=HS_HISTORY.indexOf(t);if(i>-1)HS_HISTORY.splice(i,1);
+  HS_HISTORY.unshift(t);
+  if(HS_HISTORY.length>HS_MAX)HS_HISTORY.length=HS_MAX;
+}
+function openHomeSearch(){
+  $('hsKw').value='';
+  $('hsMask').classList.add('show');
+  renderHs();
+  setTimeout(function(){try{$('hsKw').focus()}catch(e){}},80);
+}
+function closeHomeSearch(){closeMask('hsMask')}
+function hsChip(txt){$('hsKw').value=txt;renderHs()}
+function renderHs(){
+  var kw=($('hsKw').value||'').trim();
+  var h='';
+  if(!kw){
+    h+='<div class="hs-lab"><b>搜索历史</b><span onclick="hsHistoryClear()">清空</span></div><div class="hs-chips">'
+      +HS_HISTORY.map(function(t){return '<i onclick="hsChip(\''+t+'\')">'+t+'</i>'}).join('')+'</div>';
+  }else{
+    var kwL=kw.toLowerCase();
+    var goods=HOME_GOODS.filter(function(g){return g.n.toLowerCase().indexOf(kwL)>-1||g.shop.indexOf(kw)>-1});
+    var shops=SHOPS.filter(function(s){return s.name.indexOf(kw)>-1});
+    /* 店铺结果 */
+    h+='<div class="hs-lab"><b>店铺</b><span>'+shops.length+' 家结果</span></div>';
+    h+=shops.length?shops.map(function(s){
+      return '<div class="hs-shop" onclick="closeHomeSearch();go(\'shop\')"><span class="lg"><i data-ic="store"></i></span><div><h5>'+s.name+'</h5><p>'+s.tags+'</p></div><span class="go">进店</span></div>';
+    }).join(''):'<div class="muted" style="font-size:12px;padding-bottom:10px">未找到相关店铺</div>';
+    /* 商品结果 */
+    h+='<div class="hs-lab"><b>商品</b><span>'+goods.length+' 件结果</span></div>';
+    h+=goods.length?'<div class="wf">'+goods.map(function(g){return wfCard(g,true)}).join('')+'</div>'
+      :'<div class="empty" style="padding-top:30px"><div class="em">🔍</div>未找到相关商品</div>';
+  }
+  $('hsBody').innerHTML=h;
+  hydrateIcons();
+}
+function hsHistoryClear(){HS_HISTORY.length=0;renderHs()}
+
+/* ---------- 初始化 ---------- */
+function init(){
+  /* lv1 菜单：跳页 + 手风琴（仅一级菜单触发：展开本级并收起其他组；叶子菜单收起全部子级）。
+     子级菜单（nav-sub 内）点击只跳页，不改变展开状态 */
+  document.querySelectorAll('#nav .nav-item[data-go]').forEach(function(n){n.addEventListener('click',function(){
+    goodsOff=false;shopClosed=false;
+    go(n.getAttribute('data-go'),n);
+    if(n.classList.contains('lv1')){
+      var tw=n.querySelector('.nav-tw');
+      if(tw)openSub(tw.getAttribute('data-sub'));else closeAllSub(null);
+    }
+  })});
+  document.querySelectorAll('#nav .nav-item[data-act]').forEach(function(n){n.addEventListener('click',function(){var f=NAV_ACT[n.getAttribute('data-act')];if(f)f(n)})});
+  document.querySelectorAll('.mask').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('show')})});
+  bindOrdTabs();bindCwTabs();renderGalDots();renderPvAttrs();updateCpBar();renderOrders();
+  updateCartBadge();initFabDrag();
+  hydrateIcons();
+  go('home');
+  /* hash 直达（截图验收 / 快速跳页）：#home #goods #orders #order-detail #refund-apply #rf1~rf8 #cpSheet #sku #home-ad #home-ad2 #home-bj */
+  try{
+    var h=(location.hash||'').replace('#','');
+    if(h==='cpSheet'){openCpSheet()}
+    else if(h==='sku'){openSku('buy')}
+    else if(h==='orders-as'||h==='orders-as-done'){go('orders');setOrdTab('售后/退款');if(h==='orders-as-done')setOrdSub('已完结')}
+    else if(h==='home-wf'){go('home');$('home').scrollTop=1e5}
+    else if(h==='hs'){go('home');openHomeSearch();$('hsKw').value='保温';renderHs()}
+    else if(h==='hs-empty'){go('home');openHomeSearch()}
+    else if(h==='checkout'){go('checkout')}
+    else if(h==='ccSheet'){openCpSheet()}
+    else if(h==='shop-wf'){go('shop');$('shop').scrollTop=1e5}
+    else if(h==='coupon-goods'){go('coupons');cpUse=WALLET_COUPONS[1];go('coupon-goods')}
+    else if(h==='coupons-expired'){go('coupons');var t=$('cwTabs').querySelector('[data-cf="已过期"]');if(t)t.click()}
+    else if(h==='cart-edit'){go('cart');toggleCartEdit()}
+    else if(h==='ra-need'){openRa(null,'order-detail');pickRaType('退货退款');raReason='商品质量问题';raImgs=['img','video'];raMsg='商品外壳有明显划痕与破损，与描述不符，申请退货退款';go('refund-apply2')}
+    else if(h==='ra-need2'){openRa(null,'order-detail');pickRaType('退货退款');raReason='商品质量问题';raImgs=['img','video'];raMsg='商品外壳有明显划痕与破损，与描述不符，申请退货退款';go('refund-apply2');setTimeout(function(){var s=document.querySelector('#refund-apply2 .screen-scroll,#refund-apply2');if(s)s.scrollTop=1e5},0)}
+    else if(h==='ra-reissue'){openRa(null,'order-detail');pickRaType('补发');raReason='商品少件 / 漏发';raImgs=['img','video'];raMsg='快递外包装完好但开箱少一只杯子，申请补发';go('refund-apply2')}
+    else if(h==='goods-off'){goodsOff=true;go('goods')}
+    else if(h==='home-ad'){go('home');$('adMask').classList.add('show');renderNotes('home-ad')}
+    else if(h==='home-ad2'){go('home');$('adMask2').classList.add('show');renderNotes('home-ad')}
+    else if(h==='home-bj'){go('home');$('bjMask').classList.add('show');renderNotes('home-bj')}
+    else if(h==='shop-closed'){shopClosed=true;go('shop')}
+    else if(h==='goods-closed'){shopClosed=true;go('goods')}
+    else if(REFUNDS[h]){openRf(h)}
+    else if(TITLES[h]){if(h==='order-detail')curOdId=ORDERS[0].id;go(h)}
+  }catch(e){}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+
+
+</script>
+</body>
+</html>
