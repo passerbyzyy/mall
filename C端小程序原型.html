@@ -284,6 +284,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .addr-row .aic{color:var(--red);font-size:18px;flex:none;margin-top:1px}
 .addr-row h4{font-size:13px;font-weight:600}
 .addr-row p{font-size:12px;color:var(--t2);margin-top:4px;line-height:1.6}
+.addr-edit{font-size:12px;font-weight:400;color:var(--red);cursor:pointer}
 .pkg{padding:10px 0;border-bottom:1px solid var(--line)}
 .pkg:last-child{border-bottom:none;padding-bottom:0}
 .pkg .pt{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding-bottom:7px}
@@ -1609,6 +1610,7 @@ var NOTES={
   ],
   'order-detail':[
     {t:'页面结构',g:'导航',p:'由订单列表点击订单卡进入；<b>左上角返回按进入路径回上一页</b>（导航历史栈，无来路时回订单列表）。自上而下：<b>状态卡 → 收货地址 → 物流信息（按包裹）→ 商品清单（卡顶店铺行）→ 金额明细 → 订单信息（含订单备注）→ 售后信息（有关联售后单时）→ 底部操作栏</b>。'},
+    {t:'修改收货地址（仅待支付）',g:'交互',p:'<b>「修改地址」入口仅在待支付订单的收货地址卡展示</b>（卡片标题行右侧红色文字链），点击提示「<b>收货地址沿用当前的</b>」（与确认订单页地址卡同口径，收货地址管理不在本期原型范围）。支付后（待发货起）<b>不展示该入口</b>——已进入履约流程，如需变更联系商家 / 客服协商。'},
     {t:'状态卡',g:'规则',p:'红底渐变卡展示当前状态与一句进展说明；<b>待支付状态卡展示秒级支付倒计时</b>（与订单列表「待支付」卡同一进度，30 分钟支付窗口），文案注明超时未支付订单自动关闭；<b>已关闭订单为灰底</b>，并在金额区下以灰色提示条标注关闭原因（超时未支付 / 买家取消 / 全额退款成功等）。'},
     {t:'物流信息（按包裹）',g:'交互',p:'已发货订单按包裹逐块展示<b>「包裹 N · 物流公司 · 运单号」</b>，运单号点击复制；单包裹展示「物流公司 / 运单号」两行样式；一笔订单最多 5 个包裹分开发货。'},
     {t:'店铺信息（商品清单卡顶店铺行）',g:'交互',p:'商品清单卡顶部展示<b>店铺行（店铺名 + 「进店 ›」）</b>，点击进店铺主页——与购物车点击门店名同口径；多商品订单共用一个店铺行（按门店拆单后每笔订单仅属一家门店）。'},
@@ -1994,8 +1996,9 @@ function cdTxt(){
   return ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2);
 }
 setInterval(function(){var l=document.querySelectorAll('.cd-live');for(var i=0;i<l.length;i++)l[i].textContent=cdTxt()},1000);
-function odHeroDesc(o){
-  if(o.kind==='local')return {'待使用':'支付成功，请到店出示券码核销','已完成':'核销完成，感谢您的光临','已关闭':'订单已关闭'}[o.st]||'';
+/* 待支付订单「修改地址」：地址管理不在本期原型范围，点击提示沿用当前地址（与确认订单页地址卡同口径） */
+function odEditAddr(){toast('收货地址沿用当前的')}
+function odHeroDesc(o){  if(o.kind==='local')return {'待使用':'支付成功，请到店出示券码核销','已完成':'核销完成，感谢您的光临','已关闭':'订单已关闭'}[o.st]||'';
   return {'待支付':'订单已提交，请在 <span class="cd-live">'+cdTxt()+'</span> 内完成支付，超时未支付订单将自动关闭','待发货':'支付成功，商家将尽快安排发货','待收货':'商品已发出，请注意查收','已完成':'交易完成，感谢您的购买','已关闭':'订单已关闭'}[o.st]||'';
 }
 function renderOrderDetail(){
@@ -2015,7 +2018,9 @@ function renderOrderDetail(){
       +'</div>';
   }else{
   /* 收货地址 */
-  h+='<div class="card"><div class="sec-title">收货地址</div><div class="addr-row"><span class="aic"><i data-ic="pin"></i></span><div><h4>'+o.addr.n+' '+o.addr.tel+'</h4><p>'+o.addr.addr+'</p></div></div></div>';
+  /* 收货地址：待支付订单支持「修改地址」（切换备用地址演示），其他状态不展示修改入口 */
+  var addrEdit=o.st==='待支付'?'<span class="addr-edit" onclick="event.stopPropagation();odEditAddr()">修改地址</span>':'';
+  h+='<div class="card"><div class="sec-title">收货地址'+addrEdit+'</div><div class="addr-row"><span class="aic"><i data-ic="pin"></i></span><div><h4>'+o.addr.n+' '+o.addr.tel+'</h4><p>'+o.addr.addr+'</p></div></div></div>';
   /* 物流信息 */
   if(o.pkg){
     h+='<div class="card"><div class="sec-title">物流信息</div>'+o.pkg.map(function(p,i){
