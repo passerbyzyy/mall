@@ -239,6 +239,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .qty-step b{min-width:34px;text-align:center;font-size:13px;font-weight:600}
 
 /* 订单列表 */
+/* 业务线 tab（商城 / 点餐 / 购物）：一级 tab，默认商城；点餐 / 购物点击仅提示，不做页面 */
+.ord-biz{flex:none;display:flex;background:#fff;border-bottom:1px solid var(--line)}
+.ord-biz span{flex:1;text-align:center;font-size:14px;color:var(--t1);padding:12px 0 11px;cursor:pointer;position:relative}
+.ord-biz span.on{color:var(--red);font-weight:700}
+.ord-biz span.on:after{content:'';position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:28px;height:3px;background:var(--red);border-radius:3px}
 .ord-tabs{flex:none;display:flex;background:#fff;border-bottom:1px solid var(--line)}
 .ord-tabs span{flex:1;text-align:center;font-size:12px;color:var(--t2);padding:11px 0 9px;cursor:pointer;position:relative;white-space:nowrap}
 .ord-tabs span.on{color:var(--red);font-weight:600}
@@ -911,6 +916,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
           <!-- 02 订单列表 -->
           <section class="screen tbs" id="orders">
             <div class="hd">我的订单</div>
+            <!-- 业务线 tab：商城 / 点餐 / 购物，默认勾选商城；点餐/购物与现有功能保持一致（原型仅提示，不做页面） -->
+            <div class="ord-biz">
+              <span class="on">商城</span><span onclick="toast('点餐订单与现有功能保持一致')">点餐</span><span onclick="toast('购物订单与现有功能保持一致')">购物</span>
+            </div>
             <div class="ord-tabs" id="ordTabs">
               <span class="on" data-f="全部">全部</span><span data-f="待支付">待支付</span><span data-f="待发货">待发货</span><span data-f="待收货">待收货</span><span data-f="已完成">已完成</span><span data-f="售后/退款">售后/退款</span>
             </div>
@@ -1599,7 +1608,8 @@ var NOTES={
     {t:'演示数据',g:'说明',p:'演示商品为「新款羊毛混纺大衣」，与商家APP商品预览页演示一致；划线价 1299 元、已售 320+、店铺数据均为演示值。'}
   ],
   orders:[
-    {t:'页面结构',g:'导航',p:'由小程序「我的订单」或底部 tab「订单」进入。顶部为<b>状态 tab（全部 / 待支付 / 待发货 / 待收货 / 已完成 / 售后·退款）</b>；列表按下单时间倒序，点击订单卡进入订单详情。底部带<b>全局 tab 导航栏（订单 tab 高亮）</b>，口径与首页一致。'},
+    {t:'页面结构',g:'导航',p:'由小程序「我的订单」或底部 tab「订单」进入。顶部为<b>业务线 tab（商城 / 点餐 / 购物）</b>，其下为<b>商城状态 tab（全部 / 待支付 / 待发货 / 待收货 / 已完成 / 售后·退款）</b>；列表按下单时间倒序，点击订单卡进入订单详情。底部带<b>全局 tab 导航栏（订单 tab 高亮）</b>，口径与首页一致。'},
+    {t:'业务线 tab（商城 / 点餐 / 购物）',g:'规则',p:'<b>订单列表增加一个 tab 展示商城订单，且门店扫码点餐不展示商城订单 tab，扫码点餐默认勾选点餐 tab</b>。<b>购物 tab 里面的订单只展示今日速提下单的商品，类型包含自提和配送</b>。'},
     {t:'售后/退款二级筛选（三段式）',g:'交互',p:'选中「售后 / 退款」tab 时，下方出现<b>三段式二级筛选 pills（全部 / 进行中 / 已完结），默认选中「全部」</b>——采用分段选中式而非"取消选中即查全部"：选中态可见、每次切换一次点击到位、无隐式筛选状态。<b>全部</b>＝有售后单的订单 + 已关闭订单（全量售后样例同屏）；<b>进行中</b>＝存在未完结售后单的订单（待审核 / 待寄回 / 已寄回）；<b>已完结</b>＝售后已完结（退款成功 / 商家已拒绝）或退款关闭的订单。切换回其他 tab 时二级筛选隐藏。<b>该 tab 只处理售后</b>：订单卡仅展示「售后详情」（有售后单时）与「再次购买」，<b>不出现确认收货、查看物流按钮</b>——物流与收货操作请回「待收货」tab 处理。<b>点击商品区域直接进入该售后单的售后详情</b>（订单卡其他区域仍进订单详情；线上按商品行匹配对应售后单）。'},
     {t:'订单卡结构',g:'规则',p:'订单卡自上而下：<b>店铺行（店铺名 + 状态）→ 商品行（图 / 名称 / 规格 / 价格 × 数量）→ 合计行（共 N 件 · 实付款）→ 按状态按钮区</b>；参与助力砍价活动的订单在<b>状态旁展示红色「砍价」标签</b>。<b>售后 / 退款 tab 下，状态行只展示「售后类型 · 流程环节」彩色标签（如「换货 · 待商家审核」「退货退款 · 已寄回」），不展示订单履约状态</b>——该 tab 聚焦售后进度，订单状态（待收货 / 已完成）并存易混淆且在此无对应操作（淘宝 / 拼多多售后列表同口径），订单全貌点卡片进订单详情查看；标签颜色按环节：<b>进行中＝橙 / 商家已拒绝＝红 / 退款成功 · 商家已寄出＝绿 / 已关闭＝灰</b>；其他 tab 展示订单状态 + 进行中售后时的橙色「售后中」简标。'},
     {t:'售后环节全景（研发对照状态机）',g:'规则',p:'售后四类型 × 各自全部环节，样例在「售后 / 退款」tab 全部可见（演示 rf1 ~ rf15，15 笔售后单 / 每笔独立售后单号）。<b>① 仅退款</b>（3 步：买家申请→商家审核→平台退款）：待商家审核 / 商家已拒绝 / 退款成功；<b>② 退货退款</b>（5 步：买家申请→商家审核→待买家寄回→买家已寄回→确认退款）：待商家审核 / 待寄回 / 已寄回 / 商家已拒绝 / 退款成功 / 已关闭（买家撤回）；<b>③ 换货</b>（5 步：买家申请→商家审核→待买家寄回→买家已寄回→商家寄出＝完结）：待商家审核 / 待寄回 / 已寄回 / 商家已寄出（终态）；<b>④ 补发</b>（3 步：买家申请→商家审核→商家补发寄出＝完结）：待商家审核 / 商家已寄出（终态）。<b>完结规则</b>：换货 / 补发<b>商家寄出即完结售后单</b>，不依赖物流签收回传；<b>通用规则</b>：待商家审核可撤回（撤回后已关闭）；商家已拒绝 / 已关闭为终止态、可再次申请；换货 / 补发为商品流转不产生退款，仅退款 / 退货退款展示退款金额（按实付款封顶）。'},
@@ -2500,7 +2510,7 @@ function cartItem(c){
     +'<div class="thumb"><i data-ic="'+c.ic+'"></i></div>'
     +'<div class="ct-info"><h4>'+c.n+'</h4>'
     +(c.color?'<span class="ct-spec" onclick="event.stopPropagation();editCartSpec('+idx+')">'+c.spec+' ›</span>':'<span class="ct-spec" onclick="event.stopPropagation();toast(\'该商品规格修改（演示）\')">'+c.spec+' ›</span>')
-    +'<div class="ct-row"><span class="ct-p">¥'+c.p+'</span><span class="ct-qty"><b class="'+(c.q<=1?'dis':'')+'" onclick="event.stopPropagation();cartQty('+idx+',-1)">−</b><i>'+c.q+'</i><b onclick="event.stopPropagation();cartQty('+idx+',1)">+</b></span></div></div>'
+    +'<div class="ct-row"><span class="ct-p">¥'+c.p+'</span>'+(cartEdit?'':'<span class="ct-qty"><b class="'+(c.q<=1?'dis':'')+'" onclick="event.stopPropagation();cartQty('+idx+',-1)">−</b><i>'+c.q+'</i><b onclick="event.stopPropagation();cartQty('+idx+',1)">+</b></span>')+'</div></div>'
     +(cartEdit?'<span class="ct-del" onclick="event.stopPropagation();delCartItem(\''+c.id+'\')">删除</span>':'')
     +'</div><div class="ct-swipe-btn" onclick="delCartItem(\''+c.id+'\')">删除</div></div>';
 }
