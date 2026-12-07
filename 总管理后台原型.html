@@ -761,6 +761,8 @@ textarea.in{width:100%;height:64px;resize:none}
                     <select class="mini-sel" onchange="shopSel(this,'mord')"><option value="">全部店铺</option><option>优品生活旗舰店</option><option>优品轻食（望京店）</option><option>优品小站（回龙观店）</option></select>
                     <span class="lb">由谁发货</span>
                     <select class="mini-sel" onchange="shipSel(this,'mord')"><option value="">全部</option><option value="self">商家自行发货</option><option value="plat">平台发货</option></select>
+                    <span class="lb">订单来源</span>
+                    <select class="mini-sel" data-i="1" onchange="selIn(this,'mord')"><option value="">全部来源</option><option>小程序</option><option>APP</option></select>
                     <button class="btn btn-ghost" onclick="mfReset(this,'mord')">重置</button>
                   </div>
                   <div class="tool-row">
@@ -780,7 +782,7 @@ textarea.in{width:100%;height:64px;resize:none}
                       <tr class="ord-head" data-st="to_ship" data-oid="2026111700009" data-owner="merchant" data-shop="优品小站（回龙观店）" data-ship="plat"><td colspan="7"><div class="om-row"><span><em>订单编号</em>2026111700009<span class="pill gray" style="margin-left:6px">优品小站（回龙观店）</span></span><span><em>用户名</em>钱**</span><span><em>用户ID</em>2073362418</span><span><em>用户手机号</em>132****4455</span><span><em>下单时间</em>2026-11-17 14:05:22</span><span><em>支付时间</em>2026-11-17 14:06:03</span></div></td><td class="ord-op-mask"></td></tr>
                       <tr data-st="to_ship" data-oid="2026111700009"><td><div class="pcell"><span class="pthumb">🧘</span><div><b>天然乳胶瑜伽垫</b><br><span class="pmut">紫色 8mm ×1　¥139.00</span></div></div></td><td>钱**<br><span class="pmut">132****4455</span><br><span class="pmut">成都市 高新区 天府二街 66 号 2 栋 901</span></td><td>¥139.00<br><span class="pmut">微信支付</span></td><td><span class="pill red js-status">待发货</span><span class="pill gray" style="margin-left:6px">平台发货</span></td><td>-</td><td>小程序</td><td>-</td><td class="ord-op"><div class="om-op"><a onclick="ordShipOpen(this)">发货</a><a onclick="detailDemo(this)">详情</a><a class="gray" onclick="ordNote(this)">备注</a></div></td></tr>
                       <tr class="ord-head" data-st="shipped" data-oid="2026111600006" data-owner="merchant" data-ship="self" data-shop="优品小站（回龙观店）"><td colspan="7"><div class="om-row"><span><em>订单编号</em>2026111600006<span class="pill gray" style="margin-left:6px">优品小站（回龙观店）</span></span><span><em>用户名</em>孙**</span><span><em>用户ID</em>2077201456</span><span><em>用户手机号</em>151****8012</span><span><em>下单时间</em>2026-11-16 11:25:37</span><span><em>支付时间</em>2026-11-16 11:26:14</span></div></td><td class="ord-op-mask"></td></tr>
-                      <tr data-st="shipped" data-oid="2026111600006"><td><div class="pcell"><span class="pthumb">⚖️</span><div><b>智能体脂秤</b><br><span class="pmut">白色 ×1　¥99.00</span></div></div></td><td rowspan="2">孙**<br><span class="pmut">151****8012</span><br><span class="pmut">广州市 天河区 体育西路 103 号 尚美大厦 12 层</span></td><td rowspan="2">¥218.00<br><span class="pmut">微信支付</span></td><td rowspan="2"><span class="pill blue js-status">已发货</span><span class="pill gray" style="margin-left:6px">自行发货</span></td><td rowspan="2">顺丰 SF1234567801<br>圆通 YT7688991155</td><td rowspan="2">小程序</td><td rowspan="2">-</td><td class="ord-op" rowspan="2"><div class="om-op"><a onclick="ordWaybill(this)">修改运单号</a><a onclick="detailDemo(this)">详情</a></div></td></tr>
+                      <tr data-st="shipped" data-oid="2026111600006"><td><div class="pcell"><span class="pthumb">⚖️</span><div><b>智能体脂秤</b><br><span class="pmut">白色 ×1　¥99.00</span></div></div></td><td rowspan="2">孙**<br><span class="pmut">151****8012</span><br><span class="pmut">广州市 天河区 体育西路 103 号 尚美大厦 12 层</span></td><td rowspan="2">¥218.00<br><span class="pmut">微信支付</span></td><td rowspan="2"><span class="pill blue js-status">已发货</span><span class="pill gray" style="margin-left:6px">自行发货</span></td><td rowspan="2">顺丰 SF1234567801<br>圆通 YT7688991155</td><td rowspan="2">APP</td><td rowspan="2">-</td><td class="ord-op" rowspan="2"><div class="om-op"><a onclick="ordWaybill(this)">修改运单号</a><a onclick="detailDemo(this)">详情</a></div></td></tr>
                       <tr data-st="shipped" data-oid="2026111600006"><td><div class="pcell"><span class="pthumb">🧘</span><div><b>天然乳胶瑜伽垫</b><br><span class="pmut">紫色 8mm ×1　¥139.00</span></div></div></td></tr>
                       <tr class="ord-head" data-st="done" data-oid="2026111500004" data-owner="merchant" data-ship="plat" data-shop="优品生活旗舰店"><td colspan="7"><div class="om-row"><span><em>订单编号</em>2026111500004<span class="pill gray" style="margin-left:6px">优品生活旗舰店</span></span><span><em>用户名</em>陈**</span><span><em>用户ID</em>2077145821</span><span><em>用户手机号</em>150****3390</span><span><em>下单时间</em>2026-11-15 12:08:19</span><span><em>支付时间</em>2026-11-15 12:09:02</span></div></td><td class="ord-op-mask"></td></tr>
                       <tr data-st="done" data-oid="2026111500004"><td><div class="pcell"><span class="pthumb">☕</span><div><b>便携保温咖啡杯</b><br><span class="pmut">奶白 ×1　¥59.00</span></div></div></td><td>陈**<br><span class="pmut">150****3390</span><br><span class="pmut">杭州市 西湖区 文三路 199 号 创业大厦 8 层</span></td><td>¥59.00<br><span class="pmut">微信支付</span></td><td><span class="pill green js-status">已完成</span><span class="pill gray" style="margin-left:6px">平台发货</span></td><td>中通 ZT6621881109</td><td>小程序</td><td>-</td><td class="ord-op"><div class="om-op"><a onclick="detailDemo(this)">详情</a></div></td></tr>
@@ -809,6 +811,8 @@ textarea.in{width:100%;height:64px;resize:none}
                     <div class="mini-search">11-01</div><span style="font-size:12px;color:var(--t3)">至</span><div class="mini-search">11-26</div>
                     <span class="lb">商家店铺</span>
                     <select class="mini-sel" onchange="shopSel(this,'mordL')"><option value="">全部店铺</option><option>优品生活旗舰店</option><option>优品轻食（望京店）</option><option>优品小站（回龙观店）</option></select>
+                    <span class="lb">订单来源</span>
+                    <select class="mini-sel" data-i="2" onchange="selIn(this,'mordL')"><option value="">全部来源</option><option>小程序</option><option>APP</option></select>
                     <button class="btn btn-ghost" onclick="mfReset(this,'mordL')">重置</button>
                   </div>
                   <div class="tool-row">
@@ -1509,8 +1513,8 @@ function audFilter(key){
   });
 }
 function audShopSel(el,key){AUD_SHOPV[key]=el.value||'';audRender(key);}
-/* 门店库存提示（与商家后台同文案）：门店库存与商品总库存实时同步，平台侧仅查看不设置 */
-function storeStockTip(){toast('门店库存与商品总库存实时保持一致，门店同步后为 0 库存');}
+/* 门店库存提示（与商家后台同文案）：查看所有门店选品库存情况，平台侧仅查看不设置 */
+function storeStockTip(){toast('与线上环境的门店库存功能一致，查看所有门店选品库存情况');}
 function audStPill(st){var m=AUD_ST[st];return '<span class="pill '+m.c+'">'+m.t+'</span>';}
 /* 店铺头像占位图：生成 data-URI SVG 图片（字母 + 底色） */
 function avImg(t,bg,px){
@@ -2068,7 +2072,7 @@ function logiDel(idx){
 /* 原型注释便签：随左侧页面切换联动，样式与商家APP原型一致（无序号，黄底便签 + 分组标签） */
 var NOTES={
   mord:[
-    {t:'商家订单独立列表（平台特有）',g:'规则',p:'总管理后台为<b>全平台视角</b>：平台自营门店已入驻商家端、其订单随商家端维护，<b>本页展示全部商家的订单（含平台自营门店）</b>，订单编号旁展示<b>所属店铺</b>标签，<b>状态列在状态标签后展示发货方式标签</b>（灰标「自行发货 / 平台发货」，与状态并列展示），筛选区提供<b>「商家店铺」下拉筛选</b>（与状态 tab、关键词叠加生效）。'},
+    {t:'商家订单独立列表（平台特有）',g:'规则',p:'总管理后台为<b>全平台视角</b>：平台自营门店已入驻商家端、其订单随商家端维护，<b>本页展示全部商家的订单（含平台自营门店）</b>，订单编号旁展示<b>所属店铺</b>标签，<b>状态列在状态标签后展示发货方式标签</b>（灰标「自行发货 / 平台发货」，与状态并列展示），筛选区提供<b>「商家店铺」下拉筛选</b>（与状态 tab、关键词叠加生效），并提供<b>「订单来源」筛选（全部来源 / 小程序 / APP）</b>。'},
     {t:'平台操作权限分层（平台特有）',g:'规则',p:'<b>商家订单平台默认只读</b>（仅查看 / 导出 / 监控，履约责任在商家）：商家自行发货的待发货订单不展示「发货」按钮、操作列仅「详情」（发货方式以<b>状态列状态标签后</b>的「自行发货 / 平台发货」灰标展示，操作列不再重复标注），平台仅做<b>超时未发货提醒</b>；<b>「平台发货」的商家订单由平台仓履约，平台可执行发货 / 备注</b>。'},
     {t:'由谁发货筛选与导入拦截（平台特有）',g:'交互',p:'筛选区提供<b>「由谁发货」下拉（全部 / 商家自行发货 / 平台发货）</b>，按订单发货方式过滤（与店铺 / 状态 / 关键词叠加，重置同步清空）。<b>批量导出</b>导出含「发货方式」列（商家自行发货行仅作对账 / 监控参考）；<b>批量导入发货</b>时<b>商家自行发货的行自动拦截</b>（回执标注「已拦截」，原因：由商家自行履约），<b>仅平台发货订单允许导入发货</b>。'},
     {t:'批量导出（平台特有）',g:'交互',p:'<b>导出当前筛选与搜索结果，导出维度为商品规格级：一行 = 订单 × 商品规格</b>（同一订单多商品多规格导出多行，同一订单号出现多行是设计使然）。<b>导出字段固定 24 列</b>：<b>商家名称</b>（所属店铺）/ 发货方式 / 订单编号 / 商品名称 / 商品ID / 商品规格 / 数量（本行规格件数）/ 金额（<b>行小计 = 单价 × 数量</b>，多行求和 = 订单商品总额）/ 运费 / 优惠金额 / 实付金额 / 订单状态（导出时快照）/ 收货人 / 收货手机号 / 收货地址 / 下单时间 / 支付时间 / 支付方式 / 补差金额 / 补差方式 / 物流公司 / 物流编号（后两列导出为空、由平台回填）/ 买家备注 / 商家备注；买家、收货、状态、时间等<b>描述性字段每行重复填写</b>，保证每一行可独立筛选与排序。提交后生成<b>异步导出任务</b>（进度与下载见「导出记录」页注释）。'},
@@ -2104,7 +2108,7 @@ var NOTES={
     {t:'演示触发',g:'体验',p:'任意 ≥6 位密码即登录成功（<b>wrong</b> 模拟密码错误）；验证码 <b>123456</b> 成功、<b>000000</b> 过期、其他错误；<b>13000000000</b> 演示未注册手机号（找回密码拦截）；合规新密码示例 <b>Aa1!1234</b>。'}
   ],
   auditProduct:[
-    {t:'审核对象与来源',g:'结构',p:'本页为平台<b>商品审核队列</b>，数据来源是商家后台 / 商家 APP 提交审核的商品（对应商家端「草稿 → 审核中」的流转节点）。列包含<b>店铺信息（首列，店铺名称 + 店铺ID，平台视角专属列）/ 商品ID / 商品名称（内嵌商品主图缩略图，开启门店选品的商品名称下方带绿色「门店选品 · N 家」小标，仅展示不可操作）/ 类目 / 价格（<b>规格区间</b>：取各规格售价最低 ~ 最高，单一价格只显示一个值）/ 库存（实物为总件数；本地生活商品为<b>限售数量</b>，仅展示数字）/ 状态（审核状态 + 审核类型 + <b>上架状态</b>并列；上架状态仅审核通过 / 自动生效的商品展示；<b>自营免审核商品合并为单标「免审通过」</b>，不再并列「已自动生效」与「免审核直接生效」两个重复标签）/ 创建时间（商品首次创建成功的时刻）/ 提交时间 / 操作</b>；顶部可按商品名称、商家店铺（下拉统一交互）、审核类型、<b>创建时间区间</b>筛选，Tab 切换<b>全部 / 待审核（实时数量）/ 已通过 / 已驳回 / 待上架 / 在售 / 售罄 / 已下架</b>（后四项为上架状态筛选，与商家后台商品列表口径一致），默认展示全部；操作栏含<b>「门店库存」按钮（仅开启门店选品的商品显示，点击提示与原功能一致，但门店同步后是 0 库存）</b>；审核详情内不内嵌结论区，点「驳回」弹窗填写原因（必填）。<b>平台自营门店内容不走审核</b>：商品创建 / 编辑保存直接生效（免审核、固定自行发货且无发货方式选择），列表中的自营记录状态标<b>「免审通过」</b>（计入「已通过」口径、不计待审核待办），审核待办均为商家提交内容。'},
+    {t:'审核对象与来源',g:'结构',p:'本页为平台<b>商品审核队列</b>，数据来源是商家后台 / 商家 APP 提交审核的商品（对应商家端「草稿 → 审核中」的流转节点）。列包含<b>店铺信息（首列，店铺名称 + 店铺ID，平台视角专属列）/ 商品ID / 商品名称（内嵌商品主图缩略图，开启门店选品的商品名称下方带绿色「门店选品 · N 家」小标，仅展示不可操作）/ 类目 / 价格（<b>规格区间</b>：取各规格售价最低 ~ 最高，单一价格只显示一个值）/ 库存（实物为总件数；本地生活商品为<b>限售数量</b>，仅展示数字）/ 状态（审核状态 + 审核类型 + <b>上架状态</b>并列；上架状态仅审核通过 / 自动生效的商品展示；<b>自营免审核商品合并为单标「免审通过」</b>，不再并列「已自动生效」与「免审核直接生效」两个重复标签）/ 创建时间（商品首次创建成功的时刻）/ 提交时间 / 操作</b>；顶部可按商品名称、商家店铺（下拉统一交互）、审核类型、<b>创建时间区间</b>筛选，Tab 切换<b>全部 / 待审核（实时数量）/ 已通过 / 已驳回 / 待上架 / 在售 / 售罄 / 已下架</b>（后四项为上架状态筛选，与商家后台商品列表口径一致），默认展示全部；操作栏含<b>「门店库存」按钮（仅开启门店选品的商品显示，点击提示「与线上环境的门店库存功能一致，查看所有门店选品库存情况」）</b>；审核详情内不内嵌结论区，点「驳回」弹窗填写原因（必填）。<b>平台自营门店内容不走审核</b>：商品创建 / 编辑保存直接生效（免审核、固定自行发货且无发货方式选择），列表中的自营记录状态标<b>「免审通过」</b>（计入「已通过」口径、不计待审核待办），审核待办均为商家提交内容。'},
     {t:'两种审核类型',g:'规则',p:'<b>首次发布</b>：商品全部字段走审核，通过后进入商家端「待上架」，<b>上架动作仍由商家手动发起</b>，平台不代上架。<b>改后复审</b>：商家编辑了类目、品牌、名称、标语、属性、规格名值、图集、详情等展示合规字段后触发；审核期间<b>在售商品保持销售、C 端继续展示旧版本</b>，过审后新版无缝生效；非在售商品回到「审核中」，过审后按来源状态回落。'},
     {t:'审核动作与联动',g:'交互',p:'点「审核」打开右侧详情抽屉：商品审核<b>按「发布商品」表单的分区布局展示商品全部信息（类目 / 基本信息 / 品牌 / 属性 / 规格库存 / 图集 / 视频 / 物流 / 详情；本地生活为售卖设置 + 套餐核销），全字段只读不可编辑</b>，顶部仅保留审核单号 / 商家 / 类型 / 状态等审核元信息；抽屉内<b>不内嵌结论区</b>。结论二选一：<b>审核通过</b>（状态转已通过并通知商家）、<b>驳回</b>（点底部「驳回」弹出弹窗，<b>手动填写驳回原因、必填</b>）。填写的原因<b>即商家端「查看原因」展示的文案</b>，两端同源。操作栏固定<b>查看 / 审核 / 审核记录</b>三个入口（查看打开只读详情抽屉、审核仅待审核单展示）；<b>「审核记录」弹窗展示审核人 / 审核时间 / 审核结果 / 备注</b>（待审核单暂无记录）。四类列表（商品 / 优惠券 / 助力砍价 / 广告）支持<b>批量审核</b>：点「批量审核」进入批量模式，<b>列表行首出现复选框、表头复选框为本页全选</b>，手动勾选后执行<b>批量通过 / 批量驳回</b>（驳回弹窗填写原因、必填、统一应用到勾选单）；店铺资料审核不提供批量。'},
     {t:'发货方式与平台仓配核验（平台特有）',g:'规则',p:'商品审核详情「物流与其他信息」展示<b>发货方式（自行发货 / 平台发货）</b>：选<b>「平台发货」</b>的商品额外展示<b>「平台仓配信息」区块</b>（入库状态 / 发货仓）——审核时需同步核对仓配信息，<b>审核通过后方可入库平台仓</b>；入库前该类商品不可产生平台发货订单。选「自行发货」的商品不涉及仓配区块，发货地 / 运费模板由商家维护、平台只读。'}
@@ -2337,7 +2341,7 @@ var ORD_DB={/* items[].disc = 该商品分摊的订单级优惠（优惠券 / �
     logs:[['订单已提交，等待买家支付','2026-11-16 15:20:41','137****2096'],['买家支付成功','2026-11-16 15:21:33','系统'],['商家已发货：圆通速递 YT7688991122','2026-11-16 18:30:12','13902218877'],['快件到达 北京转运中心，已称重扫描','2026-11-16 23:40:08','系统']]},
   '2026111600006':{id:'2026111600006',local:false,st:'已发货',stPill:'blue',
     user:{name:'孙**',uid:'2077201456',tel:'151****8012'},orderTime:'2026-11-16 11:25:37',payTime:'2026-11-16 11:26:14',
-    source:'小程序',payWay:'微信支付',recv:'孙**　151****8012　广州市 天河区 体育西路 103 号 尚美大厦 12 层',
+    source:'APP',payWay:'微信支付',recv:'孙**　151****8012　广州市 天河区 体育西路 103 号 尚美大厦 12 层',
     items:[{em:'⚖️',n:'智能体脂秤',spec:'白色',qty:1,price:'¥99.00',sum:'¥99.00',disc:8.32},
       {em:'🧘',n:'天然乳胶瑜伽垫',spec:'紫色 8mm',qty:1,price:'¥139.00',sum:'¥139.00',disc:11.68}],
     fee:{goods:'¥238.00',freight:'¥0.00（包邮）',coupon:'−¥20.00',bargain:'-',total:'¥218.00'},
