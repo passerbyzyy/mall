@@ -227,15 +227,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 #pg-auditBargain .tbl th:nth-child(3),#pg-auditBargain .tbl td:nth-child(3),
 #pg-auditBargain .tbl th:nth-child(2),#pg-auditBargain .tbl td:nth-child(2),
 #pg-auditAd .tbl th:nth-child(2),#pg-auditAd .tbl td:nth-child(2){white-space:nowrap}
-/* 售后原因表格：排序列放上下移箭头，操作列只留三项，避免在窄容器里竖排换行 */
-#pg-afsReason .tbl-wrap .tbl{width:720px!important;min-width:720px!important}
+/* 售后原因表格：铺满内容区；排序只通过编辑里的排序值调整，列表不放上下移箭头 */
+#pg-afsReason .tbl-wrap .tbl{width:100%!important;min-width:0!important}
 #pg-afsReason .tbl td.op,#pg-afsReason .tbl th.op{width:auto!important;min-width:124px}
 #pg-afsReason .tbl td.op .om-op{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
 #pg-logi .tbl td.op .om-op{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
 #pg-afsReason .tbl td.op .om-op a{margin-right:0!important}
-#pg-afsReason .tbl .srt{display:inline-block;margin-left:4px;color:var(--pri);font-weight:700;cursor:pointer;font-size:13px;line-height:1}
 #pg-afsReason .tbl td:nth-child(2),#pg-afsReason .tbl th:nth-child(2),
-#pg-afsReason .tbl td:nth-child(4),#pg-afsReason .tbl th:nth-child(4){white-space:nowrap}
+#pg-afsReason .tbl td:nth-child(4),#pg-afsReason .tbl th:nth-child(4),
+#pg-afsReason .tbl td:nth-child(5),#pg-afsReason .tbl th:nth-child(5){white-space:nowrap}
 #pg-afsReason .tbl td.op{white-space:nowrap}
 #pg-afsReason .tbl td.op a{margin-right:8px}
 #pg-afsReason .tbl td .pill{font-size:11px;padding:2px 6px}
@@ -1206,8 +1206,8 @@ textarea.in{width:100%;height:64px;resize:none}
                   <button class="btn btn-primary" onclick="afsRForm(-1)">＋ 新增原因</button>
                 </div>
                 <div class="tbl-wrap">
-                  <table class="tbl" style="width:720px">
-                    <tr><th>原因名称</th><th>适用业务</th><th>用户填写要求</th><th>状态</th><th>操作</th></tr>
+                  <table class="tbl">
+                    <tr><th>原因名称</th><th>适用业务</th><th>用户填写要求</th><th>状态</th><th>创建时间</th><th>操作</th></tr>
                     <tbody id="afsRRows"></tbody>
                   </table>
                 </div>
@@ -1941,6 +1941,18 @@ var AFS_R={
 };
 var AFS_R_TYPE={refund:'仅退款',return:'退货退款',exchange:'换货',reissue:'补发'};
 var AFS_R_BIZ={phy:'实物电商'};
+/* 创建时间：演示数据按固定基准生成（新增记录取当前时间） */
+(function(){
+  var base=new Date(2026,10,3,9,20).getTime();
+  ['refund','return','exchange','reissue'].forEach(function(k,gi){
+    AFS_R[k].forEach(function(r,i){
+      if(r.ct)return;
+      var d=new Date(base+(gi*9+i*3)*86400000+i*2700000);
+      var p=function(n){return (n<10?'0':'')+n;};
+      r.ct=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+    });
+  });
+})();
 var AFS_R_VIEW='refund',AFS_R_KW='',AFS_R_EDIT=-1;
 function afsRTab(el){
   var ps=document.getElementById('afsRTabs').children;
@@ -1959,17 +1971,18 @@ function afsRRender(){
   for(var i=0;i<list.length;i++){
     var r=list[i],idx=arr.indexOf(r);
     h+='<tr>'
-      +'<td><b>'+r.n+'</b><br><span class="pmut">排序 '+r.sort+'</span> <a class="srt" title="上移" onclick="afsRMove('+idx+',-1)">↑</a><a class="srt" title="下移" onclick="afsRMove('+idx+',1)">↓</a></td>'
+      +'<td><b>'+r.n+'</b><br><span class="pmut">排序 '+r.sort+'</span></td>'
       +'<td><span class="pill blue">'+AFS_R_BIZ[r.biz]+'</span></td>'
       +'<td>'+(r.desc?'<span class="pill green">必填说明</span>':'')+(r.img?'<span class="pill blue">必传凭证</span>':'')+((!r.desc&&!r.img)?'<span class="pmut">均为选填</span>':'')+'</td>'
       +'<td>'+(r.on?'<span class="pill green js-status">启用</span>':'<span class="pill gray js-status">停用</span>')+'</td>'
+      +'<td>'+(r.ct||'-')+'</td>'
       +'<td class="op"><div class="om-op">'
         +'<a onclick="afsRForm('+idx+')">编辑</a>'
         +'<a class="'+(r.on?'danger':'')+'" onclick="afsRToggle('+idx+')">'+(r.on?'停用':'启用')+'</a>'
         +'<a class="gray danger" onclick="afsRDel('+idx+')">删除</a>'
       +'</div></td></tr>';
   }
-  if(!list.length)h='<tr><td colspan="7" style="text-align:center;color:var(--t3);padding:28px">该售后类型下暂无原因，请新增</td></tr>';
+  if(!list.length)h='<tr><td colspan="6" style="text-align:center;color:var(--t3);padding:28px">该售后类型下暂无原因，请新增</td></tr>';
   document.getElementById('afsRRows').innerHTML=h;
   var all=AFS_R[AFS_R_VIEW],on=0;
   for(var j=0;j<all.length;j++)if(all[j].on)on++;
@@ -1997,7 +2010,8 @@ function afsRSave(){
     desc:document.getElementById('afsRNeedDesc').classList.contains('on')?1:0,
     img:document.getElementById('afsRNeedImg').classList.contains('on')?1:0,
     sort:parseInt(document.getElementById('afsRSort').value||10)||10,
-    on:document.getElementById('afsREnable').classList.contains('on')?1:0
+    on:document.getElementById('afsREnable').classList.contains('on')?1:0,
+    ct:(AFS_R_EDIT>=0&&AFS_R[AFS_R_VIEW][AFS_R_EDIT].ct)?AFS_R[AFS_R_VIEW][AFS_R_EDIT].ct:nowStr().substring(0,16)
   };
   if(AFS_R_EDIT<0){arr.push(item);toast('已新增，C 端「'+AFS_R_TYPE[AFS_R_VIEW]+'」原因列表即时可见');}
   else{arr[AFS_R_EDIT]=item;toast('已保存');}
@@ -2006,14 +2020,6 @@ function afsRSave(){
 function afsRToggle(idx){
   var r=AFS_R[AFS_R_VIEW][idx];r.on=r.on?0:1;
   afsRRender();toast(r.on?'已启用':'已停用，C 端不再展示该原因');
-}
-function afsRMove(idx,d){
-  var arr=AFS_R[AFS_R_VIEW];
-  var t=idx+d;
-  if(t<0||t>=arr.length){toast('已到边界');return;}
-  var tmp=arr[idx];arr[idx]=arr[t];arr[t]=tmp;
-  for(var i=0;i<arr.length;i++)arr[i].sort=(arr.length-i)*10;   /* 交换后重排排序值（首行最大、越大越靠前），保证无重复且可连续移动 */
-  afsRRender();
 }
 function afsRDel(idx){
   var r=AFS_R[AFS_R_VIEW][idx];
@@ -2169,7 +2175,7 @@ var NOTES={
   afsReason:[
     {t:'用途与 C 端联动',g:'核心',p:'本页维护的<b>原因列表即 C 端用户申请售后时可选的原因</b>。用户在 C 端先选售后类型（仅退款 / 退货退款 / 换货 / 补发），再看到<b>该类型下</b>启用的原因列表，按「排序」降序展示（数字越大越靠前）。平台侧改动<b>即时生效</b>，无需发布版本；已提交的历史售后单保留原原因，不受后续停用或删除影响。'},
     {t:'四类分开维护',g:'规则',p:'四类售后原因的<b>数据结构、列表、增删改完全独立、互不共用</b>：同一个原因名称（如「商品与描述不符」）可以在多个类型下分别存在，各自维护排序与状态。<b>本地生活</b>：未核销退款由买家自助取消、不展示原因；<b>已核销退款走「仅退款」的原因集</b>。'},
-    {t:'字段规则',g:'规则',p:'<b>适用业务</b>：固定为实物电商（本地生活售后不使用原因配置）。<b>需填写说明</b>：开启后用户必须填文字说明才能提交。<b>需上传凭证</b>：开启后用户需上传至少 1 张图片或视频（质量问题类建议开启）。<b>排序</b>：数字越大越靠前，C 端按此顺序展示。<b>状态</b>：停用后 C 端不再展示，不影响历史单。<b>删除</b>：仅对后续新申请生效。'}
+    {t:'字段规则',g:'规则',p:'<b>适用业务</b>：固定为实物电商（本地生活售后不使用原因配置）。<b>需填写说明</b>：开启后用户必须填文字说明才能提交。<b>需上传凭证</b>：开启后用户需上传至少 1 张图片或视频（质量问题类建议开启）。<b>排序</b>：数字越大越靠前，C 端按此顺序展示；列表不提供上下移，只能通过编辑修改排序值。<b>创建时间</b>：新增时自动写入，编辑不变。<b>状态</b>：停用后 C 端不再展示，不影响历史单。<b>删除</b>：仅对后续新申请生效。'}
   ],
   logi:[
     {t:'页面结构与字段',g:'结构',p:'平台级<b>物流公司公共库</b>：筛选区支持<b>物流公司名称 / 快递公司编码关键词</b> + <b>状态下拉（全部 / 启用 / 禁用）</b>组合筛选，重置一键清空。列表列为<b>物流公司名称 / 快递公司编码 / 状态 / 备注 / 操作（编辑 · 删除，一行展示）</b>；新增 / 编辑弹窗仅四个字段：<b>物流公司名称（必填、全平台唯一不可重名）</b>、快递公司编码（选填）、状态（启用 / 禁用开关，新增默认启用）、备注（选填）。<b>状态仅在编辑弹窗中修改</b>，列表操作栏不提供启停入口。'},
