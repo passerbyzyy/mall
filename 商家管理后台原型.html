@@ -1548,7 +1548,7 @@ textarea.in{width:100%;height:64px;resize:none}
     </div>
     <div class="frm" id="pfBrandBlk">
       <h5>商品品牌<span class="ftag rev eo">改后复审</span><span class="hint" style="font-weight:400">选填 · 仅可从平台品牌库选择</span></h5>
-      <div class="frow"><label>品牌</label><div class="fctl"><span class="pick-row" id="pfBrand" style="width:320px" onclick="openBrandModal()">未选择品牌 ›</span><span class="hint">未收录的品牌可联系平台补充</span></div></div>
+      <div class="frow"><label>品牌</label><div class="fctl"><span class="pick-row" id="pfBrand" style="width:320px" onclick="openBrandModal()">未选择品牌 ›</span></div></div>
     </div>
     <div class="frm" id="pfSellBlk" style="display:none">
       <h5>售卖设置</h5>
@@ -1570,12 +1570,11 @@ textarea.in{width:100%;height:64px;resize:none}
       <span class="upload-line" onclick="addAttrRow()">＋ 添加属性</span>
     </div>
     <div class="frm" id="pfSkuBlk">
-      <h5 class="req">规格与库存<span class="ftag rev eo">规格名/值改后复审</span><span class="ftag now eo">价格/库存即时生效</span><span class="hint" id="skuNTag" style="font-weight:400">未生成 SKU</span></h5>
+      <h5 class="req">规格与库存<span class="ftag rev eo">规格名/值改后复审</span><span class="ftag now eo">价格/库存/重量即时生效</span><span class="hint" id="skuNTag" style="font-weight:400">未生成 SKU</span></h5>
       <div id="skuSpecs"></div>
-      <div class="frow" style="margin-top:8px"><label>批量设置</label><div class="fctl"><input class="in" id="bm" placeholder="市场价" style="width:90px"><input class="in" id="bs" placeholder="销售价" style="width:90px"><input class="in" id="bq" placeholder="库存" style="width:70px"><span class="upload-line" onclick="skuBatch()">应用到全部 SKU</span></div></div>
+      <div class="frow" style="margin-top:8px"><label>批量设置</label><div class="fctl"><input class="in" id="bm" placeholder="市场价" style="width:90px"><input class="in" id="bs" placeholder="销售价" style="width:90px"><input class="in" id="bq" placeholder="库存" style="width:70px"><input class="in" id="bw" placeholder="重量kg" style="width:80px"><span class="upload-line" onclick="skuBatch()">应用到全部 SKU</span></div></div>
       <div id="skuTableWrap"></div>
       <div class="err" id="skuErr" style="display:none"></div>
-      <div class="hint" style="margin-top:4px">同一 SKU 市场价不得低于销售价；相等合法，不展示划线价</div>
     </div>
     <div class="frm">
       <h5 class="req">商品图集<span class="ftag rev eo">改后复审</span><span class="hint" style="font-weight:400">首张为主图 · 最多 9 张 · 单张 ≤2MB</span></h5>
@@ -1597,9 +1596,9 @@ textarea.in{width:100%;height:64px;resize:none}
       <div class="frow"><label class="req">运费模板</label><div class="fctl"><select class="in" id="pfFreight" style="width:320px" onchange="pfFreightChg()"></select><span class="ftag now eo">即时生效</span></div></div>
       <div class="frow"><label></label><div class="fctl"><span class="upload-line" onclick="goToFreight()">没有合适的运费模板？前往新建 ›</span><span class="hint">跳转到「运费模板」页添加，添加后回到本表单选择</span></div></div>
       <div class="frow"><label>发货地</label><div class="fctl">
-        <select class="in" style="width:130px"><option>北京市</option></select>
-        <select class="in" style="width:130px"><option>北京市</option></select>
-        <select class="in" style="width:130px"><option>朝阳区</option></select>
+        <select class="in" id="pfProv" style="width:130px"><option>北京市</option></select>
+        <select class="in" id="pfCity" style="width:130px"><option>北京市</option></select>
+        <select class="in" id="pfDist" style="width:130px"><option>朝阳区</option></select>
         <span class="ftag now eo">即时生效</span>
       </div></div>
     </div>
@@ -1981,12 +1980,14 @@ var NOTES={
     {t:'售罄不是独立状态',g:'库存',p:'售罄<b>不占用状态机</b>，状态仍为「在售」：<b>在售商品全部 SKU 库存为 0</b>（本地生活为限售名额 0）时挂<b>「售罄」角标</b>并支持筛选；补货后角标自动消失，全程由库存自动触发、不经过审核。售罄商品仍可编辑、可下架。'},
     {t:'发布商品表单',g:'表单',biz:'phy',p:'「＋ 发布商品」进入<b>完整发布表单（右侧抽屉）</b>，类型由入口决定、页内不切换：类目为<b>级联弹窗</b>（逐级浏览 + 搜索直达叶子路径 + 底部已选路径展示）；<b>只展示商家已添加的店铺经营类目</b>，未添加的不展示、不做提示，<b>弹窗内不提供「没有类目？前往添加」入口</b>；<b>已添加未缴保证金</b>的类目可正常逐级浏览，<b>勾选到叶子类目时置灰标「未缴保证金」不可选</b>，点击提示到「店铺管理 - 保证金」缴纳。'},
     {t:'商品品牌',g:'表单',biz:'phy',p:'位于<b>基本信息下方</b>的独立区块，<b>非必填</b>（区块标题右侧标注「选填」）。<b>品牌库由平台维护</b>，商家<b>只能从库内选择、不支持手动输入</b>：点击「品牌」行打开<b>居中弹窗</b>，顶部搜索框按品牌名称<b>模糊匹配</b>，首行<b>「不设置品牌」</b>用于清除已选品牌（选填字段可随时取消选择）。库内未收录的品牌<b>不提供自助新增</b>，字段右侧提示联系平台补充品牌库。选中后回填品牌名称；新建商品默认未选择，编辑商品回显已选品牌（原型以行内 <b>data-brand</b> 暂存，列表不单独展示品牌列）。<b>品牌属展示合规字段，编辑保存后需复审</b>；<b>本地生活商品无品牌区块</b>（服务类商品不适用品牌）。'},
-    {t:'规格与 SKU',g:'表单',biz:'phy',p:'规格与 SKU 在发布表单内<b>直接配置（页内区块，不弹窗）</b>：规格名 / 规格值逐行添加（规格项支持删除），系统<b>自动按笛卡尔积生成 SKU 表</b>（上限 100 个），逐行填写市场价 / 销售价 / 库存，已填价格按组合自动保留；表单顺序为<b>添加规格 → 批量设置 → SKU 组合表</b>；批量设置<b>按应用后结果预演，有一个 SKU 不合规则整体不应用</b>（toast 提示）；<b>市场价仅用于划线价展示，销售价为实际成交价</b>；<b>同一 SKU 市场价不得低于销售价</b>（相等合法且不展示划线价），违规在区块内标红并拦截提交。'},
+    {t:'规格与 SKU',g:'表单',biz:'phy',p:'规格与 SKU 在发布表单内<b>直接配置（页内区块，不弹窗）</b>：规格名 / 规格值逐行添加（规格项支持删除），系统<b>自动按笛卡尔积生成 SKU 表</b>（上限 100 个），逐行填写市场价 / 销售价 / 库存 / 重量，已填数据按组合自动保留；表单顺序为<b>添加规格 → 批量设置 → SKU 组合表</b>；批量设置<b>按应用后结果预演，有一个 SKU 不合规则整体不应用</b>（toast 提示）；<b>市场价仅用于划线价展示，销售价为实际成交价</b>；<b>同一 SKU 市场价不得低于销售价</b>（相等合法且不展示划线价），违规在区块内标红并拦截提交。'},
+    {t:'SKU 重量',g:'字段',biz:'phy',p:'每个 SKU 单独填写<b>重量（kg）</b>，保留 2 位小数，单件上限 1000kg（超限提交时拦截）。<br><b>必填条件</b>——商品所选运费模板为<b>按重量计费</b>时必填，提交审核时逐行校验，未填即阻断；运费模板为<b>按件数计费</b>时选填。<br><b>取值用途</b>——运费模板为「首重 + 续重」计费时，按该 SKU 重量计算续重费用。<br><b>批量设置</b>——重量与价格 / 库存同在批量设置行，填写后一次应用到全部 SKU。'},
     {t:'商品详情富文本',g:'表单',biz:'phy',p:'商品详情为<b>富文本编辑器</b>（工具栏：加粗 / 斜体 / 下划线 / 删除线 / 标题 / 列表 / 居中 / 插图 / 清除格式），支持<b>图文混排</b>——区别于 APP 端纯图模式（手机端不便富文本操作），PC 后台直接页内编辑；图片宽度自适应 750px、禁止第三方链接与联系方式；增删详情内容属展示信息变更，编辑保存后需复审。'},
     {t:'商品视频',g:'表单',biz:'phy',p:'图集下方提供<b>三种视频位</b>，PC 端三栏并排展示（APP 端为二级页逐行）：<b>商品视频</b>（轮播图首位，提升转化，单个 ≤ 50MB、时长 ≤ 60 秒，最多 1 个）；<b>商品讲解视频</b>（商详悬浮窗，单个 ≤ 300MB、时长 ≤ 10 分钟，最多 1 个）；<b>商品详情视频</b>（商详图文顶部，单个 ≤ 100MB、时长 ≤ 120 秒，最多 5 个）。格式仅 MP4；达到上限后上传入口隐藏，可删除后重新上传（覆盖）；视频内容禁止第三方二维码、联系方式与违规画面；视频属展示信息，随商品保存进入审核（改后复审）；<b>本地生活商品无此模块</b>。'},
     {t:'字段级复审规则',g:'核心策略',biz:'phy',p:'编辑时<b>逐字段判定是否复审</b>（页面内以标签标注）：<b>需复审（展示合规类）</b>——类目、品牌、名称、标语、属性、规格名 / 值、图集、详情、生产厂家、产地、包装清单；<b>即时生效（经营 / 履约类）</b>——市场价、销售价、库存、运费模板、发货地、发货方式。两者都改时分别处理。<b>「改后复审」「即时生效」标签仅编辑模式展示，新增发布模式不展示</b>（标签通用口径见数据大屏「平台审核通用机制」，与商家 APP 口径一致）。必填口径：<b>商品图集必填</b>（C 端展示至少 1 张主图）、<b>规格与库存必填</b>（售价来自 SKU），未完成时拦截提交审核。'},
     {t:'编辑后状态流转',g:'核心策略',biz:'phy',p:'<b>在售商品</b>改需复审字段 → 保持销售、标记「复审中」，C 端展示旧版本，过审后新版无缝生效；<b>非在售商品</b>改需复审字段 → 回到审核中并记录来源状态，审核通过后按来源回落（草稿 / 驳回 / 待上架 → 待上架，已下架 → 已下架，在售 → 在售），<b>上架动作始终由商家手动发起</b>。审核中商品编辑采用<b>覆盖提交</b>，不新增审核单。'},
     {t:'发货方式与运费模板',g:'表单',biz:'phy',p:'发货方式为<b>「自行发货 / 平台仓发货」二选一</b>（同为快递履约，选项随入驻勾选的发货方式展示），<b>「门店选品」开关</b>（到店履约）可与任一快递方式并存；运费模板从<b>半屏弹窗</b>选择，列表与运费模板管理页<b>同源</b>，弹窗底部「新建运费模板」保存后<b>自动选用新模板且表单已填内容不清空</b>。'},
+    {t:'商品发货地',g:'字段',biz:'phy',p:'省 / 市 / 区<b>三级联动</b>，<b>选择运费模板后自动带出该模板的发货地</b>，商家可手动修改，修改后保存<b>即时生效、不触发复审</b>。<br><b>与运费模板发货地的分工</b>——运费按运费模板计算，商品发货地仅用于 <b>C 端商品页展示商品维度的实际发货地</b>；两者不一致时以模板计费，商家需保证展示内容与实际发货一致。'},
     {t:'商品列表列与筛选',g:'结构',biz:'phy',p:'实物商品列表列序：<b>商品ID → 商品名称（左侧内嵌商品主图缩略图，开启门店选品的商品名称下方带绿色「门店选品 · N 家」小标）</b>→ 类目 → <b>价格（规格区间价：最低规格价 ~ 最高规格价，如「¥379.00 ~ ¥429.00」；单规格商品只展示单值）</b>→ 库存 → 状态 → <b>创建时间（商品首次创建成功的时刻）</b>→ 更新时间 → 操作。<b>筛选</b>：关键词（名称 / 商品ID）+ <b>创建时间区间</b>（起止日期选择，按创建日期过滤）+ <b>门店选品（全部 / 已开启 / 未开启）</b>，与状态 tab 叠加生效，重置一并清空。<b>门店库存按钮</b>：仅<b>开启门店选品的商品</b>在操作栏展示（未开启选品的商品无此按钮），点击提示「与线上环境的门店库存功能一致，查看所有门店选品库存情况」。'},
     {t:'本地生活商品表单',g:'表单',biz:'local',p:'首个区块为<b>服务类目选择</b>（本地生活独立服务类目树，2 级，弹窗交互与商品类目一致）；字段：<b>售价（必填）、原价（划线价，不得低于售价）、限售数量、使用有效期（购买后 N 天内可用，默认 30）、每人限购（默认 1 份）、套餐内容</b>（明细行增删，名称 ≤20 字）；<b>无属性 / 规格 SKU / 物流区块</b>（到店核销、无物流与收货地址）。'},
     {t:'本地生活退款规则（固定）',g:'规则',biz:'local',p:'<b>未核销随时退</b>（买家自助取消，无需商家同意）、<b>券码过期自动原路退款</b>——两条固定规则不随商家配置变化；名称 / 图集 / 详情 / 套餐内容<b>改后复审</b>，售价 / 原价 / 限售 / 有效期 / 限购<b>即时生效</b>。'},
@@ -3927,10 +3928,10 @@ function renderSkuInline(){
   document.getElementById('skuSpecs').innerHTML=h;
   var t='';
   if(r.combos.length){
-    t+='<table class="tbl" style="margin:2px 0 8px"><tr><th>规格组合</th><th>市场价（元）</th><th>销售价（元）</th><th>库存</th></tr>';
+    t+='<table class="tbl" style="margin:2px 0 8px"><tr><th>规格组合</th><th>市场价（元）</th><th>销售价（元）</th><th>库存</th><th>重量（kg）</th></tr>';
     for(var c=0;c<r.combos.length;c++){
       var k=r.combos[c].join('/'),p=SKU.prices[k]||{m:'',s:'',q:''};
-      t+='<tr><td>'+k+'</td><td><input class="in sku-m" data-k="'+k+'" value="'+p.m+'" style="width:150px" placeholder="≤8位整数.2位"></td><td><input class="in sku-s" data-k="'+k+'" value="'+p.s+'" style="width:150px" placeholder="实际成交价"></td><td><input class="in sku-q" data-k="'+k+'" value="'+p.q+'" style="width:70px" placeholder="≤8位"></td></tr>';
+      t+='<tr><td>'+k+'</td><td><input class="in sku-m" data-k="'+k+'" value="'+p.m+'" style="width:150px" placeholder="≤8位整数.2位"></td><td><input class="in sku-s" data-k="'+k+'" value="'+p.s+'" style="width:150px" placeholder="实际成交价"></td><td><input class="in sku-q" data-k="'+k+'" value="'+p.q+'" style="width:70px" placeholder="≤8位"></td><td><input class="in sku-w" data-k="'+k+'" value="'+(p.w||'')+'" style="width:90px" placeholder="≤1000"></td></tr>';
     }
     t+='</table>';
   }
@@ -3963,20 +3964,21 @@ function skuDelSpec(i){
   toast('已删除规格「'+name+'」：其下规格值与对应 SKU 组合同步移除');
 }
 function collectSkuPrices(){
-  var ms=document.querySelectorAll('#pfSkuBlk .sku-m'),ss=document.querySelectorAll('#pfSkuBlk .sku-s'),qs=document.querySelectorAll('#pfSkuBlk .sku-q');
+  var ms=document.querySelectorAll('#pfSkuBlk .sku-m'),ss=document.querySelectorAll('#pfSkuBlk .sku-s'),qs=document.querySelectorAll('#pfSkuBlk .sku-q'),ws=document.querySelectorAll('#pfSkuBlk .sku-w');
   for(var i=0;i<ms.length;i++){
-    SKU.prices[ms[i].getAttribute('data-k')]={m:ms[i].value,s:ss[i].value,q:qs[i].value};
+    SKU.prices[ms[i].getAttribute('data-k')]={m:ms[i].value,s:ss[i].value,q:qs[i].value,w:ws[i]?ws[i].value:((SKU.prices[ms[i].getAttribute('data-k')]||{}).w||'')};
   }
 }
 function skuBatch(){
   collectSkuPrices();
-  var m=document.getElementById('bm').value,s=document.getElementById('bs').value,q=document.getElementById('bq').value;
+  var m=document.getElementById('bm').value,s=document.getElementById('bs').value,q=document.getElementById('bq').value,w=document.getElementById('bw').value;
   if(!s){toast('销售价为必填：请先填写批量销售价');return;}
   if(parseFloat(m)<parseFloat(s)){toast('批量预演不合规：市场价低于销售价，整体不应用');return;}
+  if(w&&(!/^\d+(?:\.\d{1,2})?$/.test(w)||parseFloat(w)<=0||parseFloat(w)>1000)){toast('批量重量需为 0.01 ~ 1000 之间的数字（小数 ≤2 位）');return;}
   var r=skuCombos();
   for(var i=0;i<r.combos.length;i++){
     var k=r.combos[i].join('/');
-    SKU.prices[k]={m:m,s:s,q:q};
+    SKU.prices[k]={m:m,s:s,q:q,w:w||((SKU.prices[k]||{}).w||'')};
   }
   renderSkuInline();
   toast('批量设置已应用到全部 SKU');
@@ -4020,9 +4022,26 @@ function setFreightByName(name){
   for(var i=0;i<sel.options.length;i++)if(sel.options[i].text===name){found=true;break;}
   if(!found){var o=document.createElement('option');o.text=name;sel.appendChild(o);}
   sel.value=name;
+  pfFillAddr();
+}
+/* 商品发货地：选择运费模板后按模板发货地自动带出，商家可再手动改；运费按运费模板计算 */
+var FREIGHT_ADDR={
+  '新疆西藏不发货默认模板（按件数计费）':['北京市','北京市','朝阳区'],
+  '华东次日达模板（按重量计费）':['浙江省','杭州市','西湖区']
+};
+function pfFillAddr(){
+  var sel=document.getElementById('pfFreight');if(!sel)return;
+  var a=FREIGHT_ADDR[sel.value];if(!a)return;
+  var ids=['pfProv','pfCity','pfDist'];
+  for(var i=0;i<ids.length;i++){
+    var el=document.getElementById(ids[i]);if(!el)continue;
+    el.innerHTML='';
+    var o=document.createElement('option');o.textContent=a[i];el.appendChild(o);el.value=a[i];
+  }
 }
 function pfFreightChg(){
-  if(document.getElementById('pfFreight').value)toast('运费模板已选用：更换运费模板属经营信息，保存后即时生效、无需审核');
+  pfFillAddr();
+  if(document.getElementById('pfFreight').value)toast('运费模板已选用，发货地已按模板带出；更换运费模板属经营信息，保存后即时生效、无需审核');
 }
 function goToFreight(){
   closeOv('ov-prod');
@@ -4054,10 +4073,13 @@ function pfSave(kind){
     if(r.combos.length>100){toast('SKU 组合超限（上限 100 个），已拦截');return;}
     collectSkuPrices();
     var errs=[];
+    var fsel=document.getElementById('pfFreight'),needW=!!(fsel&&/按重量计费/.test(fsel.value));
     for(var c=0;c<r.combos.length;c++){
       var k=r.combos[c].join('/'),p=SKU.prices[k]||{};
       if(!p.s){errs.push(k+'：销售价为空');continue;}
       if(p.m&&(parseFloat(p.m)<parseFloat(p.s)))errs.push(k+'：市场价不得低于销售价（相等合法且不展示划线价）');
+      if(p.w&&(!(parseFloat(p.w)>0)||parseFloat(p.w)>1000))errs.push(k+'：重量需为 0.01 ~ 1000kg（小数 ≤2 位）');
+      else if(needW&&!p.w)errs.push(k+'：运费模板为按重量计费，重量必填');
     }
     if(errs.length){
       var eb=document.getElementById('skuErr');

@@ -275,7 +275,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .gen-bar{display:flex;gap:8px;align-items:center;padding:12px 0}
 .gen-bar .btn{flex:none}
 .sku-table{margin-top:6px}
-.sku-head,.sku-row{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:6px;align-items:center;font-size:11px}
+.sku-head,.sku-row{display:grid;grid-template-columns:1.05fr .92fr .92fr .72fr .82fr;gap:5px;align-items:center;font-size:11px}
 .sku-head{color:var(--t3);padding:6px 2px;border-bottom:1px solid var(--line)}
 .sku-head span{position:relative;display:flex;align-items:center;justify-content:center;gap:3px}
 .sku-q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;border:1px solid var(--t3);color:var(--t3);font-size:10px;line-height:1;cursor:pointer;background:#fff;font-style:normal;font-weight:400;flex:none}
@@ -870,9 +870,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
                 <button class="btn btn-ghost btn-sm" onclick="addSpecGroup()" style="width:100%;margin-top:8px">＋ 添加规格名</button>
               </div>
               <div class="form-section">
-                <div class="fs-title">SKU 明细<span class="audit-tag live">市场价/销售价/库存 · 即时生效</span></div>
-                <div class="gen-bar" id="genBar" style="display:flex"><button class="btn btn-primary btn-sm" onclick="openBatch()">批量设置价格 / 库存</button></div>
-                <div class="sku-table" id="skuTable"><div class="sku-head"><span>规格</span><span>市场价<b class="sku-q " onclick="toggleSkuTip(this,event)">?<em class="sku-tip" onclick="event.stopPropagation()">整数 ≤ 8 位<br>小数 ≤ 2 位<br>不得低于销售价</em></b></span><span>销售价<b class="sku-q " onclick="toggleSkuTip(this,event)">?<em class="sku-tip" onclick="event.stopPropagation()">整数 ≤ 8 位<br>小数 ≤ 2 位</em></b></span><span>库存<b class="sku-q q-right" onclick="toggleSkuTip(this,event)">?<em class="sku-tip" onclick="event.stopPropagation()">纯数字，≤ 8 位</em></b></span></div><div class="sku-row"><span class="sp" title="颜色：黑色 / 尺码：S">颜色：黑色 / 尺码：S</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,0)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,0)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,0)"></div><div class="sku-row"><span class="sp" title="颜色：黑色 / 尺码：M">颜色：黑色 / 尺码：M</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,1)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,1)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,1)"></div><div class="sku-row"><span class="sp" title="颜色：黑色 / 尺码：L">颜色：黑色 / 尺码：L</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,2)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,2)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,2)"></div><div class="sku-row"><span class="sp" title="颜色：黑色 / 尺码：XL">颜色：黑色 / 尺码：XL</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,3)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,3)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,3)"></div><div class="sku-row"><span class="sp" title="颜色：黑色 / 尺码：XXL">颜色：黑色 / 尺码：XXL</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,4)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,4)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,4)"></div><div class="sku-row"><span class="sp" title="颜色：白色 / 尺码：S">颜色：白色 / 尺码：S</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,5)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,5)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,5)"></div><div class="sku-row"><span class="sp" title="颜色：白色 / 尺码：M">颜色：白色 / 尺码：M</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,6)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,6)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,6)"></div><div class="sku-row"><span class="sp" title="颜色：白色 / 尺码：L">颜色：白色 / 尺码：L</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,7)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,7)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,7)"></div><div class="sku-row"><span class="sp" title="颜色：白色 / 尺码：XL">颜色：白色 / 尺码：XL</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,8)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,8)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,8)"></div><div class="sku-row"><span class="sp" title="颜色：白色 / 尺码：XXL">颜色：白色 / 尺码：XXL</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,9)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,9)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,9)"></div><div class="sku-row"><span class="sp" title="颜色：酒红 / 尺码：S">颜色：酒红 / 尺码：S</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,10)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,10)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,10)"></div><div class="sku-row"><span class="sp" title="颜色：酒红 / 尺码：M">颜色：酒红 / 尺码：M</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,11)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,11)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,11)"></div><div class="sku-row"><span class="sp" title="颜色：酒红 / 尺码：L">颜色：酒红 / 尺码：L</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,12)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,12)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,12)"></div><div class="sku-row"><span class="sp" title="颜色：酒红 / 尺码：XL">颜色：酒红 / 尺码：XL</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,13)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,13)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,13)"></div><div class="sku-row"><span class="sp" title="颜色：酒红 / 尺码：XXL">颜色：酒红 / 尺码：XXL</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,14)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,14)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,14)"></div><div class="sku-row"><span class="sp" title="颜色：藏青 / 尺码：S">颜色：藏青 / 尺码：S</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,15)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,15)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,15)"></div><div class="sku-row"><span class="sp" title="颜色：藏青 / 尺码：M">颜色：藏青 / 尺码：M</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,16)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,16)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,16)"></div><div class="sku-row"><span class="sp" title="颜色：藏青 / 尺码：L">颜色：藏青 / 尺码：L</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,17)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,17)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,17)"></div><div class="sku-row"><span class="sp" title="颜色：藏青 / 尺码：XL">颜色：藏青 / 尺码：XL</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,18)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,18)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,18)"></div><div class="sku-row"><span class="sp" title="颜色：藏青 / 尺码：XXL">颜色：藏青 / 尺码：XXL</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,19)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,19)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,19)"></div><div class="sku-row"><span class="sp" title="颜色：银灰 / 尺码：S">颜色：银灰 / 尺码：S</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,20)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,20)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,20)"></div><div class="sku-row"><span class="sp" title="颜色：银灰 / 尺码：M">颜色：银灰 / 尺码：M</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,21)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,21)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,21)"></div><div class="sku-row"><span class="sp" title="颜色：银灰 / 尺码：L">颜色：银灰 / 尺码：L</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,22)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,22)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,22)"></div><div class="sku-row"><span class="sp" title="颜色：银灰 / 尺码：XL">颜色：银灰 / 尺码：XL</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,23)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,23)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,23)"></div><div class="sku-row"><span class="sp" title="颜色：银灰 / 尺码：XXL">颜色：银灰 / 尺码：XXL</span><input class="mkt" placeholder="0.00" maxlength="11" value="" oninput="skuMarket(this,24)"><input class="prc" placeholder="0.00" maxlength="11" value="" oninput="skuPrice(this,24)"><input placeholder="0" maxlength="8" value="" oninput="skuStock(this,24)"></div></div>
+                <div class="fs-title">SKU 明细<span class="audit-tag live">市场价/销售价/库存/重量 · 即时生效</span></div>
+                <div class="gen-bar" id="genBar" style="display:flex"><button class="btn btn-primary btn-sm" onclick="openBatch()">批量设置价格 / 库存 / 重量</button></div>
+                <div class="sku-table" id="skuTable"><div class="muted" style="padding:14px 2px">请添加规格</div></div>
                 <div class="sku-price-err" id="skuPriceErr" style="display:none"></div>
               </div>
               <div style="padding:16px 0 4px"><button class="btn btn-primary" onclick="saveSku()" style="width:100%">保存</button></div>
@@ -1498,7 +1498,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 
         <div class="mask" id="expressMask" onclick="expressMaskClick(event)"><div class="sheet"><h3>选择物流公司</h3><input id="expressSearch" placeholder="搜索物流公司名称" oninput="renderExpressList()" style="width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:13px;margin-bottom:8px"><div id="expressList" style="max-height:260px;overflow-y:auto;margin:0-4px"></div><button class="btn btn-gray" onclick="closeExpress()" style="width:100%;margin-top:8px">取消</button></div></div>
 
-        <div class="mask" id="batchMask"><div class="sheet"><h3>批量设置 SKU</h3><div class="form-card" style="background:#fff;border-radius:12px;padding:4px 14px;margin-bottom:12px"><div class="form-row" style="display:flex;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px"><label style="width:74px;color:var(--t2);flex:none">统一市场价</label><input id="batchMarket" placeholder="¥ 划线价" style="border:none;flex:1 1 0%;font-size:13px;text-align:right"></div><div class="form-row" style="display:flex;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px"><label style="width:74px;color:var(--t2);flex:none">统一销售价</label><input id="batchPrice" placeholder="¥ 成交价" style="border:none;flex:1 1 0%;font-size:13px;text-align:right"></div><div class="form-row" style="display:flex;align-items:center;padding:13px 0;font-size:13px"><label style="width:74px;color:var(--t2);flex:none">统一库存</label><input id="batchStock" placeholder="件" style="border:none;flex:1 1 0%;font-size:13px;text-align:right"></div></div><button class="btn btn-primary" onclick="doBatch()">应用到全部 SKU</button><button class="btn btn-gray" onclick="closeBatch()" style="width:100%;margin-top:8px">取消</button></div></div>
+        <div class="mask" id="batchMask"><div class="sheet"><h3>批量设置 SKU</h3><div class="form-card" style="background:#fff;border-radius:12px;padding:4px 14px;margin-bottom:12px"><div class="form-row" style="display:flex;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px"><label style="width:74px;color:var(--t2);flex:none">统一市场价</label><input id="batchMarket" placeholder="¥ 划线价" style="border:none;flex:1 1 0%;font-size:13px;text-align:right"></div><div class="form-row" style="display:flex;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px"><label style="width:74px;color:var(--t2);flex:none">统一销售价</label><input id="batchPrice" placeholder="¥ 成交价" style="border:none;flex:1 1 0%;font-size:13px;text-align:right"></div><div class="form-row" style="display:flex;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px"><label style="width:74px;color:var(--t2);flex:none">统一库存</label><input id="batchStock" placeholder="件" style="border:none;flex:1 1 0%;font-size:13px;text-align:right"></div><div class="form-row" style="display:flex;align-items:center;padding:13px 0;font-size:13px"><label style="width:74px;color:var(--t2);flex:none">统一重量</label><input id="batchWeight" placeholder="kg，小数 ≤ 2 位" style="border:none;flex:1 1 0%;font-size:13px;text-align:right"></div></div><button class="btn btn-primary" onclick="doBatch()">应用到全部 SKU</button><button class="btn btn-gray" onclick="closeBatch()" style="width:100%;margin-top:8px">取消</button></div></div>
 
         <!-- 运费模板：半屏选择弹窗（新建入口跳转独立页面） -->
         <!-- 商品品牌选择：品牌库由平台维护，支持搜索与清空（非必填） -->
@@ -1888,7 +1888,7 @@ var NOTES={
     {t:'页面结构',g:'导航',p:'由<b>助力砍价列表「＋ 新建助力砍价」按钮或卡片「编辑」按钮</b>进入（<b>任意状态点击卡片进只读查看态：表单整体禁用且无保存按钮，仅用于回看配置；修改活动配置走「编辑」按钮</b>），顶部返回箭头回列表页。<b>页面标题区分新建 / 编辑 / 查看</b>三态：「新建助力砍价 / 编辑助力砍价 / 查看助力砍价」；<b>编辑态按活动状态区分可编辑范围</b>（见「编辑范围」注释），复审与状态流转规则统一见「复审与状态」注释；表单区块与保存校验见下方注释。'},
     {t:'编辑范围',g:'规则',p:'按活动状态区分可编辑范围；复审范围＝<b>活动名称、分享文案</b>（买家可见的对外文案），其余字段为经营参数，复审与生效的通用规则统一见「复审与状态」注释。<br><b>待审核、审核驳回、待发布与未开始</b>——全部字段可编辑（改名或改分享文案提交平台审核，审核通过后再按原有流程发布 / 按开始时间生效；<b>只改时间、底价、有效期、库存、助力减额、参与门槛</b>时<b>保存即生效、状态不变</b>）；<b>进行中</b>——已有买家参与，可修改<b>活动名称、结束时间、分享文案、助力底价、任务有效期、活动库存、好友类型助力减额区间</b>（活动规则随配置同步刷新）；<b>开始时间、活动商品（含规格，不可移除 / 更换）、未助力到底价可下单、参与门槛</b>锁定，页顶展示锁定提示条，保存时校验<b>结束时间须晚于当前时间</b>（结束活动走列表「终止」操作）；<b>底价与任务有效期修改后，修改前已参与的任务按参与时的配置执行，修改后新参与的任务按新配置执行</b>；<br><b>已结束 / 已终止</b>——点击卡片只读查看。'},
     {t:'基础信息与素材图',g:'表单',p:'<b>① 基础信息</b>——活动名称 ≤20 字、活动开始 / 结束时间（<b>五列选择器精确到年月日-时分</b>，<b>开始时间秒默认 00、结束时间秒默认 59</b>——结束时刻取所选结束分钟的最后一秒）、分享文案<b>必填</b>且 ≤30 字。<br><b>② 素材图 4 张</b>——邀请海报 <b>502×320</b>（活动弹窗）、活动背景 <b>750×478</b>（活动详情页）、详情背景 <b>750×478</b>（助力详情页与好友助力页）、分享图 <b>500×400</b>（微信分享）由<b>平台统一预置</b>：APP 端<b>固定展示、不支持上传、替换或删除</b>，需要更换素材图请前往<b>商家后台</b>操作；素材位标注用途与标准尺寸，活动创建时无需逐一上传即可保存。'},
-    {t:'活动商品与库存',g:'表单',p:'<b>③ 活动商品</b>——<b>一个活动仅可添加一个商品</b>；选品弹窗<b>无业务 tab，列表按当前门店经营业务展示对应在售商品</b>；<b>实物商品</b>选定后需<b>继续指定砍价规格</b>（颜色 / 尺码 SKU），<b>本地生活商品无规格概念</b>（创建时只有套餐内容），选定后直接回填；助力底价、任务有效期（小时）与<b>活动库存</b>均<b>支持手动编辑</b>。<br><b>活动库存与商品实际库存不挂钩</b>：活动库存为商家自定义的活动配额（活动期间允许参与砍价的剩余份数，随买家参与逐份消耗），买家砍成下单扣减的是商品 SKU 的实际库存；进行中改小即提前收口、改大即追加配额，库存为 0 时新买家不可发起砍价（新建活动库存须 ≥1，进行中允许为 0）；底价须低于规格售价（本地生活为商品售价）；活动进行中购买该商品可获得助力资格，<b>产生的订单支持售后退款</b>。'},
+    {t:'活动商品与库存',g:'表单',p:'<b>③ 活动商品</b>——<b>一个活动仅可添加一个商品</b>；<b>实物商品</b>选定后需<b>继续指定砍价规格</b>（颜色 / 尺码 SKU），<b>本地生活商品无规格概念</b>（创建时只有套餐内容），选定后直接回填；助力底价、任务有效期（小时）与<b>活动库存</b>均<b>支持手动编辑</b>。<br><b>活动库存与商品实际库存不挂钩</b>：活动库存为商家自定义的活动配额（活动期间允许参与砍价的剩余份数，随买家参与逐份消耗），买家砍成下单扣减的是商品 SKU 的实际库存；进行中改小即提前收口、改大即追加配额，库存为 0 时新买家不可发起砍价（新建活动库存须 ≥1，进行中允许为 0）；底价须低于规格售价（本地生活为商品售价）；活动进行中购买该商品可获得助力资格，<b>产生的订单支持售后退款</b>。'},
     {t:'助力规则与活动规则',g:'表单',p:'<b>④ 助力规则</b>——未助力到底价是否可下单（是 / 否）；参与门槛选「是」时需<b>多选指定商品</b>（选品弹窗列表按当前门店经营业务展示）并填写<b>「指定商品消费满 X 元」</b>（必填且大于 0）：<b>门槛由购买 + 金额双条件解锁</b>——买家在<b>活动开始 ~ 结束时间内</b>购买指定商品的多笔订单累计<b>净实付</b>达到 X 元才可参与该活动，<b>退款 / 取消的金额从累计值扣减并重新判定资格</b>；<b>活动开始前与结束后的购买不计入</b>，未达金额的买家不可发起助力。订单累计、退款扣减与资格重算由服务端 / 买家端实现，商家端原型仅配置并保存门槛商品与金额；门槛金额、指定商品与门槛开关均属参与规则，进行中编辑时随规则一并锁定（见「编辑范围」）；<b>可助力好友类型进二级页面设置</b>（见「可助力好友类型」页注释）。<br><b>⑤ 活动规则</b>——<b>只读文本，按上方活动配置自动生成</b>，展示在买家端活动页供顾客查看，商家不可编辑：包含活动时间、活动商品与助力底价、参与方式（各好友类型的助力减额区间）、可助力好友、下单时限（任务有效期）、活动库存与售后退款说明；「未助力到底价可下单」开启时补充未减至底价按当前砍至价格下单的说明；参与门槛开启时补充门槛商品与累计实付金额。<b>配置修改后规则同步刷新</b>；活动时间、活动商品、助力底价与好友类型未配置齐时，区块内展示配置引导提示。'},
     {t:'复审与状态',g:'规则',p:'复审范围＝<b>活动名称、分享文案</b>（买家可见的对外文案），其余字段为经营参数、<b>保存即生效、不触发复审</b>。<br><b>新建</b>——底部按钮为「提交审核」，保存即提交平台审核，提交后状态为「待审核」（仅商家可见），<b>审核通过后进入「待发布」</b>，发布后按开始时间自动流转「未开始 / 进行中」。<br><b>编辑</b>——底部按钮同为「提交审核」：改名或改分享文案时提交平台审核，未上线的活动回到「待审核」，<b>进行中的活动不下架、保持「进行中」继续运行</b>并标注橙色「改版审核中」小标，审核期间线上仍按原版本执行，审核通过后自动替换、驳回后原版本继续有效（不影响已参与的任务）；只改经营参数则保存即生效、状态不变。<br>必填项以<b>红色 * 标注</b>：起止时间、分享文案、活动商品与底价 / 有效期 / 库存、好友类型、门槛商品与门槛金额（门槛开启时），<b>素材图为平台预置、无需上传</b>；编辑 / 查看态<b>表单回显已保存内容</b>，保存后新建的活动进列表头部、编辑的<b>原地更新</b>。'}
   ],
@@ -1948,6 +1948,7 @@ var NOTES={
     {t:'发货方式',g:'规则',p:'独立模块，两行：<b>「发货方式」行展示快递发货归属单选（自行发货 / 平台仓发货 radio）、「门店选品」行为开关</b>（默认关闭）。可选方式为<b>商家入驻时勾选的发货方式</b>（自行物流 / 平台仓物流 / 线下门店（配送或自提）三项多选，各门店独立配置，多门店账号按当前进入门店生效）：<b>入驻未勾选的方式对应选项不展示</b>（如未勾平台仓物流则单选组中不出现「平台仓发货」；三种均未涉及的极端情况不展示对应行）。<br><b>自行发货与平台仓发货互斥单选</b>：两者同为快递履约，同一商品只能择一作为快递发货归属（避免两边都发或两边都不发）；<b>门店选品为到店履约（蜂鸟配送 / 到店自提），可与任一快递方式并存</b>，勾选后买家可在线上下单由线下门店履约。自行发货的运费模板与发货地在「物流与其他信息」区配置（始终展示）。'},
     {t:'平台仓发货',g:'规则',p:'发货方式单选项（<b>入驻勾选平台仓物流后展示</b>，<b>与自行发货二选一</b>）：<b>选中后</b>买家下单由<b>平台仓发货配送</b>，无需商家自行发货。修改后保存<b>即时生效、不触发复审</b>。'},
     {t:'门店选品',g:'规则',p:'「发货方式」模块内的<b>「门店选品」开关</b>（默认关闭，<b>入驻勾选「线下门店（配送或自提）」后展示</b>）：<b>开启后</b>——买家可在线上下单，由线下门店<b>通过蜂鸟配送发货，或买家到店自提</b>履约；<b>关闭则</b>仅按所选快递方式履约。<b>编辑回显</b>——编辑商品时回显该商品当前设置；修改后保存<b>即时生效、不触发复审</b>。<br>V1 仅开关，不做门店维度库存拆分与配送方式指定，后续版本扩展。'},
+    {t:'发货地',g:'字段',p:'发货地为<b>商品维度</b>字段：<b>选择运费模板后按模板发货地自动带出</b>（省 / 市 / 区拼为一段文本，如「北京市 北京市 朝阳区」），商家可手动修改；已手动填写的内容不会被后续更换模板覆盖。字段 ≤<b>50 字</b>，属<b>即时生效</b>字段，修改不触发复审。<br><b>与运费模板发货地的分工</b>——运费一律按<b>运费模板</b>计算（模板发货地归属计费与区域规则）；商品发货地用于 <b>C 端商品页展示该商品的实际发货地</b>，两者不一致时以模板计费，商家需保证展示内容与实际发货一致。'},
     {t:'复用表单',g:'R-02',p:'本页同时承载<b>新增</b>与<b>编辑</b>两种模式，字段完全一致。从商品管理点「编辑」进入时回填该商品数据、标题显示"编辑商品"、按钮为"保存修改"；从发布入口进入为空白新增表单。'},
     {t:'规格二级页',g:'交互',p:'<b>规格与 SKU 不在本页操作</b>：本页仅展示规格摘要（如「已生成 10 个 SKU」/「未设置」），点击进入独立的<b>「规格与库存（SKU）」二级页面</b>配置——规格名 / 规格值增删、批量设置、逐行填写市场价 / 销售价 / 库存均在二级页完成。<br><b>二级页底部「保存」</b>——市场价 / 销售价校验通过后返回本页，规格与 SKU 数据保留、规格摘要实时联动；校验不通过时阻断保存并定位到违规提示。顶部返回箭头回本页，已填内容不清空；价格合规在提交商品时再次兜底校验。<br><b>「规格名/值改后复审」「即时生效」标签仅编辑模式展示</b>，新增模式不展示。<br>本页表单区块为<b>类目、基本信息、属性、图集、物流</b>；商品详情在独立的<b>「商品详情」二级页</b>管理（摘要入口联动）。'},
     {t:'商品类目选择',g:'交互',p:'新增商品时<b>类目默认不选择</b>，展示「请选择商品类目」占位；点击打开<b>半屏弹窗</b>，弹窗<b>只展示商家已添加的店铺经营类目</b>（未添加的不展示、不可选）。弹窗内支持两种方式：<br><b>① 搜索</b>——输入关键词<b>模糊匹配</b>一级 / 二级 / 三级类目名称，命中任意层级即返回其叶子类目并展示完整路径（如搜索"男装"列出男装下所有三级类目），点击结果行即选中；无匹配展示空态。<br><b>② 逐级浏览</b>——弹窗<b>只先展示一级类目列</b>，点选一级后展开二级列、点选二级后展开三级列，<b>不预选任何类目</b>，点击三级类目即选中；<b>已添加但未缴保证金的类目可正常逐级浏览</b>，选到叶子级时该行<b>置灰并标注橙色「未缴保证金」</b>、不可选，点击提示「该类目未缴纳保证金，请缴纳后再试」。<br>选中后回填表单类目路径并关闭弹窗。<b>编辑商品时回填该商品已选类目</b>作为默认值，再次打开弹窗时<b>自动逐级定位并高亮当前类目</b>，可直接改选其他类目。类目为需复审字段，编辑保存后需重新审核。'},
@@ -1960,13 +1961,14 @@ var NOTES={
     {t:'商品视频（二级页管理）',g:'交互',p:'商品视频<b>不在发布页直接编辑</b>：发布页「商品图集」下方仅展示摘要入口（「未上传，点击进入编辑」/「已上传 N 个」），点击进入独立的<b>「商品视频」二级页面</b>管理。<br><b>二级页规则</b>——三种视频位（商品视频 / 商品讲解视频 / 商品详情视频）分别上传，已上传视频一个独占一行、可删除，底部「保存」返回发布页并联动摘要，顶部返回同样不清空已传视频。<br>新增时视频为空，编辑时回填该商品已有视频。<b>视频属展示信息，编辑保存后需复审</b>；本地生活商品发布页无此模块。'},
     {t:'必填项标注',g:'规则',p:'实物商品必填：<b>商品类目、商品名称、商品图集（至少 1 张，首张为主图）、SKU 销售价与库存、运费模板、发货方式（至少一项履约方式）</b>；商品标语、商品品牌、商品属性、商品视频、商品详情、生产厂家、产地、包装清单等为可选。<br>必填项标注形式：<b>商品图集、规格与库存区块标题前展示红色 *</b>，配合区块右上角「至少 1 张 / 销售价 · 库存必填」灰字说明；字段级（商品名称、运费模板）在字段名前展示红色 *；类目区块右上角「必填」灰字标签。<br>新增提交时逐项校验，缺项拦截并以 toast 提示补填。<br>本地生活商品必填：服务类目、售价、限售数量、套餐内容、使用有效期（页内已以 * 标注）；本地生活类目保证金状态为演示数据，正式业务以店铺类目配置为准。'},
     {t:'运费模板选择',g:'交互',p:'点击「运费模板」字段，从底部弹出<b>半屏弹窗</b>（高度为屏幕 80%）：顶部居中标题「请选择运费模板」并带关闭按钮，点击遮罩可关闭。<br><b>选择</b>——模板列表逐行展示、可滚动，<b>当前已选模板标红并显示 ✓</b>，点击任一行即回填表单并关闭弹窗。<br><b>新建跳转</b>——底部固定「未找到需要的运费模板？<b>新建运费模板</b>」，点击后<b>关闭弹窗并进入独立的「新建运费模板」页面</b>（不使用弹窗内二级面板）；保存后返回商品表单、新模板置于列表首位并自动选用，<b>商品表单已填内容不清空</b>。<br><b>回填与生效</b>——新增时运费模板为空，编辑时回填该商品已选模板；<b>运费模板为必填项</b>，未选择时提交审核拦截并提示。更换运费模板属经营信息，保存后<b>即时生效、无需审核</b>。'},
-    {t:'字段字符限制',g:'规则',p:'各输入框按上限<b>硬截断</b>并实时显示已输入字数：<br>· 商品名称 / 商品标语 / 发货地 / 生产厂家 / 产地——各 ≤<b>50 字</b>；<br>· 包装清单——≤<b>200 字</b>；<br>· 商品属性——属性名 ≤<b>20 字</b>、属性值 ≤<b>100 字</b>（多个值用 / 分隔，分隔符计入长度）；<br>· 规格——规格名 ≤<b>20 字</b>、规格值 ≤<b>20 字</b>；<br>· SKU——市场价与销售价整数部分各 ≤<b>8 位</b>、小数 ≤<b>2 位</b>；库存为纯数字且 ≤<b>8 位</b>。<br>SKU 表头的问号悬浮或点击展示该项输入限制。'}
+    {t:'字段字符限制',g:'规则',p:'各输入框按上限<b>硬截断</b>并实时显示已输入字数：<br>· 商品名称 / 商品标语 / 发货地 / 生产厂家 / 产地——各 ≤<b>50 字</b>；<br>· 包装清单——≤<b>200 字</b>；<br>· 商品属性——属性名 ≤<b>20 字</b>、属性值 ≤<b>100 字</b>（多个值用 / 分隔，分隔符计入长度）；<br>· 规格——规格名 ≤<b>20 字</b>、规格值 ≤<b>20 字</b>；<br>· SKU——市场价与销售价整数部分各 ≤<b>8 位</b>、小数 ≤<b>2 位</b>；库存为纯数字且 ≤<b>8 位</b>；重量为 kg、小数 ≤<b>2 位</b>、单件 ≤<b>1000kg</b>。<br>SKU 表头的问号悬浮或点击展示该项输入限制。'}
   ],
   'sku-edit':[
-    {t:'页面结构',g:'导航',p:'由<b>发布页「规格与库存（SKU）」摘要行</b>或面包屑「规格」锚点进入（二级页，顶部返回回发布页，已填内容不清空）。页面为规格与库存配置：<b>规格区</b>（规格名 / 规格值增删改）+ <b>SKU 表格</b>（按规格值组合自动生成，逐行填写市场价 / 销售价 / 库存，表头问号展示输入限制与价格约束，支持批量设置）+ 底部「保存」。<br><b>「保存」</b>——价格校验通过后返回发布页，规格摘要实时联动；校验不通过阻断保存并定位到违规提示。<br>「规格名/值改后复审」「即时生效」标签仅编辑模式展示，新增模式不展示。'},
-    {t:'SKU 自动生成规则',g:'规则',p:'规格值<b>添加即参与组合</b>，不设勾选环节，不需要的值直接删除。<br><b>无需手动点击生成</b>：添加 / 修改规格名或规格值后，系统<b>自动</b>按各规格维度全部已添加值做笛卡尔积生成并更新 SKU，组合上限 <b>100 个</b>（超限拦截并提示）。<br><b>已填数据保留策略</b>——市场价 / 销售价 / 库存<b>按规格值组合自动保留</b>：新增组合补空行；删除规格名或规格值后对应 SKU 行同步移除；改规格名不丢失已填价格。'},
+    {t:'页面结构',g:'导航',p:'由<b>发布页「规格与库存（SKU）」摘要行</b>或面包屑「规格」锚点进入（二级页，顶部返回回发布页，已填内容不清空）。页面为规格与库存配置：<b>规格区</b>（规格名 / 规格值增删改）+ <b>SKU 表格</b>（按规格值组合自动生成，逐行填写市场价 / 销售价 / 库存 / 重量，表头问号展示输入限制与价格约束，支持批量设置）+ 底部「保存」。<br><b>「保存」</b>——价格校验通过后返回发布页，规格摘要实时联动；校验不通过阻断保存并定位到违规提示。<br>「规格名/值改后复审」「即时生效」标签仅编辑模式展示，新增模式不展示。'},
+    {t:'SKU 自动生成规则',g:'规则',p:'规格值<b>添加即参与组合</b>，不设勾选环节，不需要的值直接删除。<br><b>无需手动点击生成</b>：添加 / 修改规格名或规格值后，系统<b>自动</b>按各规格维度全部已添加值做笛卡尔积生成并更新 SKU，组合上限 <b>100 个</b>（超限拦截并提示）。<br><b>已填数据保留策略</b>——市场价 / 销售价 / 库存 / 重量<b>按规格值组合自动保留</b>：新增组合补空行；删除规格名或规格值后对应 SKU 行同步移除；改规格名不丢失已填价格。'},
     {t:'市场价与销售价',g:'核心策略',p:'每个 SKU 分别填写<b>市场价</b>与<b>销售价</b>，市场价列位于销售价之前。<br><b>口径</b>——<b>销售价为实际成交价</b>：商品列表价、订单金额、退款、净销售额一律按销售价计算；<b>市场价仅用于 C 端划线价展示</b>，不参与任何资金计算。<br><b>划线价展示规则</b>——市场价<b>高于</b>销售价：C 端展示「¥市场价（划线）+ ¥销售价」；市场价<b>等于</b>销售价或<b>留空</b>：不展示划线价；市场价<b>低于</b>销售价：无效数据，提交前拦截。<br><b>预览取值</b>——取销售价最低的有效 SKU，市场价取同一 SKU 的值，不做跨 SKU 错配。<br><b>合规要求</b>——市场价作为被比较价格须真实可溯源，不得虚构或先涨后折，商品页须明示其含义与来源，并留存价格依据凭证。'},
-    {t:'价格校验',g:'规则',p:'同一 SKU 的<b>市场价不得低于销售价</b>；两者相等合法且同样不展示划线价。<br><b>输入时</b>——违规行的两个价格框标红，表格下方汇总提示首个违规 SKU 与其余违规数量。<br><b>校验时机</b>——存草稿、提交审核、保存修改、批量设置均执行校验，存在违规时<b>阻断操作</b>。<br><b>批量设置</b>——按应用后的结果预演，只要有一个 SKU 会不合规就整体不应用。<br>SKU 表头市场价的问号悬浮或点击可见该约束。'}
+    {t:'价格校验',g:'规则',p:'同一 SKU 的<b>市场价不得低于销售价</b>；两者相等合法且同样不展示划线价。<br><b>输入时</b>——违规行的两个价格框标红，表格下方汇总提示首个违规 SKU 与其余违规数量。<br><b>校验时机</b>——存草稿、提交审核、保存修改、批量设置均执行校验，存在违规时<b>阻断操作</b>。<br><b>批量设置</b>——按应用后的结果预演，只要有一个 SKU 会不合规就整体不应用。<br>SKU 表头市场价的问号悬浮或点击可见该约束。'},
+    {t:'SKU 重量',g:'字段',p:'每个 SKU 单独填写<b>重量（kg）</b>，保留<b>2 位小数</b>，单件上限 <b>1000kg</b>（超限提交时拦截）。<br><b>必填条件</b>——商品所选运费模板为<b>按重量计费</b>时必填，提交审核 / 保存修改时逐行校验，未填即阻断并提示是第几个 SKU；运费模板为<b>按件数计费</b>时选填。<br><b>取值用途</b>——运费模板为「首重 + 续重」计费时，按该 SKU 重量计算续重费用。<br><b>批量设置</b>——重量与价格 / 库存同在批量弹窗，填写后一次应用到全部 SKU。'}
   ],
   'detail-edit':[
     {t:'页面结构',g:'导航',p:'由<b>发布页「商品详情」摘要行</b>或面包屑「详情」锚点进入（二级页，顶部返回回发布页，已传图片不清空）。页面为商详图管理：<b>逐张上传 / 删除</b>、最多 <b>50 张</b>、按添加顺序展示，达到 50 张后添加入口消失，删除后可继续添加；上传规则说明默认收起、点击展开；底部「保存」返回发布页并联动摘要。<br>新增时详情图为空，编辑时回填该商品已有详情图。<b>增删详情图属展示信息变更，编辑保存后需复审</b>。'},
@@ -2540,6 +2542,7 @@ var LIVE_FIELDS=[      // 即时生效字段（经营/履约类），本地生�
   {k:'market',label:function(){return ptype==='local'?'原价（划线）':'市场价'},get:function(){return ptype==='local'?document.getElementById('lpOrigin').value.trim():JSON.stringify(sku.map(function(r){return r.market||''}))}},
   {k:'price',label:'售价',get:function(){return ptype==='local'?document.getElementById('lpPrice').value.trim():JSON.stringify(sku.map(function(r){return r.price||''}))}},
   {k:'stock',label:function(){return ptype==='local'?'限售数量':'库存'},get:function(){return ptype==='local'?document.getElementById('lpStock').value.trim():JSON.stringify(sku.map(function(r){return r.stock==null?'':String(r.stock)}))}},
+  {k:'weight',label:'重量',get:function(){return ptype==='local'?'':JSON.stringify(sku.map(function(r){return r.weight||''}))}},
 
   {k:'freight',label:'运费模板',get:function(){return ptype==='local'?'':freightVal}},
   {k:'shipSelf',label:'自行发货',get:function(){if(ptype==='local')return '';var el=document.getElementById('shipSelfRd');return el&&el.checked?'1':'0'}},
@@ -2566,6 +2569,7 @@ function openCreate(t){
   Array.prototype.forEach.call(document.querySelectorAll('#product-create input[data-cnt]'),function(inp){
     inp.value='';setCnt(inp.dataset.cnt,'',parseInt(inp.dataset.max,10));
   });
+  shipFromAuto='';   /* 新增模式：发货地随首次选择运费模板带出 */
   sku=[];specGroups=[];renderSpecGroups();renderSku();   /* 新增模式规格与 SKU 均为空，进入二级页添加规格后系统自动生成 SKU，并清除上一次的价格校验提示 */
   galleryImgs=0;renderGallery();
   attrRows=[];renderAttrs();
@@ -2634,7 +2638,7 @@ function openEdit(n){
     return;
   }
   // SKU 回填商品已保存的完整规格数据；旧演示数据按单 SKU 兼容回填
-  sku=p.skus?JSON.parse(JSON.stringify(p.skus)):[{spec:'默认',market:'',price:(p.p==='—'?'':p.p),stock:(p.s==null?'':String(p.s))}];renderSpecGroups();renderSku();
+  sku=p.skus?JSON.parse(JSON.stringify(p.skus)):[{spec:'默认',market:'',price:(p.p==='—'?'':p.p),stock:(p.s==null?'':String(p.s)),weight:''}];renderSpecGroups();renderSku();
   // 详情图回填该商品已有的 2 张图片；新增模式为空，编辑模式才展示回填内容
   if(!detailImgs.length){detailImgs=[{id:++detailSeq},{id:++detailSeq}]}
   renderDetailGallery();
@@ -2642,6 +2646,7 @@ function openEdit(n){
   if(!videoSlots.main.list.length){videoSlots.main.list=[{id:++vidSeq,name:'商品视频1.mp4',dur:'00:28',size:'58.3MB'}]}
   if(!videoSlots.detail.list.length){videoSlots.detail.list=[{id:++vidSeq,name:'商品详情视频1.mp4',dur:'00:45',size:'72.6MB'}]}
   renderVids();
+  var sfE=document.getElementById('shipFrom');if(sfE){sfE.value='';setCnt('shipFromC','',50)}shipFromAuto='';   /* 编辑回填发货地：按该商品所选运费模板带出 */
   setFreight(p.freight||(freightTemplates[0]&&freightTemplates[0].name)||'');   // 运费模板回填该商品已选模板
   /* 编辑回显发货方式：商品为平台仓发货且该方式可选时选平台仓 radio，否则自行发货 radio（同样不能用 offsetParent 判断） */
   var sr2=document.getElementById('shipSelfRd');var pr2=document.getElementById('shipPlatRd');
@@ -2795,7 +2800,7 @@ var attrRows=[
   {k:'图案',v:'纯色',req:false}
 ];
 /* 字段字符上限（原型统一口径，见便签「字段字符限制」） */
-var LIMIT={attrName:20,attrVal:100,specName:20,specVal:20,priceInt:8,priceDec:2,stock:8,short:50,pack:200,detailImgs:50};
+var LIMIT={attrName:20,attrVal:100,specName:20,specVal:20,priceInt:8,priceDec:2,stock:8,short:50,pack:200,detailImgs:50,weightDec:2,weightMax:1000};
 function escAttr(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function setCnt(id,v,max){var el=document.getElementById(id);if(el)el.textContent=v.length+' / '+max+' 字'}
 function renderAttrs(){
@@ -2863,7 +2868,7 @@ function autoSku(){
     var key=x.map(function(o){return o.t}).join('|');
     var prev=old[key];
     return {spec:x.map(function(o){return o.n+'：'+o.t}).join(' / '),key:key,
-      market:prev?prev.market:'',price:prev?prev.price:'',stock:prev?prev.stock:''};
+      market:prev?prev.market:'',price:prev?prev.price:'',stock:prev?prev.stock:'',weight:prev?prev.weight:''};
   });
   renderSku();
 }
@@ -2890,11 +2895,13 @@ function renderSku(){
   var h='<div class="sku-head"><span>规格</span>'
     +'<span>市场价'+skuQ(moneyTip+'<br>不得低于销售价')+'</span>'
     +'<span>销售价'+skuQ(moneyTip)+'</span>'
-    +'<span>库存'+skuQ('纯数字，≤ '+LIMIT.stock+' 位','q-right')+'</span></div>';
+    +'<span>库存'+skuQ('纯数字，≤ '+LIMIT.stock+' 位')+'</span>'
+    +'<span>重量'+skuQ('kg，小数 ≤ 2 位<br>单件 ≤ '+LIMIT.weightMax+'kg','q-right')+'</span></div>';
   h+=sku.map(function(r,i){var err=pricePairOk(r)?'':' err';return '<div class="sku-row"><span class="sp" title="'+escAttr(r.spec)+'">'+escAttr(r.spec)+'</span>'
     +'<input class="mkt'+err+'" placeholder="0.00" maxlength="'+(LIMIT.priceInt+LIMIT.priceDec+1)+'" value="'+escAttr(r.market)+'" oninput="skuMarket(this,'+i+')">'
     +'<input class="prc'+err+'" placeholder="0.00" maxlength="'+(LIMIT.priceInt+LIMIT.priceDec+1)+'" value="'+escAttr(r.price)+'" oninput="skuPrice(this,'+i+')">'
-    +'<input placeholder="0" maxlength="'+LIMIT.stock+'" value="'+escAttr(r.stock)+'" oninput="skuStock(this,'+i+')"></div>'}).join('');
+    +'<input placeholder="0" maxlength="'+LIMIT.stock+'" value="'+escAttr(r.stock)+'" oninput="skuStock(this,'+i+')">'
+    +'<input class="wgt" placeholder="kg" maxlength="7" value="'+escAttr(r.weight)+'" oninput="skuWeight(this,'+i+')"></div>'}).join('');
   document.getElementById('skuTable').innerHTML=h;
   renderSkuPriceErr();
   renderSkuSummary();
@@ -2956,18 +2963,41 @@ function saveSku(){
 function skuMarket(inp,i){var v=moneyFilter(inp.value);inp.value=v;sku[i].market=v;refreshSkuRowErr(inp,i)}
 function skuPrice(inp,i){var v=moneyFilter(inp.value);inp.value=v;sku[i].price=v;refreshSkuRowErr(inp,i)}
 function skuStock(inp,i){var v=inp.value.replace(/\D/g,'').slice(0,LIMIT.stock);inp.value=v;sku[i].stock=v}
+/* SKU 重量：kg，仅数字+1个小数点，小数 ≤2 位（单件上限在提交时校验） */
+function weightFilter(v){
+  v=v.replace(/[^\d.]/g,'');
+  var d=v.indexOf('.');
+  if(d>=0)v=v.slice(0,d+1)+v.slice(d+1).replace(/\./g,'').slice(0,LIMIT.weightDec);
+  var a=v.split('.');a[0]=a[0].slice(0,4);
+  return a[0]+(a.length>1?'.'+a[1]:'');
+}
+function skuWeight(inp,i){var v=weightFilter(inp.value);inp.value=v;sku[i].weight=v}
+/* 运费模板按重量计费时，每个 SKU 必须填写有效重量（>0 且 ≤1000kg）；按件数计费选填 */
+function validateSkuWeight(){
+  if(!freightVal||!sku.length)return true;
+  var tpl=freightTemplates.filter(function(t){return t.name===freightVal})[0];
+  if(!tpl||tpl.mode!=='按重量计费')return true;
+  for(var i=0;i<sku.length;i++){
+    var w=parseFloat(sku[i].weight);
+    if(!(w>0)){toast('运费模板按重量计费，请填写第 '+(i+1)+' 个 SKU 的重量');return false}
+    if(w>LIMIT.weightMax){toast('第 '+(i+1)+' 个 SKU 重量 '+w+'kg 超过单件上限 '+LIMIT.weightMax+'kg');return false}
+  }
+  return true;
+}
 function openBatch(){if(!sku.length){toast('请先添加规格，生成 SKU 后再批量设置');return}document.getElementById('batchMask').classList.add('show')}
 function closeBatch(){document.getElementById('batchMask').classList.remove('show')}
 function doBatch(){
   var m=moneyFilter(document.getElementById('batchMarket').value),
       p=moneyFilter(document.getElementById('batchPrice').value),
-      s=document.getElementById('batchStock').value.replace(/\D/g,'').slice(0,LIMIT.stock);
-  if(!m&&!p&&!s){toast('请填写要批量设置的值');return}
+      s=document.getElementById('batchStock').value.replace(/\D/g,'').slice(0,LIMIT.stock),
+      w=weightFilter(document.getElementById('batchWeight').value);
+  if(!m&&!p&&!s&&!w){toast('请填写要批量设置的值');return}
+  if(w&&parseFloat(w)>LIMIT.weightMax){toast('单件重量不得超过 '+LIMIT.weightMax+'kg');return}
   /* 先按应用后的结果预演，避免批量设置把已有 SKU 变成「市场价 < 销售价」 */
   var bad=0;
   sku.forEach(function(r){if(!pricePairOk({market:m||r.market,price:p||r.price}))bad++});
   if(bad){toast('市场价不能小于销售价，'+bad+' 个 SKU 不合规，未应用');return}
-  sku.forEach(function(r){if(m)r.market=m;if(p)r.price=p;if(s)r.stock=s});
+  sku.forEach(function(r){if(m)r.market=m;if(p)r.price=p;if(s)r.stock=s;if(w)r.weight=w});
   renderSku();closeBatch();toast('已应用到全部 SKU');
 }
 
@@ -2992,9 +3022,21 @@ function renderFreightList(){
 }
 function setFreight(name){
   freightVal=name||'';
+  applyFreightShipFrom(freightVal);
   var el=document.getElementById('ftSelected');if(!el)return;
   el.textContent=freightVal||'请选择运费模板';
   el.classList.toggle('ph',!freightVal);
+}
+var shipFromAuto='';   /* 最近一次由运费模板自动带出的发货地，用于判断商家是否已手动修改过 */
+/* 选择运费模板后按模板发货地带出商品发货地；商家已手动填写（与上次带出值不同）时不覆盖 */
+function applyFreightShipFrom(name){
+  var inp=document.getElementById('shipFrom');if(!inp)return;
+  if(!name){shipFromAuto='';return}
+  var t=freightTemplates.filter(function(x){return x.name===name})[0];
+  if(!t||!t.addr)return;
+  var val=t.addr.replace(/\s*\/\s*/g,' ');
+  if(inp.value.trim()&&inp.value.trim()!==shipFromAuto)return;
+  inp.value=val;shipFromAuto=val;setCnt('shipFromC',val,50);
 }
 function openFreight(){
   renderFreightList();
@@ -6045,6 +6087,7 @@ function saveDraft(){if(ptype==='local'){toast(editTarget?'已保存修改（草
 function submitProduct(){
   if(ptype==='local'){submitLocal();return}
   if(!validateSkuPrice())return;
+  if(!validateSkuWeight())return;
   if(!validateShipWay())return;
   if(editTarget){saveEdit();return}
   /* 新增模式必填项校验：名称、类目、图集、每个 SKU 的销售价与库存、运费模板、发货方式 */
