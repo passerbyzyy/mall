@@ -545,6 +545,19 @@ textarea.in{width:100%;height:64px;resize:none}
 .om-op{margin-left:auto;white-space:nowrap}
 /* 操作按钮纵向排列：一行一个按钮，有几个按钮展示几行 */
 .om-op a{color:var(--pri);font-weight:600;cursor:pointer;display:block;text-align:left;margin:0 0 6px}
+/* 列表分页条（全站统一） */
+.pgbar{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;width:100%;margin-top:12px;font-size:12px;color:var(--t3)}
+.pg-total{margin-right:4px}
+.pg-size{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;background:#fff;border:1px solid var(--line);border-radius:6px;color:var(--t2);cursor:pointer;user-select:none}
+.pg-size i{font-style:normal;font-size:10px;color:var(--t3)}
+.pg-num{min-width:28px;height:28px;line-height:28px;padding:0 6px;text-align:center;background:#f2f4f7;border-radius:6px;color:var(--t2);cursor:pointer;user-select:none}
+.pg-num.on{background:var(--pri);color:#fff;font-weight:600}
+.pg-nav{width:28px;height:28px;line-height:26px;text-align:center;background:#f2f4f7;border-radius:6px;color:var(--t2);cursor:pointer;font-size:14px;user-select:none}
+.pg-nav.off{color:#c9ced8;cursor:default}
+.pg-dot{color:var(--t3);padding:0 2px}
+.pg-jump{display:inline-flex;align-items:center;gap:6px;margin-left:2px}
+.pg-in{width:48px;height:28px;border:1px solid var(--line);border-radius:6px;text-align:center;font-size:12px;color:var(--t1);outline:none}
+.pg-in:focus{border-color:var(--pri)}
 .om-op a:last-child{margin-bottom:0}
 .om-op a.gray{color:var(--t3);font-weight:400}
 .pcell{display:flex;align-items:flex-start;gap:8px;min-width:160px}
@@ -739,7 +752,7 @@ textarea.in{width:100%;height:64px;resize:none}
                   <tbody><tr id="brandEmpty" style="display:none"><td colspan="6" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的品牌</td></tr></tbody>
                 </table>
                 </div>
-                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="brandCount">共 8 个品牌</div>
+                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="brandCount"></div>
               </div>
             </section>
 
@@ -794,7 +807,7 @@ textarea.in{width:100%;height:64px;resize:none}
                     <tbody><tr id="mordEmpty" style="display:none"><td colspan="8" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的订单</td></tr></tbody>
                   </table>
                   </div>
-                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="mordCount">共 6 笔订单</div>
+                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="mordCount"></div>
                 </div>
               </div>
               <div id="mordLocalWrap" style="display:none">
@@ -833,7 +846,7 @@ textarea.in{width:100%;height:64px;resize:none}
                     <tbody><tr id="mordLEmpty" style="display:none"><td colspan="7" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的订单</td></tr></tbody>
                   </table>
                   </div>
-                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="mordLCount">共 2 笔订单</div>
+                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="mordLCount"></div>
                 </div>
               </div>
             </section>
@@ -892,7 +905,7 @@ textarea.in{width:100%;height:64px;resize:none}
                     <tbody><tr id="mafEmpty" style="display:none"><td colspan="5" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的售后单</td></tr></tbody>
                   </table>
                   </div>
-                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="mafCount">共 10 笔售后单</div>
+                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="mafCount"></div>
                 </div>
               </div>
               <div id="mafLocalWrap" style="display:none">
@@ -925,7 +938,7 @@ textarea.in{width:100%;height:64px;resize:none}
                     <tbody><tr id="mafslEmpty" style="display:none"><td colspan="4" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的售后单</td></tr></tbody>
                   </table>
                   </div>
-                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="mafslCount">共 1 笔售后单</div>
+                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="mafslCount"></div>
                 </div>
               </div>
             </section>
@@ -1188,7 +1201,6 @@ textarea.in{width:100%;height:64px;resize:none}
                 </div>
                 <div class="tool-row" style="margin-bottom:10px">
                   <span style="font-size:13px;font-weight:600" id="afsRTitle">仅退款原因</span>
-                  <span class="hint" id="afsRHint">共 6 条 · 启用 5 条</span>
                   <span class="sp"></span>
                   <input class="mini-in" placeholder="搜索原因名称" style="width:180px" oninput="afsRKw(this)">
                   <button class="btn btn-primary" onclick="afsRForm(-1)">＋ 新增原因</button>
@@ -1199,6 +1211,7 @@ textarea.in{width:100%;height:64px;resize:none}
                     <tbody id="afsRRows"></tbody>
                   </table>
                 </div>
+                <div style="font-size:12px;color:var(--t3)" id="afsRCount"></div>
                               </div>
             </section>
 
@@ -1206,7 +1219,6 @@ textarea.in{width:100%;height:64px;resize:none}
               <div class="card">
                 <div class="tool-row" style="margin-bottom:10px">
                   <span style="font-size:13px;font-weight:600">物流公司列表</span>
-                  <span class="hint" id="logiHint"></span>
                   <span class="sp"></span>
                   <input class="mini-in" id="logiKwN" placeholder="物流公司名称" style="width:160px" oninput="logiRender()">
                   <input class="mini-in" id="logiKwC" placeholder="快递公司编码" style="width:140px" oninput="logiRender()">
@@ -1224,6 +1236,7 @@ textarea.in{width:100%;height:64px;resize:none}
                     <tbody id="logiRows"></tbody>
                   </table>
                 </div>
+                <div style="font-size:12px;color:var(--t3)" id="logiCount"></div>
               </div>
             </section>
 
@@ -1259,7 +1272,7 @@ textarea.in{width:100%;height:64px;resize:none}
                   <tbody><tr id="expEmpty" style="display:none"><td colspan="6" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的导出记录</td></tr></tbody>
                 </table>
                 </div>
-                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="expCount">共 9 条导出记录</div>
+                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="expCount"></div>
               </div>
             </section>
 
@@ -1294,7 +1307,7 @@ textarea.in{width:100%;height:64px;resize:none}
                   <tbody><tr id="impEmpty" style="display:none"><td colspan="9" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的导入记录</td></tr></tbody>
                 </table>
                 </div>
-                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="impCount">共 6 条导入记录</div>
+                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="impCount"></div>
               </div>
             </section>
 
@@ -1421,7 +1434,7 @@ var AUD={
   product:[
     {id:'AP001',ttl:'轻薄羽绒服 冬季款',pid:'100000351',icon:'🧥',shop:'优品生活旗舰店',sid:'S10001',cat:'服饰鞋包 › 男装 › 羽绒',type:'改后复审',created:'2026-09-28 11:02',time:'2026-12-03 10:12',st:'auto',type:'免审核直接生效',price:'¥379.00 ~ ¥429.00',stock:'210',shelf:'on_sale',biz:'实物电商',extra:'平台自营门店商品：编辑保存免审核直接生效，本行仅作「已自动生效」记录展示，不产生待审核待办。',
       full:{slogan:'90% 白鸭绒 · 轻暖通勤',brand:'鸭鸭（YAYA）',attrs:[['填充物','90% 白鸭绒'],['适用季节','冬季'],['款式','连帽短款'],['适用人群','女']],skus:[['黑色 / M','¥429.00','¥379.00','120'],['黑色 / L','¥429.00','¥429.00','90']],gallery:['🧥','🧥','🧥','🧥'],video:'未上传',ship:'自行发货',storePick:'开启（2 家门店）',freight:'普通运费模板（满 99 包邮）',origin:'浙江省 · 杭州市 · 余杭区',detail:'【90% 白鸭绒 · 轻暖通勤】高蓬松度白鸭绒填充，抗寒 -15℃；三防面料，防泼水防污；加厚罗纹袖口锁温不进风。'}},
-    {id:'AP002',ttl:'便携保温咖啡杯',pid:'100000362',icon:'☕',shop:'优品生活旗舰店',sid:'S10001',cat:'家居生活 › 杯具',type:'首次发布',created:'2026-11-02 09:18',time:'2026-12-03 09:41',st:'auto',type:'免审核直接生效',price:'¥59.00',stock:'76',shelf:'pending_sale',biz:'实物电商',extra:'平台自营门店商品：创建免审核直接进入「待上架」；发货方式固定自行发货（平台履约），商家端表单不提供发货方式选择。',
+    {id:'AP002',ttl:'便携保温咖啡杯',pid:'100000362',icon:'☕',shop:'优品生活旗舰店',sid:'S10001',cat:'家居生活 › 杯具',type:'首次发布',created:'2026-11-02 09:18',time:'2026-12-03 09:41',st:'auto',type:'免审核直接生效',price:'¥59.00',stock:'76',shelf:'pending_sale',biz:'实物电商',extra:'',
       full:{slogan:'316 不锈钢 · 12 小时长效保温',brand:'富光',attrs:[['容量','380ml'],['材质','316 不锈钢'],['保温时长','12 小时'],['颜色分类','奶白 / 雾灰']],skus:[['奶白','¥69.00','¥59.00','46'],['雾灰','¥69.00','¥59.00','30']],gallery:['☕','☕','☕'],video:'未上传',ship:'平台发货',storePick:'关闭',whIn:'待入库（审核通过后入库平台仓）',whName:'平台仓 · 华北一仓（北京顺义）',detail:'316 食品级不锈钢内胆，12 小时长效保温；一键直饮杯盖，单手可开；杯口圆润不挂嘴，随行无负担。'}},
     {id:'AP003',ttl:'加厚珊瑚绒睡袍',pid:'100000377',icon:'🧥',shop:'优品生活旗舰店',sid:'S10001',cat:'服饰鞋包 › 家居服 › 睡袍',type:'首次发布',created:'2026-12-01 09:40',time:'2026-12-02 18:22',st:'pending',price:'¥89.00 ~ ¥109.00',stock:'160',biz:'实物电商',extra:'首次发布，需核对类目资质、图文规范与规格价格区间。',
       full:{slogan:'加厚珊瑚绒 · 亲肤不掉毛',brand:'芬腾',attrs:[['材质','珊瑚绒'],['适用季节','秋冬'],['款式','连帽套装'],['适用人群','女']],skus:[['豆沙粉 / M','¥109.00','¥89.00','60'],['豆沙粉 / L','¥109.00','¥99.00','52'],['雾霾蓝 / L','¥109.00','¥109.00','48']],gallery:['🧥','🧥','🧥'],video:'未上传',vidExplain:'商品讲解视频.mp4（01:48 · 96.2MB）',ship:'自行发货',storePick:'关闭',freight:'普通运费模板（满 99 包邮）',origin:'江苏省 · 苏州市 · 吴中区',detail:'加厚珊瑚绒面料，双面绒毛亲肤不掉毛；连帽套装版型，袖口脚口罗纹收口锁温；可机洗，建议装洗衣袋冷水轻柔洗。'}},
@@ -1603,7 +1616,7 @@ function audRender(key){
   var all=AUD[key]||[],pend=0;
   for(var j=0;j<all.length;j++)if(all[j].st==='pending')pend++;
   var c=document.getElementById('audCount-'+key);
-  if(c)c.textContent='当前筛选 '+arr.length+' 条 · 该类型待审核 '+pend+' 条';
+  if(c)c.innerHTML=pgHTML(arr.length);
   /* 待审核筛选按钮实时展示该类型待审核数量（纯文字） */
   var tab=document.querySelector('#audTabs-'+key+' [data-st="pending"]');
   if(tab)tab.textContent='待审核 '+pend;
@@ -1960,7 +1973,7 @@ function afsRRender(){
   document.getElementById('afsRRows').innerHTML=h;
   var all=AFS_R[AFS_R_VIEW],on=0;
   for(var j=0;j<all.length;j++)if(all[j].on)on++;
-  document.getElementById('afsRHint').textContent='共 '+all.length+' 条 · 启用 '+on+' 条';
+  pgSet('afsRCount',all.length);
 }
 function afsRForm(idx){
   AFS_R_EDIT=idx;
@@ -2044,7 +2057,7 @@ function logiRender(){
   if(!list.length)h='<tr><td colspan="5" style="text-align:center;color:var(--t3);padding:28px">暂无符合条件的物流公司</td></tr>';
   document.getElementById('logiRows').innerHTML=h;
   var on=0;for(var j=0;j<LOGI.length;j++)if(LOGI[j].on)on++;
-  document.getElementById('logiHint').textContent='共 '+LOGI.length+' 家 · 启用 '+on+' 家';
+  pgSet('logiCount',list.length);
 }
 function logiReset(){
   document.getElementById('logiKwN').value='';
@@ -2916,6 +2929,54 @@ function lgResetPwd(){
   toast('密码重置成功，请使用新密码登录');
 }
 
+/* ===== 列表分页条：共 N 条 + 每页条数 + 页码 + 跳页（按真实数据计算页数） ===== */
+function pgHTML(total,size){
+  size=size||10;
+  var pages=Math.max(1,Math.ceil(total/size)),cur=1,nums='';
+  function nb(n){return '<span class="pg-num'+(n===cur?' on':'')+'" onclick="pgGo(this,'+n+')">'+n+'</span>';}
+  if(pages<=7){for(var i=1;i<=pages;i++)nums+=nb(i);}
+  else{nums+=nb(1);var st=Math.max(2,cur-2),ed=Math.min(pages-1,cur+2);
+    if(st>2)nums+='<span class="pg-dot">…</span>';
+    for(var j=st;j<=ed;j++)nums+=nb(j);
+    if(ed<pages-1)nums+='<span class="pg-dot">…</span>';
+    nums+=nb(pages);}
+  return '<div class="pgbar"><span class="pg-total">共 '+total+' 条</span>'
+    +'<span class="pg-size">'+size+' 条/页 <i>⌄</i></span>'
+    +'<span class="pg-nav'+(cur===1?' off':'')+'" onclick="pgStep(this,-1)">‹</span>'
+    +nums
+    +'<span class="pg-nav'+(pages===1?' off':'')+'" onclick="pgStep(this,1)">›</span>'
+    +'<span class="pg-jump">前往 <input class="pg-in" value="'+cur+'" onkeydown="pgJump(event)"> 页</span></div>';
+}
+function pgSet(id,total){var el=document.getElementById(id);if(el)el.innerHTML=pgHTML(total);}
+function pgGo(el,n){
+  var bar=el.closest('.pgbar');if(!bar)return;
+  var ns=bar.querySelectorAll('.pg-num');
+  for(var i=0;i<ns.length;i++)ns[i].classList.remove('on');
+  el.classList.add('on');
+  var inp=bar.querySelector('.pg-in');if(inp)inp.value=n;
+}
+function pgPage(bar){
+  var ns=bar.querySelectorAll('.pg-num'),cur=1,last=1;
+  for(var i=0;i<ns.length;i++){
+    if(ns[i].classList.contains('on'))cur=parseInt(ns[i].textContent,10);
+    last=parseInt(ns[i].textContent,10);
+  }
+  return {cur:cur,last:last,ns:ns};
+}
+function pgStep(el,d){
+  var bar=el.closest('.pgbar');if(!bar)return;
+  var m=pgPage(bar),t=m.cur+d;
+  if(t<1||t>m.last)return;
+  for(var i=0;i<m.ns.length;i++)if(parseInt(m.ns[i].textContent,10)===t){pgGo(m.ns[i],t);break;}
+}
+function pgJump(e){
+  if(e.key!=='Enter')return;
+  var bar=e.target.closest('.pgbar');if(!bar)return;
+  var m=pgPage(bar),v=parseInt(e.target.value,10);
+  if(!v||v<1){e.target.value=m.cur;return;}
+  if(v>m.last){e.target.value=m.last;v=m.last;}
+  for(var i=0;i<m.ns.length;i++)if(parseInt(m.ns[i].textContent,10)===v){pgGo(m.ns[i],v);break;}
+}
 /* ===== 列表筛选 / 搜索（叠加生效，支持处理中分组） ===== */
 var TBLS={
   brand:{tb:'brandRows',count:'brandCount',unit:'个品牌',empty:'brandEmpty'},
@@ -2952,7 +3013,7 @@ function applyTable(key){
       for(var g5=0;g5<groups[g2].rows.length;g5++)groups[g2].rows[g5].style.display=gok?'':'none';
       if(gok)gn++;
     }
-    document.getElementById(c.count).textContent='共 '+gn+' '+c.unit;
+    pgSet(c.count,gn);
     var ge=document.getElementById(c.empty);
     if(ge)ge.style.display=gn?'none':'';
     return;
@@ -2971,7 +3032,7 @@ function applyTable(key){
     r.style.display=ok?'':'none';
     if(ok)n++;
   }
-  document.getElementById(c.count).textContent='共 '+n+' '+c.unit;
+  pgSet(c.count,n);
   var e=document.getElementById(c.empty);
   if(e)e.style.display=n?'none':'';
 }
@@ -4990,7 +5051,7 @@ function bgDetail(a){
     h+='<tr><td>用户昵称：'+list[i][0]+'<br><span style="color:var(--t3)">用户ID：'+list[i][1]+'</span></td><td>'+list[i][2]+'</td><td>'+list[i][3]+'</td></tr>';
   }
   h+='</table>'+
-    '<div style="display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:10px;font-size:12px;color:var(--t3)">共 '+list.length+' 条<span>10条/页</span><span>‹ <b style="color:var(--pri)">1</b> ›</span><span>前往 1 页</span></div>';
+    pgHTML(list.length);
   openModal('助力明细',h,'<button class="btn btn-ghost" onclick="closeModal()">取消</button>');
 }
 
@@ -5587,7 +5648,7 @@ function helpRender(){
   if(!h.length)h='<tr><td colspan="6" style="text-align:center;color:var(--t3);padding:28px">暂无匹配的常见问题</td></tr>';
   document.getElementById('helpRows').innerHTML=h;
   var on=0;for(var k=0;k<HELP.length;k++)if(HELP[k].on)on++;
-  document.getElementById('helpCount').textContent='共 '+HELP.length+' 条 · 启用 '+on+' 条 · 商家APP「帮助中心」实时同步展示';
+  pgSet('helpCount',HELP.length);
 }
 function helpForm(idx){
   HELP_EDIT=idx;
@@ -5657,7 +5718,7 @@ function agreeRender(){
       +'<td><div class="om-op"><a onclick="agreeView('+i+')">查看</a><a onclick="agreeForm('+i+')">修改</a><a style="color:var(--red)" onclick="agreeDel('+i+')">删除</a></div></td></tr>';
   }
   document.getElementById('agreeRows').innerHTML=h||'<tr><td colspan="4" style="text-align:center;color:var(--t3);padding:24px 0">暂无协议</td></tr>';
-  document.getElementById('agreeCount').textContent='共 '+AGREE.length+' 条 · 每类协议同时仅可启用一条';
+  pgSet('agreeCount',AGREE.length);
 }
 function agreeToggle(i){
   var r=AGREE[i];r.on=r.on?0:1;
@@ -5783,6 +5844,7 @@ function helpTabsRender(){
   });
 })();
 brandRender();
+['brand','mord','mordL','maf','mafsl','exp','imp'].forEach(function(k){applyTable(k);});
 helpRender();
 agreeRender();helpTabsRender();
 renderNotes('dash');

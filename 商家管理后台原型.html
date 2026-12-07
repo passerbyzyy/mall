@@ -478,6 +478,19 @@ textarea.in{width:100%;height:64px;resize:none}
 .om-op{margin-left:auto;white-space:nowrap}
 /* 操作按钮纵向排列：一行一个按钮，有几个按钮展示几行 */
 .om-op a{color:var(--pri);font-weight:600;cursor:pointer;display:block;text-align:left;margin:0 0 6px}
+/* 列表分页条（全站统一，右对齐） */
+.pgbar{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;width:100%;margin-top:12px;font-size:12px;color:var(--t3)}
+.pg-total{margin-right:4px}
+.pg-size{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;background:#fff;border:1px solid var(--line);border-radius:6px;color:var(--t2);cursor:pointer;user-select:none}
+.pg-size i{font-style:normal;font-size:10px;color:var(--t3)}
+.pg-num{min-width:28px;height:28px;line-height:28px;padding:0 6px;text-align:center;background:#f2f4f7;border-radius:6px;color:var(--t2);cursor:pointer;user-select:none}
+.pg-num.on{background:var(--pri);color:#fff;font-weight:600}
+.pg-nav{width:28px;height:28px;line-height:26px;text-align:center;background:#f2f4f7;border-radius:6px;color:var(--t2);cursor:pointer;font-size:14px;user-select:none}
+.pg-nav.off{color:#c9ced8;cursor:default}
+.pg-dot{color:var(--t3);padding:0 2px}
+.pg-jump{display:inline-flex;align-items:center;gap:6px;margin-left:2px}
+.pg-in{width:48px;height:28px;border:1px solid var(--line);border-radius:6px;text-align:center;font-size:12px;color:var(--t1);outline:none}
+.pg-in:focus{border-color:var(--pri)}
 .om-op a:last-child{margin-bottom:0}
 .om-op a.gray{color:var(--t3);font-weight:400}
 .pcell{display:flex;align-items:flex-start;gap:8px;min-width:160px}
@@ -701,7 +714,7 @@ textarea.in{width:100%;height:64px;resize:none}
                     <tbody><tr id="prodEmpty" style="display:none"><td colspan="9" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的商品</td></tr></tbody>
                   </table>
                   </div>
-                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="prodCount">共 6 件商品</div>
+                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="prodCount"></div>
                 </div>
               </div>
               <div id="prodLocalWrap" style="display:none">
@@ -729,7 +742,7 @@ textarea.in{width:100%;height:64px;resize:none}
                     <tbody><tr id="prodLEmpty" style="display:none"><td colspan="8" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的本地生活商品</td></tr></tbody>
                   </table>
                   </div>
-                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="prodLCount">共 3 件商品</div>
+                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="prodLCount"></div>
                 </div>
               </div>
             </section>
@@ -782,7 +795,7 @@ textarea.in{width:100%;height:64px;resize:none}
                     <tbody><tr id="ordEmpty" style="display:none"><td colspan="8" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的订单</td></tr></tbody>
                   </table>
                   </div>
-                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="ordCount">共 6 笔订单</div>
+                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="ordCount"></div>
                 </div>
               </div>
               <div id="ordLocalWrap" style="display:none">
@@ -821,7 +834,7 @@ textarea.in{width:100%;height:64px;resize:none}
                     <tbody><tr id="ordLEmpty" style="display:none"><td colspan="7" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的订单</td></tr></tbody>
                   </table>
                   </div>
-                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="ordLCount">共 3 笔订单</div>
+                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="ordLCount"></div>
                 </div>
               </div>
             </section>
@@ -886,7 +899,7 @@ textarea.in{width:100%;height:64px;resize:none}
                     <tbody><tr id="afsEmpty" style="display:none"><td colspan="5" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的售后单</td></tr></tbody>
                   </table>
                   </div>
-                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="afsCount">共 16 笔售后单</div>
+                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="afsCount"></div>
                 </div>
               </div>
               <div id="afsLocalWrap" style="display:none">
@@ -918,7 +931,7 @@ textarea.in{width:100%;height:64px;resize:none}
                     <tbody><tr id="afsLEmpty" style="display:none"><td colspan="4" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的售后单</td></tr></tbody>
                   </table>
                   </div>
-                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="afsLCount">共 2 笔售后单</div>
+                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="afsLCount"></div>
                 </div>
               </div>
             </section>
@@ -954,7 +967,7 @@ textarea.in{width:100%;height:64px;resize:none}
                   <tbody><tr id="cpnEmpty" style="display:none"><td colspan="11" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的优惠券</td></tr></tbody>
                 </table>
                 </div>
-                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="cpnCount">共 5 张优惠券</div>
+                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="cpnCount"></div>
               </div>
             </section>
 
@@ -984,7 +997,7 @@ textarea.in{width:100%;height:64px;resize:none}
                     <tr><td>钱**（150****3390）</td><td>11-21 10:02</td><td>-</td><td>-</td><td>-</td><td><span class="pill orange">未使用</span></td></tr>
                   </tbody>
                 </table>
-                <div style="font-size:12px;color:var(--t3);margin-top:10px">共 5 条领取记录</div>
+                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="claimCount"></div>
               </div>
             </section>
 
@@ -1020,7 +1033,7 @@ textarea.in{width:100%;height:64px;resize:none}
                   <tbody><tr id="bgEmpty" style="display:none"><td colspan="9" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的活动</td></tr></tbody>
                 </table>
                 </div>
-                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="bgCount">共 7 个助力砍价活动</div>
+                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="bgCount"></div>
               </div>
             </section>
 
@@ -1168,7 +1181,7 @@ textarea.in{width:100%;height:64px;resize:none}
                   </tbody>
                 </table>
                 </div>
-                <div style="font-size:12px;color:var(--t3);margin-top:10px">共 8 条砍价记录</div>
+                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="bgRecCount"></div>
               </div>
             </section>
 
@@ -1204,7 +1217,7 @@ textarea.in{width:100%;height:64px;resize:none}
                   <tbody><tr id="adEmpty" style="display:none"><td colspan="9" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的广告活动</td></tr></tbody>
                 </table>
                 </div>
-                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="adCount">共 7 个广告活动</div>
+                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="adCount"></div>
               </div>
             </section>
 
@@ -1237,7 +1250,7 @@ textarea.in{width:100%;height:64px;resize:none}
                     <tbody><tr id="adDataEmpty" style="display:none"><td colspan="7" style="text-align:center;color:var(--t3);padding:24px">暂无通过该广告下单的订单</td></tr></tbody>
                   </table>
                 </div>
-                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="adDataCount">共 0 笔归因订单</div>
+                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="adDataCount"></div>
               </div>
             </section>
 
@@ -1269,7 +1282,7 @@ textarea.in{width:100%;height:64px;resize:none}
                     </tbody>
                     <tbody><tr id="mktrEmpty" style="display:none"><td colspan="7" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的记录</td></tr></tbody>
                   </table>
-                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="mktrCount">共 2 条充值记录</div>
+                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="mktrCount"></div>
                 </div>
                 <div id="mktDeduct" style="display:none">
                   <div class="search-row">
@@ -1296,7 +1309,7 @@ textarea.in{width:100%;height:64px;resize:none}
                     </tbody>
                     <tbody><tr id="mktdEmpty" style="display:none"><td colspan="6" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的记录</td></tr></tbody>
                   </table>
-                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="mktdCount">共 3 条扣除记录</div>
+                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="mktdCount"></div>
                 </div>
               </div>
             </section>
@@ -1327,7 +1340,7 @@ textarea.in{width:100%;height:64px;resize:none}
                   </tbody>
                 </table>
                 </div>
-                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="frCount">共 2 个运费模板</div>
+                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="frCount"></div>
               </div>
             </section>
 
@@ -1401,6 +1414,7 @@ textarea.in{width:100%;height:64px;resize:none}
                     <tr><th>账号</th><th>姓名</th><th>角色</th><th>状态</th><th>操作</th></tr>
                     <tbody id="saccRows"></tbody>
                   </table>
+                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="saccCount"></div>
                 </div>
               </div>
               <div id="saccView2" style="display:none">
@@ -1410,6 +1424,7 @@ textarea.in{width:100%;height:64px;resize:none}
                     <tr><th>角色名称</th><th>角色描述</th><th>状态</th><th>关联子账号</th><th>操作</th></tr>
                     <tbody id="roleRows"></tbody>
                   </table>
+                  <div style="font-size:12px;color:var(--t3);margin-top:10px" id="roleCount"></div>
                 </div>
               </div>
             </section>
@@ -1420,6 +1435,7 @@ textarea.in{width:100%;height:64px;resize:none}
                   <tr><th>收件人</th><th>联系电话</th><th>所在地区</th><th>详细地址</th><th>默认</th><th>操作</th></tr>
                   <tbody id="addrRows"></tbody>
                 </table>
+                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="addrCount"></div>
               </div>
             </section>
 
@@ -1455,7 +1471,7 @@ textarea.in{width:100%;height:64px;resize:none}
                   <tbody><tr id="expEmpty" style="display:none"><td colspan="6" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的导出记录</td></tr></tbody>
                 </table>
                 </div>
-                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="expCount">共 9 条导出记录</div>
+                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="expCount"></div>
               </div>
             </section>
 
@@ -1490,7 +1506,7 @@ textarea.in{width:100%;height:64px;resize:none}
                   <tbody><tr id="impEmpty" style="display:none"><td colspan="9" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的导入记录</td></tr></tbody>
                 </table>
                 </div>
-                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="impCount">共 6 条导入记录</div>
+                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="impCount"></div>
               </div>
             </section>
 
@@ -2658,7 +2674,7 @@ function adDataFilter(){
     empty.style.display=(n===0)?'':'none';
     empty.cells[0].textContent=has?'未找到匹配的订单':'暂无通过该广告下单的订单';
   }
-  document.getElementById('adDataCount').textContent='共 '+n+' 笔归因订单'+(n!==rows.length?('（全部 '+rows.length+' 笔）'):'');
+  pgSet('adDataCount',n);
 }
 function adDataOrder(a){
   var tr=a.closest('tr'),c=tr.cells;
@@ -2728,8 +2744,6 @@ function delFrTpl(a){
   if(used>0){toast('该模板已被 '+used+' 个商品使用，不支持删除');return;}
   confirmBox('模板「'+tr.cells[0].textContent+'」当前无商品使用，删除后不可恢复。确认删除？',function(){
     tr.remove();toast('运费模板已删除');applyTable('fr');
-    var cnt=document.getElementById('frCount');
-    if(cnt)cnt.textContent='共 '+document.querySelectorAll('#frRows tr').length+' 个运费模板';
   },'删除确认');
 }
 function batchDemo(){ordImport();}
@@ -2869,6 +2883,51 @@ function lgResetPwd(){
 }
 
 /* ===== 列表筛选 / 搜索（叠加生效，支持处理中分组） ===== */
+/* ===== 列表分页条：共 N 条 + 每页条数 + 页码 + 跳页（真实分页，按筛选结果切页） ===== */
+var PG={};
+function pgHTML(total,size,cur,key){
+  size=size||10;cur=cur||1;
+  var pages=Math.max(1,Math.ceil(total/size)),nums='';
+  if(cur>pages)cur=pages;
+  function nb(n){return '<span class="pg-num'+(n===cur?' on':'')+'" onclick="pgGo(this,\''+key+'\','+n+')">'+n+'</span>';}
+  if(pages<=7){for(var i=1;i<=pages;i++)nums+=nb(i);}
+  else{nums+=nb(1);var st=Math.max(2,cur-2),ed=Math.min(pages-1,cur+2);
+    if(st>2)nums+='<span class="pg-dot">…</span>';
+    for(var j=st;j<=ed;j++)nums+=nb(j);
+    if(ed<pages-1)nums+='<span class="pg-dot">…</span>';
+    nums+=nb(pages);}
+  return '<div class="pgbar" data-key="'+key+'"><span class="pg-total">共 '+total+' 条</span>'
+    +'<span class="pg-size">'+size+' 条/页 <i>⌄</i></span>'
+    +'<span class="pg-nav'+(cur<=1?' off':'')+'" onclick="pgStep(this,\''+key+'\',-1)">‹</span>'
+    +nums
+    +'<span class="pg-nav'+(cur>=pages?' off':'')+'" onclick="pgStep(this,\''+key+'\',1)">›</span>'
+    +'<span class="pg-jump">前往 <input class="pg-in" value="'+cur+'" onkeydown="pgJump(event,\''+key+'\')"> 页</span></div>';
+}
+/* key 省略时按容器 id 记录状态（弹窗内的独立列表） */
+function pgSet(id,total,key,page){
+  var el=document.getElementById(id);if(!el)return;
+  key=key||id;
+  PG[key]={id:id,total:total,page:page||1};
+  el.innerHTML=pgHTML(total,10,page||1,key);
+}
+function pgGo(el,key,n){
+  var st=PG[key];if(!st)return;
+  if(TBLS[key]&&TBLS[key].count===st.id){applyTable(key,n);}
+  else{st.page=n;pgSet(st.id,st.total,key,n);}
+}
+function pgStep(el,key,d){
+  var st=PG[key];if(!st)return;
+  var pages=Math.max(1,Math.ceil(st.total/10)),t=(st.page||1)+d;
+  if(t<1||t>pages)return;
+  pgGo(el,key,t);
+}
+function pgJump(e,key){
+  if(e.key!=='Enter')return;
+  var st=PG[key];if(!st)return;
+  var pages=Math.max(1,Math.ceil(st.total/10)),v=parseInt(e.target.value,10)||1;
+  if(v<1)v=1; if(v>pages)v=pages;
+  pgGo(e.target,key,v);
+}
 var TBLS={
   prod:{tb:'prodRows',count:'prodCount',unit:'件商品',empty:'prodEmpty'},
   prodL:{tb:'prodLRows',count:'prodLCount',unit:'件商品',empty:'prodLEmpty'},
@@ -2886,8 +2945,9 @@ var TBLS={
   imp:{tb:'impRows',count:'impCount',unit:'条导入记录',empty:'impEmpty'}
 };
 var FT={};
-function applyTable(key){
+function applyTable(key,page){
   var c=TBLS[key],f=FT[key]||{st:'all',kw:''};
+  page=page||1; var PS=10,FROM=(page-1)*PS;
   /* 分组式列表（订单 / 售后）：按单据整体过滤（组头行 + 内容行同组同隐显），计数按单据数 */
   if(key==='ord'||key==='ordL'||key==='afs'||key==='afsL'){
     var grows=document.querySelectorAll('#'+c.tb+' tr[data-st]');
@@ -2897,7 +2957,7 @@ function applyTable(key){
       if(!cur||cur.oid!==goid){cur={oid:goid,rows:[grows[gi]]};groups.push(cur);}
       else cur.rows.push(grows[gi]);
     }
-    var gn=0;
+    var gn=0,hit=[];
     for(var g2=0;g2<groups.length;g2++){
       var gtxt='',gst=groups[g2].rows[0].getAttribute('data-st');
       for(var g3=0;g3<groups[g2].rows.length;g3++)gtxt+=groups[g2].rows[g3].textContent;
@@ -2905,16 +2965,21 @@ function applyTable(key){
       var gok=(f.st==='all'||(f.st==='mid'?(gst==='exchanging'||gst==='reissuing'):gst===f.st));
       if(gok&&f.kw)gok=gtxt.indexOf(f.kw)>=0;
       if(gok){var gsels=f.sels||[];for(var g4=0;g4<gsels.length;g4++){if(gsels[g4]&&gok)gok=gtxt.indexOf(gsels[g4])>=0;}}
-      for(var g5=0;g5<groups[g2].rows.length;g5++)groups[g2].rows[g5].style.display=gok?'':'none';
-      if(gok)gn++;
+      for(var g5=0;g5<groups[g2].rows.length;g5++)groups[g2].rows[g5].style.display='none';
+      if(gok){hit.push(groups[g2]);gn++;}
     }
-    document.getElementById(c.count).textContent='共 '+gn+' '+c.unit;
+    /* 只显示当前页的单据（组头与内容行同显同隐） */
+    for(var p1=FROM;p1<Math.min(FROM+PS,hit.length);p1++){
+      var pr=hit[p1].rows;
+      for(var p2=0;p2<pr.length;p2++)pr[p2].style.display='';
+    }
+    pgSet(c.count,gn,key,page);
     var ge=document.getElementById(c.empty);
     if(ge)ge.style.display=gn?'none':'';
     return;
   }
   var rows=document.querySelectorAll('#'+c.tb+' tr[data-st]');
-  var n=0;
+  var n=0,hit2=[];
   for(var i=0;i<rows.length;i++){
     var r=rows[i];
     var gr=r.getAttribute('data-gr');
@@ -2934,10 +2999,11 @@ function applyTable(key){
       var sels=f.sels||[];
       for(var s=0;s<sels.length;s++){if(sels[s]&&ok)ok=r.textContent.indexOf(sels[s])>=0;}
     }
-    r.style.display=ok?'':'none';
-    if(ok)n++;
+    r.style.display='none';
+    if(ok){n++;hit2.push(r);}
   }
-  document.getElementById(c.count).textContent='共 '+n+' '+c.unit;
+  for(var p3=FROM;p3<Math.min(FROM+PS,hit2.length);p3++)hit2[p3].style.display='';
+  pgSet(c.count,n,key,page);
   var e=document.getElementById(c.empty);
   if(e)e.style.display=n?'none':'';
 }
@@ -4547,6 +4613,8 @@ function crFilter(el){
     var ok=(!kw||t.indexOf(kw)>=0)&&(!ord||t.indexOf(ord)>=0)&&(!sel||t.indexOf(sel)>=0);
     rows[i].style.display=ok?'':'none';
   }
+  var shown=document.getElementById('claimTbl').querySelectorAll('tbody tr:not([style*="none"])').length;
+  pgSet('claimCount',shown);
 }
 
 /* ===== 助力砍价 ===== */
@@ -4930,9 +4998,9 @@ function bgDetail(a){
   for(var i=0;i<list.length;i++){
     h+='<tr><td>用户昵称：'+list[i][0]+'<br><span style="color:var(--t3)">用户ID：'+list[i][1]+'</span></td><td>'+list[i][2]+'</td><td>'+list[i][3]+'</td></tr>';
   }
-  h+='</table>'+
-    '<div style="display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:10px;font-size:12px;color:var(--t3)">共 '+list.length+' 条<span>10条/页</span><span>‹ <b style="color:var(--pri)">1</b> ›</span><span>前往 1 页</span></div>';
+  h+='</table><div id="bgHelpCount"></div>';
   openModal('助力明细',h,'<button class="btn btn-ghost" onclick="closeModal()">取消</button>');
+  pgSet('bgHelpCount',list.length,'bgHelp');
 }
 
 /* ===== 广告活动 ===== */
@@ -5681,6 +5749,7 @@ function saccRender(){
       '<td class="op"><a onclick="saccForm('+i+')">编辑</a><a class="gray danger" onclick="saccDel('+i+')">删除</a></td></tr>';
   }
   document.getElementById('saccRows').innerHTML=h;
+  pgSet('saccCount',SACC.length);
 }
 function roleRender(){
   var h='';
@@ -5693,6 +5762,8 @@ function roleRender(){
       (n?'':'<a class="gray danger" onclick="roleDel(\''+r+'\')">删除</a>')+'</td></tr>';
   }
   document.getElementById('roleRows').innerHTML=h;
+  var rc=0;for(var k in SACC_ROLES)rc++;
+  pgSet('roleCount',rc);
 }
 function pgridHTML(menus,side,perms){
   var h='';
@@ -5875,6 +5946,7 @@ function addrRender(){
       '<td class="op"><a onclick="addrForm('+i+')">编辑</a>'+(a.def?'':'<a onclick="addrDefault('+i+')">设为默认</a><a class="gray danger" onclick="addrDel('+i+')">删除</a>')+'</td></tr>';
   }
   document.getElementById('addrRows').innerHTML=h;
+  pgSet('addrCount',ADDR.length);
 }
 function addrForm(i){
   ADDR_EDIT=i;
@@ -5942,6 +6014,9 @@ addrRender();
 renderNotes('dash');
 renderStoreMenu();
 applyBiz();
+['prod','prodL','ord','ordL','afs','afsL','cpn','bg','ad','mktr','mktd','fr','exp','imp'].forEach(function(k){applyTable(k);});
+pgSet('claimCount',document.querySelectorAll('#claimTbl tbody tr').length);
+pgSet('bgRecCount',document.querySelectorAll('#bgDataTbl tbody tr').length);
 </script>
 </body>
 </html>
