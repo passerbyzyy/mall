@@ -1007,7 +1007,7 @@ textarea.in{width:100%;height:64px;resize:none}
                 <div class="mc-sec" style="margin-top:26px">广告投放</div>
                 <div class="frm" style="max-width:860px">
                   <div class="frow"><label class="req">最长投放天数</label><div class="fctl"><input class="in" id="mcAdDays" value="30" style="width:120px"><span class="hint" style="margin-left:8px">天</span><span class="hint" style="margin-left:10px">投放日期指定任选，不强制连续天数</span></div></div>
-                  <div class="frow"><label class="req">同一个经销商在同一个门店最多同时投放广告数量</label><div class="fctl"><input class="in" id="mcAdPerStore" value="4" style="width:120px"><span class="hint" style="margin-left:8px">个</span></div></div>
+                  <div class="frow"><label class="req">同一个商家在同一个门店最多同时投放广告数量</label><div class="fctl"><input class="in" id="mcAdPerStore" value="4" style="width:120px"><span class="hint" style="margin-left:8px">个</span></div></div>
                   <div class="frow"><label class="req">广告投放门槛</label><div class="fctl"><input class="in" id="mcAdMin" value="1000.00" style="width:120px"><span class="hint" style="margin-left:8px">元</span><span class="hint" style="margin-left:10px">门店营销账户余额 ≥ 门槛才可创建 / 投放广告</span></div></div>
                   <div class="frow"><label class="req">首页广告位数量</label><div class="fctl"><input class="in" id="mcAdHome" value="3" style="width:120px"><span class="hint" style="margin-left:8px">个</span></div></div>
                   <div class="frow"><label class="req">门店广告位数量</label><div class="fctl"><input class="in" id="mcAdStore" value="2" style="width:120px"><span class="hint" style="margin-left:8px">个</span></div></div>
@@ -2200,7 +2200,7 @@ var NOTES={
   ],
   merchant:[
     {t:'营销账户 · 充值手续费',g:'规则',p:'商家充值营销账户时按比例收取手续费（默认 10%），<b>实付金额 = 充值金额 + 手续费</b>，到账金额仍为充值金额；修改后即时生效，<b>已完成的充值不追溯、不补扣</b>。'},
-    {t:'广告投放 · 基础规则',g:'规则',p:'<b>最长投放天数</b>：单个广告可选投放日期的跨度上限（默认 30 天），投放日期由商家在区间内任选，不要求连续；<b>同一经销商在同一门店最多同时投放广告数量</b>默认 4 个（按门店维度计算「投放中」广告数；<b>商家端选择投放门店时逐个门店展示「投放中 N/4」，已达上限的门店置灰不可选并提示先结束该门店已有广告</b>，保存时二次校验）。'},
+    {t:'广告投放 · 基础规则',g:'规则',p:'<b>最长投放天数</b>：单个广告可选投放日期的跨度上限（默认 30 天），投放日期由商家在区间内任选，不要求连续；<b>同一商家在同一门店最多同时投放广告数量</b>默认 4 个（按门店维度计算「投放中」广告数；<b>商家端选择投放门店时逐个门店展示「投放中 N/4」，已达上限的门店置灰不可选并提示先结束该门店已有广告</b>，保存时二次校验）。'},
     {t:'广告投放 · 门槛与广告位',g:'规则',p:'<b>广告投放门槛</b>（默认 ¥1,000.00）：按<b>门店营销账户余额</b>判定，<b>余额 ≥ 门槛才可创建 / 投放广告</b>；<b>低于门槛时商家端「新建广告活动」按钮置灰并提示「广告投放需营销账户余额≥1000元，您未达到该门店投放门槛，请充值后再试」，列表上方展示门槛提示条</b>；充值达标后按钮即时恢复、提示条消失。已有广告不删除、编辑与终止不受影响。<b>首页广告位数量 / 门店广告位数量</b>：分别控制 C 端首页与门店页的广告展示位个数（默认 3 / 2），广告位满后新建广告提交时提示「当前广告位已满」，需等已有广告结束后再投。'}
   ],
   agreement:[
