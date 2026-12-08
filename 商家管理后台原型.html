@@ -137,6 +137,18 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .search-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .search-row .lb{font-size:12px;color:var(--t3);white-space:nowrap}
 .mini-sel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--t1);outline:none}
+/* 运费模板发货地级联筛选（单控件：省/市/区三列面板） */
+.fr-casc{position:relative;display:inline-flex;align-items:center;gap:6px;min-width:150px;height:30px;padding:0 10px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:12px;cursor:pointer;user-select:none}
+.fr-casc-val{color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fr-casc.has-val .fr-casc-val{color:var(--t1);font-weight:600}
+.fr-casc-arrow{color:var(--t3);font-size:10px}
+.fr-casc-panel{display:none;position:absolute;top:34px;left:0;z-index:60;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(20,40,70,.16);padding:6px}
+.fr-casc.open .fr-casc-panel{display:flex;gap:4px}
+.fr-casc-col{min-width:110px;max-height:224px;overflow:auto;font-size:12px}
+.fr-casc-col+.fr-casc-col{border-left:1px solid var(--line)}
+.fr-casc-item{padding:6px 10px;border-radius:5px;cursor:pointer;color:var(--t2);white-space:nowrap}
+.fr-casc-item:hover{background:var(--pri-l)}
+.fr-casc-item.on{background:var(--pri-l);color:var(--pri-d);font-weight:600}
 /* 导出/导入任务进度条（绿色 ✓ 完成 / 红色 ✕ 失败 / 无图标进行中） */
 .prog{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
 .prog-bar{width:78px;height:6px;border-radius:4px;background:#e9edf1;overflow:hidden}
@@ -1323,7 +1335,14 @@ textarea.in{width:100%;height:64px;resize:none}
                   <span class="lb">计费方式</span>
                   <select class="mini-sel" data-i="0" onchange="selIn(this,'fr')"><option value="">全部</option><option>按件数计费</option><option>按重量计费</option></select>
                   <span class="lb">发货地</span>
-                  <input class="mini-in" placeholder="省 / 市 / 区" data-i="1" oninput="selIn(this,'fr')">
+                  <div class="fr-casc" id="frCasc">
+                    <span class="fr-casc-val" id="frCascVal">省 / 市 / 区</span><span class="fr-casc-arrow">▾</span>
+                    <div class="fr-casc-panel" id="frCascPanel" onclick="event.stopPropagation()">
+                      <div class="fr-casc-col" id="frColProv"></div>
+                      <div class="fr-casc-col" id="frColCity" style="display:none"></div>
+                      <div class="fr-casc-col" id="frColDist" style="display:none"></div>
+                    </div>
+                  </div>
                   <button class="btn btn-ghost" onclick="mfReset(this,'fr')">重置</button>
                 </div>
                 <div class="tool-row">
@@ -2095,7 +2114,7 @@ var NOTES={
   ],
   freight:[
     {t:'业务归属',g:'规则',p:'运费模板为<b>实物商品业务专属</b>：本地生活商品到店核销、无物流，不使用运费模板。<b>本地生活门店不展示本菜单</b>，直接访问拦截回数据大屏并提示。'},
-    {t:'模板字段',g:'字段',p:'模板包含<b>模板名称（≤20 字，不可与已有模板重名）、发货地省 / 市 / 区（默认取入驻资料经营地址，三级联动）、计费方式（按件数计费 / 按重量计费二选一，默认按件数）、区域规则</b>；列表展示规则摘要与<b>关联商品数</b>。'},
+    {t:'模板字段',g:'字段',p:'模板包含<b>模板名称（≤20 字，不可与已有模板重名）、发货地省 / 市 / 区（默认取入驻资料经营地址，三级联动）、计费方式（按件数计费 / 按重量计费二选一，默认按件数）、区域规则</b>；列表展示规则摘要与<b>关联商品数</b>。<br><b>列表筛选</b>——筛选栏「发货地」为<b>单个级联选择组件</b>（非输入框、非多个下拉）：点击展开省 / 市 / 区三列面板逐级选择（重复点击已选层级即按该层级确认），选中路径须命中行文本才显示，与模板名称关键词、计费方式下拉、状态叠加生效，点「重置」一并清空并复位面板。'},
     {t:'配送区域三段',g:'核心策略',p:'配送区域分<b>包邮区域（纯说明行，不可点击）、买家付运费区域（通过运费规则配置，不直接选省）、不发货区域（弹窗勾选省份）</b>三段；<b>判定优先级：不发货区域 ＞ 买家付运费区域 ＞ 默认包邮</b>；区域只选择到<b>省级行政区</b>（含自治区、中国香港、中国澳门、中国台湾），不下钻到市区县。'},
     {t:'区域互斥',g:'规则',p:'同一省级行政区<b>只能归属一处</b>（不发货区域或一条运费规则）：已被运费规则选中的省份在<b>不发货区域</b>弹窗中置灰不可选，反之亦然，需先在原位置移除才可勾选；「全选」只勾选当前弹窗中可选的省份；不发货区域与各运费规则均允许为空。'},
     {t:'运费规则（批量设置）',g:'规则',p:'买家付运费区域配置流程：<b>添加规则 → 每条规则内勾选省份（多选省份共用这套运费）→ 设置费用</b>；按件数计费填<b>首件 N 件内 X 元、续件每增加 N 件加 X 元</b>，按重量计费填<b>首重 / 续重</b>；首件 / 首重费用须大于 0，续加费用可为 0；金额整数 ≤4 位、小数 ≤2 位；每条规则必须勾选省份且金额完整，不合规<b>阻断保存</b>。'},
@@ -3029,6 +3048,7 @@ function mfReset(btn,key){
   var sels=row.querySelectorAll('select');
   for(var j=0;j<sels.length;j++)sels[j].selectedIndex=0;
   FT[key]={st:(FT[key]&&FT[key].st)||'all',kw:'',sels:[]};
+  if(key==='fr')frAddrReset();
   applyTable(key);
 }
 function kwIn(el,key){
@@ -5375,6 +5395,79 @@ function mktTab(el,t){
 }
 
 /* ===== 运费模板 ===== */
+/* 列表筛选栏发货地：单控件省 / 市 / 区级联筛选（面板三列联动），选中路径须命中行文本，与关键词、计费方式、重置叠加 */
+var FR_ADDR={'北京市':{'北京市':['朝阳区','海淀区','西城区']},'浙江省':{'杭州市':['西湖区','拱墅区','滨江区'],'宁波市':['鄞州区','海曙区']},'广东省':{'深圳市':['南山区','福田区'],'广州市':['天河区','越秀区']}};
+var FR_CASC={p:'',c:'',d:''};
+function frCascInit(){
+  var col=document.getElementById('frColProv');if(col.childElementCount)return;
+  var h='';
+  for(var k in FR_ADDR)h+='<div class="fr-casc-item" onclick="frCascPick(\'p\',\''+k+'\')">'+k+'</div>';
+  col.innerHTML=h;
+}
+function frCascToggle(e){
+  e.stopPropagation();
+  var box=document.getElementById('frCasc');
+  var willOpen=!box.classList.contains('open');
+  box.classList.toggle('open',willOpen);
+  if(willOpen)frCascInit();
+}
+function frCascPick(lv,val){
+  var p=document.getElementById('frColProv'),c=document.getElementById('frColCity'),d=document.getElementById('frColDist');
+  var rePicked=(lv==='p'&&FR_CASC.p===val)||(lv==='c'&&FR_CASC.c===val);
+  if(lv==='p'){
+    FR_CASC={p:val,c:'',d:''};
+    var items=p.querySelectorAll('.fr-casc-item');
+    for(var i=0;i<items.length;i++)items[i].classList.toggle('on',items[i].textContent===val);
+    var h='';var cs=FR_ADDR[val]||{};
+    for(var k2 in cs)h+='<div class="fr-casc-item" onclick="frCascPick(\'c\',\''+k2+'\')">'+k2+'</div>';
+    c.innerHTML=h;c.style.display='';d.style.display='none';d.innerHTML='';
+    /* 重复点击已选省：仅按省筛选确认 */
+    if(rePicked)return frCascDone();
+  }else if(lv==='c'){
+    FR_CASC.c=val;FR_CASC.d='';
+    var items2=c.querySelectorAll('.fr-casc-item');
+    for(var i2=0;i2<items2.length;i2++)items2[i2].classList.toggle('on',items2[i2].textContent===val);
+    var h2='';var ds=(FR_ADDR[FR_CASC.p]||{})[val]||[];
+    for(var j=0;j<ds.length;j++)h2+='<div class="fr-casc-item" onclick="frCascPick(\'d\',\''+ds[j]+'\')">'+ds[j]+'</div>';
+    d.innerHTML=h2;d.style.display='';
+    if(rePicked)return frCascDone();
+  }else{
+    FR_CASC.d=val;
+    var items3=d.querySelectorAll('.fr-casc-item');
+    for(var i3=0;i3<items3.length;i3++)items3[i3].classList.toggle('on',items3[i3].textContent===val);
+    return frCascDone();
+  }
+}
+function frCascDone(){
+  var parts=[];
+  if(FR_CASC.p)parts.push(FR_CASC.p);
+  if(FR_CASC.c)parts.push(FR_CASC.c);
+  if(FR_CASC.d)parts.push(FR_CASC.d);
+  var label=parts.join(' / ');
+  document.getElementById('frCascVal').textContent=label||'省 / 市 / 区';
+  document.getElementById('frCasc').classList.toggle('has-val',!!label);
+  document.getElementById('frCasc').classList.remove('open');
+  FT.fr=FT.fr||{st:'all',kw:''};
+  if(!FT.fr.sels)FT.fr.sels=[];
+  FT.fr.sels[1]=label;
+  applyTable('fr');
+}
+function frAddrReset(){
+  FR_CASC={p:'',c:'',d:''};
+  var box=document.getElementById('frCasc');
+  if(!box)return;
+  box.classList.remove('open','has-val');
+  document.getElementById('frCascVal').textContent='省 / 市 / 区';
+  document.getElementById('frColCity').style.display='none';
+  document.getElementById('frColDist').style.display='none';
+  var items=document.getElementById('frColProv').querySelectorAll('.fr-casc-item');
+  for(var i=0;i<items.length;i++)items[i].classList.remove('on');
+}
+/* 点击面板外关闭发货地级联面板 */
+document.addEventListener('click',function(e){
+  var box=document.getElementById('frCasc');
+  if(box&&!box.contains(e.target))box.classList.remove('open');
+});
 var PROVS=['北京市','天津市','河北省','山西省','内蒙古自治区','辽宁省','吉林省','黑龙江省','上海市','江苏省','浙江省','安徽省','福建省','江西省','山东省','河南省','湖北省','湖南省','广东省','广西壮族自治区','海南省','重庆市','四川省','贵州省','云南省','西藏自治区','陕西省','甘肃省','青海省','宁夏回族自治区','新疆维吾尔自治区','中国香港','中国澳门','中国台湾'];
 var FR={noship:[],rules:[],edit:null,fromProd:false};
 function openFrForm(mode,tr){
