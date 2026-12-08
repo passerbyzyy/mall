@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>优品总管理后台 高保真原型 v1.0</title>
+<title>总管理后台 高保真原型 v3.3.0</title>
 <style>
 :root{
   --pri:#169BD5;--pri-d:#0F80B2;--pri-l:#e6f4fb;
@@ -545,6 +545,12 @@ textarea.in{width:100%;height:64px;resize:none}
 .om-op{margin-left:auto;white-space:nowrap}
 /* 操作按钮纵向排列：一行一个按钮，有几个按钮展示几行 */
 .om-op a{color:var(--pri);font-weight:600;cursor:pointer;display:block;text-align:left;margin:0 0 6px}
+/* 商家配置：分组标题（蓝色竖线） */
+.mc-sec{display:flex;align-items:center;font-size:15px;font-weight:700;color:var(--t1);margin:2px 0 16px}
+.mc-sec::before{content:'';width:3px;height:15px;background:var(--pri);border-radius:2px;margin-right:8px}
+.mc-note{font-size:12px;color:var(--t3);margin:-6px 0 16px 0}
+/* 商家配置：标签按内容自适应宽度、不换行（输入框不强求垂直对齐） */
+#pg-merchant .frow>label{width:auto;white-space:nowrap;flex:none;min-width:110px}
 /* 列表分页条（全站统一） */
 .pgbar{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;width:100%;margin-top:12px;font-size:12px;color:var(--t3)}
 .pg-total{margin-right:4px}
@@ -644,6 +650,9 @@ textarea.in{width:100%;height:64px;resize:none}
                 <div class="nav-item" data-pg="sysconf" onclick="showPage('sysconf',this)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 4.2v2.4M12 17.4v2.4M4.2 12h2.4M17.4 12h2.4M6.4 6.4l1.7 1.7M15.9 15.9l1.7 1.7M17.6 6.4l-1.7 1.7M8.1 15.9l-1.7 1.7"/></svg>系统配置
                 </div>
+                <div class="nav-item" data-pg="merchant" onclick="showPage('merchant',this)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.5V20h15V9.5"/><path d="M3.5 9.5 5 4.5h14l1.5 5"/><path d="M9.5 20v-5h5v5"/></svg>商家配置
+                </div>
                 <div class="nav-item" data-pg="agreement" onclick="showPage('agreement',this)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7.5L18.5 8v12.5h-11a.9.9 0 0 1-.9-.9V4.4a.9.9 0 0 1 .9-.9z"/><path d="M14.2 3.7V8h4.4"/><path d="M9.3 12.5h5.4M9.3 15.5h5.4"/></svg>协议配置
                 </div>
@@ -709,7 +718,7 @@ textarea.in{width:100%;height:64px;resize:none}
                   <h4>待办提醒</h4>
                   <div class="todo-grid" id="todoList">
                     <div class="todo-row" onclick="showPage('auditProduct',navEl('auditProduct'))"><span class="pill blue">审核</span><span class="tname">商品审核待审</span><span class="tval">2</span><span class="tarr">›</span></div>
-                    <div class="todo-row" onclick="showPage('auditShop',navEl('auditShop'))"><span class="pill blue">审核</span><span class="tname">店铺资料审核待审</span><span class="tval">2</span><span class="tarr">›</span></div>
+                    <div class="todo-row" onclick="showPage('auditShop',navEl('auditShop'))"><span class="pill blue">审核</span><span class="tname">店铺资料审核待审</span><span class="tval">1</span><span class="tarr">›</span></div>
                     <div class="todo-row" onclick="showPage('auditCoupon',navEl('auditCoupon'))"><span class="pill blue">审核</span><span class="tname">优惠券审核待审</span><span class="tval">1</span><span class="tarr">›</span></div>
                     <div class="todo-row" onclick="showPage('auditBargain',navEl('auditBargain'))"><span class="pill blue">审核</span><span class="tname">助力砍价审核待审</span><span class="tval">1</span><span class="tarr">›</span></div>
                     <div class="todo-row" onclick="showPage('auditAd',navEl('auditAd'))"><span class="pill blue">审核</span><span class="tname">广告活动审核待审</span><span class="tval">1</span><span class="tarr">›</span></div>
@@ -989,6 +998,24 @@ textarea.in{width:100%;height:64px;resize:none}
               </div>
             </section>
             
+            <section class="page" id="pg-merchant">
+              <div class="card">
+                <div class="mc-sec">营销账户</div>
+                <div class="frm" style="max-width:860px">
+                  <div class="frow"><label class="req">充值手续费</label><div class="fctl"><input class="in" id="mcFee" value="10.00" style="width:120px"><span class="hint" style="margin-left:8px">%</span></div></div>
+                </div>
+                <div class="mc-sec" style="margin-top:26px">广告投放</div>
+                <div class="frm" style="max-width:860px">
+                  <div class="frow"><label class="req">最长投放天数</label><div class="fctl"><input class="in" id="mcAdDays" value="30" style="width:120px"><span class="hint" style="margin-left:8px">天</span><span class="hint" style="margin-left:10px">投放日期指定任选，不强制连续天数</span></div></div>
+                  <div class="frow"><label class="req">同一个经销商在同一个门店最多同时投放广告数量</label><div class="fctl"><input class="in" id="mcAdPerStore" value="4" style="width:120px"><span class="hint" style="margin-left:8px">个</span></div></div>
+                  <div class="frow"><label class="req">广告投放门槛</label><div class="fctl"><input class="in" id="mcAdMin" value="1000.00" style="width:120px"><span class="hint" style="margin-left:8px">元</span><span class="hint" style="margin-left:10px">门店营销账户余额 ≥ 门槛才可创建 / 投放广告</span></div></div>
+                  <div class="frow"><label class="req">首页广告位数量</label><div class="fctl"><input class="in" id="mcAdHome" value="3" style="width:120px"><span class="hint" style="margin-left:8px">个</span></div></div>
+                  <div class="frow"><label class="req">门店广告位数量</label><div class="fctl"><input class="in" id="mcAdStore" value="2" style="width:120px"><span class="hint" style="margin-left:8px">个</span></div></div>
+                </div>
+                <div style="margin-top:18px"><button class="btn btn-primary" onclick="mcSave()">确 定</button><button class="btn btn-ghost" style="margin-left:10px" onclick="mcReset()">重 置</button></div>
+              </div>
+            </section>
+
             <section class="page" id="pg-agreement">
               <div class="card">
                 <div class="search-row">
@@ -1418,7 +1445,7 @@ textarea.in{width:100%;height:64px;resize:none}
       <button class="btn btn-primary" style="width:100%;height:40px;font-size:14px" onclick="lgResetPwd()">确认修改</button>
     </div>
   </div>
-  <div class="lg-foot">优品总管理后台 · 原型演示环境</div>
+  <div class="lg-foot">总管理后台 · 原型演示环境</div>
 </div>
 
 <div id="modal"><div class="mbox"><div class="mhead"><b id="mTitle">标题</b><span class="mclose" onclick="closeModal()">×</span></div><div class="mbody" id="mBody"></div><div class="mfoot" id="mFoot"></div></div><div id="logiDrop" class="logi-drop" style="display:none"></div></div>
@@ -1433,20 +1460,21 @@ textarea.in{width:100%;height:64px;resize:none}
 var AUD={
   product:[
     {id:'AP001',ttl:'轻薄羽绒服 冬季款',pid:'100000351',icon:'🧥',shop:'优品生活旗舰店',sid:'S10001',cat:'服饰鞋包 › 男装 › 羽绒',type:'改后复审',created:'2026-09-28 11:02',time:'2026-12-03 10:12',st:'auto',type:'免审核直接生效',price:'¥379.00 ~ ¥429.00',stock:'210',shelf:'on_sale',biz:'实物电商',extra:'平台自营门店商品：编辑保存免审核直接生效，本行仅作「已自动生效」记录展示，不产生待审核待办。',
-      full:{slogan:'90% 白鸭绒 · 轻暖通勤',brand:'鸭鸭（YAYA）',attrs:[['填充物','90% 白鸭绒'],['适用季节','冬季'],['款式','连帽短款'],['适用人群','女']],skus:[['黑色 / M','¥429.00','¥379.00','120','0.86'],['黑色 / L','¥429.00','¥429.00','90','0.92']],gallery:['🧥','🧥','🧥','🧥'],video:'未上传',ship:'自行发货',storePick:'开启（2 家门店）',freight:'普通运费模板（满 99 包邮）',origin:'浙江省 · 杭州市 · 余杭区',detail:'【90% 白鸭绒 · 轻暖通勤】高蓬松度白鸭绒填充，抗寒 -15℃；三防面料，防泼水防污；加厚罗纹袖口锁温不进风。'}},
+      full:{slogan:'90% 白鸭绒 · 轻暖通勤',brand:'鸭鸭（YAYA）',attrs:[['填充物','90% 白鸭绒'],['适用季节','冬季'],['款式','连帽短款'],['适用人群','女']],skus:[['黑色 / M','¥429.00','¥379.00','120','0.86'],['黑色 / L','¥429.00','¥429.00','90','0.92']],gallery:['🧥','🧥','🧥','🧥'],video:'未上传',ship:'自行发货',storePick:'开启（2 家门店）',freight:'普通运费模板（满 99 包邮）',origin:'浙江省 · 杭州市 · 余杭区',detailMode:'rich',detail:'【90% 白鸭绒 · 轻暖通勤】高蓬松度白鸭绒填充，抗寒 -15℃；三防面料，防泼水防污；加厚罗纹袖口锁温不进风。'}},
     {id:'AP002',ttl:'便携保温咖啡杯',pid:'100000362',icon:'☕',shop:'优品生活旗舰店',sid:'S10001',cat:'家居生活 › 杯具',type:'首次发布',created:'2026-11-02 09:18',time:'2026-12-03 09:41',st:'auto',type:'免审核直接生效',price:'¥59.00',stock:'76',shelf:'pending_sale',biz:'实物电商',extra:'',
-      full:{slogan:'316 不锈钢 · 12 小时长效保温',brand:'富光',attrs:[['容量','380ml'],['材质','316 不锈钢'],['保温时长','12 小时'],['颜色分类','奶白 / 雾灰']],skus:[['奶白','¥69.00','¥59.00','46','0.38'],['雾灰','¥69.00','¥59.00','30','0.38']],gallery:['☕','☕','☕'],video:'未上传',ship:'平台发货',storePick:'关闭',whIn:'待入库（审核通过后入库平台仓）',whName:'平台仓 · 华北一仓（北京顺义）',detail:'316 食品级不锈钢内胆，12 小时长效保温；一键直饮杯盖，单手可开；杯口圆润不挂嘴，随行无负担。'}},
+      full:{slogan:'316 不锈钢 · 12 小时长效保温',brand:'富光',attrs:[['容量','380ml'],['材质','316 不锈钢'],['保温时长','12 小时'],['颜色分类','奶白 / 雾灰']],skus:[['奶白','¥69.00','¥59.00','46','0.38'],['雾灰','¥69.00','¥59.00','30','0.38']],gallery:['☕','☕','☕'],video:'未上传',ship:'平台发货',storePick:'关闭',whIn:'待入库（审核通过后入库平台仓）',whName:'平台仓 · 华北一仓（北京顺义）',detailMode:'img',detailImgN:3,detail:'316 食品级不锈钢内胆，12 小时长效保温；一键直饮杯盖，单手可开；杯口圆润不挂嘴，随行无负担。'}},
     {id:'AP003',ttl:'加厚珊瑚绒睡袍',pid:'100000377',icon:'🧥',shop:'优品生活旗舰店',sid:'S10001',cat:'服饰鞋包 › 家居服 › 睡袍',type:'首次发布',created:'2026-12-01 09:40',time:'2026-12-02 18:22',st:'pending',price:'¥89.00 ~ ¥109.00',stock:'160',biz:'实物电商',extra:'首次发布，需核对类目资质、图文规范与规格价格区间。',
-      full:{slogan:'加厚珊瑚绒 · 亲肤不掉毛',brand:'芬腾',attrs:[['材质','珊瑚绒'],['适用季节','秋冬'],['款式','连帽套装'],['适用人群','女']],skus:[['豆沙粉 / M','¥109.00','¥89.00','60','0.62'],['豆沙粉 / L','¥109.00','¥99.00','52','0.68'],['雾霾蓝 / L','¥109.00','¥109.00','48','0.68']],gallery:['🧥','🧥','🧥'],video:'未上传',vidExplain:'商品讲解视频.mp4（01:48 · 96.2MB）',ship:'自行发货',storePick:'关闭',freight:'普通运费模板（满 99 包邮）',origin:'江苏省 · 苏州市 · 吴中区',detail:'加厚珊瑚绒面料，双面绒毛亲肤不掉毛；连帽套装版型，袖口脚口罗纹收口锁温；可机洗，建议装洗衣袋冷水轻柔洗。'}},
+      full:{slogan:'加厚珊瑚绒 · 亲肤不掉毛',brand:'芬腾',attrs:[['材质','珊瑚绒'],['适用季节','秋冬'],['款式','连帽套装'],['适用人群','女']],skus:[['豆沙粉 / M','¥109.00','¥89.00','60','0.62'],['豆沙粉 / L','¥109.00','¥99.00','52','0.68'],['雾霾蓝 / L','¥109.00','¥109.00','48','0.68']],gallery:['🧥','🧥','🧥'],video:'未上传',vidExplain:'商品讲解视频.mp4（01:48 · 96.2MB）',ship:'自行发货',storePick:'关闭',freight:'普通运费模板（满 99 包邮）',origin:'江苏省 · 苏州市 · 吴中区',detailMode:'img',detailImgN:4,detail:'加厚珊瑚绒面料，双面绒毛亲肤不掉毛；连帽套装版型，袖口脚口罗纹收口锁温；可机洗，建议装洗衣袋冷水轻柔洗。'}},
     {id:'AP004',ttl:'便携折叠电煮锅',pid:'100000381',icon:'🍲',shop:'优品小站（回龙观店）',sid:'S10003',cat:'家居生活 › 厨房电器 › 电煮锅',type:'改后复审',created:'2026-11-20 16:10',time:'2026-12-02 16:08',st:'pending',price:'¥159.00',stock:'45',biz:'实物电商',extra:'改后复审：本次修改了商品主图与详情文案，需复核图文规范与参数一致性。',
-      full:{slogan:'304 不锈钢内胆 · 折叠收纳',brand:'厨匠',attrs:[['容量','1.5L'],['材质','304 不锈钢'],['额定功率','600W'],['颜色分类','奶油白']],skus:[['奶油白','¥199.00','¥159.00','45','1.80']],gallery:['🍲','🍲','🍲','🍲'],video:'商品视频.mp4（00:32 · 12.4MB）',vidExplain:'未上传',vidDetail:'商品详情视频1.mp4（00:51 · 58.7MB）',ship:'自行发货',storePick:'开启（1 家门店）',freight:'普通运费模板（满 99 包邮）',origin:'广东省 · 佛山市 · 顺德区',detail:'304 不锈钢内胆，1.5L 容量适合 1–2 人；手柄折叠后可当锅盖提手，收纳不占地；600W 小功率，宿舍与办公室可用；干烧自动断电保护。'}},
+      full:{slogan:'304 不锈钢内胆 · 折叠收纳',brand:'厨匠',attrs:[['容量','1.5L'],['材质','304 不锈钢'],['额定功率','600W'],['颜色分类','奶油白']],skus:[['奶油白','¥199.00','¥159.00','45','1.80']],gallery:['🍲','🍲','🍲','🍲'],video:'商品视频.mp4（00:32 · 12.4MB）',vidExplain:'未上传',vidDetail:'商品详情视频1.mp4（00:51 · 58.7MB）',ship:'自行发货',storePick:'开启（1 家门店）',freight:'普通运费模板（满 99 包邮）',origin:'广东省 · 佛山市 · 顺德区',detailMode:'rich',detail:'304 不锈钢内胆，1.5L 容量适合 1–2 人；手柄折叠后可当锅盖提手，收纳不占地；600W 小功率，宿舍与办公室可用；干烧自动断电保护。'}},
     {id:'AP005',ttl:'无线蓝牙耳机 Pro',pid:'100000238',icon:'🎧',shop:'优品生活旗舰店',sid:'S10001',cat:'数码配件 › 耳机',type:'改后复审',created:'2026-10-08 14:20',time:'2026-11-30 14:35',st:'pass',price:'¥299.00',stock:'128',shelf:'on_sale',biz:'实物电商',extra:'2026-11-30 由审核员「李莉」通过。',
-      full:{slogan:'主动降噪 · 42 小时续航',brand:'优品自营 · 系联',attrs:[['佩戴方式','入耳式'],['降噪深度','-42dB'],['续航','42 小时（含充电仓）'],['蓝牙版本','5.3']],skus:[['曜石黑','¥329.00','¥299.00','80','0.06'],['皓月白','¥329.00','¥299.00','48','0.06']],gallery:['🎧','🎧','🎧','🎧'],video:'商品视频.mp4（00:15 · 8.6MB）',vidExplain:'商品讲解视频.mp4（02:40 · 168.3MB）',vidDetail:'商品详情视频1.mp4（00:48 · 62.1MB）、商品详情视频2.mp4（01:05 · 88.4MB）',ship:'自行发货',storePick:'关闭',freight:'普通运费模板（满 99 包邮）',origin:'广东省 · 深圳市 · 宝安区',detail:'主动降噪深度 -42dB，通透模式一键切换；单次 8 小时、配合充电仓总续航 42 小时；蓝牙 5.3，低延迟游戏模式。'}},
+      full:{slogan:'主动降噪 · 42 小时续航',brand:'优品自营 · 系联',attrs:[['佩戴方式','入耳式'],['降噪深度','-42dB'],['续航','42 小时（含充电仓）'],['蓝牙版本','5.3']],skus:[['曜石黑','¥329.00','¥299.00','80','0.06'],['皓月白','¥329.00','¥299.00','48','0.06']],gallery:['🎧','🎧','🎧','🎧'],video:'商品视频.mp4（00:15 · 8.6MB）',vidExplain:'商品讲解视频.mp4（02:40 · 168.3MB）',vidDetail:'商品详情视频1.mp4（00:48 · 62.1MB）、商品详情视频2.mp4（01:05 · 88.4MB）',ship:'自行发货',storePick:'关闭',freight:'普通运费模板（满 99 包邮）',origin:'广东省 · 深圳市 · 宝安区',detailMode:'rich',detail:'主动降噪深度 -42dB，通透模式一键切换；单次 8 小时、配合充电仓总续航 42 小时；蓝牙 5.3，低延迟游戏模式。'}},
     {id:'AP006',ttl:'羊毛混纺围巾',pid:'100000330',icon:'🧣',shop:'优品生活旗舰店',sid:'S10001',cat:'服饰鞋包 › 配饰',type:'首次发布',created:'2026-10-30 15:27',time:'2026-11-29 11:20',st:'reject',price:'¥129.00',stock:'88',biz:'实物电商',rej:'主图含第三方店铺二维码，违反商品图集规范',extra:'2026-11-29 由审核员「李莉」驳回。',
-      full:{slogan:'70% 羊毛混纺 · 双面针织',brand:'上海故事',attrs:[['材质','70% 羊毛 / 30% 腈纶'],['规格','180×35cm'],['风格','通勤简约'],['适用人群','女']],skus:[['燕麦色','¥149.00','¥129.00','50','0.24'],['雾蓝色','¥149.00','¥129.00','38','0.24']],gallery:['🧣','🧣','🧣','🧣'],video:'未上传',ship:'自行发货',storePick:'关闭',freight:'普通运费模板（满 99 包邮）',origin:'浙江省 · 嘉兴市 · 南湖区',detail:'70% 羊毛混纺，双面针织不起球；180×35cm 加长款，多种系法；通勤简约风格，百搭大衣。'}}
+      full:{slogan:'70% 羊毛混纺 · 双面针织',brand:'上海故事',attrs:[['材质','70% 羊毛 / 30% 腈纶'],['规格','180×35cm'],['风格','通勤简约'],['适用人群','女']],skus:[['燕麦色','¥149.00','¥129.00','50','0.24'],['雾蓝色','¥149.00','¥129.00','38','0.24']],gallery:['🧣','🧣','🧣','🧣'],video:'未上传',ship:'自行发货',storePick:'关闭',freight:'普通运费模板（满 99 包邮）',origin:'浙江省 · 嘉兴市 · 南湖区',detailMode:'img',detailImgN:3,detail:'70% 羊毛混纺，双面针织不起球；180×35cm 加长款，多种系法；通勤简约风格，百搭大衣。'}}
   ],
   shop:[
-    {id:'AS001',shop:'优品轻食（望京店）',sid:'S10002',type:'店铺头像',old:'轻',new:'轻食',oav:{t:'轻',bg:'#8fbf9f'},nav2:{t:'轻食',bg:'#2e8b6d'},time:'2026-12-03 09:05',st:'pending',extra:'头像需与店铺经营内容相关，不得含二维码、联系方式、第三方平台标识。'},
+    {id:'AS001',shop:'优品轻食（望京店）',sid:'S10002',type:'店铺头像',old:'轻',new:'轻食',oav:{t:'轻',bg:'#8fbf9f'},nav2:{t:'轻食',bg:'#2e8b6d'},time:'2026-12-03 09:05',st:'reject',rej:'头像图片含微信二维码，请更换后重新提交',extra:'2026-12-03 由审核员「李莉」驳回。'},
+    {id:'AS006',shop:'优品轻食（望京店）',sid:'S10002',type:'店铺名称',old:'优品轻食（望京店）',new:'优品轻食体验店',time:'2026-12-02 14:20',st:'reject',rej:'名称含「体验」易误导买家，请更换后重新提交',extra:'2026-12-02 由审核员「周敏」驳回。'},
     {id:'AS002',shop:'优品小站（回龙观店）',sid:'S10003',type:'店铺名称',old:'优品小站（回龙观店）',new:'优品小站 · 回龙观便民店',time:'2026-12-02 20:14',st:'pending',extra:'店铺名称 30 天可修改一次，审核通过后生效；名称不得含绝对化用语、不得与他人商标近似。'},
     {id:'AS003',shop:'优品生活旗舰店',sid:'S10001',type:'店铺名称',old:'优品生活店',new:'优品生活旗舰店',time:'2026-11-27 10:40',st:'pass',extra:'2026-11-27 由审核员「周敏」通过。'},
     {id:'AS004',shop:'优品小站（回龙观店）',sid:'S10003',type:'店铺头像',old:'站',new:'优品',oav:{t:'站',bg:'#9aa3ad'},nav2:{t:'优品',bg:'#3a7bd5'},time:'2026-11-25 15:22',st:'reject',rej:'头像图片含微信二维码，请更换后重新提交',extra:'2026-11-25 由审核员「周敏」驳回。'},
@@ -1716,7 +1744,14 @@ function audProdRO(it){
   h+=sec('商品视频',[row('商品视频',vidv(vM)),row('商品讲解视频',vidv(vE)),row('商品详情视频',vidv(vD))]);
   h+=sec('物流与其他信息',[row('发货方式',f.ship==='平台发货'?'<b>平台发货</b>':f.ship),row('门店选品',f.storePick),row('运费模板',f.freight),row('发货地',f.origin)]);
   if(f.ship==='平台发货')h+=sec('平台仓配信息<span class="hint" style="font-weight:400">选「平台发货」的商品由平台仓履约：审核通过后方可入库平台仓，订单由平台执行发货、商家不参与履约</span>',[row('入库状态',f.whIn),row('发货仓',f.whName)]);
-  h+=sec('商品详情',['<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--t1);line-height:1.9">'+(f.detail||'—')+'</div>']);
+  /* 商品详情：按商家端保存的形态展示——图文模式（富文本）/ 图片模式（纯图片流） */
+  if((f.detailMode||'rich')==='img'){
+    var n=f.detailImgN||3,ims='';
+    for(var di=1;di<=n;di++)ims+='<div style="border:1px dashed var(--line);border-radius:10px;background:#eef3f8;color:var(--t3);font-size:11px;text-align:center;padding:26px 0;margin-bottom:8px">详情图 '+di+'<br><span style="font-size:10px">点击可放大预览</span></div>';
+    h+=sec('商品详情<span class="hint" style="font-weight:400">图片模式</span>',['<div style="max-width:320px">'+ims+'</div>']);
+  }else{
+    h+=sec('商品详情<span class="hint" style="font-weight:400">图文模式</span>',['<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--t1);line-height:1.9">'+(f.detail||'—')+'</div>']);
+  }
   return h;
 }
 /* 优惠券审核详情：复刻「新建优惠券」表单布局（券类型 / 基本信息 / 领取时间 / 适用范围），只读 */
@@ -2124,7 +2159,7 @@ var NOTES={
     {t:'账号菜单',g:'账号',p:'顶栏头像点击弹出<b>账号菜单</b>：展示当前登录账号（平台运营主账号 + 脱敏手机号）。平台账号与角色权限由总管理后台自身维护，不复用商家端子账号体系。'},
     {t:'平台自营门店差异（汇总）',g:'核心',p:'平台自营门店（如优品生活旗舰店）<b>也登录商家端维护经营内容</b>，商家端登录时带红色<b>「平台自营」标识</b>，与入驻商家的差异：<b>① 商品</b>——创建 / 编辑免审核保存直接生效（新商品直接进入「待上架」），<b>不提供发货方式选择</b>（固定自行发货、平台履约）；<b>选择类目支持全部类目</b>，不受是否添加经营类目、是否缴纳保证金限制；<b>② 优惠券</b>——创建免审核、直接进入「待发布」；<b>③ 助力砍价</b>——创建免审核、直接「待发布」；<b>④ 广告活动</b>——创建免审核、直接「待投放」；<b>⑤ 店铺头像 / 名称</b>——无需审核、不限修改频率，保存即时生效。自营内容<b>不产生审核单</b>：审核队列中的平台自营记录状态标<b>「已自动生效」</b>（计入「已通过」口径、不计入待审核待办），本后台不再提供自营经营维护菜单。'},
     {t:'菜单收敛（本版调整）',g:'说明',p:'本版完成<b>平台化菜单收敛</b>：平台自营门店的经营维护（商品 / 订单 / 售后 / 营销 / 店铺信息 / 店铺装修 / 运费模板 / 导出导入 / 退货地址等）已全部迁至<b>商家端</b>（自营门店登录商家端维护，见「平台自营门店差异」条目），本后台仅保留<b>审核（商家管理）与平台配置（系统设置）</b>；数据大屏为全平台口径。'},
-    {t:'侧边导航（一级菜单）',g:'导航',p:'侧边导航为<b>可收起一级菜单 + 数据大屏</b>：<b>商家管理</b>（二级分组<b>「审核管理」</b>——商品 / 店铺资料 / 优惠券 / 助力砍价 / 广告活动五类审核队列；<b>「商家经营」</b>——商家订单 / 商家售后 / 品牌管理 / 售后原因配置 / 物流公司）、<b>系统设置</b>（系统配置 / 协议配置 / 帮助中心）。菜单权限（RBAC）按页面粒度配置，与分组归属无关。'},
+    {t:'侧边导航（一级菜单）',g:'导航',p:'侧边导航为<b>可收起一级菜单 + 数据大屏</b>：<b>商家管理</b>（二级分组<b>「审核管理」</b>——商品 / 店铺资料 / 优惠券 / 助力砍价 / 广告活动五类审核队列；<b>「商家经营」</b>——商家订单 / 商家售后 / 品牌管理 / 售后原因配置 / 物流公司）、<b>系统设置</b>（系统配置 / 商家配置 / 协议配置 / 帮助中心）。菜单权限（RBAC）按页面粒度配置，与分组归属无关。'},
     {t:'数据一致性',g:'口径',p:'示例数据满足<b>净销售额 = 成交金额 − 退款金额</b>；退款金额含全额与部分退款（本地生活含券过期自动退款）；数据存在延迟，<b>以次日为准</b>。'},
     {t:'待办提醒',g:'待办',p:'大屏右栏待办卡<b>仅展示五类审核待办</b>（平台待办 = 平台审核队列口径）：<b>商品审核 / 店铺资料审核 / 优惠券审核 / 助力砍价审核 / 广告活动审核</b>，计数为各队列「待审核」单量（<b>平台自营门店内容免审核，不产生审核单、不计入待办</b>）；点击待办直达对应审核队列。'},
     {t:'门店销量 TOP5',g:'数据',p:'展示<b>全平台门店销量前五</b>（含平台自营门店与入驻商家门店；本地生活门店按核销份数 / 核销销售额统计），口径与所选时段一致；<b>平台自营门店带红色「平台自营」标识</b>。'},
@@ -2142,7 +2177,8 @@ var NOTES={
     {t:'审核对象与来源',g:'结构',p:'本页为平台<b>商品审核队列</b>，数据来源是商家后台 / 商家 APP 提交审核的商品（对应商家端「草稿 → 审核中」的流转节点）。列包含<b>店铺信息（首列，店铺名称 + 店铺ID，平台视角专属列）/ 商品ID / 商品名称（内嵌商品主图缩略图，开启门店选品的商品名称下方带绿色「门店选品 · N 家」小标，仅展示不可操作）/ 类目 / 价格（<b>规格区间</b>：取各规格售价最低 ~ 最高，单一价格只显示一个值）/ 库存（商品总件数）/ 状态（审核状态 + 审核类型 + <b>上架状态</b>并列；上架状态仅审核通过 / 自动生效的商品展示；<b>自营免审核商品合并为单标「免审通过」</b>，不再并列「已自动生效」与「免审核直接生效」两个重复标签）/ 创建时间（商品首次创建成功的时刻）/ 提交时间 / 操作</b>；顶部可按商品名称、商家店铺（下拉统一交互）、审核类型、<b>创建时间区间</b>筛选，Tab 切换<b>全部 / 待审核（实时数量）/ 已通过 / 已驳回 / 待上架 / 在售 / 售罄 / 已下架</b>（后四项为上架状态筛选，与商家后台商品列表口径一致），默认展示全部；操作栏含<b>「门店库存」按钮（仅开启门店选品的商品显示，点击提示「与线上环境的门店库存功能一致，查看所有门店选品库存情况」）</b>；审核详情内不内嵌结论区，点「驳回」弹窗填写原因（必填）。<b>平台自营门店内容不走审核</b>：商品创建 / 编辑保存直接生效（免审核、固定自行发货且无发货方式选择），列表中的自营记录状态标<b>「免审通过」</b>（计入「已通过」口径、不计待审核待办），审核待办均为商家提交内容。'},
     {t:'两种审核类型',g:'规则',p:'<b>首次发布</b>：商品全部字段走审核，通过后进入商家端「待上架」，<b>上架动作仍由商家手动发起</b>，平台不代上架。<b>改后复审</b>：商家编辑了类目、品牌、名称、标语、属性、规格名值、图集、详情等展示合规字段后触发；审核期间<b>在售商品保持销售、C 端继续展示旧版本</b>，过审后新版无缝生效；非在售商品回到「审核中」，过审后按来源状态回落。'},
     {t:'审核动作与联动',g:'交互',p:'点「审核」打开右侧详情抽屉：商品审核<b>按「发布商品」表单的分区布局展示商品全部信息（类目 / 基本信息 / 品牌 / 属性 / 规格库存 / 图集 / 视频 / 物流 / 详情，本期仅实物电商），全字段只读不可编辑；商品视频支持<b>在线查看与下载</b></b>，顶部仅保留审核单号 / 商家 / 类型 / 状态等审核元信息；抽屉内<b>不内嵌结论区</b>。结论二选一：<b>审核通过</b>（状态转已通过并通知商家）、<b>驳回</b>（点底部「驳回」弹出弹窗，<b>手动填写驳回原因、必填</b>）。填写的原因<b>即商家端「查看原因」展示的文案</b>，两端同源。操作栏固定<b>查看 / 审核 / 审核记录</b>三个入口（查看打开只读详情抽屉、审核仅待审核单展示）；<b>「审核记录」弹窗展示审核人 / 审核时间 / 审核结果 / 备注</b>（待审核单暂无记录）。四类列表（商品 / 优惠券 / 助力砍价 / 广告）支持<b>批量审核</b>：点「批量审核」进入批量模式，<b>列表行首出现复选框、表头复选框为本页全选</b>，手动勾选后执行<b>批量通过 / 批量驳回</b>（驳回弹窗填写原因、必填、统一应用到勾选单）；店铺资料审核不提供批量。'},
-    {t:'发货方式与平台仓配核验（平台特有）',g:'规则',p:'商品审核详情「物流与其他信息」展示<b>发货方式（自行发货 / 平台发货）</b>：选<b>「平台发货」</b>的商品额外展示<b>「平台仓配信息」区块</b>（入库状态 / 发货仓）——审核时需同步核对仓配信息，<b>审核通过后方可入库平台仓</b>；入库前该类商品不可产生平台发货订单。选「自行发货」的商品不涉及仓配区块，发货地 / 运费模板由商家维护、平台只读。'}
+    {t:'发货方式与平台仓配核验（平台特有）',g:'规则',p:'商品审核详情「物流与其他信息」展示<b>发货方式（自行发货 / 平台发货）</b>：选<b>「平台发货」</b>的商品额外展示<b>「平台仓配信息」区块</b>（入库状态 / 发货仓）——审核时需同步核对仓配信息，<b>审核通过后方可入库平台仓</b>；入库前该类商品不可产生平台发货订单。选「自行发货」的商品不涉及仓配区块，发货地 / 运费模板由商家维护、平台只读。'},
+    {t:'商品详情形态展示（图文 / 图片）',g:'规则',p:'商品审核 / 查看详情的「商品详情」区块<b>按商家端保存 / 申请的形态展示</b>：<b>图文模式</b>（富文本图文混排，标题旁标注「图文模式 · 与商家端一致」）或<b>图片模式</b>（纯图片流按上传顺序纵向展示、点击可放大预览，标注「图片模式 · 与商家端一致」）。商家端 APP 保存后详情统一为图片形态（字段级同步：APP 保存只覆盖其本次实际编辑的字段，未被 APP 编辑的后台图文商品保持图文形态），平台侧<b>只读展示、不提供形态切换</b>；形态切换属展示信息变更，已在商家端触发复审。'}
   ],
   auditShop:[
     {t:'审核对象与来源',g:'结构',p:'本页仅承载<b>店铺头像</b>与<b>店铺名称</b>两类商家资料变更（对应商家后台「店铺信息」页提交、状态显示「头像审核中 / 名称审核中」）。列包含<b>商家 / 审核类型 / 当前值 / 提交值 / 提交时间 / 状态 / 操作</b>，<b>当前值与提交值并排展示</b>，便于对比判断。'},
@@ -2161,6 +2197,11 @@ var NOTES={
   ],
   sysconf:[
     {t:'售后期配置（本期新增）',g:'规则',p:'商品订单<b>完成后 N 天内可申请售后</b>（默认 7 天）。计算口径见字段旁「?」提示：<b>订单在确认收货后（包括用户主动点击确认收货和自动收货）开始计算订单售后期，售后期结束后无法主动申请售后</b>；配置修改即时生效，仅影响后续完成的订单，已进入售后流程的单据不受影响。'}
+  ],
+  merchant:[
+    {t:'营销账户 · 充值手续费',g:'规则',p:'商家充值营销账户时按比例收取手续费（默认 10%），<b>实付金额 = 充值金额 + 手续费</b>，到账金额仍为充值金额；修改后即时生效，<b>已完成的充值不追溯、不补扣</b>。'},
+    {t:'广告投放 · 基础规则',g:'规则',p:'<b>最长投放天数</b>：单个广告可选投放日期的跨度上限（默认 30 天），投放日期由商家在区间内任选，不要求连续；<b>同一经销商在同一门店最多同时投放广告数量</b>默认 4 个（按门店维度计算「投放中」广告数；<b>商家端选择投放门店时逐个门店展示「投放中 N/4」，已达上限的门店置灰不可选并提示先结束该门店已有广告</b>，保存时二次校验）。'},
+    {t:'广告投放 · 门槛与广告位',g:'规则',p:'<b>广告投放门槛</b>（默认 ¥1,000.00）：按<b>门店营销账户余额</b>判定，<b>余额 ≥ 门槛才可创建 / 投放广告</b>；<b>低于门槛时商家端「新建广告活动」按钮置灰并提示「广告投放需营销账户余额≥1000元，您未达到该门店投放门槛，请充值后再试」，列表上方展示门槛提示条</b>；充值达标后按钮即时恢复、提示条消失。已有广告不删除、编辑与终止不受影响。<b>首页广告位数量 / 门店广告位数量</b>：分别控制 C 端首页与门店页的广告展示位个数（默认 3 / 2），广告位满后新建广告提交时提示「当前广告位已满」，需等已有广告结束后再投。'}
   ],
   agreement:[
     {t:'页面结构',g:'结构',p:'位于<b>系统设置-协议配置</b>，维护 <b>C 端小程序展示的协议文本</b>，共四类：<b>小程序隐私协议 / 小程序服务协议 / 保证金规则 / 商家入驻协议</b>；同一类型可保留多个历史版本，支持按类型筛选，新增 / 修改 / 删除保存后小程序端即时同步。'},
@@ -2197,7 +2238,7 @@ var NOTES={
     {t:'校验与拦截',g:'规则',p:'逐单按<b>导入时刻订单状态</b>实时校验：已取消 / 售后中 / 已发货的订单跳过、不发货；「发货方式 = 商家自行发货」的订单拦截，由商家自行履约；同一订单重复导入按「订单号 + 运单号」去重。跳过与拦截原因见错误明细。'}
   ]
 };
-var PAGE_NAMES_BASE={dash:'数据大屏',brand:'品牌管理',mord:'商家订单',mafs:'商家售后',sysconf:'系统配置',agreement:'协议配置',help:'帮助中心',logi:'物流公司',exp:'导出记录',imp:'导入记录',login:'登录页',auditProduct:'商品审核',auditShop:'店铺资料审核',auditCoupon:'优惠券审核',auditBargain:'助力砍价审核',auditAd:'广告活动审核',afsReason:'售后原因配置'}
+var PAGE_NAMES_BASE={dash:'数据大屏',brand:'品牌管理',mord:'商家订单',mafs:'商家售后',sysconf:'系统配置',merchant:'商家配置',agreement:'协议配置',help:'帮助中心',logi:'物流公司',exp:'导出记录',imp:'导入记录',login:'登录页',auditProduct:'商品审核',auditShop:'店铺资料审核',auditCoupon:'优惠券审核',auditBargain:'助力砍价审核',auditAd:'广告活动审核',afsReason:'售后原因配置'}
 var CUR='dash';
 
 /* ===== 门店与业务 ===== */
@@ -5606,6 +5647,26 @@ function sysConfSave(){
 function sysConfReset(){
   for(var k in SYS_DEF){var el=document.getElementById(k);if(el)el.value=SYS_DEF[k];}
   toast('已恢复默认值');
+}
+
+/* ===== 商家配置（系统设置）：营销账户 + 广告投放 ===== */
+var MC_DEF={mcFee:'10.00',mcAdDays:'30',mcAdPerStore:'4',mcAdMin:'1000.00',mcAdHome:'3',mcAdStore:'2'};
+function mcSave(){
+  var ids=['mcFee','mcAdDays','mcAdPerStore','mcAdMin','mcAdHome','mcAdStore'],i;
+  for(i=0;i<ids.length;i++){
+    var el=document.getElementById(ids[i]),v=String(el.value).trim();
+    if(v===''){toast('请填写完整后再保存');el.focus();return;}
+    if(!/^\d+(\.\d{1,2})?$/.test(v)){toast('请填写正确的数字（最多两位小数）');el.focus();return;}
+    var num=parseFloat(v);
+    if(ids[i]==='mcAdDays'&&(num<1||num>90)){toast('最长投放天数需在 1~90 天之间');el.focus();return;}
+    if(ids[i]==='mcAdPerStore'&&(num<1||num>99)){toast('同时投放广告数量需在 1~99 个之间');el.focus();return;}
+    if((ids[i]==='mcAdHome'||ids[i]==='mcAdStore')&&(num<1||num>20)){toast('广告位数量需在 1~20 个之间');el.focus();return;}
+  }
+  toast('商家配置已保存，即时生效');
+}
+function mcReset(){
+  for(var k in MC_DEF){var el=document.getElementById(k);if(el)el.value=MC_DEF[k];}
+  toast('已恢复默认配置（未保存）');
 }
 
 /* ===== 帮助中心：FAQ 列表维护（内容同步商家APP「帮助中心」） ===== */

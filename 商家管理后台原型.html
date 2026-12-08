@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>商家管理后台 高保真原型 v2.0</title>
+<title>商家管理后台 高保真原型 v3.3.0</title>
 <style>
 :root{
   --pri:#169BD5;--pri-d:#0F80B2;--pri-l:#e6f4fb;
@@ -163,6 +163,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .back-link:hover{color:var(--pri-d)}
 .btn{border:none;border-radius:8px;padding:7px 15px;font-size:12px;cursor:pointer}
 .btn-primary{background:var(--pri);color:#fff;font-weight:600}
+.btn.off{background:#c3cad3!important;color:#fff!important;cursor:not-allowed!important;box-shadow:none!important}
 .btn-primary:hover{background:var(--pri-d)}
 .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--t2)}
 .btn-plain{background:var(--bg);border:1px solid var(--line);color:var(--t2)}
@@ -276,6 +277,10 @@ textarea.in{width:100%;height:64px;resize:none}
 .dd-item.lock{color:var(--t3);cursor:not-allowed}
 .dd-item input{accent-color:var(--pri);flex:none}
 .dd-item .pill{margin-left:auto}
+.dd-item .js-pick{margin-left:0}
+.dd-item .js-live{margin-left:auto}
+.dd-item.full{opacity:.55;cursor:not-allowed}
+.dd-item.full:hover{background:transparent}
 /* 编辑态复审范围提示条（仅编辑模式展示，新增时整单走审核） */
 .rev-tip{background:#fff8e6;border:1px solid #f0dc84;border-radius:9px;padding:8px 12px;font-size:12px;color:#8a6a00;line-height:1.7;margin-bottom:12px}
 .hint{font-size:11px;color:var(--t3);line-height:1.7}
@@ -353,6 +358,15 @@ textarea.in{width:100%;height:64px;resize:none}
 .up-big{width:359px;max-width:100%;height:150px;border:1px dashed #c9cdd6;border-radius:10px;background:#fafbfc;display:flex;align-items:center;justify-content:center;color:var(--t3);font-size:12px;cursor:pointer;text-align:center;line-height:1.7}
 .up-big:hover{border-color:var(--pri);color:var(--pri-d)}
 .up-big.filled{border-style:solid;background:#eef3f8;color:var(--t2)}
+/* 商品详情图片模式上传格子 */
+.upload-grid{display:flex;flex-wrap:wrap;gap:8px}
+.upload-grid .upload-cell{width:120px;height:90px;border:1px dashed #c9cdd6;border-radius:8px;background:#fafbfc;display:flex;align-items:center;justify-content:center;color:var(--t3);font-size:12px;cursor:pointer;text-align:center;padding:4px}
+.upload-grid .upload-cell:hover{border-color:var(--pri);color:var(--pri-d)}
+.upload-grid .upload-cell.filled{border-style:solid;background:#eef3f8;color:var(--t2)}
+/* 商品详情图片模式上传规则卡（与商家 APP 端新增商品一致） */
+.up-rules{border:1px solid var(--line);border-radius:8px;background:#fafbfc;padding:10px 14px;margin-bottom:10px}
+.up-rules-t{font-size:12px;font-weight:600;color:var(--t1);margin-bottom:4px}
+.up-rules-i{font-size:12px;color:var(--t3);line-height:1.8}
 /* 详情时间线 */
 .tl{margin:4px 0 2px}
 .tl .ti{position:relative;padding:0 0 14px 20px;font-size:12px;color:var(--t2);line-height:1.6}
@@ -716,12 +730,12 @@ textarea.in{width:100%;height:64px;resize:none}
                   <table class="tbl">
                     <tr><th>商品ID</th><th>商品名称</th><th>类目</th><th>价格</th><th>库存</th><th>状态</th><th>创建时间</th><th>更新时间</th><th>操作</th></tr>
                     <tbody id="prodRows">
-                      <tr data-st="on_sale" data-sel="1"><td>100000238</td><td><div class="pcell"><span class="pthumb">🎧</span><div><b>无线蓝牙耳机 Pro</b><br><span class="pill green" style="font-size:11px">门店选品 · 3 家</span></div></div></td><td>数码配件 › 耳机</td><td class="money" style="white-space:nowrap">¥379.00 ~ ¥429.00</td><td>128</td><td><span class="pill green js-status">在售</span></td><td>2026-10-08 14:20</td><td>2026-11-25 18:22</td><td class="op"><a onclick="storeStockTip()">门店库存</a><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">下架</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
-                      <tr data-st="on_sale" data-sel="1"><td>100000176</td><td><div class="pcell"><span class="pthumb">👕</span><div><b>纯棉圆领短袖 T 恤</b><br><span class="pill green" style="font-size:11px">门店选品 · 2 家</span></div></div></td><td>服饰鞋包 › 男装 › T恤</td><td class="money" style="white-space:nowrap">¥89.00 ~ ¥119.00</td><td>543</td><td><span class="pill green js-status">在售</span></td><td>2026-09-15 10:36</td><td>2026-11-24 10:05</td><td class="op"><a onclick="storeStockTip()">门店库存</a><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">下架</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
-                      <tr data-st="off_sale"><td>100000415</td><td><div class="pcell"><span class="pthumb">⌚</span><div><b>智能运动手表 S2</b></div></div></td><td>数码配件 › 智能穿戴</td><td class="money" style="white-space:nowrap">¥799.00 ~ ¥899.00</td><td>0</td><td><span class="pill gray js-status">已下架</span></td><td>2026-10-22 16:45</td><td>2026-11-23 15:41</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">上架</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
-                      <tr data-st="pending"><td>100000362</td><td><div class="pcell"><span class="pthumb">☕</span><div><b>便携保温咖啡杯</b></div></div></td><td>家居生活 › 杯具</td><td class="money">¥59.00</td><td>76</td><td><span class="pill orange js-status">审核中</span> <span class="pill blue">首次发布</span></td><td>2026-11-02 09:18</td><td>2026-11-26 09:12</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
-                      <tr data-st="rejected" data-sel="1"><td>100000351</td><td><div class="pcell"><span class="pthumb">🧥</span><div><b>轻薄羽绒服 冬季款</b><br><span class="pill green" style="font-size:11px">门店选品 · 1 家</span></div></div></td><td>服饰鞋包 › 男装 › 羽绒</td><td class="money" style="white-space:nowrap">¥399.00 ~ ¥459.00</td><td>210</td><td><span class="pill red js-status">审核驳回</span></td><td>2026-09-28 11:02</td><td>2026-11-22 20:18</td><td class="op"><a onclick="storeStockTip()">门店库存</a><a onclick="openProdForm('phy','edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
-                      <tr data-st="pending_sale"><td>100000330</td><td><div class="pcell"><span class="pthumb">🧣</span><div><b>羊毛混纺围巾</b></div></div></td><td>服饰鞋包 › 配饰</td><td class="money">¥129.00</td><td>88</td><td><span class="pill blue js-status">待上架</span></td><td>2026-10-30 15:27</td><td>2026-11-21 14:33</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">上架</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
+                      <tr data-st="on_sale" data-sel="1"><td>100000238</td><td><div class="pcell"><span class="pthumb">🎧</span><div><b>无线蓝牙耳机 Pro</b><span class="pill gray" style="font-size:11px;margin-left:4px">图文</span><br><span class="pill green" style="font-size:11px">门店选品 · 3 家</span></div></div></td><td>数码配件 › 耳机</td><td class="money" style="white-space:nowrap">¥379.00 ~ ¥429.00</td><td>128</td><td><span class="pill green js-status">在售</span></td><td>2026-10-08 14:20</td><td>2026-11-25 18:22</td><td class="op"><a onclick="storeStockTip()">门店库存</a><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">下架</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
+                      <tr data-st="on_sale" data-sel="1"><td>100000176</td><td><div class="pcell"><span class="pthumb">👕</span><div><b>纯棉圆领短袖 T 恤</b><span class="pill gray" style="font-size:11px;margin-left:4px">图片</span><br><span class="pill green" style="font-size:11px">门店选品 · 2 家</span></div></div></td><td>服饰鞋包 › 男装 › T恤</td><td class="money" style="white-space:nowrap">¥89.00 ~ ¥119.00</td><td>543</td><td><span class="pill green js-status">在售</span></td><td>2026-09-15 10:36</td><td>2026-11-24 10:05</td><td class="op"><a onclick="storeStockTip()">门店库存</a><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">下架</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
+                      <tr data-st="off_sale"><td>100000415</td><td><div class="pcell"><span class="pthumb">⌚</span><div><b>智能运动手表 S2</b><span class="pill gray" style="font-size:11px;margin-left:4px">图片</span></div></div></td><td>数码配件 › 智能穿戴</td><td class="money" style="white-space:nowrap">¥799.00 ~ ¥899.00</td><td>0</td><td><span class="pill gray js-status">已下架</span></td><td>2026-10-22 16:45</td><td>2026-11-23 15:41</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">上架</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
+                      <tr data-st="pending"><td>100000362</td><td><div class="pcell"><span class="pthumb">☕</span><div><b>便携保温咖啡杯</b><span class="pill gray" style="font-size:11px;margin-left:4px">图片</span></div></div></td><td>家居生活 › 杯具</td><td class="money">¥59.00</td><td>76</td><td><span class="pill orange js-status">审核中</span> <span class="pill blue">首次发布</span></td><td>2026-11-02 09:18</td><td>2026-11-26 09:12</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
+                      <tr data-st="rejected" data-sel="1"><td>100000351</td><td><div class="pcell"><span class="pthumb">🧥</span><div><b>轻薄羽绒服 冬季款</b><span class="pill gray" style="font-size:11px;margin-left:4px">图片</span><br><span class="pill green" style="font-size:11px">门店选品 · 1 家</span></div></div></td><td>服饰鞋包 › 男装 › 羽绒</td><td class="money" style="white-space:nowrap">¥399.00 ~ ¥459.00</td><td>210</td><td><span class="pill red js-status">审核驳回</span></td><td>2026-09-28 11:02</td><td>2026-11-22 20:18</td><td class="op"><a onclick="storeStockTip()">门店库存</a><a onclick="openProdForm('phy','edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
+                      <tr data-st="pending_sale"><td>100000330</td><td><div class="pcell"><span class="pthumb">🧣</span><div><b>羊毛混纺围巾</b><span class="pill gray" style="font-size:11px;margin-left:4px">图片</span></div></div></td><td>服饰鞋包 › 配饰</td><td class="money">¥129.00</td><td>88</td><td><span class="pill blue js-status">待上架</span></td><td>2026-10-30 15:27</td><td>2026-11-21 14:33</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">上架</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
                     </tbody>
                     <tbody><tr id="prodEmpty" style="display:none"><td colspan="9" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的商品</td></tr></tbody>
                   </table>
@@ -1212,7 +1226,11 @@ textarea.in{width:100%;height:64px;resize:none}
                     <span class="on" data-st="all" onclick="tabClick(this,'ad')">全部</span><span data-st="pending" onclick="tabClick(this,'ad')">待审核</span><span data-st="rejected" onclick="tabClick(this,'ad')">审核驳回</span><span data-st="upcoming" onclick="tabClick(this,'ad')">待投放</span><span data-st="ongoing" onclick="tabClick(this,'ad')">投放中</span><span data-st="ended" onclick="tabClick(this,'ad')">已结束</span><span data-st="stopped" onclick="tabClick(this,'ad')">已终止</span>
                   </div>
                   <span class="sp"></span>
-                  <button class="btn btn-primary" onclick="openAdForm('create')">＋ 新建广告活动</button>
+                  <button class="btn btn-primary" id="adNewBtn" onclick="openAdForm('create')">＋ 新建广告活动</button>
+                </div>
+                <div id="adGate" style="display:none;background:#fff8ec;border:1px solid #ffdca8;border-radius:8px;padding:10px 12px;font-size:12px;color:#8a5b00;line-height:1.8;margin-bottom:12px">
+                  <b>未达广告投放门槛</b>　广告投放需营销账户余额 ≥ <b id="adGateMin">¥1,000.00</b>，当前门店余额 <b id="adGateBal">¥0.00</b>，低于门槛暂不能创建广告活动；请充值后再试。
+                  <a style="color:#b26a00;font-weight:600;cursor:pointer;margin-left:4px" onclick="showPage('mkt',navEl('mkt'))">去充值 ›</a>
                 </div>
                 <div class="tbl-wrap">
                 <table class="tbl fit">
@@ -1368,8 +1386,8 @@ textarea.in{width:100%;height:64px;resize:none}
               <div class="card">
                 <h4>店铺信息</h4>
                 <table class="tbl" style="border:1px solid var(--line);border-radius:10px">
-                  <tr><td style="width:140px;color:var(--t3)">店铺头像</td><td><span class="shop-ava" id="shopAva">优</span><a class="op-edit" onclick="openAvaEdit()">修改头像</a><span class="pill orange" id="avaAuditTag" style="display:none">头像审核中</span></td></tr>
-                  <tr><td style="color:var(--t3)">店铺名称</td><td><b id="shopNameTxt">优品生活旗舰店</b><a class="op-edit" onclick="openRenameModal()">修改</a><span class="pill orange" id="nameAuditTag" style="display:none">名称审核中</span><span class="hint">30 天可修改一次 · 平台审核通过后生效</span></td></tr>
+                  <tr><td style="width:140px;color:var(--t3)">店铺头像</td><td><span class="shop-ava" id="shopAva">优</span><a class="op-edit" onclick="openAvaEdit()">修改头像</a><span class="pill orange" id="avaAuditTag" style="display:none">头像审核中</span><span class="pill red" id="avaRejTag" style="display:none">审核驳回</span><a class="op-edit" id="avaRejLink" style="display:none" onclick="shopRejDetail('ava')">查看原因</a></td></tr>
+                  <tr><td style="color:var(--t3)">店铺名称</td><td><b id="shopNameTxt">优品生活旗舰店</b><a class="op-edit" onclick="openRenameModal()">修改</a><span class="pill orange" id="nameAuditTag" style="display:none">名称审核中</span><span class="pill red" id="nameRejTag" style="display:none">审核驳回</span><a class="op-edit" id="nameRejLink" style="display:none" onclick="shopRejDetail('name')">查看原因</a><span class="hint">30 天可修改一次 · 平台审核通过后生效</span></td></tr>
                   <tr><td style="color:var(--t3)">店铺类型</td><td id="shopTypeTxt">企业店</td></tr>
                   <tr><td style="color:var(--t3)">经营业务</td><td><span class="pill red" id="shopBizPill">实物电商</span></td></tr>
                   <tr><td style="color:var(--t3)">营业状态</td><td><span class="pill green" id="shopStPill">营业中</span><a class="op-edit" onclick="openShopStModal()">修改</a></td></tr>
@@ -1622,27 +1640,43 @@ textarea.in{width:100%;height:64px;resize:none}
       </div></div>
     </div>
     <div class="frm">
-      <h5>商品详情<span class="ftag rev eo">改后复审</span></h5>
-      <div class="rt-bar">
-        <span onclick="rtCmd('bold')"><b>B</b></span>
-        <span onclick="rtCmd('italic')"><i>I</i></span>
-        <span onclick="rtCmd('underline')"><u>U</u></span>
-        <span onclick="rtCmd('strikeThrough')"><s>S</s></span>
-        <span onclick="rtCmd('formatBlock','h2')">H2</span>
-        <span onclick="rtCmd('formatBlock','p')">正文</span>
-        <span onclick="rtCmd('insertUnorderedList')">• 列表</span>
-        <span onclick="rtCmd('insertOrderedList')">1. 列表</span>
-        <span onclick="rtCmd('justifyCenter')">居中</span>
-        <span onclick="rtInsertImg()">图片</span>
-        <span onclick="rtCmd('removeFormat')">清除格式</span>
+      <h5>商品详情<span class="ftag rev eo">改后复审</span><span class="ftag eo" style="margin-left:4px">图文仅后台编辑</span></h5>
+      <div class="chip-seg" style="margin-bottom:8px" id="pfDetailSeg">
+        <span class="chip on" onclick="pfDetailMode(this,'rich')">图文模式</span>
+        <span class="chip" onclick="pfDetailMode(this,'img')">图片模式</span>
       </div>
-      <div class="rt-editor" id="pfDetailEditor" contenteditable="true" data-ph="输入商品详情图文内容；点击工具栏「图片」可插入图片"></div>
+      <div id="pfDetailRich">
+        <div class="rt-bar">
+          <span onclick="rtCmd('bold')"><b>B</b></span>
+          <span onclick="rtCmd('italic')"><i>I</i></span>
+          <span onclick="rtCmd('underline')"><u>U</u></span>
+          <span onclick="rtCmd('strikeThrough')"><s>S</s></span>
+          <span onclick="rtCmd('formatBlock','h2')">H2</span>
+          <span onclick="rtCmd('formatBlock','p')">正文</span>
+          <span onclick="rtCmd('insertUnorderedList')">• 列表</span>
+          <span onclick="rtCmd('insertOrderedList')">1. 列表</span>
+          <span onclick="rtCmd('justifyCenter')">居中</span>
+          <span onclick="rtInsertImg()">图片</span>
+          <span onclick="rtCmd('removeFormat')">清除格式</span>
+        </div>
+        <div class="rt-editor" id="pfDetailEditor" contenteditable="true" data-ph="输入商品详情图文内容；点击工具栏「图片」可插入图片"></div>
+      </div>
+      <div id="pfDetailImg" style="display:none">
+        <div class="up-rules">
+          <div class="up-rules-t">上传规则</div>
+          <div class="up-rules-i">· 最多 50 张，按添加顺序展示，可拖动调整顺序</div>
+          <div class="up-rules-i">· 格式：jpg / jpeg / gif / png / bmp</div>
+          <div class="up-rules-i">· 单张不超过 512KB，宽度 ≤ 750px</div>
+          <div class="up-rules-i">· 图片内容禁止第三方链接与联系方式</div>
+        </div>
+        <div class="upload-grid" id="pfDetailImgGrid"><div class="upload-cell" onclick="pfDetailImgUp(this)">＋<br>添加图片<br><span id="pfDetailImgCnt">0/50</span></div></div>
+      </div>
       <div class="hint" style="margin-top:6px">禁止第三方链接与联系方式</div>
     </div>
   </div>
   <div class="ov-foot">
     <button class="btn btn-ghost" onclick="closeOv('ov-prod')">取消</button>
-    <button class="btn btn-ghost" onclick="pfSave('draft')">存草稿</button>
+    <button class="btn btn-ghost" id="pfDraftBtn" onclick="pfSave('draft')">存草稿</button>
     <button class="btn btn-primary" id="pfSubmitBtn" onclick="pfSave('submit')">提交审核</button>
   </div>
 </div>
@@ -1852,12 +1886,13 @@ textarea.in{width:100%;height:64px;resize:none}
         <span class="chip" data-v="store" onclick="adPos(this)">门店页（平台广告位）</span>
       </div>
       <div class="hint" id="adPosHint" style="margin-top:8px">首页 / 门店页每日各 2 个广告位，投放覆盖全部所选位置，任一位置当日投满则该日期不可选</div>
+      <div class="hint" id="adStoreLimitTip" style="display:none;margin-top:6px">同一经销商在同一门店最多同时投放 <b id="adStoreLimitNum">4</b> 个广告，<b>已达上限的门店不可选择</b>（需先结束该门店已有广告）</div>
       <div class="frow" id="adStoreRow" style="display:none;margin-top:10px"><label class="req">线下门店</label><div class="fctl" style="position:relative" id="adStoreDd">
         <div class="dd-box empty" id="adStoreBox" onclick="adStoreDdToggle(event)">请选择线下门店（多选）<span class="caret">▾</span></div>
         <div class="dd-panel" id="adStorePanel" onclick="event.stopPropagation()">
-          <label class="dd-item" data-pick="1" data-name="朝阳大悦城店"><input type="checkbox" onchange="adStoreSync()">朝阳大悦城店<span class="pill green js-pick">已选品</span></label>
-          <label class="dd-item" data-pick="1" data-name="望京凯德MALL店"><input type="checkbox" onchange="adStoreSync()">望京凯德MALL店<span class="pill green js-pick">已选品</span></label>
-          <label class="dd-item" data-pick="0" data-name="五道口店"><input type="checkbox" onchange="adStoreSync()">五道口店<span class="pill gray js-pick">未选品</span></label>
+          <label class="dd-item" data-pick="1" data-name="朝阳大悦城店" onclick="adStoreItemClick(this,event)"><input type="checkbox" onchange="adStoreSync()">朝阳大悦城店<span class="pill green js-pick">已选品</span><span class="pill blue js-live"></span></label>
+          <label class="dd-item" data-pick="1" data-name="望京凯德MALL店" onclick="adStoreItemClick(this,event)"><input type="checkbox" onchange="adStoreSync()">望京凯德MALL店<span class="pill green js-pick">已选品</span><span class="pill blue js-live"></span></label>
+          <label class="dd-item" data-pick="0" data-name="五道口店" onclick="adStoreItemClick(this,event)"><input type="checkbox" onchange="adStoreSync()">五道口店<span class="pill gray js-pick">未选品</span><span class="pill blue js-live"></span></label>
         </div>
       </div></div>
     </div>
@@ -2001,7 +2036,7 @@ var NOTES={
     {t:'商品品牌',g:'表单',biz:'phy',p:'位于<b>基本信息下方</b>的独立区块，<b>非必填</b>（区块标题右侧标注「选填」）。<b>品牌库由平台维护</b>，商家<b>只能从库内选择、不支持手动输入</b>：点击「品牌」行打开<b>居中弹窗</b>，顶部搜索框按品牌名称<b>模糊匹配</b>，首行<b>「不设置品牌」</b>用于清除已选品牌（选填字段可随时取消选择）。库内未收录的品牌<b>不提供自助新增</b>，字段右侧提示联系平台补充品牌库。选中后回填品牌名称；新建商品默认未选择，编辑商品回显已选品牌（原型以行内 <b>data-brand</b> 暂存，列表不单独展示品牌列）。<b>品牌属展示合规字段，编辑保存后需复审</b>；<b>本地生活商品无品牌区块</b>（服务类商品不适用品牌）。'},
     {t:'规格与 SKU',g:'表单',biz:'phy',p:'规格与 SKU 在发布表单内<b>直接配置（页内区块，不弹窗）</b>：规格名 / 规格值逐行添加（规格项支持删除），系统<b>自动按笛卡尔积生成 SKU 表</b>（上限 100 个），逐行填写市场价 / 销售价 / 库存 / 重量，已填数据按组合自动保留；表单顺序为<b>添加规格 → 批量设置 → SKU 组合表</b>；批量设置<b>按应用后结果预演，有一个 SKU 不合规则整体不应用</b>（toast 提示）；<b>市场价仅用于划线价展示，销售价为实际成交价</b>；<b>同一 SKU 市场价不得低于销售价</b>（相等合法且不展示划线价），违规在区块内标红并拦截提交。'},
     {t:'SKU 重量',g:'字段',biz:'phy',p:'每个 SKU 单独填写<b>重量（kg）</b>，保留 2 位小数，单件上限 1000kg（超限提交时拦截）。<br><b>必填条件</b>——商品所选运费模板为<b>按重量计费</b>时必填，提交审核时逐行校验，未填即阻断；运费模板为<b>按件数计费</b>时选填。<br><b>取值用途</b>——运费模板为「首重 + 续重」计费时，按该 SKU 重量计算续重费用。<br><b>批量设置</b>——重量与价格 / 库存同在批量设置行，填写后一次应用到全部 SKU。'},
-    {t:'商品详情富文本',g:'表单',biz:'phy',p:'商品详情为<b>富文本编辑器</b>（工具栏：加粗 / 斜体 / 下划线 / 删除线 / 标题 / 列表 / 居中 / 插图 / 清除格式），支持<b>图文混排</b>——区别于 APP 端纯图模式（手机端不便富文本操作），PC 后台直接页内编辑；图片宽度自适应 750px、禁止第三方链接与联系方式；增删详情内容属展示信息变更，编辑保存后需复审。'},
+    {t:'商品详情（图片 / 图文二选一）',g:'表单',biz:'phy',p:'商品详情支持<b>图片 / 图文两种形态二选一</b>（表单内切换，二选一保存）：<b>图文模式</b>为富文本编辑器（工具栏：加粗 / 斜体 / 下划线 / 删除线 / 标题 / 列表 / 居中 / 插图 / 清除格式，支持图文混排），<b>仅 PC 后台提供编辑</b>；<b>图片模式</b>与商家 APP 一致——纯图片按上传顺序纵向展示，<b>上传规则与 APP 端新增商品一致</b>（表单内展示「上传规则」卡）：最多 50 张、按添加顺序展示、可拖动调整顺序，格式 jpg / jpeg / gif / png / bmp，单张不超过 512KB、宽度 ≤ 750px，图片内容禁止第三方链接与联系方式。<b>多端字段级同步</b>：商家 APP 商品发布 / 编辑仅支持图片详情，APP 保存时<b>只覆盖其本次实际编辑的字段</b>——详情未被 APP 编辑的后台图文商品保持图文形态不变；商家在 APP 内编辑了详情，则该商品详情转为图片形态；C 端渲染兼容两种形态。<br>图片宽度自适应 750px、禁止第三方链接与联系方式；详情内容增删与<b>形态切换（图片 ⇄ 图文）</b>均属展示信息变更，保存后需复审；商品列表在商品名称旁以灰色小标展示当前形态（图文 / 图片），便于商家识别。'},
     {t:'商品视频',g:'表单',biz:'phy',p:'图集下方提供<b>三种视频位</b>，PC 端三栏并排展示（APP 端为二级页逐行）：<b>商品视频</b>（轮播图首位，提升转化，单个 ≤ 50MB、时长 ≤ 60 秒，最多 1 个）；<b>商品讲解视频</b>（商详悬浮窗，单个 ≤ 300MB、时长 ≤ 10 分钟，最多 1 个）；<b>商品详情视频</b>（商详图文顶部，单个 ≤ 100MB、时长 ≤ 120 秒，最多 5 个）。格式仅 MP4；达到上限后上传入口隐藏，可删除后重新上传（覆盖）；视频内容禁止第三方二维码、联系方式与违规画面；视频属展示信息，随商品保存进入审核（改后复审）；<b>本地生活商品无此模块</b>。'},
     {t:'字段级复审规则',g:'核心策略',biz:'phy',p:'编辑时<b>逐字段判定是否复审</b>（页面内以标签标注）：<b>需复审（展示合规类）</b>——类目、品牌、名称、标语、属性、规格名 / 值、图集、详情、生产厂家、产地、包装清单；<b>即时生效（经营 / 履约类）</b>——市场价、销售价、库存、运费模板、发货地、发货方式。两者都改时分别处理。<b>「改后复审」「即时生效」标签仅编辑模式展示，新增发布模式不展示</b>（标签通用口径见数据大屏「平台审核通用机制」，与商家 APP 口径一致）。必填口径：<b>商品图集必填</b>（C 端展示至少 1 张主图）、<b>规格与库存必填</b>（售价来自 SKU），未完成时拦截提交审核。'},
     {t:'编辑后状态流转',g:'核心策略',biz:'phy',p:'<b>在售商品</b>改需复审字段 → 保持销售、标记「复审中」，C 端展示旧版本，过审后新版无缝生效；<b>非在售商品</b>改需复审字段 → 回到审核中并记录来源状态，审核通过后按来源回落（草稿 / 驳回 / 待上架 → 待上架，已下架 → 已下架，在售 → 在售），<b>上架动作始终由商家手动发起</b>。审核中商品编辑采用<b>覆盖提交</b>，不新增审核单。'},
@@ -2010,7 +2045,7 @@ var NOTES={
     {t:'商品列表列与筛选',g:'结构',biz:'phy',p:'实物商品列表列序：<b>商品ID → 商品名称（左侧内嵌商品主图缩略图，开启门店选品的商品名称下方带绿色「门店选品 · N 家」小标）</b>→ 类目 → <b>价格（规格区间价：最低规格价 ~ 最高规格价，如「¥379.00 ~ ¥429.00」；单规格商品只展示单值）</b>→ 库存 → 状态 → <b>创建时间（商品首次创建成功的时刻）</b>→ 更新时间 → 操作。<b>筛选</b>：关键词（名称 / 商品ID）+ <b>创建时间区间</b>（起止日期选择，按创建日期过滤）+ <b>门店选品（全部 / 已开启 / 未开启）</b>，与状态 tab 叠加生效，重置一并清空。<b>门店库存按钮</b>：仅<b>开启门店选品的商品</b>在操作栏展示（未开启选品的商品无此按钮），点击提示「与线上环境的门店库存功能一致，查看所有门店选品库存情况」。'},
     {t:'本地生活商品表单',g:'表单',biz:'local',p:'首个区块为<b>服务类目选择</b>（本地生活独立服务类目树，2 级，弹窗交互与商品类目一致）；字段：<b>售价（必填）、原价（划线价，不得低于售价）、限售数量、使用有效期（购买后 N 天内可用，默认 30）、每人限购（默认 1 份）、套餐内容</b>（明细行增删，名称 ≤20 字）；<b>无属性 / 规格 SKU / 物流区块</b>（到店核销、无物流与收货地址）。'},
     {t:'本地生活退款规则（固定）',g:'规则',biz:'local',p:'<b>未核销随时退</b>（买家自助取消，无需商家同意）、<b>券码过期自动原路退款</b>——两条固定规则不随商家配置变化；名称 / 图集 / 详情 / 套餐内容<b>改后复审</b>，售价 / 原价 / 限售 / 有效期 / 限购<b>即时生效</b>。'},
-    {t:'保存与状态',g:'交互',p:'底部「<b>存草稿</b>」保存为草稿，「<b>提交审核</b>」进入审核中（首次发布带标记）；保存后返回列表并新增行；编辑模式按钮统一为「提交审核」，保存即按变更字段风险流转状态（见复审规则）；<b>驳回商品不单设「重新提交」入口</b>，编辑后点「提交审核」即为重新提交。'}
+    {t:'保存与状态',g:'交互',p:'底部「<b>存草稿</b>」保存为草稿，「<b>提交审核</b>」进入审核中（首次发布带标记）；保存后返回列表并新增行。<b>「存草稿」按钮仅两种场景展示：新增商品，或编辑草稿状态的商品</b>——编辑其他状态的商品时底部只有「提交审核」，不提供存草稿（在售 / 审核中 / 驳回 / 待上架 / 已下架的编辑都是直接提交，避免误存草稿覆盖线上信息）；编辑模式按钮统一为「提交审核」，保存即按变更字段风险流转状态（见复审规则）；<b>驳回商品不单设「重新提交」入口</b>，编辑后点「提交审核」即为重新提交。'}
   ],
   order:[
     {t:'业务聚合结构',g:'规则',p:'订单页<b>无业务切换 tab</b>：按<b>当前门店经营业务</b>展示对应订单——<b>实物商品门店展示商品订单</b>，<b>本地生活门店展示本地生活订单</b>。两类订单列表、搜索、筛选独立，<b>互不混排、互不干涉</b>；切换门店后自动切换列表。'},
@@ -2097,7 +2132,9 @@ var NOTES={
     {t:'投放位置与名额',g:'规则',p:'<b>首页 / 店铺主页 / 门店页</b>三项<b>多选、至少一项</b>；<b>店铺主页为商家自有页面不限广告位</b>；首页与门店页为平台广告位<b>每日各 2 个</b>，任一所选受限位置当日投满则该日期不可选；<b>投放日期为月历形式逐日勾选</b>（已满日期置灰虚线标「已满」），<b>最多投放 7 天</b>，过去日期不可选，已选日期可移除并实时统计；切换受限位置后，已选日期中变为已满的自动移除并提示。<b>勾选「门店页」须多选线下门店（至少一家）</b>：<b>「线下门店」为下拉多选控件</b>（触发框展示「已选 N 家：门店名」摘要，下拉面板内复选勾选，点击面板外自动收起）——广告展示在所选门店的门店页，列表投放位置列标注「门店页（N 家线下门店）」；<b>链接商品时各门店展示「已选品 / 未选品」标签，门店发货仅已开启门店选品的门店可选</b>（未选品门店复选框禁用置灰、勾选会被清空，提示「门店发货仅已开启门店选品的门店可选」）。'},
     {t:'广告视频与观看奖励',g:'表单',p:'视频<b>仅 MP4、最大 50MB、时长 ≤60 秒、仅 1 个</b>（重传覆盖）；<b>观看是否获得奖励</b>二选一：选「是」需填<b>用户观看时长（1-60 秒）</b>与<b>可获得奖励（0.01-5.00 元）</b>，观看满时长即得奖励（余额不足强制结束等异常流转见「广告状态集合」）。'},
     {t:'广告数据与商品归因下单',g:'数据',p:'两级数据入口：<b>①「查看」= 数据概览抽屉</b>：活动信息（投放位置 / 链接类型 / 日期 / 观看奖励 / 奖励支出）+ 观看数据（曝光次数 / 观看满时长 / 奖励支出），链接商品时再加<b>商品归因下单汇总</b>（归因下单用户 / 订单数 / 成交金额）；<b>②「数据」= 广告数据二级页</b>：链接商品的活动信息卡 + <b>下单订单 / 成交订单 / 成交金额</b>三项 + <b>逐笔归因订单列表</b>（可搜索、可查看单个订单）。<b>链接店铺主页时仅统计观看与主页访问提升，无归因下单</b>（「数据」入口准入口径见「广告数据」页注释）。'},
-    {t:'保存与状态',g:'交互',p:'保存校验：活动名称 / 图片 / 投放位置 / 投放日期 / 视频必填，<b>勾选「门店页」时线下门店至少选一家</b>，开启奖励时数值须在范围；保存后返回列表；<b>编辑按字段判定是否重审</b>（复审字段见「平台审核」），只改其他字段保留原状态、保存即生效；审核通过后进入「待投放」，投放走列表「投放」操作。'}
+    {t:'保存与状态',g:'交互',p:'保存校验：活动名称 / 图片 / 投放位置 / 投放日期 / 视频必填，<b>勾选「门店页」时线下门店至少选一家</b>，开启奖励时数值须在范围；保存后返回列表；<b>编辑按字段判定是否重审</b>（复审字段见「平台审核」），只改其他字段保留原状态、保存即生效；审核通过后进入「待投放」，投放走列表「投放」操作。'},
+    {t:'创建门槛（营销账户余额）',g:'规则',p:'<b>广告投放门槛由平台「商家配置 - 广告投放」下发</b>（原型取 ¥1,000.00），判定对象为<b>当前门店营销账户余额</b>：<b>余额 ≥ 门槛</b>才能新建广告活动；<b>余额低于门槛时「＋ 新建广告活动」按钮置灰不可点</b>，点击提示「广告投放需营销账户余额≥1000元，您未达到该门店投放门槛，请充值后再试。」，列表上方同时展示橙色门槛提示条（含当前余额与「去充值」入口，直达营销账户页）。<b>作用范围仅「创建」</b>：已有广告的编辑、提交审核、投放、终止不受影响；<b>充值后余额达标，按钮实时恢复可用、提示条消失</b>（页面按当前门店实时校验，切换门店后随之刷新）。'},
+    {t:'门店同时投放数量上限',g:'规则',p:'<b>同一经销商在同一个门店最多同时投放广告数量</b>由平台「商家配置 - 广告投放」下发（原型 4 个），口径为<b>该门店当前「投放中」的广告数</b>（待审核 / 审核驳回 / 待投放均未上线，不计数）。勾选「门店页」后的<b>线下门店下拉中，每个门店展示「投放中 N/4」标签</b>：<b>未达上限</b>为蓝色标签、可正常勾选；<b>已达上限</b>为红色「已达上限 4/4」，该行置灰不可勾选，点击提示「该门店已有 4 个广告在投放，已达上限，请先结束该门店已有广告或改选其他门店」。<b>该限制与「已选品」限制相互独立</b>——任一命中即锁定该门店；保存时再次校验，已选门店若在此期间达到上限同样拦截。'}
   ],
   addata:[
     {t:'页面结构与入口',g:'导航',p:'由<b>广告活动列表「数据」按钮</b>进入的二级页（顶部「‹ 返回广告活动列表」回列表），<b>仅链接商品且已上线的广告（投放中 / 已结束 / 已终止）提供入口</b>：订单可按商品归因才能统计成交；<b>链接店铺主页的广告不提供</b>（带来的是店铺整体流量，无法归属到具体订单），<b>待审核 / 审核驳回 / 待投放未上线同样不提供</b>。页面自上而下：活动信息卡（活动名称、状态、投放位置、投放日期、观看奖励、链接商品、累计消耗）→ <b>下单订单 / 成交订单 / 成交金额</b>三项数据 → 买家信息搜索 → 归因订单列表（<b>仅含链接商品订单，无转化类型维度</b>）。'},
@@ -2123,8 +2160,8 @@ var NOTES={
   ],
   storeinfo:[
     {t:'店铺信息',g:'字段',p:'展示<b>店铺头像 / 店铺名称 / 店铺类型 / 经营业务 / 营业状态</b>，全部字段<b>按当前门店渲染</b>：切换门店后本页联动刷新为所选门店的信息（头像取门店名首字、营业状态随门店）；店铺类型（企业店 / 个体店 / 个人店）与经营业务（实物电商 / 本地生活，入驻时二选一）取自入驻资料<b>不可修改</b>，其余三项可维护。本页<b>不设门店管理模块</b>——多门店切换统一用顶栏门店切换器。'},
-    {t:'店铺头像',g:'交互',p:'「修改头像」上传 1:1 图片（jpg / png，自动适配 400×400），<b>提交后送平台审核</b>：审核期间展示当前头像并挂「头像审核中」标签，<b>审核通过后自动更新</b>（与商家 APP 口径一致）。'},
-    {t:'店铺名称',g:'交互',p:'「修改」弹窗内提交新名称（≤20 字，不与当前名称相同）：<b>30 天可修改一次</b>；修改需<b>平台审核</b>，审核期间店铺展示旧名称并挂「名称审核中」标签、弹窗内输入框禁用并回显已提交名称，<b>审核通过后自动生效</b>。<b>名称查重口径：提交时即校验，占用范围＝平台已生效店铺名＋其他商家审核中的名称（提交即预占、审核驳回后自动释放，释放后其他商家可再提交）</b>，避免同名双过审；拦截提示「与平台已有店铺重复」或「已被其他商家提交审核占用」。'},
+    {t:'店铺头像',g:'交互',p:'「修改头像」上传 1:1 图片（jpg / png，自动适配 400×400），<b>提交后送平台审核</b>：审核期间展示当前头像并挂「头像审核中」标签，<b>审核通过后自动更新</b>。<b>审核驳回</b>时头像保持原值，行内挂「审核驳回」红标 + 「查看原因」（弹窗展示平台填写的驳回原因，含「重新提交」入口），修改弹窗顶部同步回显驳回原因；驳回后<b>可再次提交，无次数限制</b>（与商家 APP 口径一致）。'},
+    {t:'店铺名称',g:'交互',p:'「修改」弹窗内提交新名称（≤20 字，不与当前名称相同）：<b>30 天可修改一次</b>；修改需<b>平台审核</b>，审核期间店铺展示旧名称并挂「名称审核中」标签、弹窗内输入框禁用并回显已提交名称，<b>审核通过后自动生效</b>。<b>审核驳回</b>时名称保持原值，行内挂「审核驳回」红标 + 「查看原因」，修改弹窗顶部回显驳回原因；驳回后<b>可再次提交且不占用 30 天修改次数</b>。<b>名称查重口径：提交时即校验，占用范围＝平台已生效店铺名＋其他商家审核中的名称（提交即预占、审核驳回后自动释放，释放后其他商家可再提交）</b>，避免同名双过审；拦截提示「与平台已有店铺重复」或「已被其他商家提交审核占用」。'},
     {t:'营业状态',g:'交互',p:'营业状态为<b>营业中 / 暂停营业</b>（逻辑按商家 APP）：暂停期间<b>买家不可下单，已支付订单照常履约</b>；切换即时生效，状态标签同步变色（绿 / 橙）。'}
   ],
   sacc:[
@@ -2169,7 +2206,7 @@ var CUR='dash';
 /* ===== 门店与业务 ===== */
 var STORES={
   flag:{name:'优品生活旗舰店',type:'企业店',biz:'phy',bizName:'实物电商',open:true},
-  wj:{name:'优品轻食（望京店）',type:'个体店',biz:'local',bizName:'本地生活',open:true},
+  wj:{name:'优品轻食（望京店）',type:'个体店',biz:'phy',bizName:'实物电商',open:true},
   hlg:{name:'优品小站（回龙观店）',type:'个人店',biz:'local',bizName:'本地生活',open:false}
 };
 var CURSTORE='flag';
@@ -3084,7 +3121,7 @@ function ordTimeSel(sel){
 /* ===== 门店切换与业务联动 ===== */
 var KPI={
   flag:{net:'¥78,420',bizV:'12',bizK:'待发货订单',chart:'近 7 天 · 商品业务',buyer:'289',aov:'¥271.35',uv:'5,214'},
-  wj:{net:'¥22,880',bizV:'402',bizK:'核销订单',chart:'近 7 天 · 本地生活业务',buyer:'96',aov:'¥238.33',uv:'1,860'},
+  wj:{net:'¥22,880',bizV:'38',bizK:'待发货订单',chart:'近 7 天 · 商品业务',buyer:'96',aov:'¥238.33',uv:'1,860'},
   hlg:{net:'¥0',bizV:'0',bizK:'核销订单',chart:'近 7 天 · 本地生活业务',buyer:'0',aov:'-',uv:'0'}
 };
 function renderStoreMenu(){
@@ -3148,6 +3185,8 @@ function applyBiz(){
   }
   renderStoreMenu();
   renderShopInfo();
+  renderMktBal();
+  renderAdGate();
   document.getElementById('crumb').textContent=pageName(CUR);
   renderNotes(CUR);
 }
@@ -3164,10 +3203,8 @@ function renderShopInfo(){
   var st=document.getElementById('shopStPill');
   st.textContent=s.open?'营业中':'暂停营业';
   st.className='pill '+(s.open?'green':'orange');
-  /* 审核态演示变量随门店独立重置 */
-  shopAvaPending=false;shopRenameAudit=false;shopRenamePending='';
-  document.getElementById('avaAuditTag').style.display='none';
-  document.getElementById('nameAuditTag').style.display='none';
+  /* 审核态按门店渲染：审核中 / 审核驳回 + 查看原因 */
+  shopAuditRender();
 }
 var SWITCHING=false;
 /* 切换门店：加载遮罩 2 秒 → 刷新上下文 → 强制进入该门店数据大屏 → 提示切换成功 */
@@ -3189,6 +3226,7 @@ function switchStore(id,page){
   setTimeout(function(){
     CURSTORE=id;
     applyBiz();
+    shopAuditRender();
     lm.classList.remove('show');
     /* 切换后统一回到该门店数据大屏，避免停留在不适用页面 */
     showPage(page||'dash',navEl(page||'dash'));
@@ -3693,11 +3731,23 @@ function pfReset(){
   document.getElementById('pfVidBlk').style.display='none';
   PFV={main:[],explain:[],detail:[]};
   document.getElementById('pfDetailEditor').innerHTML='';
+  var seg=document.getElementById('pfDetailSeg');
+  if(seg){seg.querySelectorAll('.chip').forEach(function(c,i){c.classList.toggle('on',i===0);});}
+  document.getElementById('pfDetailRich').style.display='';
+  document.getElementById('pfDetailImg').style.display='none';
 }
 function openProdForm(pbiz,mode,tr){
   pfReset();
   if(tr&&tr.closest)tr=tr.closest('tr');
   PF.biz=pbiz;PF.mode=mode;
+  /* 存草稿按钮：仅新增商品或编辑草稿状态商品时展示；编辑非草稿商品只有「提交审核」 */
+  var isDraft=mode==='edit'&&tr&&tr.getAttribute('data-st')==='draft';
+  document.getElementById('pfDraftBtn').style.display=(mode==='create'||isDraft)?'':'none';
+  /* 图片模式上传区复位：清空已传格子，仅保留一个上传入口 */
+  (function(){
+    var grid=document.getElementById('pfDetailImgGrid');
+    if(grid)grid.innerHTML='<div class="upload-cell" onclick="pfDetailImgUp(this)">＋<br>添加图片<br><span id="pfDetailImgCnt">0/50</span></div>';
+  })();
   ovOpen('ov-prod');
   /* 复审 / 即时生效标签仅编辑模式展示（与商家APP口径一致，新增模式不展示） */
   var eos=document.querySelectorAll('#ov-prod .ftag.eo');
@@ -4007,6 +4057,46 @@ function skuBatch(){
   toast('批量设置已应用到全部 SKU');
 }
 /* 商品详情：富文本编辑 */
+/* 详情形态二选一（图文 / 图片）：图文仅后台编辑，APP 仅支持图片（字段级同步，见右侧注释） */
+function pfDetailMode(el,mode){
+  var seg=document.getElementById('pfDetailSeg');
+  seg.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});
+  el.classList.add('on');
+  document.getElementById('pfDetailRich').style.display=mode==='rich'?'':'none';
+  document.getElementById('pfDetailImg').style.display=mode==='img'?'':'none';
+}
+function pfDetailImgUp(cell){
+  var cnt=document.getElementById('pfDetailImgCnt');
+  var n=cnt?parseInt(cnt.textContent)||0:0;
+  if(n>=50){toast('最多上传 50 张详情图');return;}
+  if(cnt)cnt.textContent=(n+1)+'/50';
+  cell.classList.add('filled');
+  cell.innerHTML='详情图 '+(n+1)+'<br>已上传（点击移除）';
+  cell.onclick=function(){pfDetailImgDel(this);};
+  var grid=document.getElementById('pfDetailImgGrid');
+  var add=document.createElement('div');
+  add.className='upload-cell';
+  add.innerHTML='＋<br>添加图片<br>'+(n+1)+'/50';
+  add.onclick=function(){pfDetailImgUp(this);};
+  grid.appendChild(add);
+}
+function pfDetailImgDel(cell){
+  var cnt=document.getElementById('pfDetailImgCnt');
+  var grid=document.getElementById('pfDetailImgGrid');
+  var cells=grid.querySelectorAll('.upload-cell');
+  var idx=Array.prototype.indexOf.call(cells,cell);
+  var filled=grid.querySelectorAll('.upload-cell.filled');
+  if(filled.length<=1&&cells.length<=1){cell.classList.remove('filled');cell.innerHTML='＋<br>添加图片<br>0/50';cell.onclick=function(){pfDetailImgUp(this);};if(cnt)cnt.textContent='0/50';return;}
+  var renumber=function(){
+    var fs=grid.querySelectorAll('.upload-cell.filled');
+    var m=0;
+    for(var i=0;i<fs.length;i++){m++;fs[i].innerHTML='详情图 '+m+'<br>已上传（点击移除）';}
+    var last=grid.querySelector('.upload-cell:last-child');
+    if(last&&!last.classList.contains('filled')&&cnt)last.innerHTML='＋<br>添加图片<br>'+m+'/50';
+    if(cnt)cnt.textContent=m+'/50';
+  };
+  grid.removeChild(cell);renumber();
+}
 function rtCmd(c,v,id){
   var ed=document.getElementById(id||'pfDetailEditor');
   if(ed)ed.focus();
@@ -5095,6 +5185,17 @@ function adPos(el){
   updateAdDates();
   updateAdStores();
 }
+/* 同一经销商在同一门店最多同时投放广告数量：由平台「商家配置 - 广告投放」下发，达上限门店不可选 */
+var AD_STORE_LIMIT=4;
+/* 各线下门店当前投放中的广告数（演示数据） */
+var AD_STORE_LIVE={'朝阳大悦城店':2,'望京凯德MALL店':4,'五道口店':1};
+/* 门店已达投放上限时拦截勾选并说明原因 */
+function adStoreItemClick(el,e){
+  if(el.classList.contains('full')){
+    if(e)e.preventDefault();
+    toast('该门店已有 '+AD_STORE_LIMIT+' 个广告在投放，已达「同一经销商在同一门店最多同时投放 '+AD_STORE_LIMIT+' 个广告」上限，请先结束该门店已有广告或改选其他门店');
+  }
+}
 /* 线下门店下拉多选：勾选「门店页」投放位置时展示；链接商品时展示选品标签，门店发货仅已选品门店可选 */
 function adStoreDdToggle(e){
   e.stopPropagation();
@@ -5109,7 +5210,7 @@ function adStoreSync(){
   var items=document.querySelectorAll('#adStorePanel .dd-item');
   for(var i=0;i<items.length;i++){
     var cb=items[i].querySelector('input');
-    if(items[i].classList.contains('lock')&&cb.checked)cb.checked=false;
+    if((items[i].classList.contains('lock')||items[i].classList.contains('full'))&&cb.checked)cb.checked=false;
   }
   adStoreSummary();
 }
@@ -5135,15 +5236,30 @@ function updateAdStores(){
   var shipChip=document.querySelector('#adShipRow .chip.on');
   var shipStore=!!shipChip&&shipChip.textContent==='门店发货';
   var items=document.querySelectorAll('#adStorePanel .dd-item');
+  var limTip=document.getElementById('adStoreLimitTip');
+  if(limTip){
+    limTip.style.display=storeOn?'':'none';
+    var ln=document.getElementById('adStoreLimitNum');
+    if(ln)ln.textContent=AD_STORE_LIMIT;
+  }
   for(var i=0;i<items.length;i++){
     var pick=items[i].getAttribute('data-pick')==='1';
     var tag=items[i].querySelector('.js-pick');
     if(tag)tag.style.display=isProd?'':'none';
     var lock=isProd&&shipStore&&!pick;
+    /* 门店并发投放数量：达上限的门店置灰不可选（与选品限制相互独立，任一命中即锁定） */
+    var live=AD_STORE_LIVE[items[i].getAttribute('data-name')]||0;
+    var full=live>=AD_STORE_LIMIT;
+    var liveTag=items[i].querySelector('.js-live');
+    if(liveTag){
+      liveTag.textContent=full?('已达上限 '+live+'/'+AD_STORE_LIMIT):('投放中 '+live+'/'+AD_STORE_LIMIT);
+      liveTag.className='pill '+(full?'red':'blue')+' js-live';
+    }
     items[i].classList.toggle('lock',lock);
+    items[i].classList.toggle('full',full);
     var cb=items[i].querySelector('input');
-    cb.disabled=lock;
-    if(lock)cb.checked=false;
+    cb.disabled=lock||full;
+    if(lock||full)cb.checked=false;
   }
   adStoreSummary();
 }
@@ -5215,6 +5331,8 @@ function updateAdDateCnt(){
   document.getElementById('adDateCnt').textContent='已选 '+ADSEL.length+' 天 / 还可选 '+(7-ADSEL.length)+' 天 / 最多投放 7 天';
 }
 function openAdForm(mode,tr){
+  /* 创建门槛：营销账户余额 < 门店投放门槛时不可新建（编辑不受影响） */
+  if(mode==='create'&&!adGateOk()){toast(adGateTxt());return;}
   if(tr&&tr.closest)tr=tr.closest('tr');
   AD_EDIT=(mode==='edit'&&tr)?tr:null;
   ovOpen('ov-ad');
@@ -5293,6 +5411,15 @@ function adSave(){
   var storeOn=document.querySelector('#adPosGrp .chip[data-v="store"]').classList.contains('on');
   var selStores=adStorePicked();
   if(storeOn&&selStores===0){toast('勾选「门店页」须至少选择一家线下门店');return;}
+  if(storeOn){
+    var sItems=document.querySelectorAll('#adStorePanel .dd-item');
+    for(var s4=0;s4<sItems.length;s4++){
+      if(sItems[s4].querySelector('input').checked&&sItems[s4].classList.contains('full')){
+        toast('门店「'+sItems[s4].getAttribute('data-name')+'」已达同时投放上限（'+AD_STORE_LIMIT+' 个），请取消勾选或先结束该门店已有广告');
+        return;
+      }
+    }
+  }
   if(storeOn)for(var s3=0;s3<posArr.length;s3++)if(posArr[s3]==='门店页')posArr[s3]='门店页（'+selStores+' 家线下门店）';
   if(ADSEL.length===0){toast('投放日期必选：按月历逐日勾选，最多投放 7 天');return;}
   var vid=document.getElementById('adVideo').textContent.indexOf('未上传')===0;
@@ -5350,7 +5477,27 @@ function adStop(a){
 }
 
 /* ===== 营销账户 ===== */
-var BAL=2680;
+/* 营销账户余额按门店隔离：一个账号多门店，各门店账户独立充值与消耗 */
+var BAL={flag:2680,wj:680,hlg:120};
+function balNow(){return BAL[CURSTORE]||0;}
+function fmtMoney(n){return '¥'+Number(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function renderMktBal(){var el=document.getElementById('mktBal');if(el)el.textContent=fmtMoney(balNow());}
+/* 广告投放门槛（元）：由平台「商家配置 - 广告投放」下发；余额 < 门槛时不可新建广告活动 */
+var AD_MIN=1000;
+function adGateTxt(){var m=(AD_MIN%1===0)?String(AD_MIN):AD_MIN.toFixed(2);return '广告投放需营销账户余额≥'+m+'元，您未达到该门店投放门槛，请充值后再试。';}
+function adGateOk(){return balNow()>=AD_MIN;}
+function renderAdGate(){
+  var ok=adGateOk();
+  var g=document.getElementById('adGate'),b=document.getElementById('adNewBtn');
+  if(g){
+    g.style.display=ok?'none':'';
+    if(!ok){
+      document.getElementById('adGateMin').textContent=fmtMoney(AD_MIN);
+      document.getElementById('adGateBal').textContent=fmtMoney(balNow());
+    }
+  }
+  if(b)b.classList.toggle('off',!ok);
+}
 function openRecharge(){
   openModal('充值 · 第一步 填写充值信息',
     '<div class="steps"><b>① 填写充值信息</b><span>② 扫码支付</span></div>'+
@@ -5376,8 +5523,8 @@ function rcStep2(){
 }
 function rcDone(){
   var amt=window._rcAmt||0;
-  BAL+=amt;
-  var balTxt='¥'+BAL.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  BAL[CURSTORE]=(BAL[CURSTORE]||0)+amt;
+  var balTxt=fmtMoney(BAL[CURSTORE]);
   document.getElementById('mktBal').textContent=balTxt;
   var way=RCPAY+'扫码支付';
   var st=RCPAY==='微信'?'wx':'ali';
@@ -5586,13 +5733,42 @@ function frSave(){
 }
 
 /* ===== 店铺信息：头像 / 名称 / 营业状态（逻辑按商家APP，交互按PC适配） ===== */
-var shopRenameAudit=false;    /* 店铺名称修改审核中（审核期间展示旧名称） */
-var shopRenamePending='';
+/* 店铺资料审核状态：按门店维护（审核中 / 驳回原因）。
+   驳回后头像与名称保持旧值，商家可查看原因并再次提交；再次提交不受 30 天频率限制 */
+var SHOP_AUDIT={
+  flag:{},
+  wj:{avaRej:'头像图片含微信二维码，请更换后重新提交',avaRejTxt:'轻食',nameRej:'名称含「体验」易误导买家，请更换后重新提交',nameRejApply:'优品轻食体验店'},
+  hlg:{avaRej:'头像图片含微信二维码，请更换后重新提交',namePend:'优品小站 · 回龙观便民店'}
+};
 var shopRenamedUsed=false;    /* 30 天一次限制（首次改成功后开启） */
-var shopAvaPending=false;     /* 头像审核中 */
 var SHOPST_SEL=true;
+function aud(){ if(!SHOP_AUDIT[CURSTORE])SHOP_AUDIT[CURSTORE]={}; return SHOP_AUDIT[CURSTORE]; }
+function shopAuditRender(){
+  var a=aud();
+  function set(id,show){var el=document.getElementById(id);if(el)el.style.display=show?'':'none';}
+  set('avaAuditTag',!!a.avaPend);set('avaRejTag',!!a.avaRej);set('avaRejLink',!!a.avaRej);
+  set('nameAuditTag',!!a.namePend);set('nameRejTag',!!a.nameRej);set('nameRejLink',!!a.nameRej);
+}
+function shopRejDetail(k){
+  var a=aud(),isAva=(k==='ava'),reason=isAva?a.avaRej:a.nameRej;
+  var applyName=!isAva&&a.nameRejApply;
+  var avaBox='';
+  if(isAva){
+    avaBox='<div class="frow"><label>申请头像</label><div class="fctl">'
+      +'<span style="width:56px;height:56px;border-radius:10px;background:#9aa3ad;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;letter-spacing:1px">'+(a.avaRejTxt||'')+'</span>'
+      +'<span class="hint" style="margin:0">该头像已被驳回，店铺继续展示原头像</span></div></div>';
+  }
+  var h=avaBox+'<div class="hint" style="border-left:3px solid var(--red);background:var(--red-l);padding:10px 12px;border-radius:0 7px 7px 0;color:var(--t1);line-height:1.8">'
+   +(applyName?'申请名称　<b>'+applyName+'</b><br>':'')
+   +'<b>驳回原因</b><br>'+reason+'</div>'
+   +'<div class="hint" style="margin-top:10px">'+(isAva?'当前头像保持原样展示；可点「修改头像」更换后重新提交审核。':'当前名称保持原样展示；可点「修改」重新提交，<b>不占用 30 天修改次数</b>。')+'</div>';
+  openModal(isAva?'店铺头像审核驳回':'店铺名称审核驳回',h,
+    '<button class="btn btn-ghost" onclick="closeModal()">关闭</button>');
+}
 function openAvaEdit(){
-  var h='<div style="display:flex;gap:12px;align-items:flex-start">'+
+  var a=aud();
+  var h=(a.avaRej?'<div class="hint" style="border-left:3px solid var(--red);background:var(--red-l);padding:8px 10px;border-radius:0 7px 7px 0;margin-bottom:10px;line-height:1.8"><b>上次提交被驳回</b>：'+a.avaRej+'</div>':'')
+   +'<div style="display:flex;gap:12px;align-items:flex-start">'+
     '<span class="shop-ava" style="margin:0" id="avaPrev">'+STORES[CURSTORE].name.charAt(0)+'</span>'+
     '<div style="flex:1"><div class="gal-add" style="width:120px;height:120px" onclick="avaPick()"><b>＋</b>上传头像</div>'+
     '<div class="hint" style="margin-top:8px">支持 jpg / png，1:1 正方形；提交后送平台审核，审核通过前展示当前头像</div>'+
@@ -5609,46 +5785,50 @@ function avaPick(){
 function avaSubmit(){
   var p=document.getElementById('avaPrev');
   if(!p.getAttribute('data-picked')){var e=document.getElementById('avaErr');e.style.display='';e.textContent='请先上传头像图片';return;}
-  shopAvaPending=true;
-  document.getElementById('avaAuditTag').style.display='';
+  var a=aud(),store=CURSTORE;
+  delete a.avaRej; a.avaPend=1;
+  shopAuditRender();
   closeModal();
   toast('头像已提交审核：审核通过前店铺展示当前头像');
   setTimeout(function(){
-    shopAvaPending=false;
-    if(STORES[CURSTORE]&&document.getElementById('avaAuditTag'))document.getElementById('avaAuditTag').style.display='none';
+    if(CURSTORE!==store)return;
+    delete SHOP_AUDIT[store].avaPend;
+    shopAuditRender();
     toast('头像审核通过，已自动更新');
   },5000);
 }
 function openRenameModal(){
-  var audit=shopRenameAudit,cur=STORES[CURSTORE].name;
-  var h='<div class="hint" id="rnAuditBox" style="display:'+(audit?'':'none')+';border-left:3px solid var(--pri);background:var(--pri-l);padding:8px 10px;border-radius:0 7px 7px 0;margin-bottom:10px">'+
-    (audit?'名称修改<b>审核中</b>：已提交「'+shopRenamePending+'」，审核通过后自动生效；审核期间店铺展示当前名称「'+cur+'」。':'')+'</div>'+
-    '<div class="frow"><label class="req">店铺名称</label><div class="fctl"><input class="in" id="rnInput" maxlength="20" style="width:280px" '+(audit?'disabled':'')+' value="'+(audit?shopRenamePending:cur)+'" placeholder="请输入新店铺名称（≤20 字）"><span class="cnt" id="rnCnt">'+(audit?shopRenamePending.length:cur.length)+'/20</span></div></div>'+
+  var a=aud(),audit=a.namePend,pending=a.namePend||'',cur=STORES[CURSTORE].name;
+  var h=(a.nameRej?'<div class="hint" style="border-left:3px solid var(--red);background:var(--red-l);padding:8px 10px;border-radius:0 7px 7px 0;margin-bottom:10px;line-height:1.8"><b>上次提交被驳回</b>：'+a.nameRej+'</div>':'')
+   +'<div class="hint" id="rnAuditBox" style="display:'+(audit?'':'none')+';border-left:3px solid var(--pri);background:var(--pri-l);padding:8px 10px;border-radius:0 7px 7px 0;margin-bottom:10px">'+
+    (audit?'名称修改<b>审核中</b>：已提交「'+pending+'」，审核通过后自动生效；审核期间店铺展示当前名称「'+cur+'」。':'')+'</div>'+
+    '<div class="frow"><label class="req">店铺名称</label><div class="fctl"><input class="in" id="rnInput" maxlength="20" style="width:280px" '+(audit?'disabled':'')+' value="'+(audit?pending:cur)+'" placeholder="请输入新店铺名称（≤20 字）"><span class="cnt" id="rnCnt">'+(audit?pending.length:cur.length)+'/20</span></div></div>'+
     '<div class="err" id="rnErr" style="display:none"></div>'+
     '<div class="hint">30 天可修改一次；修改需平台审核，审核期间展示旧名称；名称不得与平台已有店铺重复（含其他商家审核中的名称，驳回后自动释放）</div>';
   openModal('修改店铺名称',h,'<button class="btn btn-ghost" onclick="closeModal()">取消</button>'+(audit?'':'<button class="btn btn-primary" onclick="renameSubmit()">提交审核</button>'));
 }
 function renameSubmit(){
-  if(shopRenameAudit){toast('已有名称修改在审核中，请等待审核结果');return;}
+  var a=aud();
+  if(a.namePend){toast('已有名称修改在审核中，请等待审核结果');return;}
   var v=(document.getElementById('rnInput').value||'').trim();
   var err=document.getElementById('rnErr');
   if(!v){err.style.display='';err.textContent='请输入新店铺名称';return;}
   if(v===STORES[CURSTORE].name){err.style.display='';err.textContent='新名称与当前名称相同';return;}
   for(var k in STORES){if(k!==CURSTORE&&STORES[k].name===v){err.style.display='';err.textContent='该名称与平台已有店铺重复，请更换';return;}}
   if(v==='优品烘焙工坊'){err.style.display='';err.textContent='该名称已被其他商家提交审核占用（驳回后自动释放），请更换';return;}
-  if(shopRenamedUsed){toast('30 天内可修改一次：最近一次修改为 12 天前，暂不可修改');return;}
-  shopRenameAudit=true;shopRenamePending=v;
-  document.getElementById('nameAuditTag').style.display='';
+  if(shopRenamedUsed&&!a.nameRej){toast('30 天内可修改一次：最近一次修改为 12 天前，暂不可修改');return;}
+  var store=CURSTORE;
+  delete a.nameRej; a.namePend=v;
+  shopAuditRender();
   closeModal();
   toast('已提交审核：1~2 个工作日完成，审核期间展示旧名称');
   setTimeout(function(){
-    shopRenameAudit=false;shopRenamedUsed=true;
-    STORES[CURSTORE].name=shopRenamePending;
-    var tag=document.getElementById('nameAuditTag');
-    if(STORES[CURSTORE]&&tag){
-      tag.style.display='none';
-      applyBiz();
-    }
+    if(CURSTORE!==store)return;
+    SHOP_AUDIT[store].namePend='';
+    shopRenamedUsed=true;
+    STORES[store].name=v;
+    shopAuditRender();
+    applyBiz();
     toast('店铺名称审核通过，已自动更新为新名称');
   },6000);
 }
@@ -6134,6 +6314,7 @@ applyBiz();
 ['prod','prodL','ord','ordL','afs','afsL','cpn','bg','ad','mktr','mktd','fr','exp','imp'].forEach(function(k){applyTable(k);});
 pgSet('claimCount',document.querySelectorAll('#claimTbl tbody tr').length);
 pgSet('bgRecCount',document.querySelectorAll('#bgDataTbl tbody tr').length);
+shopAuditRender();
 </script>
 </body>
 </html>

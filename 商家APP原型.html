@@ -3,7 +3,7 @@
 <html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>商家APP 高保真原型 v1.1</title>
+<title>商家APP 高保真原型 v3.3.0</title>
 <style>
 :root{
   --red:#e1251b;--red-d:#c81623;--red-l:#fdecea;
@@ -1180,7 +1180,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
           <section class="screen" id="ad-list">
             <div class="hd"><span class="back" onclick="go('marketing')">‹</span>广告活动</div>
             <div class="pad" style="padding-top:12px">
-              <button class="btn btn-primary" onclick="openAdCreate()" style="width:100%;margin-bottom:12px">＋ 新建广告活动</button>
+              <button class="btn btn-primary" id="adNewBtn" onclick="openAdCreate()" style="width:100%;margin-bottom:12px">＋ 新建广告活动</button>
+              <div id="adGate" style="display:none;background:#fff8ec;border:1px solid #ffdca8;border-radius:9px;padding:9px 12px;font-size:11px;color:#8a5b00;line-height:1.7;margin-bottom:12px">
+                <b>未达广告投放门槛</b>　广告投放需营销账户余额 ≥ <b id="adGateMin">¥1,000.00</b>，当前门店余额 <b id="adGateBal">¥0.00</b>，低于门槛暂不能创建广告活动。<a style="color:#b26a00;font-weight:600" onclick="openAdRecharge()">去充值 ›</a>
+              </div>
               <div class="filter tight" id="adListFilter" style="margin-bottom:12px"><span class="on" data-st="all">全部</span><span data-st="待审核">待审核</span><span data-st="审核驳回">审核驳回</span><span data-st="待投放">待投放</span><span data-st="投放中">投放中</span><span data-st="已结束">已结束</span><span data-st="已终止">已终止</span></div>
               <div id="mkAdList"></div>
               <div class="hint" id="adListCount"></div>
@@ -1473,6 +1476,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
         </div><!-- /screens -->
 
         <!-- 账号与安全弹窗：头像 / 名称 / 密码 / 店铺状态 -->
+        <!-- 店铺资料审核驳回：点店铺头像 / 店铺名称时先展示平台驳回原因，可直接重新提交 -->
+        <div class="mask" id="rejMask" onclick="if(event.target===this)closeSheet('rejMask')"><div class="sheet"><h3 id="rejTitle">审核驳回</h3><div id="rejBody" style="background:var(--red-l);border-radius:9px;padding:12px;font-size:12px;color:#a8071a;line-height:1.8;margin-bottom:12px"></div><button class="btn btn-primary" id="rejBtn">重新提交</button><button class="btn btn-gray" onclick="closeSheet('rejMask')" style="width:100%;margin-top:8px">知道了</button></div></div>
         <div class="mask" id="avaMask" onclick="if(event.target===this)this.classList.remove('show')"><div class="sheet"><h3>修改店铺头像</h3><div style="font-size:12px;color:var(--t3);margin-bottom:12px">请上传 1:1 正方形图片，头像不得包含违规内容（系统审核）</div><button class="btn btn-primary" onclick="pickAvaFile('gallery')"><i data-ic="phone"></i>从相册选择</button><button class="btn btn-gray" onclick="pickAvaFile('camera')" style="width:100%;margin-top:8px"><i data-ic="camera"></i>拍照上传</button><button class="btn btn-gray" onclick="closeSheet('avaMask')" style="width:100%;margin-top:8px">取消</button><input type="file" id="avaFile" accept="image/*" style="display:none" onchange="onAvaFile(this)"></div></div>
         <div class="mask" id="cropMask" onclick="if(event.target===this)closeSheet('cropMask')"><div class="sheet"><h3>裁剪头像</h3><div style="font-size:12px;color:var(--t3);margin-bottom:10px">拖动调整位置、滑杆缩放；提交后自动裁剪为 1:1 标准尺寸（400×400）并送平台审核</div><div id="cropBox" style="width:220px;height:220px;margin:0 auto;background:#f4f5f7;position:relative;overflow:hidden;border-radius:12px;cursor:move;touch-action:none"><img id="cropImg" alt="" style="position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;pointer-events:none"><div style="position:absolute;inset:0;pointer-events:none"><div style="position:absolute;left:33.3%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.5)"></div><div style="position:absolute;left:66.6%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.5)"></div><div style="position:absolute;top:33.3%;left:0;right:0;height:1px;background:rgba(255,255,255,.5)"></div><div style="position:absolute;top:66.6%;left:0;right:0;height:1px;background:rgba(255,255,255,.5)"></div><div style="position:absolute;inset:0;border:1px solid rgba(255,255,255,.8)"></div></div></div><div style="display:flex;align-items:center;gap:8px;margin:12px 0 4px"><span style="font-size:11px;color:var(--t3);flex:none">缩小</span><input type="range" id="cropZoom" min="1" max="3" step="0.01" value="1" style="flex:1" oninput="cropZoomChange()"><span style="font-size:11px;color:var(--t3);flex:none">放大</span></div><button class="btn btn-primary" onclick="doCrop()">提交审核</button><button class="btn btn-gray" onclick="closeSheet('cropMask')" style="width:100%;margin-top:8px">取消</button></div></div>
         <div class="mask" id="renameMask" onclick="if(event.target===this)closeSheet('renameMask')"><div class="sheet"><h3>修改店铺名称</h3><div id="rnAuditBox" style="display:none;background:#fff7e6;border:1px solid #ffd591;border-radius:9px;padding:10px 12px;font-size:12px;color:#ad6800;margin-bottom:10px;line-height:1.7"></div><div class="pwd-rule" style="margin-bottom:10px">店铺名称 30 天可修改一次；提交后需平台审核（1~2 个工作日），审核期间展示旧名称，通过后新名称生效。名称不得与平台已有店铺重复、不得含违规词。</div><div class="field" id="rnF"><span class="ic"><i data-ic="store"></i></span><input id="rnInput" maxlength="20" placeholder="请输入新店铺名称（≤20 字）"></div><div class="fld-err" id="rnE"></div><button class="btn btn-primary" onclick="doRename()">提交审核</button><button class="btn btn-gray" onclick="closeSheet('renameMask')" style="width:100%;margin-top:8px">取消</button></div></div>
@@ -1846,6 +1851,7 @@ var NOTES={
   ],
   'ad-list':[
     {t:'页面结构',g:'导航',p:'由<b>营销工具入口页「广告活动」卡片</b>进入，顶部返回箭头回入口页；页内为「＋ 新建广告活动」按钮、状态筛选条与广告活动卡片列表，每次进入实时渲染。'},
+    {t:'创建门槛（营销账户余额）',g:'规则',p:'<b>广告投放门槛由平台「商家配置 - 广告投放」下发</b>（原型 ¥1,000.00），判定对象为<b>当前门店营销账户余额</b>（余额按门店隔离，切店后随之刷新）：<b>余额 ≥ 门槛</b>才可新建广告活动；<b>低于门槛时「＋ 新建广告活动」按钮置灰、点击提示「广告投放需营销账户余额≥1000元，您未达到该门店投放门槛，请充值后再试。」</b>，按钮下方展示橙色门槛提示条（含当前余额与「去充值」入口直达充值页）；<b>营销工具页余额卡只展示余额，不出现门槛相关提示</b>（门槛只在广告活动页的创建入口处提示）。<b>仅限制「创建」</b>：已有广告的编辑、提交审核、投放、终止不受影响；<b>充值达标后按钮即时恢复、提示条消失</b>。'},
     {t:'列表卡片',g:'交互',p:'卡片展示活动名称、状态、<b>投放位置</b>（首页 / 店铺主页 / 门店页，多个以「 · 」连接）、<b>投放天数</b>与<b>链接目标</b>（店铺主页 / 商品名）。<b>状态 6 种</b>：<b>待审核（橙，活动已提交、平台审核中，仅商家可见、买家不可见）</b> / <b>审核驳回（红，未通过平台审核，展示驳回原因）</b> / <b>待投放（橙，审核通过未投放，仅商家可见）</b> / 投放中（绿，已投放，买家可观看与参与） / <b>已结束（灰，两种来源：投放日期最后一天 23:59:59 结束自动流转；或买家观看满时长后因门店营销账户余额不足导致领奖失败，系统强制结束）</b> / <b>已终止（红，商家手动终止）</b>。<br><b>操作规则</b>：<b>待审核 / 审核驳回 / 待投放 / 投放中有「编辑」按钮</b>，编辑页底部按钮为「提交审核」——<b>改名或更换广告图 / 视频时</b>提交平台审核：<b>未投放的回到「待审核」</b>，<b>投放中的保持「投放中」不下线、线上继续按原素材投放</b>，审核通过后自动替换素材与文案，驳回后原素材继续有效（卡片状态旁展示橙色「改版审核中」小标）；<b>只改投放位置 / 日期 / 商品 / 观看奖励等经营参数时保存即生效、状态不变</b>；<b>待投放可「投放」</b>——投放后买家端可见、可观看，投放日期截止自动结束；<b>待审核 / 审核驳回 / 待投放可「删除」</b>（均未投放、无曝光无消耗，二次确认，删除后不可恢复）；<b>投放中可「终止」</b>（二次确认，终止后广告立即下线并置为已终止，剩余投放日期的广告位随即释放，已投放日期的展示记录保留）；<b>所有状态的卡片均可点击进入只读查看</b>（表单整体禁用、无保存按钮），修改配置走「编辑」按钮。<b>投放中 / 已结束 / 已终止且链接商品的卡片有「数据」入口</b>（查看下单订单、成交订单、成交金额，并逐笔查看订单）；<b>链接店铺主页的广告与待审核 / 审核驳回 / 待投放未上线的广告不提供数据入口</b>。<b>审核驳回</b>卡片在投放日期下方展示驳回原因（红色提示条），按原因更换素材或修改名称后重新提交。'}
   ],
   'ad-data':[
@@ -1856,7 +1862,7 @@ var NOTES={
   'ad-edit':[
     {t:'页面结构',g:'导航',p:'由<b>广告活动列表「＋ 新建广告活动」按钮或卡片「编辑」按钮</b>进入（<b>任意状态点击卡片进只读查看态</b>），顶部返回箭头回列表页。<b>页面标题区分新建 / 编辑 / 查看三态</b>：「新建广告活动 / 编辑广告活动 / 查看广告活动」；表单区块与保存校验见下方注释。'},
     {t:'基本信息',g:'表单',p:'活动名称 ≤20 字；<b>活动图片</b>上传后进入<b>内置裁剪工具</b>（裁剪框按目标比例显示，拖动 + 缩放），确认后自动裁剪适配 <b>552×352</b> 标准尺寸（单张，右上角 × 可移除重传）。<br><b>链接类型</b>二选一：<b>店铺主页</b>（广告点击跳转店铺主页）或<b>商品</b>——链接商品时需先选择<b>由谁发货</b>（物流发货 / 门店发货；选项随<b>当前门店入驻勾选的发货方式</b>展示，未勾选「线下门店（配送或自提）」不展示门店发货选项；<b>本地生活门店不展示「由谁发货」整行</b>——本地生活商品到店核销，无物流发货概念），再选择<b>商品（单选）</b>：选品弹窗<b>无业务 tab，列表按当前门店经营业务展示对应在售商品</b>（<b>门店发货时实物商品仅展示已开启门店选品的商品</b>，本地生活商品为到店履约不受限）；<b>选定商品后商品卡展示该商品的发货设置标签</b>（自行发货 / 平台仓发货——以商品编辑页的发货方式设置为准，二者互斥单选必有其一；支持门店选品 / 未开门店选品）；<b>门店发货时所选商品必须已开启门店选品</b>，否则保存时拦截提示；切换发货方式时已选商品 / 门店不满足新方式的自动清空待重选。<br>页面顶部 toast 提示超出宽度时自动换行完整展示（全局提示规则）。<b>关联助力砍价（非必选）</b>——独立表单行、<b>无论链接类型是店铺主页还是商品都始终展示</b>，不与商品关联：点击打开单选弹窗，选项为<b>「不关联」+ 店铺进行中的助力砍价活动</b>（展示活动名、活动商品与底价）；关联后买家点击广告直达该砍价活动页，未关联则按链接类型跳转（商品详情页 / 店铺主页）；店铺暂无进行中的活动时仅可选择「不关联」。'},
-    {t:'投放位置与门店',g:'规则',p:'<b>首页 / 店铺主页 / 门店页（线下门店）</b>三项<b>多选</b>，至少选择一项（<b>店铺主页为商家自有页面，投放不限广告位</b>；首页与门店页为平台广告位，名额规则见「投放日期」注释）。勾选「门店页」<b>支持多选线下门店</b>（弹窗展示门店名称与地址；<b>仅链接商品时展示门店选品标签</b>——「已选品」表示门店已配置在售商品、「未选品」门店在门店发货时置灰不可选，<b>链接店铺主页时不展示选品标签</b>）：<b>链接商品且由谁发货为「门店发货」时，仅可选择已选品的门店</b>；<b>其余情况（物流发货或链接店铺主页）全部门店可选</b>；已选门店计数回显，确认后写入创建页。<br><b>由谁发货与选品 / 门店联动</b>：<b>物流发货切换为门店发货时，可选集合收缩</b>——已选门店清空、需重新选择（可选集合收缩为已选品门店，切换时提示）；<b>已选商品未开启门店选品时同样清空、需重新选择</b>（已开启则保留，无需重选）；<b>门店发货切换回物流发货时，已选门店与商品均保留</b>（可选集合放宽，已选项仍为合法子集，无需重选）。'},
+    {t:'投放位置与门店',g:'规则',p:'<b>首页 / 店铺主页 / 门店页（线下门店）</b>三项<b>多选</b>，至少选择一项（<b>店铺主页为商家自有页面，投放不限广告位</b>；首页与门店页为平台广告位，名额规则见「投放日期」注释）。勾选「门店页」<b>支持多选线下门店</b>（弹窗展示门店名称与地址；<b>仅链接商品时展示门店选品标签</b>——「已选品」表示门店已配置在售商品、「未选品」门店在门店发货时置灰不可选，<b>链接店铺主页时不展示选品标签</b>）：<b>链接商品且由谁发货为「门店发货」时，仅可选择已选品的门店</b>；<b>其余情况（物流发货或链接店铺主页）全部门店可选</b>；已选门店计数回显，确认后写入创建页。<br><b>门店同时投放数量上限</b>：<b>同一经销商在同一门店最多同时投放广告数量</b>由平台「商家配置 - 广告投放」下发（原型 4 个），口径为该门店<b>当前「投放中」的广告数</b>（待审核 / 审核驳回 / 待投放未上线不计数）。<b>弹窗内每个门店展示「投放中 N/4」标签</b>：未达上限为蓝色标签、可正常勾选；<b>已达上限为红色「已达上限 4/4」，该门店置灰不可选，点击提示「该门店已有 4 个广告在投放，已达同时投放上限，请先结束该门店已有广告或改选其他门店」</b>；该限制与「已选品」限制相互独立，任一命中即锁定；保存时二次校验。<br><b>由谁发货与选品 / 门店联动</b>：<b>物流发货切换为门店发货时，可选集合收缩</b>——已选门店清空、需重新选择（可选集合收缩为已选品门店，切换时提示）；<b>已选商品未开启门店选品时同样清空、需重新选择</b>（已开启则保留，无需重选）；<b>门店发货切换回物流发货时，已选门店与商品均保留</b>（可选集合放宽，已选项仍为合法子集，无需重选）。'},
     {t:'投放日期',g:'规则',p:'按月历逐日勾选，<b>最多投放 7 天</b>。<b>广告位由管理后台按投放位置配置</b>（首页 / 门店页每日各 2 个广告位），<b>店铺主页为商家自有页面，不限广告位、每日可不限投放</b>。名额判定随所选位置联动：<b>仅勾选「店铺主页」时所有日期均可选</b>（名额栏展示蓝色「不限」，无已满标识）；<b>勾选「首页」或「门店页」时</b>，日历按<b>所选受限位置中的最少剩余名额</b>展示「剩 N / 已满」（投放覆盖全部所选位置，任一所选受限位置当日广告位已被其他商家投满则该日期不可选）；<b>切换位置勾选后，已选日期变为已满的自动移除并提示</b>。<br>过去日期不可选；已选日期以标签展示于日历下方（单个可移除），并实时统计<b>已选天数 / 还可选 / 最多投放（7 天）</b>；月份可左右切换，最早可选当月。'},
     {t:'广告视频与观看奖励',g:'表单',p:'上传广告视频：<b>仅支持 MP4 格式，最大上传 50MB（超限不可上传）；时长建议 ≤60 秒（仅表单提示、不强制拦截）；仅支持 1 个视频，重新上传即覆盖</b>。<b>观看是否获得奖励</b>二选一：选「是」需填写<b>用户观看时长</b>（秒，1-60）与<b>可获得奖励</b>（<b>0.01-5.00 元</b>），买家观看满设定时长即获得对应奖励，奖励字段下方提示<b>顾客观看满时长后因营销账户余额不足导致领奖失败，系统强制结束活动</b>；选「否」隐藏奖励设置。<br><b>保存校验</b>：活动名称（不与现有广告重复）、活动图片、投放位置、投放日期、广告视频均为必填；链接商品时发货方与商品必填；勾选门店页时投放门店必选；开启奖励时观看时长与奖励金额须在有效范围。保存后返回广告活动列表页；<b>底部按钮为「提交审核」，保存即提交平台审核</b>：<b>新建广告提交后状态为「待审核」</b>（仅商家可见），<b>审核通过后进入「待投放」</b>，投放走列表「投放」操作；<b>编辑时的复审范围＝活动名称、广告图、广告视频</b>（买家可见的全部对外内容），投放位置、投放日期、链接商品、观看奖励为经营参数、保存即生效；改名或更换素材 / 只改经营参数时各状态如何流转，统一见广告活动列表「列表卡片」注释的复审与操作规则。'}
   ],
@@ -2086,8 +2092,8 @@ var NOTES={
   'shop-info':[
     {t:'页面结构',g:'导航',p:'由<b>「我的-店铺信息」菜单项</b>进入（二级页，返回箭头回「我的」）。页面为店铺资料维护：顶部店铺身份卡（头像 + 店铺名 + 身份信息），下方菜单：<b>店铺头像</b>（行尾展示审核态提示）、<b>店铺名称</b>（行尾展示修改频次 / 审核态）。登录密码等账号凭据在「账号与安全」页维护。'},
     {t:'店铺身份信息',g:'规则',p:'顶部店铺卡展示<b>当前门店</b>的名称与身份信息：<b>店铺类型（个人店 / 个体店 / 企业店）· 经营业务（实物电商 / 本地生活）· 角色 · 入驻状态 · 店铺状态</b>。类型为资质属性随入驻时确定，不在本页修改；多门店账号此处展示当前进入门店的信息，切换门店后自动更新。'},
-    {t:'店铺头像',g:'交互',p:'支持<b>从相册选择 / 拍照上传</b>，上传后进入<b>内置裁剪工具</b>：1:1 裁剪框（三分线辅助定位）、拖动调整位置、滑杆缩放，<b>点击「提交审核」后自动裁剪为 1:1 标准尺寸（400×400）并送平台审核</b>——<b>审核通过前不直接展示新头像</b>：提交后「店铺头像」行右侧展示<b>待审核头像缩略图</b>与橙色提示「<b>审核中，审核通过后自动更新</b>」，期间「我的」页头部 / 本页店铺卡 / C 端店铺页继续展示当前头像，<b>审核通过后全端自动更新</b>（原型 8 秒模拟审核通过，实际以平台审核为准，1~2 个工作日完成）。<br>非 1:1 原图也由裁剪环节自动适配，无需商家自行处理；上传要求「1:1 正方形图片」，头像不得包含违规内容。'},
-    {t:'店铺名称修改',g:'规则',p:'<b>支持修改，但有两道限制</b>：<br>① <b>频次限制——30 天可修改一次（自上次修改审核通过时起算）</b>（防止频繁改名影响买家识别与订单 / 售后追溯，也是行业通用口径）；<br>② <b>平台审核——提交后 1~2 个工作日完成审核</b>，审核期间展示旧名称（行尾展示橙色「名称修改审核中」），审核通过后新名称全端生效。<b>修改弹窗自动回显当前名称</b>；<b>审核期间再次打开弹窗</b>：顶部展示橙色「名称修改审核中」提示块（含已提交的待审核名称），输入框展示待审名称并禁用，不可重复提交。<br>内容校验：不得与平台已有店铺名称重复、不得含违规词（服务端校验）。'}
+    {t:'店铺头像',g:'交互',p:'支持<b>从相册选择 / 拍照上传</b>，上传后进入<b>内置裁剪工具</b>：1:1 裁剪框（三分线辅助定位）、拖动调整位置、滑杆缩放，<b>点击「提交审核」后自动裁剪为 1:1 标准尺寸（400×400）并送平台审核</b>——<b>审核通过前不直接展示新头像</b>：提交后「店铺头像」行右侧展示<b>待审核头像缩略图</b>与橙色提示「<b>审核中，审核通过后自动更新</b>」，期间「我的」页头部 / 本页店铺卡 / C 端店铺页继续展示当前头像，<b>审核通过后全端自动更新</b>（原型 8 秒模拟审核通过，实际以平台审核为准，1~2 个工作日完成）。<br><b>审核驳回</b>：头像保持原值，行尾展示红色「审核驳回 · 点此查看原因」，点击「店铺头像」先弹出平台填写的驳回原因（弹层内可直接「重新提交」）；驳回后可再次提交，<b>无次数限制</b>。<br>非 1:1 原图也由裁剪环节自动适配，无需商家自行处理；上传要求「1:1 正方形图片」，头像不得包含违规内容。'},
+    {t:'店铺名称修改',g:'规则',p:'<b>支持修改，但有两道限制</b>：<br>① <b>频次限制——30 天可修改一次（自上次修改审核通过时起算）</b>（防止频繁改名影响买家识别与订单 / 售后追溯，也是行业通用口径）；<br>② <b>平台审核——提交后 1~2 个工作日完成审核</b>，审核期间展示旧名称（行尾展示橙色「名称修改审核中」），审核通过后新名称全端生效。<b>修改弹窗自动回显当前名称</b>；<b>审核期间再次打开弹窗</b>：顶部展示橙色「名称修改审核中」提示块（含已提交的待审核名称），输入框展示待审名称并禁用，不可重复提交。<br>③ <b>审核驳回</b>：名称保持原值，行尾展示红色「审核驳回」，点击「店铺名称」先弹出平台填写的驳回原因（弹层内可直接「重新提交」）；驳回后重新提交<b>不占用 30 天修改次数</b>。<br>内容校验：不得与平台已有店铺名称重复、不得含违规词（服务端校验）。'}
   ],
   account:[
     {t:'页面结构',g:'导航',p:'由<b>「我的-账号与安全」菜单项</b>进入（二级页，返回箭头回「我的」）。页面为<b>账号凭据管理</b>：当前仅「登录密码」一项。店铺头像 / 店铺名称等店铺资料在「<b>店铺信息</b>」页维护（「我的」页菜单进入），店铺状态在「我的」页「店铺状态」菜单设置。'},
@@ -2288,8 +2294,8 @@ function applyLoginRegion(){
    商品新增/编辑页的「平台仓发货」「门店选品」开关仅在入驻勾选对应方式后展示 */
 var SHOPS=[
   {id:'flag',n:'优品生活旗舰店',addr:'杭州市西湖区文一西路 88 号优品大厦 3 层',role:'主账号',biz:'phy',type:'企业店',shipWays:['self','plat','store']},
-  {id:'cmt',n:'优品优选社区店',addr:'杭州市西湖区文二路 128 号 1 层',role:'主账号',biz:'local',type:'个体店',shipWays:[]},
-  {id:'pt',n:'优品优选便利店',addr:'杭州市西湖区文三路 56 号 1 层',role:'主账号',biz:'phy',type:'个人店',shipWays:['self']}
+  {id:'cmt',n:'优品优选社区店',addr:'杭州市西湖区文二路 128 号 1 层',role:'主账号',biz:'phy',type:'个体店',shipWays:['self','plat','store']},
+  {id:'pt',n:'优品优选便利店',addr:'杭州市西湖区文三路 56 号 1 层',role:'主账号',biz:'local',type:'个人店',shipWays:[]}
 ];
 var curShopId='flag';
 var lastShopId='flag';   /* 上次进入的门店：多店登录选择页默认勾选 */
@@ -2334,6 +2340,8 @@ function afterLoginOk(acct){
 function setCurShop(id){
   curShopId=id;lastShopId=id;
   applyShopBiz();renderShopCtx();
+  /* 营销账户余额与广告创建门槛按门店隔离，切店后同步刷新 */
+  if(typeof adOnShopChange==='function')adOnShopChange();
 }
 /* 登录后的门店选择页：卡片单选（默认勾选上次进入门店），底部「进入门店」 */
 function renderStorePick(){
@@ -4606,6 +4614,15 @@ var AD_STORES=[
   {n:'天府新谷店',addr:'高新区府城大道西段 399 号',has:true},
   {n:'龙湖滨江店',addr:'金牛区交大路 199 号 1F',has:false}
 ];
+/* 同一经销商在同一门店最多同时投放广告数量：由平台「商家配置 - 广告投放」下发 */
+var AD_STORE_LIMIT=4;
+/* 各线下门店当前投放中的广告数（演示数据） */
+var AD_STORE_LIVE={'春熙路旗舰店':4,'万象城店':2,'天府新谷店':3,'环球中心店':0,'龙湖滨江店':0};
+function adStoreLive(n){return AD_STORE_LIVE[n]||0}
+function adStoreFull(n){return adStoreLive(n)>=AD_STORE_LIMIT}
+function adStoreFullTip(n){
+  toast('「'+n+'」已有 '+AD_STORE_LIMIT+' 个广告在投放，已达同时投放上限，请先结束该门店已有广告或改选其他门店');
+}
 /* 广告活动演示数据 */
 var ads=[
   {n:'年终大促咖啡杯推广',st:'待审核',pos:['首页','店铺主页'],lk:'goods',ship:'self',gn:'便携保温咖啡杯',gp:'59.00',gbN:'',stores:[],dates:['2026-12-15','2026-12-16'],vid:{name:'cup_year_ad.mp4',size:'33.2',dur:'00:30'},rw:'否',sec:'',amt:''},
@@ -4649,9 +4666,24 @@ function adMd(key){return key.slice(5).replace('-','-')}
 
 /* ---------- 营销账户 ---------- */
 /* 广告观看奖励由经销商充值的营销账户余额扣款；余额不足致买家领奖失败时，进行中的广告活动由系统强制结束（状态置为已结束） */
-var AD_BALANCE=128.50;
+/* 营销账户余额按门店隔离：一个账号多门店，各门店独立充值与消耗 */
+var AD_BAL_MAP={flag:1280.50,cmt:680.00,pt:3680.00};
+var AD_BALANCE=(AD_BAL_MAP[curShopId]!==undefined?AD_BAL_MAP[curShopId]:0);
+/* 广告投放门槛（元）：由平台「商家配置 - 广告投放」下发；余额 < 门槛时不可新建广告活动 */
+var AD_MIN=1000.00;
+function adBalToString(n){return Number(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function adMinTxt(){return '¥'+(AD_MIN%1===0?AD_MIN:AD_MIN.toFixed(2))}
+function adGateOk(){return AD_BALANCE>=AD_MIN}
+function adGateMsg(){var m=(AD_MIN%1===0)?String(AD_MIN):AD_MIN.toFixed(2);return '广告投放需营销账户余额≥'+m+'元，您未达到该门店投放门槛，请充值后再试。'}
+/* 切换门店：余额账户随门店切换，余额卡与创建门槛同步刷新 */
+function adOnShopChange(){
+  AD_BALANCE=(AD_BAL_MAP[curShopId]!==undefined?AD_BAL_MAP[curShopId]:0);
+  renderAdBalance();renderAdGate();
+  if(document.getElementById('mkAdList'))renderAdList();
+}
 /* 充值记录（充值完成后实时写入）：fee=手续费、rcv=到账金额 */
 var AD_RCH_LOGS=[
+  {time:'2026-11-23 14:20:36',no:'RCH21123011209455213087',amt:'1152.00',fee:'0.00',rcv:'1152.00',ch:'微信扫码支付',memo:'补齐广告投放余额'},
   {time:'2026-11-18 17:35:12',no:'RCH21122986974524506112',amt:'1000.00',fee:'0.00',rcv:'1000.00',ch:'微信扫码支付',memo:''}
 ];
 /* 扣除记录：买家观看满时长按次扣除奖励，变动后余额与当前余额衔接（最新一条 = 当前余额） */
@@ -4667,7 +4699,7 @@ function renderAdBalance(){
   var el=document.getElementById('adBalCard');if(!el)return;
   el.innerHTML='<div style="background:#fff;border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px">'
     +'<div style="flex:1;min-width:0"><div style="font-size:11px;color:var(--t3)">营销账户余额（元）</div>'
-    +'<div style="font-size:20px;font-weight:700;margin-top:2px">¥'+AD_BALANCE.toFixed(2)+'</div></div>'
+    +'<div style="font-size:20px;font-weight:700;margin-top:2px">¥'+adBalToString(AD_BALANCE)+'</div></div>'
     +'<button class="btn btn-ghost" style="width:auto;flex:none;padding:0 14px" onclick="openAdLogs()">记录</button>'
     +'<button class="btn btn-primary" style="width:auto;flex:none;padding:0 20px" onclick="openAdRecharge()">充值</button></div>';
 }
@@ -4732,6 +4764,7 @@ function confirmAdRecharge(){
   var amt=parseFloat(adRch.amt);
   if(!(amt>=1)){toast('请输入正确的充值金额（单笔最低 ¥1）');return}
   AD_BALANCE=Math.round((AD_BALANCE+amt)*100)/100;
+  AD_BAL_MAP[curShopId]=AD_BALANCE;
   var no='RCH21'+Date.now()+String(Math.floor(Math.random()*900)+100);
   AD_RCH_LOGS.unshift({time:AD_TODAY+' 12:00:00',no:no,amt:amt.toFixed(2),fee:'0.00',rcv:amt.toFixed(2),ch:(adRch.ch==='wx'?'微信扫码支付':'支付宝扫码支付'),memo:adRch.memo||''});
   adRch={ch:'wx',amt:'',memo:'',step:1};
@@ -4846,6 +4879,7 @@ function renderAdList(){
   }).join(''):'<div style="text-align:center;color:var(--t3);padding:30px 0;font-size:12px">当前筛选下暂无广告活动</div>';
   var cnt=document.getElementById('adListCount');
   if(cnt)cnt.textContent='共 '+rows.length+' 条广告活动';
+  renderAdGate();
 }
 document.querySelectorAll('#adListFilter span').forEach(function(s){
   s.addEventListener('click',function(){
@@ -4944,7 +4978,25 @@ function setAdRo(ro){
   var sv=document.getElementById('adSaveBtn');
   if(sv)sv.style.display=ro?'none':'';
 }
+/* 创建门槛 UI：余额低于门槛时「新建广告活动」按钮置灰、展示提示条（仅作用于创建，编辑不受影响） */
+function renderAdGate(){
+  var btn=document.getElementById('adNewBtn'),g=document.getElementById('adGate');
+  if(!btn&&!g)return;
+  var ok=adGateOk();
+  if(btn){
+    btn.style.cssText='width:100%;margin-bottom:12px'+(ok?'':';background:#c3cad3;color:#fff;box-shadow:none');
+  }
+  if(g){
+    g.style.display=ok?'none':'';
+    if(!ok){
+      var mn=document.getElementById('adGateMin'),bl=document.getElementById('adGateBal');
+      if(mn)mn.textContent=adMinTxt();
+      if(bl)bl.textContent='¥'+adBalToString(AD_BALANCE);
+    }
+  }
+}
 function openAdCreate(){
+  if(!adGateOk()){toast(adGateMsg());return}
   adEditIdx=-1;setAdRo(false);
   var raN0=document.getElementById('adRaNote');if(raN0)raN0.style.display='none';
   document.getElementById('ad-edit').classList.remove('editing');
@@ -5128,17 +5180,22 @@ function openAdStorePick(){
 function closeAdStore(){document.getElementById('adStoreMask').classList.remove('show')}
 function renderAdStoreSheet(){
   var restrict=(adLinkType==='goods'&&adShip==='store');
-  document.getElementById('adStoreSheetTip').textContent=restrict?'当前为门店发货，仅可选择已选品的门店':'全部线下门店可选，支持多选';
+  document.getElementById('adStoreSheetTip').textContent=(restrict?'当前为门店发货，仅可选择已选品的门店':'全部线下门店可选，支持多选')
+    +'；同一经销商在同一门店最多同时投放 '+AD_STORE_LIMIT+' 个广告，已达上限的门店不可选';
   var box=document.getElementById('adStoreBody');
   box.innerHTML=AD_STORES.map(function(s){
-    var dis=restrict&&!s.has;
-    var sel=adStoresTmp.indexOf(s.n)>=0;
+    var live=adStoreLive(s.n),full=adStoreFull(s.n);
+    var dis=(restrict&&!s.has)||full;
+    var sel=adStoresTmp.indexOf(s.n)>=0&&!full;
     /* 选品标签仅链接商品时展示（门店发货据此限制可选范围）；链接店铺主页不区分选品，不展示标签 */
     var tag=adLinkType==='goods'?(s.has?'<span class="pill green" style="flex:none">已选品</span>':'<span class="pill gray" style="flex:none">未选品</span>'):'';
-    return '<div style="background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;display:flex;align-items:center;gap:10px;'+(dis?'opacity:.45;':'')+'cursor:'+(dis?'not-allowed':'pointer')+'"'+(dis?'':' onclick="adStoreToggle(\''+escAttr(s.n)+'\')"')+'>'
+    /* 门店并发投放数量：达上限红标置灰不可选，点击说明原因 */
+    var liveTag='<span class="pill '+(full?'red':'blue')+'" style="flex:none">'+(full?'已达上限 ':'投放中 ')+live+'/'+AD_STORE_LIMIT+'</span>';
+    var click=full?(' onclick="adStoreFullTip(\''+escAttr(s.n)+'\')"'):(dis?'':' onclick="adStoreToggle(\''+escAttr(s.n)+'\')"');
+    return '<div style="background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;display:flex;align-items:center;gap:10px;'+(dis?'opacity:.5;':'')+'cursor:'+(dis?'not-allowed':'pointer')+'"'+click+'>'
       +'<input type="checkbox" style="width:16px;height:16px;flex:none;margin:0" '+(sel?'checked':'')+(dis?' disabled':'')+'>'
       +'<div style="flex:1;min-width:0"><b style="font-size:13px">'+escAttr(s.n)+'</b><div style="font-size:11px;color:var(--t3);margin-top:2px">'+escAttr(s.addr)+'</div></div>'
-      +tag
+      +liveTag+tag
       +'</div>';
   }).join('');
   document.getElementById('adStoreCnt').textContent=adStoresTmp.length;
@@ -5290,6 +5347,10 @@ function saveAd(){
   var pos=adPosList();
   if(!pos.length){toast('请至少选择一个投放位置');return}
   if(pos.indexOf('门店页')>=0&&!adStores.length){toast('请选择投放门店');return}
+  if(pos.indexOf('门店页')>=0){
+    var fullStore=adStores.filter(function(n){return adStoreFull(n)})[0];
+    if(fullStore){adStoreFullTip(fullStore);return}
+  }
   if(!adDates.length){toast('请选择投放日期');return}
   if(!adVideo||adVideo.uploading){toast('请上传广告视频');return}
   var rw=segVal('adRewardSeg');
@@ -7087,7 +7148,27 @@ go(TITLES[_start]?_start:'home');
 /* 账号开通即有登录密码，本页入口为修改登录密码 */
 var accAvas=[['店','#3b82f6'],['优','#e1251b'],['旗','#fa8c16']];
 var accAvaIdx=0;
-var accRenameAudit=false;   /* 店铺名称修改审核中（审核期间展示旧名称） */
+/* 店铺资料审核状态：按门店维护。{avaPend:审核中头像 dataURL, avaRej:头像驳回原因, namePend:审核中名称, nameRej:名称驳回原因}
+   驳回后头像 / 名称保持原值，商家可查看原因并再次提交；再次提交不受 30 天频率限制 */
+var ACC_AUDIT={
+  flag:{},
+  cmt:{avaRejTxt:'社区',avaRej:'头像图片含微信二维码，请更换后重新提交',nameRej:'店铺名称含「优选」易与平台自营门店混淆，请更换后重新提交',nameRejApply:'优品优选社区便利店'},
+  pt:{avaRejTxt:'便利',avaRej:'头像图片含微信二维码，请更换后重新提交'}
+};
+function aAud(){var k=(typeof curShopId!=='undefined'&&curShopId)||'flag';if(!ACC_AUDIT[k])ACC_AUDIT[k]={};return ACC_AUDIT[k]}
+/* 审核驳回：点店铺头像 / 店铺名称时先展示平台填写的驳回原因，可直接重新提交 */
+function openRejSheet(k){
+  var a=aAud(),isAva=(k==='ava');
+  document.getElementById('rejTitle').textContent=isAva?'店铺头像审核驳回':'店铺名称审核驳回';
+  var avaBox=isAva
+    ?'<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span style="width:52px;height:52px;border-radius:10px;background:#9aa3ad;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;letter-spacing:1px;flex:none">'+(a.avaRejTxt||'')+'</span><span style="font-size:11px;color:var(--t3);line-height:1.6">申请头像<br>该头像已被驳回，继续展示原头像</span></div>'
+    :'';
+  document.getElementById('rejBody').innerHTML=avaBox+(!isAva&&a.nameRejApply?'申请名称　<b>'+a.nameRejApply+'</b><br>':'')+'<b>驳回原因</b><br>'+((isAva?a.avaRej:a.nameRej)||'');
+  var btn=document.getElementById('rejBtn');
+  btn.textContent='重新提交';
+  btn.onclick=function(){closeSheet('rejMask');isAva?document.getElementById('avaMask').classList.add('show'):showRenameForm()};
+  document.getElementById('rejMask').classList.add('show');
+}
 var accShopOpen=true;       /* 店铺状态：true 营业中 / false 暂停营业 */
 var shopStSel=true;         /* 店铺状态弹窗当前选中项 */
 
@@ -7115,23 +7196,30 @@ function renderAccHead(){
   var mn=document.getElementById('meShopName');if(mn)mn.textContent=s.n;
   var an=document.getElementById('accName');if(an)an.textContent=s.n;
   var tag=document.getElementById('accNameTag');
-  if(tag)tag.textContent=accRenameAudit?'名称修改审核中':'30 天可修改一次',tag.style.color=accRenameAudit?'var(--orange)':'';
+  var aud=aAud();   /* 与上方头像数组变量区分 */
+  if(tag){
+    tag.textContent=aud.namePend?'名称修改审核中':(aud.nameRej?'审核驳回 · 点此查看原因':'30 天可修改一次');
+    tag.style.color=aud.namePend?'var(--orange)':(aud.nameRej?'var(--red)':'');
+  }
   var pt=document.getElementById('accPwdTag');if(pt)pt.textContent='已设置 · 可修改';
   var av=document.getElementById('accAvaTag');   /* 头像审核态：菜单行右侧展示待审核缩略图 + 提示 */
-  if(av)av.innerHTML=accAvaPending
-    ?'<img src="'+accAvaPending+'" alt="" style="width:26px;height:26px;border-radius:6px;object-fit:cover;flex:none">审核中，审核通过后自动更新'
-    :'';
+  if(av)av.innerHTML=aud.avaPend
+    ?'<img src="'+aud.avaPend+'" alt="" style="width:26px;height:26px;border-radius:6px;object-fit:cover;flex:none"><span style="color:var(--orange)">审核中，审核通过后自动更新</span>'
+    :(aud.avaRej?'<span style="color:var(--red)">审核驳回 · 点此查看原因</span>':'');
   var ms=document.getElementById('meShopSt');
   if(ms){ms.textContent=stTxt;ms.style.color=accShopOpen?'var(--green)':'var(--orange)'}
 }
 
 /* 店铺头像：相册 / 拍照选择 → 内置裁剪工具（1:1 裁剪框 + 拖动 / 缩放，自动适配 400×400 标准尺寸）→ 点击「提交审核」后自动裁剪并送平台审核（实际以审核通过后生效为准） */
 var accAvaImg='';   /* 裁剪后的头像 dataURL（设置后覆盖演示轮换头像） */
-var accAvaPending='';   /* 审核中的新头像 dataURL（审核通过前不生效） */
+/* 审核中的新头像 dataURL 存于 ACC_AUDIT[门店].avaPend（审核通过前不生效） */
 var accAvaTimer=null;   /* 原型模拟审核通过的定时器 */
 var cropSt={img:null,base:1,scale:1,x:0,y:0,drag:null};
 var CROP_BOX=220,CROP_OUT=400;
-function openAvatarSheet(){document.getElementById('avaMask').classList.add('show')}
+function openAvatarSheet(){
+  if(aAud().avaRej){openRejSheet('ava');return}
+  document.getElementById('avaMask').classList.add('show');
+}
 function pickAvaFile(src){
   var i=document.getElementById('avaFile');
   if(src==='camera')i.setAttribute('capture','environment');else i.removeAttribute('capture');
@@ -7202,29 +7290,38 @@ function doCrop(){
   var cv=document.createElement('canvas');cv.width=CROP_OUT;cv.height=CROP_OUT;
   var ctx=cv.getContext('2d');
   ctx.drawImage(cropSt.img,-cropSt.x/cropSt.scale,-cropSt.y/cropSt.scale,CROP_BOX/cropSt.scale,CROP_BOX/cropSt.scale,0,0,CROP_OUT,CROP_OUT);
-  accAvaPending=cv.toDataURL('image/png');   /* 进入审核态，不直接替换当前头像 */
+  var a=aAud();
+  a.avaPend=cv.toDataURL('image/png');   /* 进入审核态，不直接替换当前头像 */
+  delete a.avaRej;
   closeSheet('cropMask');
   renderAccHead();
   toast('已提交审核：1~2 个工作日完成，审核通过后自动更新');
   clearTimeout(accAvaTimer);
+  var store=curShopId,pend=a.avaPend;
   accAvaTimer=setTimeout(function(){   /* 原型模拟审核通过（8 秒），实际以平台审核为准 */
-    accAvaImg=accAvaPending;accAvaPending='';
+    if(curShopId!==store)return;
+    accAvaImg=pend;delete ACC_AUDIT[store].avaPend;
     renderAccHead();
     toast('头像审核通过，已自动更新');
   },8000);
 }
 
 /* 店铺名称：30 天一次 + 平台审核（审核期间展示旧名称，通过后生效） */
-var accRenamePending='';   /* 审核中的新名称（审核期间在改名弹窗回显展示） */
+/* 审核中的新名称存于 ACC_AUDIT[门店].namePend（审核期间在改名弹窗回显） */
 function openRenameSheet(){
+  if(aAud().nameRej){openRejSheet('name');return}
+  showRenameForm();
+}
+function showRenameForm(){
   var inp=document.getElementById('rnInput');
   var box=document.getElementById('rnAuditBox');
   clearErr('rnF');
-  if(accRenameAudit){   /* 审核中：展示审核中提示与已提交名称，输入框禁用 */
-    inp.value=accRenamePending;
+  var a=aAud();
+  if(a.namePend){   /* 审核中：展示审核中提示与已提交名称，输入框禁用 */
+    inp.value=a.namePend;
     inp.disabled=true;
     inp.placeholder='审核中，暂不可修改';
-    if(box){box.style.display='block';box.innerHTML='名称修改<b>审核中</b>：已提交「'+escAttr(accRenamePending)+'」，审核通过后自动生效；审核期间店铺展示当前名称「'+escAttr(curShop().n)+'」。'}
+    if(box){box.style.display='block';box.innerHTML='名称修改<b>审核中</b>：已提交「'+escAttr(a.namePend)+'」，审核通过后自动生效；审核期间店铺展示当前名称「'+escAttr(curShop().n)+'」。'}
     var btn=document.querySelector('#renameMask .btn-primary');if(btn)btn.style.opacity='.5';
   }else{
     inp.value=curShop().n;   /* 回显当前名称 */
@@ -7236,14 +7333,15 @@ function openRenameSheet(){
   document.getElementById('renameMask').classList.add('show');
 }
 function doRename(){
-  if(accRenameAudit){toast('已有名称修改在审核中，请等待审核结果');return}
+  var a=aAud();
+  if(a.namePend){toast('已有名称修改在审核中，请等待审核结果');return}
   clearErr('rnF');
   var v=(document.getElementById('rnInput').value||'').trim();
   if(!v){showErr('rnF','请输入新店铺名称');return}
   if(v===curShop().n){showErr('rnF','新名称与当前名称相同');return}
   /* 30 天限制演示：演示数据固定为最近一次修改为 20 天前，再改即触发限制提示 */
-  accRenameAudit=true;
-  accRenamePending=v;
+  delete a.nameRej;   /* 驳回后重新提交：清除驳回态，不占用 30 天修改次数 */
+  a.namePend=v;
   renderAccHead();
   closeSheet('renameMask');
   toast('已提交审核：1~2 个工作日完成，审核期间展示旧名称，30 天内可修改一次');
