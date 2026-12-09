@@ -4448,17 +4448,17 @@ function renderBgRules(){
   rows.push(bgRuleRow(no++,'活动时间：'+f+' 至 '+t+'。'));
   rows.push(bgRuleRow(no++,'活动商品：'+escAttr(g.n)+(g.spec?'（'+escAttr(g.spec)+'）':'')+'，原价 ¥'+g.price+'，助力底价 ¥'+floor+'。'));
   rows.push(bgRuleRow(no++,'参与方式：发起砍价后邀请好友助力，好友每次助力随机减额（'+parts.join('；')+'），减至助力底价即可以该价格下单。'));
-  rows.push(bgRuleRow(no++,'可助力好友：'+bgFrRuleTypes().join('、')+'。'));
+  rows.push(bgRuleRow(no++,'可助力好友：'+bgFrRuleTypes().join('、')+(bgFr.isSpec?'（指定下单商品不支持退款）':'')+'。'));
   var hours=parseInt(g.hours,10);
   if(hours>0)rows.push(bgRuleRow(no++,'下单时限：减至助力底价后需在 '+hours+' 小时内下单，逾期本次砍价任务失效。'));
   if(bgLowVal)rows.push(bgRuleRow(no++,'未减至助力底价时，也可按当前砍至的价格下单。'));
   if(bgGateVal&&bgGateData.length){
     var ga=document.getElementById('bgGateAmt'),gav=ga?ga.value.trim():'';
-    rows.push(bgRuleRow(no++,'参与门槛：需在活动时间内购买指定商品（'+bgGateData.map(escAttr).join('、')+'）累计实付满 ¥'+(gav||'—')+' 才可参与，活动开始前与结束后的购买不计入。'));
+    rows.push(bgRuleRow(no++,'参与门槛：需在活动时间内购买指定商品（'+bgGateData.map(escAttr).join('、')+'）累计实付满 ¥'+(gav||'—')+' 才可参与，活动开始前与结束后的购买不计入，门槛商品下单后不支持退款。'));
   }
   var stock=parseInt(g.stock,10);
   if(stock>0)rows.push(bgRuleRow(no++,'活动库存：限量 '+stock+' 份，砍完即止。'));
-  rows.push(bgRuleRow(no++,'本活动商品支持售后退款。'));
+  rows.push(bgRuleRow(no++,'助力砍价商品下单后支持申请退款。'));
   box.innerHTML=rows.join('');
 }
 

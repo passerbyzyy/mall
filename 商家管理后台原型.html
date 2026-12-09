@@ -2122,7 +2122,7 @@ var NOTES={
     {t:'平台审核',g:'规则',p:'助力砍价复审字段：<b>仅「活动名称」「分享文案」「素材图」「活动说明」改动需重新提交平台审核</b>（均为买家端可见的传播与展示内容，审核对象为违禁词、绝对化用语如「全网最低价」、与实际优惠不符的表述、素材含水印或未授权品牌标识）；<b>开始 / 结束时间、助力底价、任务有效期、活动库存、助力活动规则与活动规则改动保存即生效</b>，不重审。<b>审核通过后进入「待发布」</b>，由商家发布后按开始时间流转。通用机制（新建必审、「改后复审」红标、驳回「查看原因」、改版审核中、无审核入口）见数据大屏「平台审核通用机制」。'},
     {t:'操作规则',g:'交互',p:'<b>待发布可「发布」</b>（买家端可见可参与，按开始时间自动流转未开始 / 进行中）；<b>进行中可「终止」</b>（二次确认：未完成的砍价任务（助力中 / 助力成功）同步置为已失效，已下单的任务与订单正常履约，终止不可恢复）；<b>待审核、审核驳回、待发布与未开始可「编辑」「删除」</b>（均未开启、无交易，二次确认后删除，无资金损失）；<b>进行中不可直接删除</b>（已有用户参与）；已结束 / 已终止仅可查看（数据仍可查，用于对账）。'},
     {t:'编辑锁定规则',g:'规则',p:'<b>待审核、审核驳回、待发布与未开始</b>——全部字段可编辑；保存时<b>按字段判定是否重审</b>（复审字段见「平台审核」），只改其他字段保留原状态、保存即生效；<b>进行中</b>——可修改活动名称、结束时间、分享文案、素材图、助力底价、任务有效期、<b>活动库存（可改为 0 收口：已砍完后新买家暂不可发起砍价、已参与任务不受影响，改大即追加配额）</b>、助力减额区间、活动说明；<b>开始时间、活动商品、参与规则锁定</b>，页顶展示锁定提示条，<b>活动不下架继续运行</b>，改复审字段的「改版审核中」处理见「平台审核」；底价与任务有效期修改后，<b>修改前已参与的任务按参与时配置执行</b>。'},
-    {t:'活动规则（自动生成）',g:'表单',p:'<b>只读文本，按上方活动配置自动生成</b>，位于「活动说明」上方，展示在买家端活动页供顾客查看，<b>商家不可编辑</b>：包含活动时间、活动商品与助力底价、参与方式（各好友类型的助力减额区间）、可助力好友、下单时限（任务有效期）、活动库存与售后退款说明；<b>「未助力到底价可下单」选「是」时</b>补充未减至底价可按当前砍至价格下单的说明；<b>参与门槛开启时</b>补充门槛商品与累计实付金额。<b>配置修改后规则实时刷新</b>；活动时间、活动商品、助力底价与可助力好友类型未配置齐时，区块内展示配置引导提示。'},
+    {t:'活动规则（自动生成）',g:'表单',p:'<b>只读文本，按上方活动配置自动生成</b>（编辑已有活动时按该活动已保存的时间、商品、底价与好友类型配置回填并重新生成），位于「活动说明」上方，展示在买家端活动页供顾客查看，<b>商家不可编辑</b>：包含活动时间、活动商品与助力底价、参与方式（各好友类型的助力减额区间）、可助力好友、下单时限（任务有效期）、活动库存与售后退款说明；<b>「未助力到底价可下单」选「是」时</b>补充未减至底价可按当前砍至价格下单的说明；<b>参与门槛开启时</b>补充门槛商品与累计实付金额。<b>配置修改后规则实时刷新</b>；活动时间、活动商品、助力底价与可助力好友类型未配置齐时，区块内展示配置引导提示。'},
     {t:'创建表单要点',g:'表单',p:'活动名称 ≤20 字；起止时间<b>精确到分钟</b>（开始时刻取该分钟第 0 秒、结束时刻取该分钟第 59 秒）；分享文案必填 ≤30 字；<b>素材图 4 张</b>：邀请海报 251*160 / 活动背景 375*239 / 详情背景 375*239 / 活动分享图 500*400，<b>每张小于 500KB</b>，内置裁剪，点击缩略图上传或替换（素材变更属展示内容改动，编辑保存后需复审）；<b>每张图标题带「?」悬浮提示展示位置</b>——邀请海报=活动弹窗展示、活动背景=活动详情页与参与者活动详情页、详情背景=助力详情页与好友助力页、活动分享图=微信链接分享页；<b>一个活动仅一个商品</b>（<b>实物商品选定后在弹窗内继续选择砍价规格</b>：弹窗下方按规格组单选 chips，<b>选规格过程中实时展示「当前规格价格：¥XX.XX」（随每次点选刷新，与回显卡片同一张 SKU 价格表）</b>，确认后回填「商品名（颜色：X / 尺码：Y）」；<b>本地生活无规格概念，选定直接回填</b>）——<b>选品弹窗为「筛选栏 + 表格」样式，<b>营销模块全统一</b>（优惠券指定商品 / 广告链接商品 / 砍价活动商品 / 参与门槛与助力好友指定商品均为同一样式）</b>：筛选栏（状态 / 商品名称与 ID 搜索 / 查询 / 重置），表格列＝商品信息（缩略图 + 名称 + ID）/ <b>类目（完整路径）</b> / <b>价格（区间＝该商品最低规格价-最高规格价，单规格展示单值）</b> / 状态，<b>下架商品灰显不可选</b>，选中后点「确认」回填（多选场景勾选多个）；弹窗<b>无业务 tab、不展示业务说明文案</b>，列表按当前门店经营业务展示对应在售商品（口径仅承载于本注释）；<b>选择后表单内以商品卡片回显</b>（商品图片 / 名称 / 类目 / ID / 价格），<b>价格紧随商品名称同行展示、与名称同字号</b>（次行为类目与 ID，不再重复价格）。<b>价格展示口径：砍价活动商品在弹窗内已选定具体规格，卡片直接展示该规格售价（如「¥79.00」）而非价格区间；优惠券指定商品、广告链接商品、参与门槛与助力好友指定商品为多选场景、未落到具体规格，展示价格区间（单规格为单值）</b>——<b>单选场景点击卡片可重新选择，多选场景卡片可单个移除、「＋ 选择商品」可追加或重新选择</b>；<b>活动库存与商品实际库存不挂钩</b>（商家自定义配额，新建须 ≥1；<b>进行中编辑可改为 0 收口</b>——已砍完后新买家暂不可发起、已参与任务不受影响，改大即追加配额）；助力底价须低于规格售价；<b>参与门槛选「购买过指定商品」时须多选指定商品并填写「指定商品消费满 X 元」（必填且 >0）——门槛由购买 + 金额双条件解锁：仅统计活动时间内购买指定商品的累计实付金额，活动开始前与结束后的购买不计入</b>；可助力好友类型在<b>表单内直接配置（不再使用独立设置弹窗，字段口径与 APP 端一致）</b>：新用户 / 有消费的老用户 / 购买过指定商品的老用户<b>至少启用一种</b>，每种设助力减额区间（区间内随机减）。<b>新用户须二选一口径</b>：「从未进入过小程序的用户」（默认，展示「单份商品最多邀请 N 个新用户助力，填 0 则不限」配置）或「未助力过的用户」（<b>选择后邀请上限配置隐藏</b>——无小程序进入记录才需要限新客份数，未助力过的人可以是老客，不限份数）；<b>有消费的老用户须填消费门槛</b>「用户总计有效消费满 X 元，判定为有消费的老用户」（必填且 >0）；「购买过指定商品的老用户」须选择指定商品；<b>活动说明为富文本编辑器</b>（与商品详情同款工具栏：加粗 / 斜体 / 下划线 / 删除线 / 标题 / 列表 / 居中 / 插图 / 清除格式），支持图文混排、图片宽度自适应 750px、内容禁止第三方链接与联系方式；非必填。'},
     {t:'砍价数量限制',g:'规则',p:'一个砍价活动绑定一个商品规格，<b>每次砍价仅支持 1 个数量、下单固定 1 件</b>（不支持多件合并砍）；订单金额 = 规格售价 − 累计砍减金额，售后优惠分摊即砍减金额本身、无按件均摊。'}
   ],
@@ -4885,8 +4885,10 @@ function renderBgRules(){
   var full=document.getElementById('bgProdBox').getAttribute('data-full')||'';
   var floor=parseFloat(document.getElementById('bgFloor').value);
   var fi=bgFrRuleInfo();
-  if(!f||!t||!full||isNaN(floor)||floor<0||!fi.types.length){
-    box.innerHTML='<div style="font-size:12px;line-height:1.8;color:var(--t3)">完成活动时间、活动商品、助力底价与可助力好友类型的配置后，活动规则自动生成</div>';
+  /* 底价须填写且不为负，0 元即免费拿为合法配置；好友类型须「已勾选且减额区间填齐」，避免生成空括号规则 */
+  var frOk=fi.types.length>0&&fi.types.length===fi.parts.length;
+  if(!f||!t||!full||isNaN(floor)||floor<0||!frOk){
+    box.innerHTML='<div style="font-size:12px;line-height:1.8;color:var(--t3)">完成活动时间、活动商品、助力底价（0 元即免费拿）与可助力好友类型（含每次助力减额区间）的配置后，活动规则自动生成</div>';
     return;
   }
   var fm=function(v){return v?(v.slice(0,10)+' '+v.slice(11,16)):'';};
@@ -4897,18 +4899,18 @@ function renderBgRules(){
   rows.push(bgRuleRow(no++,'活动时间：'+fm(f)+' 至 '+fm(t)+'。'));
   rows.push(bgRuleRow(no++,'活动商品：'+full+(priceTxt?('，原价 '+priceTxt):'')+'，助力底价 ¥'+floor.toFixed(2)+'。'));
   rows.push(bgRuleRow(no++,'参与方式：发起砍价后邀请好友助力，好友每次助力随机减额（'+fi.parts.join('；')+'），减至助力底价即可以该价格下单。'));
-  rows.push(bgRuleRow(no++,'可助力好友：'+fi.types.join('、')+'。'));
+  rows.push(bgRuleRow(no++,'可助力好友：'+fi.types.join('、')+(BGF.set.on.bought?'（指定下单商品不支持退款）':'')+'。'));
   var hours=parseInt(document.getElementById('bgTaskH').value,10);
   if(hours>0)rows.push(bgRuleRow(no++,'下单时限：减至助力底价后需在 '+hours+' 小时内下单，逾期本次砍价任务失效。'));
   if(BGF.set.allowLow)rows.push(bgRuleRow(no++,'未减至助力底价时，也可按当前砍至的价格下单。'));
   var gateOn=document.querySelector('#ov-bg .chip[data-v="spec"].on');
   if(gateOn&&BGF.gateProd.length){
     var ga=document.getElementById('bgGateAmt');
-    rows.push(bgRuleRow(no++,'参与门槛：需在活动时间内购买指定商品（'+BGF.gateProd.map(function(x){return x.split('（')[0];}).join('、')+'）累计实付满 ¥'+((ga&&ga.value)||'—')+' 才可参与，活动开始前与结束后的购买不计入。'));
+    rows.push(bgRuleRow(no++,'参与门槛：需在活动时间内购买指定商品（'+BGF.gateProd.map(function(x){return x.split('（')[0];}).join('、')+'）累计实付满 ¥'+((ga&&ga.value)||'—')+' 才可参与，活动开始前与结束后的购买不计入，门槛商品下单后不支持退款。'));
   }
   var stock=parseInt(document.getElementById('bgStock').value,10);
   if(stock>0)rows.push(bgRuleRow(no++,'活动库存：限量 '+stock+' 份，砍完即止。'));
-  rows.push(bgRuleRow(no++,'本活动商品支持售后退款。'));
+  rows.push(bgRuleRow(no++,'助力砍价商品下单后支持申请退款。'));
   box.innerHTML=rows.join('');
 }
 document.getElementById('ov-bg').addEventListener('input',renderBgRules);
@@ -4925,6 +4927,12 @@ function openBgForm(mode,tr){
   document.getElementById('bgProdBox').removeAttribute('data-full');
   renderBgProd();
   document.getElementById('bgFloor').value='';
+  /* 活动时间复位：新建默认今天 00:00 ~ 7 天后 23:59（可改）；编辑模式由下方按该活动配置回填 */
+  var _d0=new Date(),_d1=new Date();_d1.setDate(_d1.getDate()+7);
+  var _pd=function(n){return (n<10?'0':'')+n};
+  var _ymd=function(d){return d.getFullYear()+'-'+_pd(d.getMonth()+1)+'-'+_pd(d.getDate())};
+  document.getElementById('bgStart').value=_ymd(_d0)+'T00:00';
+  document.getElementById('bgEnd').value=_ymd(_d1)+'T23:59';
   BGF.gateProd=[];document.getElementById('bgGateAmt').value='';
   renderGatePick();
   document.getElementById('bgDescEditor').innerHTML='';
@@ -4959,6 +4967,25 @@ function openBgForm(mode,tr){
     /* 素材图回显为已上传（列表无素材图字段，内容仅作回显演示） */
     for(var cj=0;cj<cvs.length;cj++){cvs[cj].innerHTML='已上传 ✓';cvs[cj].classList.add('done');}
     BG_ORIG={name:tr.cells[0].textContent.trim(),share:oShare,desc:bgDescTxt()};
+    /* 活动时间回填：优先取行上留存的完整值；静态示例行按第 5 列「MM-DD HH:mm ~ MM-DD HH:mm」补当前年份 */
+    var stv=tr.getAttribute('data-start')||'',etv=tr.getAttribute('data-end')||'';
+    var tmTxt=(tr.cells[4]?tr.cells[4].textContent:'').split('~');
+    var yr=new Date().getFullYear();
+    if(!stv&&tmTxt[0])stv=yr+'-'+tmTxt[0].trim().replace(' ','T');
+    if(!etv&&tmTxt[1])etv=yr+'-'+tmTxt[1].trim().replace(' ','T');
+    if(stv)document.getElementById('bgStart').value=stv;
+    if(etv)document.getElementById('bgEnd').value=etv;
+    /* 可助力好友类型回填：取行上 data-fr；静态示例行无该属性时按一套示例配置回填，保证编辑态规则可生成 */
+    var fr=null;
+    try{fr=JSON.parse(tr.getAttribute('data-fr')||'');}catch(e){fr=null;}
+    if(!fr)fr={on:{new:true,spent:false,bought:false},min:{new:'1'},max:{new:'5'},newKind:'never',newLimit:'3',spentAmt:'100',prods:[]};
+    BGF.set.on=fr.on||{new:false,spent:false,bought:false};
+    BGF.set.min=fr.min||{};BGF.set.max=fr.max||{};
+    BGF.set.newKind=fr.newKind==='noassist'?'noassist':'never';
+    if(fr.newLimit!=null)BGF.set.newLimit=fr.newLimit;
+    if(fr.spentAmt!=null)BGF.set.spentAmt=fr.spentAmt;
+    BGF.set.prods=fr.prods||[];
+    fgRenderInline();renderFgPick();
   }
   document.getElementById('bgLockTip').style.display=lock?'':'none';
   /* 进行中已有锁定提示条（内含复审口径），不再叠第二条复审范围提示，避免顶部两条黄条语义重复 */
@@ -5010,10 +5037,13 @@ function bgSave(){
   /* 复审判定：活动名称、分享文案、素材图、活动说明改动需重新提交平台审核，其余字段保存即生效 */
   var needRev=!BG_ORIG||BG_ORIG.name!==name||BG_ORIG.share!==share||BG_CHG.cover||BG_ORIG.desc!==bgDescTxt();
   var locked=document.getElementById('bgLockTip').style.display!=='none';
-  /* 编辑时表单不回填历史好友类型，未勾选视为沿用原配置，不拦截（新建必须至少启用一种） */
-  if(fn===0&&!BG_EDIT){toast('至少启用一种可助力好友类型');return;}
+  /* 好友类型随活动配置回填，全部未勾选即配置不完整，新建与编辑均拦截 */
+  if(fn===0){toast('至少启用一种可助力好友类型');return;}
   if(BGF.set.on.bought&&!BGF.set.prods.length){toast('「购买过指定商品的老用户」须选择指定商品');return;}
-  if(document.getElementById('bgEnd').value<='2026-11-26T18:15'){toast('结束时间须晚于当前时间，保存拦截');return;}
+  var bgS=document.getElementById('bgStart').value,bgE=document.getElementById('bgEnd').value;
+  if(!bgS||!bgE){toast('活动开始时间与结束时间必填');return;}
+  if(bgE<=bgS){toast('结束时间须晚于开始时间，保存拦截');return;}
+  if(bgE<='2026-11-26T18:15'){toast('结束时间须晚于当前时间，保存拦截');return;}
   if(locked){
     /* 进行中可改字段（底价 / 结束时间 / 库存）就地更新到列表，避免保存后列表毫无变化 */
     var dml=function(v){return v?(v.slice(5,10)+' '+v.slice(11,16)):'';};
@@ -5047,7 +5077,9 @@ function bgSave(){
   var stCell=(BG_EDIT&&!needRev)?BG_EDIT.cells[1].innerHTML:'<span class="pill orange js-status">待审核</span>';
   var opCell=(BG_EDIT&&!needRev)?BG_EDIT.cells[8].innerHTML:'<a onclick="openBgForm(\'edit\',this.closest(\'tr\'))">编辑</a><a class="gray danger" onclick="delRow(this,\'bg\')">删除</a>';
   var cntCell=(BG_EDIT&&BG_EDIT.cells[6])?BG_EDIT.cells[6].textContent:'0 · 0';
-  var trHtml='<tr data-st="'+st+'" data-share="'+share.replace(/"/g,'&quot;')+'"><td>'+name+'</td><td>'+stCell+'</td><td>'+prodName+'</td><td>¥'+parseFloat(floor).toFixed(2)+'</td><td>'+dm(document.getElementById('bgStart').value)+' ~ '+dm(document.getElementById('bgEnd').value)+'</td><td>'+stock+' / '+stock+'</td><td>'+cntCell+'</td><td>'+(BG_EDIT?BG_EDIT.cells[7].textContent:new Date().toLocaleString('sv-SE').slice(0,16))+'</td><td class="op">'+opCell+'</td></tr>';
+  var fgv=function(p){var o={};['new','spent','bought'].forEach(function(k){var a=document.getElementById(p+k);if(a&&a.value!=='')o[k]=a.value});return o;};
+  var frData=JSON.stringify({on:BGF.set.on,min:fgv('fgMin-'),max:fgv('fgMax-'),newKind:BGF.set.newKind,newLimit:(document.getElementById('fgNewLimit')||{}).value||BGF.set.newLimit,spentAmt:(document.getElementById('fgSpentAmt')||{}).value||BGF.set.spentAmt,prods:(BGF.set.prods||[]).slice()});
+  var trHtml='<tr data-st="'+st+'" data-share="'+share.replace(/"/g,'&quot;')+'" data-start="'+document.getElementById('bgStart').value+'" data-end="'+document.getElementById('bgEnd').value+'" data-fr="'+frData.replace(/"/g,'&quot;')+'"><td>'+name+'</td><td>'+stCell+'</td><td>'+prodName+'</td><td>¥'+parseFloat(floor).toFixed(2)+'</td><td>'+dm(document.getElementById('bgStart').value)+' ~ '+dm(document.getElementById('bgEnd').value)+'</td><td>'+stock+' / '+stock+'</td><td>'+cntCell+'</td><td>'+(BG_EDIT?BG_EDIT.cells[7].textContent:new Date().toLocaleString('sv-SE').slice(0,16))+'</td><td class="op">'+opCell+'</td></tr>';
   if(BG_EDIT&&BG_EDIT.parentNode)BG_EDIT.outerHTML=trHtml;
   else document.getElementById('bgRows').insertAdjacentHTML('afterbegin',trHtml);
   applyTable('bg');

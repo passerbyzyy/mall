@@ -40,6 +40,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .nav-sub .nav-item{padding:7px 10px;font-size:12px;gap:8px;color:var(--t3)}
 .nav-sub .nav-item .dot{width:5px;height:5px;background:#c9ced6}
 .nav-sub .nav-item.active{color:var(--red)}
+/* 三级子级（如「活动说明」挂在「首页助力砍价弹窗」下）：缩进更深、字号更小 */
+.nav-sub.sub2{padding-left:14px}
+.nav-sub.sub2 .nav-item{padding:6px 8px;font-size:11.5px}
+.nav-sub.sub2 .nav-item .dot{width:4px;height:4px}
 .legend{background:#fff;border-radius:14px;padding:14px 16px;font-size:12px;color:var(--t2);line-height:1.9;box-shadow:0 2px 10px rgba(0,0,0,.04)}
 .legend b{color:var(--t1)}
 
@@ -676,6 +680,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .bj-floor i{font-style:normal;font-size:10px;display:block;opacity:.95}
 .bj-floor b{display:block;font-size:13px}
 .bj-btn{width:100%;margin-top:8px;border:none;border-radius:999px;padding:11px 0;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(90deg,#ffa53c,#ff6a1f);cursor:pointer}
+/* 助力砍价弹窗 · 活动规则入口（按钮下方弱化文字链，进入活动说明页） */
+.bj-rule{margin-top:9px;font-size:10px;color:#8a5a20;cursor:pointer}
+/* 活动说明页（助力砍价活动）：活动规则 + 活动说明两块内容，均由后台富文本配置 */
+.ar{padding:14px 14px 12px}
+.ar-t{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--t1);margin-bottom:8px}
+.ar-t::before{content:'';width:3px;height:12px;border-radius:2px;background:var(--red)}
+.ar ol{margin:0;padding-left:15px}
+.ar ol li{font-size:11px;color:var(--t2);line-height:1.85;margin-bottom:3px}
+.ar ol li::marker{color:var(--red);font-weight:700;font-size:11px}
+.ar p{font-size:11px;color:var(--t2);line-height:1.85;margin-bottom:5px}
+.ar p:last-child{margin-bottom:0}
 /* 广告弹窗（店铺版）底卡：进店入口 */
 .ad-simg{background:linear-gradient(135deg,#ffe3d0,#ffd9e2);font-size:26px}
 .ad-go{color:var(--t2);font-size:11px}
@@ -721,7 +736,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       <div class="nav-sub" id="ns-home">
         <div class="nav-item" data-act="navAdPop" data-sec="home"><span class="dot"></span>首页广告弹窗（商品）</div>
         <div class="nav-item" data-act="navAdPopShop" data-sec="home"><span class="dot"></span>首页广告弹窗（店铺）</div>
-        <div class="nav-item" data-act="navBjPop" data-sec="home"><span class="dot"></span>首页助力砍价弹窗</div>
+        <div class="nav-item" data-act="navBjPop" data-sec="home"><span class="dot"></span>首页助力砍价弹窗<span class="nav-tw" data-sub="ns-bj" onclick="navTw(event,'ns-bj')">▸</span></div>
+        <div class="nav-sub sub2" id="ns-bj">
+          <div class="nav-item" data-act="navActRule" data-sec="home"><span class="dot"></span>活动说明</div>
+        </div>
       </div>
       <div class="nav-item lv1" data-go="coupons"><span class="dot"></span>优惠券</div>
       <div class="nav-item lv1" data-go="cart"><span class="dot"></span>购物车</div>
@@ -1043,8 +1061,33 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
               </div>
               <div class="bj-shop" onclick="closeMask('bjMask');NAV_ACT.navShop()">🏬 优品生活旗舰店<span class="bj-go">进店 ›</span></div>
               <button class="bj-btn" onclick="toast('前往参与助力砍价活动')">立即查看</button>
+              <div class="bj-rule" onclick="closeMask('bjMask');NAV_ACT.navActRule()">活动规则 ›</div>
             </div>
           </div>
+
+          <!-- 活动说明页（助力砍价活动）：展示管理后台配置的「活动规则」+「活动说明」两块内容 -->
+          <section class="screen" id="act-rule">
+            <div class="hd"><span class="back" onclick="goBack('home')">‹</span>活动说明</div>
+            <div class="pad" style="padding-top:12px">
+              <div class="card ar">
+                <div class="ar-t">活动规则</div>
+                <ol>
+                  <li>活动时间：2026-12-01 00:00 — 2026-12-31 23:59，活动结束自动下线。</li>
+                  <li>参与方式：在活动页发起砍价后邀请好友助力，每次助力随机砍掉一定金额，砍至底价即可以底价购买。</li>
+                  <li>助力规则：同一好友对同一活动每天可助力 1 次，不可为自己助力。</li>
+                  <li>购买限制：每场活动每人限购 1 件，活动商品数量有限、先到先得，售完即止。</li>
+                  <li>底价说明：底价为该活动商品最低成交价，达到底价后可在活动有效期内下单。</li>
+                </ol>
+              </div>
+              <div class="card ar">
+                <div class="ar-t">活动说明</div>
+                <p>助力金额为随机金额，具体以页面实际展示为准。</p>
+                <p>活动商品是否支持退换，以商品详情页「服务说明」为准。</p>
+                <p>同一手机号或同一账号视为同一参与人。</p>
+                <p>如遇商品库存不足、门店暂停营业等情况，活动将提前结束，已砍金额不再保留。</p>
+              </div>
+            </div>
+          </section>
 
           <!-- 视频播放页（广告弹窗视频位进入）：全屏黑底，返回 + 观看进度/奖励角标 + 视频区 + 底栏（随弹窗来源展示商品 / 店铺） -->
           <section class="screen vid-scr" id="video-ad">
@@ -1522,7 +1565,7 @@ var SHOP={
 };
 
 /* ---------- 页面标题与便签注释（注释只出现在手机区域外，按页面归属展示） ---------- */
-var TITLES={home:'C端首页',coupons:'优惠券',shop:'店铺主页','coupon-goods':'券可用商品',cart:'购物车',checkout:'确认订单',goods:'商品详情',orders:'订单列表','order-detail':'订单详情','refund-apply':'选择售后类型','refund-apply2':'申请售后','refund-detail':'售后详情','video-ad':'视频播放'};
+var TITLES={home:'C端首页',coupons:'优惠券',shop:'店铺主页','coupon-goods':'券可用商品',cart:'购物车',checkout:'确认订单',goods:'商品详情',orders:'订单列表','order-detail':'订单详情','refund-apply':'选择售后类型','refund-apply2':'申请售后','refund-detail':'售后详情','video-ad':'视频播放','act-rule':'活动说明'};
 /* 注释正文按句读换行，便于阅读定位 */
 function fmtNote(p){
   return p.replace(/([；。])<br>/g,'$1@@K@@')
@@ -1554,6 +1597,9 @@ var NOTES={
   'home-bj':[
     {t:'助力砍价活动 · 店铺信息展示',g:'规则',p:'助力砍价活动相关页面包括：<b>助力砍价活动弹窗、助力砍价活动列表（进行中的活动、参与过的活动）、助力活动页面、获取参与资格页面、助力详情页、好友助力页</b>。以上所有页面，<b>凡是商家端创建的助力砍价活动，都需要展示店铺信息，并且支持点击进入店铺主页</b>。'},
     {t:'助力砍价活动 · 指定商品购买条件',g:'规则',p:'若活动设置了购买门槛：<b>① 参与者需购买指定商品才能创建（参与）活动</b>，或 <b>② 好友需购买指定商品才能助力</b>——点击后进入<b>对应商品详情页</b>下单，<b>支付完成后通过支付结果页的弹窗再次返回活动页 / 助力页</b>，继续参与活动或完成助力。'}
+  ],
+  'act-rule':[
+    {t:'内容来源',g:'规则',p:'<b>活动规则</b>是活动创建后<b>系统自动生成</b>的（按活动配置的时间、参与方式、助力规则等自动生成文案，无需人工填写）；<b>活动说明</b>是<b>手动配置</b>的富文本字段，<b>若未配置则不展示「活动说明」模块</b>（不出现空标题、不留白）。'}
   ],
   'video-ad':[
     {t:'页面说明',g:'说明',p:'广告视频<b>全屏播放页</b>，由广告弹窗视频位进入。页内商品卡 / 店铺卡 / 助力砍价活动条<b>内容与交互和广告弹窗完全一致</b>；返回按钮交互同弹窗 ✕：<b>有观看奖励弹「完成观看可获取奖励」确认，未设置奖励直接返回</b>。'}
@@ -1716,6 +1762,8 @@ function navTw(e,subId){
   e.stopPropagation();
   var s=$(subId);
   if(s.classList.contains('open')){s.classList.remove('open');e.currentTarget.classList.remove('on')}
+  /* 三级子级（如「活动说明」挂在「首页助力砍价弹窗」下）只展开自身，不收起父级 */
+  else if(s.classList.contains('sub2')){s.classList.add('open');e.currentTarget.classList.add('on')}
   else openSub(subId);
 }
 /* 通用返回：弹出历史栈顶回上一页；栈空时回退到该页默认上级 fallback */
@@ -2781,7 +2829,19 @@ var NAV_ACT={
      弹窗打开期间右侧注释只展示该弹窗的说明（首页完整注释在弹窗关闭后恢复） */
   navAdPop:function(el){go('home',el);$('adMask').classList.add('show');renderNotes('home-ad')},
   navAdPopShop:function(el){go('home',el);$('adMask2').classList.add('show');renderNotes('home-ad')},
-  navBjPop:function(el){go('home',el);$('bjMask').classList.add('show');renderNotes('home-bj')},
+  navBjPop:function(el){
+    go('home',el);$('bjMask').classList.add('show');renderNotes('home-bj');
+    /* 点开助力砍价弹窗时自动展开其子级「活动说明」 */
+    var sub=$('ns-bj');if(sub){sub.classList.add('open');var tw=document.querySelector('#nav .nav-tw[data-sub="ns-bj"]');if(tw)tw.classList.add('on')}
+  },
+  /* 「活动说明」页：助力砍价活动的活动规则 + 活动说明（内容由管理后台配置）
+     从助力砍价弹窗「活动规则 ›」进入时无导航元素，自动定位到本页导航项高亮 */
+  navActRule:function(el){
+    /* 先展开「C端首页」与「首页助力砍价弹窗」两级，保证导航项可见可高亮 */
+    openSub('ns-home');
+    var sub=$('ns-bj');if(sub){sub.classList.add('open');var tw=document.querySelector('#nav .nav-tw[data-sub="ns-bj"]');if(tw)tw.classList.add('on')}
+    go('act-rule',el||document.querySelector('#nav .nav-item[data-act="navActRule"]'));
+  },
   navShop:function(el){go('shop',el)},
   navGoods:function(el){go('goods',el)}
 };
