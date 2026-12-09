@@ -250,6 +250,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .frow{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
 .frow:last-child{margin-bottom:0}
 .frow>label{width:110px;flex:none;font-size:12px;color:var(--t2);padding-top:7px;text-align:right}
+/* 从属于上一行的配置（如参与门槛展开的指定商品 / 消费门槛）：左侧缩进并带竖向引导线，不与父级字段对齐 */
+.frow.sub{margin-left:110px;padding-left:12px;border-left:2px solid #e6e9ee}
+.frow.sub>label{width:88px}
 .fctl{flex:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .in{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12px;outline:none;width:240px;color:var(--t1)}
 /* 下拉选择触发框（非原生 select 的单选入口，如广告关联助力砍价） */
@@ -297,7 +300,7 @@ textarea.in{width:100%;height:64px;resize:none}
 .fg-check{width:14px;height:14px;accent-color:var(--pri);cursor:pointer;vertical-align:middle}
 .fg-radio{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--t2);cursor:pointer}
 .fg-radio input{width:13px;height:13px;accent-color:var(--pri);margin:0;cursor:pointer}
-.fg-type-label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--t1)}
+.fg-type-label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--t1);white-space:nowrap;width:auto!important;flex:none;min-width:110px}
 .sw{width:34px;height:19px;border-radius:10px;background:#d6d9e0;position:relative;cursor:pointer;transition:.2s;flex:none}
 .sw::after{content:'';position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;transition:.2s}
 .sw.on{background:var(--pri)}
@@ -1767,7 +1770,7 @@ textarea.in{width:100%;height:64px;resize:none}
     <span class="ov-close" onclick="closeOv('ov-bg')">×</span>
   </div>
   <div class="ov-body">
-    <div class="rev-tip eo" id="bgRevTip" style="display:none">编辑时仅<b>活动名称</b>、<b>分享文案</b>、<b>素材图</b>与<b>活动说明</b>改动需重新提交平台审核；开始 / 结束时间、助力底价、任务有效期、活动库存与助力规则改动保存即生效。</div>
+    <div class="rev-tip eo" id="bgRevTip" style="display:none">编辑时仅<b>活动名称</b>、<b>分享文案</b>、<b>素材图</b>与<b>活动说明</b>改动需重新提交平台审核；开始 / 结束时间、助力底价、任务有效期、活动库存与助力活动规则改动保存即生效。</div>
     <div id="bgLockTip" class="card" style="display:none;background:#fff8e6;border-color:#f0dc84"><b style="color:#8a6a00;font-size:12px">活动进行中：仅可修改活动名称、结束时间、分享文案、素材图、助力底价、任务有效期、活动库存、助力减额与活动说明；开始时间、活动商品与参与规则已锁定。改动活动名称 / 分享文案 / 素材图 / 活动说明会重新提交平台审核（活动照常运行、通过后替换），其余字段保存即生效。</b></div>
     <div class="frm">
       <h5>基础信息</h5>
@@ -1810,17 +1813,17 @@ textarea.in{width:100%;height:64px;resize:none}
       <div class="frow"><label class="req">活动库存</label><div class="fctl"><input class="in" id="bgStock" type="number" value="100" style="width:100px"><span class="hint">商家自定义配额，与商品实际库存不挂钩；新建须 ≥1，仅进行中编辑可改为 0（已砍完收口，改大即追加）</span></div></div>
     </div>
     <div class="frm">
-      <h5>助力规则</h5>
+      <h5>助力活动规则</h5>
       <div class="frow"><label>未助力到底价可下单</label><div class="fctl">
         <span class="chip on" data-v="no" onclick="bgChipNo(this)">否</span><span class="chip" data-v="yes" onclick="bgChipNo(this)">是</span>
       </div></div>
       <div class="frow"><label>参与门槛</label><div class="fctl">
         <span class="chip on" data-v="none" onclick="bgGate(this,'none')">无门槛</span><span class="chip" data-v="spec" onclick="bgGate(this,'spec')">购买过指定商品</span>
       </div></div>
-      <div class="frow" id="bgGatePickRow" style="display:none"><label class="req">指定商品</label><div class="fctl">
+      <div class="frow sub" id="bgGatePickRow" style="display:none"><label class="req">指定商品</label><div class="fctl">
         <div id="bgGatePickBox" style="flex:1"></div>
       </div></div>
-      <div class="frow" id="bgGateAmtRow" style="display:none"><label class="req">消费门槛</label><div class="fctl">
+      <div class="frow sub" id="bgGateAmtRow" style="display:none"><label class="req">消费门槛</label><div class="fctl">
         <span style="font-size:12px;color:var(--t2)">指定商品消费满</span>
         <input class="in" id="bgGateAmt" type="number" placeholder="如：99" style="width:110px">
         <span style="font-size:12px;color:var(--t2)">元可参与</span>
@@ -1891,7 +1894,7 @@ textarea.in{width:100%;height:64px;resize:none}
         <span class="chip" data-v="store" onclick="adPos(this)">门店页（平台广告位）</span>
       </div>
       <div class="hint" id="adPosHint" style="margin-top:8px">首页 / 门店页每日各 2 个广告位，投放覆盖全部所选位置，任一位置当日投满则该日期不可选</div>
-      <div class="hint" id="adStoreLimitTip" style="display:none;margin-top:6px">同一经销商在同一门店最多同时投放 <b id="adStoreLimitNum">4</b> 个广告，<b>已达上限的门店不可选择</b>（需先结束该门店已有广告）</div>
+      <div class="hint" id="adStoreLimitTip" style="display:none;margin-top:6px">同一商家在同一门店最多同时投放 <b id="adStoreLimitNum">4</b> 个广告，<b>已达上限的门店不可选择</b>（需先结束该门店已有广告）</div>
       <div class="frow" id="adStoreRow" style="display:none;margin-top:10px"><label class="req">线下门店</label><div class="fctl" style="position:relative" id="adStoreDd">
         <div class="dd-box empty" id="adStoreBox" onclick="adStoreDdToggle(event)">请选择线下门店（多选）<span class="caret">▾</span></div>
         <div class="dd-panel" id="adStorePanel" onclick="event.stopPropagation()">
@@ -2116,7 +2119,7 @@ var NOTES={
   bargain:[
     {t:'列表列序',g:'结构',p:'活动列序：活动名称 → <b>状态（紧跟活动名称，扫活动列表时先看状态判断能否操作）</b> → 活动商品 → 底价 → 活动时间 → 活动库存 → 参与中 · 已成交 → <b>创建时间（置于操作前最后一列，用于追溯活动建立时间，格式 YYYY-MM-DD HH:mm）</b> → 操作。'},
     {t:'砍价状态集合',g:'交互',p:'活动状态 7 种：<b>待审核（橙，仅商家可见、买家不可参与） / 审核驳回（红，状态下方「查看原因」入口） / 待发布（审核通过未发布，仅商家可见） / 未开始（已发布、开始时间未到） / 进行中 / 已结束（超过结束时间自动流转） / 已终止（商家手动终止）</b>；进行中活动<b>库存砍完</b>时展示橙色<b>「已砍完」小标</b>（新买家暂不可发起，已参与任务不受影响）。'},
-    {t:'平台审核',g:'规则',p:'助力砍价复审字段：<b>仅「活动名称」「分享文案」「素材图」「活动说明」改动需重新提交平台审核</b>（均为买家端可见的传播与展示内容，审核对象为违禁词、绝对化用语如「全网最低价」、与实际优惠不符的表述、素材含水印或未授权品牌标识）；<b>开始 / 结束时间、助力底价、任务有效期、活动库存、助力规则与活动规则改动保存即生效</b>，不重审。<b>审核通过后进入「待发布」</b>，由商家发布后按开始时间流转。通用机制（新建必审、「改后复审」红标、驳回「查看原因」、改版审核中、无审核入口）见数据大屏「平台审核通用机制」。'},
+    {t:'平台审核',g:'规则',p:'助力砍价复审字段：<b>仅「活动名称」「分享文案」「素材图」「活动说明」改动需重新提交平台审核</b>（均为买家端可见的传播与展示内容，审核对象为违禁词、绝对化用语如「全网最低价」、与实际优惠不符的表述、素材含水印或未授权品牌标识）；<b>开始 / 结束时间、助力底价、任务有效期、活动库存、助力活动规则与活动规则改动保存即生效</b>，不重审。<b>审核通过后进入「待发布」</b>，由商家发布后按开始时间流转。通用机制（新建必审、「改后复审」红标、驳回「查看原因」、改版审核中、无审核入口）见数据大屏「平台审核通用机制」。'},
     {t:'操作规则',g:'交互',p:'<b>待发布可「发布」</b>（买家端可见可参与，按开始时间自动流转未开始 / 进行中）；<b>进行中可「终止」</b>（二次确认：未完成的砍价任务（助力中 / 助力成功）同步置为已失效，已下单的任务与订单正常履约，终止不可恢复）；<b>待审核、审核驳回、待发布与未开始可「编辑」「删除」</b>（均未开启、无交易，二次确认后删除，无资金损失）；<b>进行中不可直接删除</b>（已有用户参与）；已结束 / 已终止仅可查看（数据仍可查，用于对账）。'},
     {t:'编辑锁定规则',g:'规则',p:'<b>待审核、审核驳回、待发布与未开始</b>——全部字段可编辑；保存时<b>按字段判定是否重审</b>（复审字段见「平台审核」），只改其他字段保留原状态、保存即生效；<b>进行中</b>——可修改活动名称、结束时间、分享文案、素材图、助力底价、任务有效期、<b>活动库存（可改为 0 收口：已砍完后新买家暂不可发起砍价、已参与任务不受影响，改大即追加配额）</b>、助力减额区间、活动说明；<b>开始时间、活动商品、参与规则锁定</b>，页顶展示锁定提示条，<b>活动不下架继续运行</b>，改复审字段的「改版审核中」处理见「平台审核」；底价与任务有效期修改后，<b>修改前已参与的任务按参与时配置执行</b>。'},
     {t:'活动规则（自动生成）',g:'表单',p:'<b>只读文本，按上方活动配置自动生成</b>，位于「活动说明」上方，展示在买家端活动页供顾客查看，<b>商家不可编辑</b>：包含活动时间、活动商品与助力底价、参与方式（各好友类型的助力减额区间）、可助力好友、下单时限（任务有效期）、活动库存与售后退款说明；<b>「未助力到底价可下单」选「是」时</b>补充未减至底价可按当前砍至价格下单的说明；<b>参与门槛开启时</b>补充门槛商品与累计实付金额。<b>配置修改后规则实时刷新</b>；活动时间、活动商品、助力底价与可助力好友类型未配置齐时，区块内展示配置引导提示。'},
@@ -5198,7 +5201,7 @@ function adPos(el){
   updateAdDates();
   updateAdStores();
 }
-/* 同一经销商在同一门店最多同时投放广告数量：由平台「商家配置 - 广告投放」下发，达上限门店不可选 */
+/* 同一商家在同一门店最多同时投放广告数量：由平台「商家配置 - 广告投放」下发，达上限门店不可选 */
 var AD_STORE_LIMIT=4;
 /* 各线下门店当前投放中的广告数（演示数据） */
 var AD_STORE_LIVE={'朝阳大悦城店':2,'望京凯德MALL店':4,'五道口店':1};
@@ -5206,7 +5209,7 @@ var AD_STORE_LIVE={'朝阳大悦城店':2,'望京凯德MALL店':4,'五道口店'
 function adStoreItemClick(el,e){
   if(el.classList.contains('full')){
     if(e)e.preventDefault();
-    toast('该门店已有 '+AD_STORE_LIMIT+' 个广告在投放，已达「同一经销商在同一门店最多同时投放 '+AD_STORE_LIMIT+' 个广告」上限，请先结束该门店已有广告或改选其他门店');
+    toast('该门店已有 '+AD_STORE_LIMIT+' 个广告在投放，已达「同一商家在同一门店最多同时投放 '+AD_STORE_LIMIT+' 个广告」上限，请先结束该门店已有广告或改选其他门店');
   }
 }
 /* 线下门店下拉多选：勾选「门店页」投放位置时展示；链接商品时展示选品标签，门店发货仅已选品门店可选 */
