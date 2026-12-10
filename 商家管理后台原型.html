@@ -4400,20 +4400,7 @@ function cpnScope(el){
 }
 function openProdPick(target){
   PICK.target=target;PICK.multi=(target==='cpn'||target==='bgGate'||target==='bgFriend'||target==='decoHot');
-  if(target==='decoHot'){
-    /* 店铺装修选品：行式列表（非营销选品场景，保留行式样式） */
-    var phy0=[['无线蓝牙耳机 Pro','数码配件 › 耳机','¥299.00'],['纯棉圆领短袖 T 恤','服饰鞋包 › 男装 › T恤','¥89.00'],['智能运动手表 S2','数码配件 › 智能穿戴','¥899.00']];
-    var loc0=[['优品轻食双人套餐','餐饮美食 › 轻食简餐','¥128.00'],['单人自助午餐','餐饮美食 › 轻食简餐','¥68.00'],['下午茶双人券','餐饮美食 › 饮品甜品','¥98.00']];
-    var list0=biz()==='phy'?phy0:loc0;
-    var h0='<div class="hint" style="margin-bottom:10px">按门店经营业务展示在售商品（'+(biz()==='phy'?'实物商品':'本地生活商品')+'）</div>';
-    for(var i=0;i<list0.length;i++){
-      h0+='<div class="pk-row" onclick="pkProd(this)"><span class="radio-dot"></span><b>'+list0[i][0]+'</b><span class="r">'+list0[i][1]+' · '+list0[i][2]+'</span></div>';
-    }
-    var foot0=PICK.multi?'<button class="btn btn-ghost" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="pkProdDone()">确认</button>'
-      :'<button class="btn btn-ghost" onclick="closeModal()">取消</button>';
-    openModal('选择商品',h0,foot0);
-    return;
-  }
+  /* 店铺装修热卖商品与轮播图/横图共用「筛选栏 + 表格」选品弹窗：已选回填、多选、下架商品置灰不可选 */
   /* 营销选品弹窗统一「筛选栏 + 表格」样式（优惠券/广告/砍价通用）：类目完整路径、价格为规格价区间 */
   /* 已选商品作为种子回填：单选预选中、多选预勾选，支持重新选择 */
   var seed=[];
@@ -4422,6 +4409,7 @@ function openProdPick(target){
   else if(target==='cpn')seed=CPN.picked.slice();
   else if(target==='bgGate')seed=BGF.gateProd.slice();
   else if(target==='bgFriend')seed=BGF.set.prods.slice();
+  else if(target==='decoHot')DECO.hot.forEach(function(p){seed.push(p.name);});
   PICK.picked=seed;
   var h='<div class="pk-filter">'+
     '<select class="in" id="bgPickSt" style="width:110px" onchange="bgPickRows()"><option value="all">全部状态</option><option value="上架">上架</option><option value="下架">下架</option></select>'+
