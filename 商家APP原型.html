@@ -205,6 +205,21 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .prod .edit-btn{font-size:12px;color:var(--red);border:1px solid var(--red);border-radius:6px;padding:3px 12px;cursor:pointer;white-space:nowrap}
 .prod .shelf-btn{font-size:12px;color:#fff;background:var(--red);border:1px solid var(--red);border-radius:6px;padding:3px 12px;cursor:pointer;white-space:nowrap}
 .prod .reject-reason{font-size:10px;color:var(--red);background:var(--red-l);border-radius:6px;padding:5px 8px;margin-top:8px;line-height:1.5}
+/* 复审中：列表状态旁「复审内容」入口与待审内容页（仅展示本次修改且需审核的字段） */
+.prod .pend-link{font-size:11px;color:#b8860b;text-decoration:underline;cursor:pointer;margin-left:8px;white-space:nowrap}
+.pend-card{background:#fff;border-radius:12px;padding:0 14px}
+.pend-field{padding:13px 0;border-bottom:1px solid #f2f3f5}
+.pend-field:last-child{border-bottom:0}
+.pend-field .k{font-size:12px;color:var(--t3);margin-bottom:6px}
+.pend-field .v{font-size:13px;color:#b8860b;line-height:1.7;word-break:break-all}
+.pend-gal{display:flex;flex-wrap:wrap;gap:6px}
+.pend-gal .g{width:56px;height:56px;border-radius:8px;background:#f4f6f9;display:flex;align-items:center;justify-content:center;color:#aeb6c2}
+.pend-vid{display:flex;align-items:center;gap:8px;margin-top:6px}
+.pend-vid .lb{flex:none;font-size:11px;color:var(--t3)}
+.pend-vid .vt{display:inline-flex;align-items:center;gap:6px;border:1px solid #d6e2ff;background:#fff;border-radius:6px;padding:5px 8px;font-size:11px;color:#3b82f6;min-width:0}
+.pend-vid .vt .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pend-vid .vt b{flex:none;color:var(--t3);font-weight:400}
+.pend-mode{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;background:#eaf2ff;color:#3b82f6;margin-bottom:6px}
 .switch{width:38px;height:22px;border-radius:20px;background:#d5d8dc;position:relative;cursor:pointer;transition:.2s;flex:none}
 .switch:after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .switch.on{background:var(--green)}
@@ -574,6 +589,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       <div class="nav-sub" id="ns-product" data-biz="phy">
         <div class="nav-item" data-act="prodNew" data-sec="product-create"><span class="dot"></span>发布商品</div>
         <div class="nav-item" data-act="prodEdit" data-sec="product-create"><span class="dot"></span>编辑商品</div>
+        <div class="nav-item" data-go="product-pend"><span class="dot"></span>复审内容</div>
       </div>
       <div class="nav-item lv1" data-go="product-local" data-biz="local"><span class="dot"></span>本地生活<span class="nav-tw" onclick="navTw(event,'ns-plocal')">▸</span></div>
       <div class="nav-sub" id="ns-plocal" data-biz="local">
@@ -990,6 +1006,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
               <div class="sec-title">今日核销记录</div>
               <div id="vRecords"></div>
             </div>
+          </section>
+
+          <!-- 复审内容：字段与商家后台复审抽屉一致，全部列出，审核期间线上仍展示旧版 -->
+          <section class="screen" id="product-pend">
+            <div class="hd"><span class="back" onclick="go(pendFrom)">‹</span>复审内容</div>
+            <div class="pad" id="pendBody"></div>
           </section>
 
           <!-- 本地生活商品 -->
@@ -1732,7 +1754,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 </div>
 
 <script>
-var TITLES={login:'登录',forgot:'找回密码',home:'工作台','store-pick':'选择门店',product:'商品管理','product-local':'本地生活商品','product-create':'发布商品','sku-edit':'规格与库存（SKU）','detail-edit':'商品详情','video-edit':'商品视频','freight-list':'运费模板管理','freight-create':'新建运费模板',marketing:'营销工具','coupon-list':'优惠券','bargain-list':'助力砍价','bargain-edit':'新建助力砍价','bargain-friend':'可助力好友类型','bargain-data':'活动数据','ad-list':'广告活动','ad-data':'广告数据','ad-edit':'新建广告活动','ad-recharge':'充值','ad-logs':'营销账户记录','coupon-create':'新建优惠券','coupon-goods':'选择适用商品',aftersale:'售后管理','aftersale-detail':'售后详情','addr-list':'退货地址','addr-edit':'编辑退货地址',verify:'扫码核销',preview:'商品预览',order:'订单管理','order-detail':'订单详情',data:'数据中心（含退款）',me:'我的 / 设置','shop-info':'店铺信息',account:'账号与安全',help:'帮助中心',about:'关于商家APP'};
+var TITLES={login:'登录',forgot:'找回密码',home:'工作台','store-pick':'选择门店',product:'商品管理','product-local':'本地生活商品','product-pend':'复审内容','product-create':'发布商品','sku-edit':'规格与库存（SKU）','detail-edit':'商品详情','video-edit':'商品视频','freight-list':'运费模板管理','freight-create':'新建运费模板',marketing:'营销工具','coupon-list':'优惠券','bargain-list':'助力砍价','bargain-edit':'新建助力砍价','bargain-friend':'可助力好友类型','bargain-data':'活动数据','ad-list':'广告活动','ad-data':'广告数据','ad-edit':'新建广告活动','ad-recharge':'充值','ad-logs':'营销账户记录','coupon-create':'新建优惠券','coupon-goods':'选择适用商品',aftersale:'售后管理','aftersale-detail':'售后详情','addr-list':'退货地址','addr-edit':'编辑退货地址',verify:'扫码核销',preview:'商品预览',order:'订单管理','order-detail':'订单详情',data:'数据中心（含退款）',me:'我的 / 设置','shop-info':'店铺信息',account:'账号与安全',help:'帮助中心',about:'关于商家APP'};
 var TABS={home:1,order:1,me:1};
 
 /* 店铺业务类型：每家门店单一业务（phy=实物商品 / local=本地生活，入驻时二选一）；地址加 ?shop=phy / ?shop=local 可强制预览对应业务形态。实际以服务端开通类型为准 */
@@ -1862,7 +1884,7 @@ var NOTES={
   'ad-edit':[
     {t:'页面结构',g:'导航',p:'由<b>广告活动列表「＋ 新建广告活动」按钮或卡片「编辑」按钮</b>进入（<b>任意状态点击卡片进只读查看态</b>），顶部返回箭头回列表页。<b>页面标题区分新建 / 编辑 / 查看三态</b>：「新建广告活动 / 编辑广告活动 / 查看广告活动」；表单区块与保存校验见下方注释。'},
     {t:'基本信息',g:'表单',p:'活动名称 ≤20 字；<b>活动图片</b>上传后进入<b>内置裁剪工具</b>（裁剪框按目标比例显示，拖动 + 缩放），确认后自动裁剪适配 <b>552×352</b> 标准尺寸（单张，右上角 × 可移除重传）。<br><b>链接类型</b>二选一：<b>店铺主页</b>（广告点击跳转店铺主页）或<b>商品</b>——链接商品时需先选择<b>由谁发货</b>（物流发货 / 门店发货；选项随<b>当前门店入驻勾选的发货方式</b>展示，未勾选「线下门店（配送或自提）」不展示门店发货选项；<b>本地生活门店不展示「由谁发货」整行</b>——本地生活商品到店核销，无物流发货概念），再选择<b>商品（单选）</b>：选品弹窗<b>无业务 tab，列表按当前门店经营业务展示对应在售商品</b>（<b>门店发货时实物商品仅展示已开启门店选品的商品</b>，本地生活商品为到店履约不受限）；<b>选定商品后商品卡展示该商品的发货设置标签</b>（自行发货 / 平台仓发货——以商品编辑页的发货方式设置为准，二者互斥单选必有其一；支持门店选品 / 未开门店选品）；<b>门店发货时所选商品必须已开启门店选品</b>，否则保存时拦截提示；切换发货方式时已选商品 / 门店不满足新方式的自动清空待重选。<br>页面顶部 toast 提示超出宽度时自动换行完整展示（全局提示规则）。<b>关联助力砍价（非必选）</b>——独立表单行、<b>无论链接类型是店铺主页还是商品都始终展示</b>，不与商品关联：点击打开单选弹窗，选项为<b>「不关联」+ 店铺进行中的助力砍价活动</b>（展示活动名、活动商品与底价）；关联后买家点击广告直达该砍价活动页，未关联则按链接类型跳转（商品详情页 / 店铺主页）；店铺暂无进行中的活动时仅可选择「不关联」。'},
-    {t:'投放位置与门店',g:'规则',p:'<b>首页 / 店铺主页 / 门店页（线下门店）</b>三项<b>多选</b>，至少选择一项（<b>店铺主页为商家自有页面，投放不限广告位</b>；首页与门店页为平台广告位，名额规则见「投放日期」注释）。<b>「由谁发货」选「门店发货」时投放位置联动</b>：仅「门店页」可选且<b>默认勾选、不可取消</b>，「首页 / 店铺主页」<b>置灰不可勾选</b>（取消勾选会被自动勾回并提示）；切回「物流发货」解除置灰，已勾选项保留（与商家后台同逻辑）。勾选「门店页」<b>支持多选线下门店</b>（弹窗展示门店名称与地址；<b>仅链接商品时展示门店选品标签</b>——「已选品」表示门店已配置在售商品、「未选品」门店在门店发货时置灰不可选，<b>链接店铺主页时不展示选品标签</b>）：<b>链接商品且由谁发货为「门店发货」时，仅可选择已选品的门店</b>；<b>其余情况（物流发货或链接店铺主页）全部门店可选</b>；已选门店计数回显，确认后写入创建页。<br><b>门店同时投放数量上限</b>：<b>同一商家在同一门店最多同时投放广告数量</b>由平台「商家配置 - 广告投放」下发（原型 4 个），口径为该门店<b>当前「投放中」的广告数</b>（待审核 / 审核驳回 / 待投放未上线不计数）。<b>弹窗内每个门店展示「投放中 N/4」标签</b>：未达上限为蓝色标签、可正常勾选；<b>已达上限为红色「已达上限 4/4」，该门店置灰不可选，点击提示「该门店已有 4 个广告在投放，已达同时投放上限，请先结束该门店已有广告或改选其他门店」</b>；该限制与「已选品」限制相互独立，任一命中即锁定；保存时二次校验。<br><b>由谁发货与选品 / 门店联动</b>：<b>物流发货切换为门店发货时，可选集合收缩</b>——已选门店清空、需重新选择（可选集合收缩为已选品门店，切换时提示）；<b>已选商品未开启门店选品时同样清空、需重新选择</b>（已开启则保留，无需重选）；<b>门店发货切换回物流发货时，已选门店与商品均保留</b>（可选集合放宽，已选项仍为合法子集，无需重选）。'},
+    {t:'投放位置与门店',g:'规则',p:'<b>首页 / 店铺主页 / 门店页（线下门店）</b>三项<b>多选</b>，至少选择一项（<b>店铺主页为商家自有页面，投放不限广告位</b>；首页与门店页为平台广告位，名额规则见「投放日期」注释）。勾选「门店页」<b>支持多选线下门店</b>（弹窗展示门店名称与地址；<b>仅链接商品时展示门店选品标签</b>——「已选品」表示门店已配置在售商品、「未选品」门店在门店发货时置灰不可选，<b>链接店铺主页时不展示选品标签</b>）：<b>链接商品且由谁发货为「门店发货」时，仅可选择已选品的门店</b>；<b>其余情况（物流发货或链接店铺主页）全部门店可选</b>；已选门店计数回显，确认后写入创建页。<br><b>门店同时投放数量上限</b>：<b>同一商家在同一门店最多同时投放广告数量</b>由平台「商家配置 - 广告投放」下发（原型 4 个），口径为该门店<b>当前「投放中」的广告数</b>（待审核 / 审核驳回 / 待投放未上线不计数）。<b>弹窗内每个门店展示「投放中 N/4」标签</b>：未达上限为蓝色标签、可正常勾选；<b>已达上限为红色「已达上限 4/4」，该门店置灰不可选，点击提示「该门店已有 4 个广告在投放，已达同时投放上限，请先结束该门店已有广告或改选其他门店」</b>；该限制与「已选品」限制相互独立，任一命中即锁定；保存时二次校验。<br><b>由谁发货与选品 / 门店联动</b>：<b>物流发货切换为门店发货时，可选集合收缩</b>——已选门店清空、需重新选择（可选集合收缩为已选品门店，切换时提示）；<b>已选商品未开启门店选品时同样清空、需重新选择</b>（已开启则保留，无需重选）；<b>门店发货切换回物流发货时，已选门店与商品均保留</b>（可选集合放宽，已选项仍为合法子集，无需重选）。'},
     {t:'投放日期',g:'规则',p:'按月历逐日勾选，<b>最多投放 7 天</b>。<b>广告位由管理后台按投放位置配置</b>（首页 / 门店页每日各 2 个广告位），<b>店铺主页为商家自有页面，不限广告位、每日可不限投放</b>。名额判定随所选位置联动：<b>仅勾选「店铺主页」时所有日期均可选</b>（名额栏展示蓝色「不限」，无已满标识）；<b>勾选「首页」或「门店页」时</b>，日历按<b>所选受限位置中的最少剩余名额</b>展示「剩 N / 已满」（投放覆盖全部所选位置，任一所选受限位置当日广告位已被其他商家投满则该日期不可选）；<b>切换位置勾选后，已选日期变为已满的自动移除并提示</b>。<br>过去日期不可选；已选日期以标签展示于日历下方（单个可移除），并实时统计<b>已选天数 / 还可选 / 最多投放（7 天）</b>；月份可左右切换，最早可选当月。'},
     {t:'广告视频与观看奖励',g:'表单',p:'上传广告视频：<b>仅支持 MP4 格式，最大上传 50MB（超限不可上传）；时长建议 ≤60 秒（仅表单提示、不强制拦截）；仅支持 1 个视频，重新上传即覆盖</b>。<b>观看是否获得奖励</b>二选一：选「是」需填写<b>用户观看时长</b>（秒，1-60）与<b>可获得奖励</b>（<b>0.01-5.00 元</b>），买家观看满设定时长即获得对应奖励，奖励字段下方提示<b>顾客观看满时长后因营销账户余额不足导致领奖失败，系统强制结束活动</b>；选「否」隐藏奖励设置。<br><b>保存校验</b>：活动名称（不与现有广告重复）、活动图片、投放位置、投放日期、广告视频均为必填；链接商品时发货方与商品必填；勾选门店页时投放门店必选；开启奖励时观看时长与奖励金额须在有效范围。保存后返回广告活动列表页；<b>底部按钮为「提交审核」，保存即提交平台审核</b>：<b>新建广告提交后状态为「待审核」</b>（仅商家可见），<b>审核通过后进入「待投放」</b>，投放走列表「投放」操作；<b>编辑时的复审范围＝活动名称、广告图、广告视频</b>（买家可见的全部对外内容），投放位置、投放日期、链接商品、观看奖励为经营参数、保存即生效；改名或更换素材 / 只改经营参数时各状态如何流转，统一见广告活动列表「列表卡片」注释的复审与操作规则。'}
   ],
@@ -1946,6 +1968,7 @@ var NOTES={
     {t:'搜索口径',g:'R-04',p:'支持按<b>商品名称（模糊）</b>与<b>商品ID（精确）</b>搜索，并与状态筛选联动。'},
     {t:'编辑入口',g:'R-02',p:'<b>全部状态</b>商品均可编辑（草稿/审核中/驳回/待上架/在售/已下架）。编辑复用<b>发布商品的完整表单</b>，字段与新增一致，进入时回填该商品数据。审核中商品编辑采用<b>覆盖提交</b>：更新内容后沿用当前审核流程，不新增审核单，规避审核与编辑并发冲突。'},
     {t:'编辑后状态',g:'核心策略',p:'按<b>变更字段风险分级</b>（逐字段清单见发布商品页「字段级复审规则」注释）：<br><b>① 展示信息</b>（名称 / 图集 / 详情 / 属性 / 类目 / 服务类目）→ <b>必须复审</b>；<br><b>② 经营信息</b>（市场价 / 销售价 / 库存）→ <b>免审即时生效</b>。两者都改时分别处理。<br><b>非在售商品</b>（待上架 / 已下架）改展示信息 → 回到审核中并记录来源状态，审核通过后按来源状态回落，上架动作由商家手动发起（状态回落细节见「审核通过后回落」）；<br><b>在售商品</b>改展示信息 → 保持销售状态、标记「修改审核中」，C 端展示审核通过前的旧版本，过审后新版无缝生效。'},
+    {t:'查看复审内容',g:'入口',p:'列表「复审中」标签后提供<b>「复审内容」文字链</b>，点击进入独立二级页。<b>字段与商家后台「复审内容」抽屉完全一致，全部列出</b>（商品类目 / 商品名称 / 商品标语 / 商品品牌 / 商品属性 / 规格值 / 规格名 / 商品图集 / 商品视频 / 商品详情），商品图集以缩略块呈现、商品视频按视频位列出文件名与时长、商品详情标注「图片模式」与张数；顶部说明「审核期间线上继续展示旧版本，审核通过后自动更新」。'},
     {t:'审核通过后回落',g:'状态机',p:'<b>审核通过不等于自动上架</b>。进入审核时记录来源状态（auditFrom），通过后按来源回落：<br>· 草稿 / 审核驳回 / 待上架 → <b>待上架</b>；<br>· 已下架 → <b>已下架</b>；<br>· 在售 → <b>在售</b>（清除复审标记）。<br>审核由平台侧触发，商家端无审核通过入口；上架动作始终由商家手动发起。'}
   ],
   'product-create':[
@@ -2141,6 +2164,12 @@ var NAV_RENDER={
   'store-pick':function(){renderStorePick()},
   'product':function(){prodView='phy';renderProducts(prodCurSt(),'phy')},
   'product-local':function(){prodView='local';renderProducts(prodCurSt(),'local')},
+  'product-pend':function(){
+    var box=document.getElementById('pendBody');
+    if(box&&box.getAttribute('data-pid'))return;   /* 已由列表入口渲染，保留当前商品 */
+    var p=products.filter(function(x){return x.audit})[0];
+    if(p){pendFrom=p.type==='local'?'product-local':'product';renderProdPend(p);}
+  },
   'order':function(){renderOrders()},
   'order-detail':function(){var o=(typeof curOrderId!=='undefined')?orders.filter(function(x){return x.id===curOrderId})[0]:null;if(!o&&orders.length){openOrderDetail(orders[0].id);return}if(o)renderOrderDetail(o)},
   'data':function(){renderDataChart()},
@@ -2477,7 +2506,7 @@ var products=[
   {id:'100000243',n:'四季通用健身月卡',type:'local',c:'本地生活',cat:'运动健身 › 健身卡',p:'399.00',orig:'599.00',s:200,st:'pending',auditFrom:'draft',e:'dumbbell',bg:'#e8f3ff',days:30,limit:1,pack:[{k:'通用月卡（全门店通用）',v:'1 张'}]},
   {id:'100000246',n:'五座轿车精致洗车券',type:'local',c:'本地生活',cat:'汽车养护 › 洗车',p:'39.00',orig:'59.00',s:0,st:'on_sale',e:'car',bg:'#e8f3ff',days:30,limit:1,pack:[{k:'精致洗车（含内饰吸尘）',v:'1 次'}]},
   {id:'100000244',n:'双人下午茶自助券',type:'local',c:'本地生活',cat:'餐饮美食 › 自助餐',p:'128.00',orig:'168.00',s:300,st:'rejected',e:'cake',bg:'#fce4ec',days:30,limit:2,pack:[{k:'双人下午茶自助',v:'1 份'},{k:'指定饮品',v:'2 杯'}],rej:'驳回原因：套餐内容与实拍图不符，请修改后重新提交'},
-  {id:'100000238',n:'无线蓝牙耳机 Pro',brand:'听风',c:'数码配件',p:'299.00',s:128,st:'on_sale',e:'headphone',bg:'#eef2ff',storePick:true,freight:'新疆西藏满5件包邮默认模板'},
+  {id:'100000238',n:'无线蓝牙耳机 Pro',brand:'听风',c:'数码配件',p:'299.00',s:128,st:'on_sale',e:'headphone',bg:'#eef2ff',storePick:true,freight:'新疆西藏满5件包邮默认模板',audit:true,auditFrom:'on_sale',pend:{n:'无线蓝牙耳机 Pro 2026 新款',cp:'数码配件 › 耳机',slogan:'主动降噪 · 40 小时续航 · 支持快充',brand:'听风',attr:[['材质','ABS+PC'],['降噪方式','主动降噪'],['续航','40 小时']],specVal:'标准版 / 长续航版',specName:'版本',detailMode:'图文模式',changed:['商品名称','商品标语','商品图集','商品视频','商品详情'],galleryCount:6,detailCount:6,videoSlots:{main:{max:1,label:'商品视频',list:[{id:1,name:'商品视频1.mp4',dur:'00:28',size:'58.3MB'}]},explain:{max:1,label:'商品讲解视频',list:[{id:2,name:'商品讲解视频1.mp4',dur:'02:10',size:'126.8MB'}]},detail:{max:5,label:'商品详情视频',list:[{id:3,name:'商品详情视频1.mp4',dur:'00:45',size:'72.6MB'}]}}}},
   {id:'100000176',n:'纯棉圆领短袖 T 恤',brand:'简衣',c:'服饰鞋包',p:'89.00',s:543,st:'on_sale',e:'tshirt',bg:'#fef3e2',shipSelf:0,platShip:1},
   {id:'100000512',n:'每日现焙坚果大礼包',brand:'麦野',c:'食品饮料',p:'69.00',s:0,st:'on_sale',e:'nut',bg:'#fff7e6',freight:'新疆西藏满5件包邮默认模板'},
   {id:'100000415',n:'智能运动手表 S2',brand:'观野',c:'数码配件',p:'899.00',s:0,st:'off_sale',e:'watch',bg:'#e8f7ef'},
@@ -2506,16 +2535,65 @@ function renderProducts(f,view){
   document.getElementById(boxId).innerHTML=list.map(function(p,i){
     var s=ST[p.st];var sw=canToggle[p.st]?'<div class="switch '+(p.st==='on_sale'?'on':'')+'" title="'+(p.st==='on_sale'?'点击下架':'点击上架')+'" onclick="toggleProd(\''+p.n+'\')"></div>':(p.st==='pending_sale'?'<span class="shelf-btn" onclick="shelfProd(\''+p.n+'\')">上架</span>':'');
     var edit='<span class="edit-btn" onclick="openEdit(\''+p.n+'\')">编辑</span>';
-    var statusTag=p.audit?'<span class="pill orange" style="margin-left:6px">修改审核中 · 展示旧版</span>':((p.st==='pending'&&p.auditFrom)?'<span class="pill blue" style="margin-left:6px">'+((p.auditFrom==='draft'||p.auditFrom==='rejected')?'首次发布':'复审 · 原状态 '+ST[p.auditFrom].t)+'</span>':'');
+    var statusTag=p.audit?'<span class="pill orange" style="margin-left:6px" title="线上继续展示旧版，审核通过后自动更新">复审中</span>':((p.st==='pending'&&p.auditFrom)?'<span class="pill blue" style="margin-left:6px">'+((p.auditFrom==='draft'||p.auditFrom==='rejected')?'首次发布':'复审 · 原状态 '+ST[p.auditFrom].t)+'</span>':'');
+    var pendEntry=p.audit?'<span class="pend-link" onclick="showProdPend(\''+escAttr(p.n)+'\')">复审内容</span>':'';
     /* 售罄角标：在售且库存/限售名额为 0 时挂在状态旁，非独立状态 */
     var soldTag=(p.st==='on_sale'&&(p.s||0)===0)?'<span class="pill orange" style="margin-left:6px">售罄</span>':'';
     return '<div class="prod"><div class="thumb">'+ic(p.e,26)+'</div><div class="info"><h4>'+p.n+'</h4><div class="meta">ID '+p.id+' · '+(p.type==='local'?(p.cat||p.c):p.c)+' · '+(p.type==='local'?'限售':'库存')+' <b>'+p.s+'</b></div><div class="price">¥'+p.p+'</div>'+
-      (p.rej?'<div class="reject-reason">'+p.rej+'</div>':'')+'<div class="bottom"><span><span class="pill '+s.c+'">'+s.t+'</span>'+soldTag+statusTag+'</span><span style="display:flex;align-items:center;gap:10px">'+edit+sw+'</span></div></div></div>';
+      (p.rej?'<div class="reject-reason">'+p.rej+'</div>':'')+'<div class="bottom"><span><span class="pill '+s.c+'">'+s.t+'</span>'+soldTag+statusTag+pendEntry+'</span><span style="display:flex;align-items:center;gap:10px">'+edit+sw+'</span></div></div></div>';
   }).join('')||'<div class="hint" style="padding:30px 0">该状态下暂无商品</div>';
   document.getElementById(cntId).textContent='共 '+list.length+' 件商品';
 }
 document.querySelectorAll('#prodFilter span').forEach(function(s){s.addEventListener('click',function(){prodView='phy';document.querySelectorAll('#prodFilter span').forEach(function(x){x.classList.remove('on')});s.classList.add('on');renderProducts(s.dataset.st,'phy')})});
 document.querySelectorAll('#prodFilterL span').forEach(function(s){s.addEventListener('click',function(){prodView='local';document.querySelectorAll('#prodFilterL span').forEach(function(x){x.classList.remove('on')});s.classList.add('on');renderProducts(s.dataset.st,'local')})});
+/* 复审内容：字段与商家后台复审抽屉完全一致，全部列出（类目 / 名称 / 标语 / 品牌 / 属性 / 规格值 / 规格名 / 图集 / 视频 / 详情） */
+var pendFrom='product';
+function renderProdPend(p){
+  if(!p)return;
+  var box=document.getElementById('pendBody');if(!box)return;
+  box.setAttribute('data-pid',p.id||'');
+  var d=p.pend||{};
+  var row=function(k,v){return '<div class="pend-field"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>'};
+  var thumbs=function(n){
+    var g='';for(var i=0;i<n;i++)g+='<span class="g">'+ic('image',18)+'</span>';
+    return '<div class="pend-gal">'+g+'</div>';
+  };
+  var body='';
+  if(d.cp)body+=row('商品类目',escAttr(d.cp));
+  if(d.n)body+=row('商品名称',escAttr(d.n));
+  if(d.slogan)body+=row('商品标语',escAttr(d.slogan));
+  if(d.brand)body+=row('商品品牌',escAttr(d.brand));
+  if(d.attr&&d.attr.length){
+    body+=row('商品属性',escAttr(d.attr.map(function(a){return a[0]+'：'+a[1]}).join(' · ')));
+  }
+  if(p.type==='local'&&d.pack&&d.pack.length){
+    body+=row('套餐内容',escAttr(d.pack.map(function(x){return x.k+' '+x.v}).join('；')));
+  }
+  if(d.specName||d.specVal){
+    body+=row('规格名：规格值',escAttr((d.specName?d.specName+'：':'')+(d.specVal||'')));
+  }
+  if(d.galleryCount)body+=row('商品图集',thumbs(d.galleryCount));
+  if(d.videoSlots){
+    var vs='';
+    ['main','explain','detail'].forEach(function(k){
+      var sl=d.videoSlots[k];if(!sl||!sl.list||!sl.list.length)return;
+      sl.list.forEach(function(v){
+        vs+='<div class="pend-vid"><span class="lb">'+sl.label+'</span><span class="vt">'+ic('play',11)+'<span class="nm">'+escAttr(v.name)+'</span><b>'+v.dur+'</b></span></div>';
+      });
+    });
+    if(vs)body+=row('商品视频',vs);
+  }
+  if(d.detailCount){
+    body+=row('商品详情','<span class="pend-mode">'+escAttr(d.detailMode||'图文模式')+'</span>'+thumbs(d.detailCount));
+  }
+  box.innerHTML='<div class="pend-card">'+body+'</div>';
+}
+function showProdPend(n){
+  var p=products.filter(function(x){return x.n===n})[0];if(!p)return;
+  pendFrom=p.type==='local'?'product-local':'product';
+  renderProdPend(p);
+  go('product-pend');
+}
 function onProdSearch(){renderProducts(prodCurSt())}
 function toggleProd(n){var p=products.filter(function(x){return x.n===n})[0];if(p){p.st=p.st==='on_sale'?'off_sale':'on_sale';renderProducts(prodCurSt());toast(p.st==='on_sale'?'已恢复上架':'已下架')}}
 function shelfProd(n){var p=products.filter(function(x){return x.n===n})[0];if(!p)return;p.st='on_sale';p.audit=false;renderProducts(prodCurSt());toast('已上架，商品已在 C 端展示')}
@@ -2523,6 +2601,7 @@ function shelfProd(n){var p=products.filter(function(x){return x.n===n})[0];if(!
 function approveProd(n){
   var p=products.filter(function(x){return x.n===n})[0];if(!p)return;
   if(p.st!=='pending'&&!p.audit)return;
+  if(p.pend){for(var pk4 in p.pend)p[pk4]=p.pend[pk4];p.pend=null}   /* 复审：待审版本整条替换线上版本 */
   var from=p.auditFrom||'draft';
   if(from==='draft'||from==='rejected'){p.st='pending_sale'}
   else if(from==='on_sale'){p.st='on_sale'}
@@ -2608,6 +2687,12 @@ function openLocalProdList(){prodView='local';go('product-local');renderProducts
 function openEdit(n){
   var p=products.filter(function(x){return x.n===n})[0];if(!p)return;
   editTarget=p;
+  /* 复审中：编辑页回填待审版本（线上继续展示旧版）；再次保存覆盖上次待审内容，不新增审核单 */
+  if(p.pend){
+    var pv={};for(var pk in p)pv[pk]=p[pk];
+    for(var pk2 in p.pend)pv[pk2]=p.pend[pk2];
+    p=pv;
+  }
   document.getElementById('product-create').classList.add('editing');
   document.getElementById('sku-edit').classList.add('editing');   /* 编辑模式：规格页展示「改后复审 / 即时生效」标签 */
   document.getElementById('detail-edit').classList.add('editing');   /* 编辑模式：详情页展示「改后复审」标签 */
@@ -2720,26 +2805,27 @@ function saveEdit(){
   // 展示信息（名称等）→ 复审
   if(changedReview.length){
     var newName=document.getElementById('pname').value.trim()||'未命名商品';
-    p.n=newName;
+    var pend={n:newName,changed:changedReview.slice()};
     if(ptype==='local'){
-      p.cat=lpCurCat;
-      p.pack=lpPackRows.filter(function(r){return r.k.trim()}).map(function(r){return {k:r.k,v:r.v}});   /* 套餐内容复审 */
+      pend.cat=lpCurCat;
+      pend.pack=lpPackRows.filter(function(r){return r.k.trim()}).map(function(r){return {k:r.k,v:r.v}});   /* 套餐内容复审 */
     }else{
-      var reviewPrices=sku.map(function(row){return parseFloat(row.price)}).filter(function(v){return v>0});
-      if(reviewPrices.length)p.p=Math.min.apply(Math,reviewPrices).toFixed(2);
-      p.s=sku.reduce(function(sum,row){return sum+(parseInt(row.stock,10)||0)},0);
-      p.skus=JSON.parse(JSON.stringify(sku));
-      p.cp=curCatPath;p.c=curCatPath.split(' › ')[0];
-      p.brand=brandSel||'';
-      p.attr=JSON.parse(JSON.stringify(attrRows));
-      p.specGroups=JSON.parse(JSON.stringify(specGroups));
-      p.galleryCount=galleryImgs;
-      p.videoSlots=JSON.parse(JSON.stringify(videoSlots));
-      p.detailCount=detailImgs.length;
+      pend.cp=curCatPath;pend.c=curCatPath.split(' › ')[0];
+      pend.brand=brandSel||'';
+      pend.attr=JSON.parse(JSON.stringify(attrRows));
+      pend.specGroups=JSON.parse(JSON.stringify(specGroups));
+      pend.galleryCount=galleryImgs;
+      pend.videoSlots=JSON.parse(JSON.stringify(videoSlots));
+      pend.detailCount=detailImgs.length;
     }
-    if(p.st==='on_sale'){p.audit=true;p.auditFrom='on_sale'}
-    else if(p.st==='pending'&&p.auditFrom){p.audit=false}
-    else if(p.st==='rejected'||p.st==='draft'||p.st==='pending_sale'||p.st==='off_sale'){p.auditFrom=p.st;p.st='pending';p.rej='';p.audit=false}
+    if(p.st==='on_sale'){
+      /* 在售商品改复审字段：线上继续展示旧版，待审内容整条存 pend，审核通过后替换；商家端列表同样只展示旧值 */
+      p.pend=pend;p.audit=true;p.auditFrom='on_sale';
+    }else{
+      for(var pk3 in pend)p[pk3]=pend[pk3];
+      if(p.st==='pending'&&p.auditFrom){p.audit=false;p.pend=null}
+      else if(p.st==='rejected'||p.st==='draft'||p.st==='pending_sale'||p.st==='off_sale'){p.auditFrom=p.st;p.st='pending';p.rej='';p.audit=false;p.pend=null}
+    }
   }
   var msg='';
   if(changedReview.length&&changedLive.length){
@@ -5031,7 +5117,6 @@ function openAdEdit(i,ro){
   document.getElementById('adPosHome').checked=a.pos.indexOf('首页')>=0;
   document.getElementById('adPosShop').checked=a.pos.indexOf('店铺主页')>=0;
   document.getElementById('adPosStore').checked=a.pos.indexOf('门店页')>=0;
-  adPosShipSync();
   adPosUI();renderAdGoods();renderAdBgRow();renderAdStoreTxt();
   var ds=adDates.slice().sort();
   adCal={y:+ds[0].slice(0,4),m:+ds[0].slice(5,7)};
@@ -5155,23 +5240,7 @@ function adPickBg(n){
 function adPosUI(){
   document.getElementById('adStoreWrap').style.display=document.getElementById('adPosStore').checked?'':'none';
 }
-/* 门店发货 × 投放位置联动：仅「门店页」可选且默认勾选，首页 / 店铺主页置灰不可勾选；切回物流发货解除置灰（与商家后台同逻辑） */
-function adPosShipSync(){
-  var restricted=(adLinkType==='goods'&&adShip==='store');
-  [['adPosHome',false],['adPosShop',false],['adPosStore',true]].forEach(function(p){
-    var cb=document.getElementById(p[0]);if(!cb)return;
-    var row=cb.closest?cb.closest('.form-row'):null;
-    if(restricted&&!p[1]){cb.checked=false;cb.disabled=true;if(row)row.style.opacity=.5;}
-    else{cb.disabled=false;if(row)row.style.opacity='';}
-  });
-  if(restricted)document.getElementById('adPosStore').checked=true;
-  adPosUI();
-}
 function adPosChange(){
-  if(adLinkType==='goods'&&adShip==='store'){
-    var st=document.getElementById('adPosStore');
-    if(!st.checked){st.checked=true;toast('门店发货时仅可投放「门店页」，已自动勾选');}
-  }
   adPosUI();
   /* 位置勾选联动投放日期：勾选受限位置（首页 / 门店页）后按最少剩余名额重算，已选日期变为已满的自动移除并提示 */
   var bad=adDates.filter(function(k){return adSlotsLeft(k)===0});
@@ -5362,7 +5431,6 @@ function saveAd(){
     if(gp&&!gp.storePick){toast('商品「'+gp.n+'」未开启门店选品，门店无法发货履约');return}
   }
   var pos=adPosList();
-  if(lk==='goods'&&ship==='store')pos=['门店页'];   /* 门店发货兜底：仅门店页 */
   if(!pos.length){toast('请至少选择一个投放位置');return}
   if(pos.indexOf('门店页')>=0&&!adStores.length){toast('请选择投放门店');return}
   if(pos.indexOf('门店页')>=0){
@@ -5433,9 +5501,8 @@ document.querySelectorAll('#adShipSeg span').forEach(function(s){
         adStores=[];adStoresTmp=[];renderAdStoreTxt();msgs.push('已选门店需重新选择');
       }
       if(msgs.length)toast('已切换为门店发货，'+msgs.join('，'));
-      else if(adLinkType==='goods')toast('已切换为门店发货，投放位置仅门店页可选，已默认勾选');
     }
-    adShipUI();adPosShipSync();
+    adShipUI();
   });
 });
 document.querySelectorAll('#adRewardSeg span').forEach(function(s){
