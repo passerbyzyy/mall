@@ -210,6 +210,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .pill.gray{background:#f1f2f5;color:var(--t3)}
 /* 审核驳回：状态下方「查看原因」入口，点击弹窗查看完整原因（表格列宽有限，不铺长文本） */
 .rej-link{font-size:10px;color:var(--red);margin-top:4px;cursor:pointer;white-space:nowrap;text-decoration:underline}
+/* 复审中：「复审内容」入口紧跟状态标签，仅展示本次变更的复审字段 */
+.pend-link{font-size:10px;color:#b26a00;margin-left:5px;cursor:pointer;white-space:nowrap;text-decoration:underline}
 
 /* 趋势图 */
 .chart{display:flex;align-items:flex-end;gap:10px;height:150px;padding:8px 4px 0}
@@ -734,12 +736,12 @@ textarea.in{width:100%;height:64px;resize:none}
                   <table class="tbl">
                     <tr><th>商品ID</th><th>商品名称</th><th>类目</th><th>价格</th><th>库存</th><th>状态</th><th>创建时间</th><th>更新时间</th><th>操作</th></tr>
                     <tbody id="prodRows">
-                      <tr data-st="on_sale" data-sel="1"><td>100000238</td><td><div class="pcell"><span class="pthumb">🎧</span><div><b>无线蓝牙耳机 Pro</b><span class="pill gray" style="font-size:11px;margin-left:4px">图文</span><br><span class="pill green" style="font-size:11px">门店选品 · 3 家</span></div></div></td><td>数码配件 › 耳机</td><td class="money" style="white-space:nowrap">¥379.00 ~ ¥429.00</td><td>128</td><td><span class="pill green js-status">在售</span></td><td>2026-10-08 14:20</td><td>2026-11-25 18:22</td><td class="op"><a onclick="storeStockTip()">门店库存</a><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">下架</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
-                      <tr data-st="on_sale" data-sel="1"><td>100000176</td><td><div class="pcell"><span class="pthumb">👕</span><div><b>纯棉圆领短袖 T 恤</b><span class="pill gray" style="font-size:11px;margin-left:4px">图片</span><br><span class="pill green" style="font-size:11px">门店选品 · 2 家</span></div></div></td><td>服饰鞋包 › 男装 › T恤</td><td class="money" style="white-space:nowrap">¥89.00 ~ ¥119.00</td><td>543</td><td><span class="pill green js-status">在售</span></td><td>2026-09-15 10:36</td><td>2026-11-24 10:05</td><td class="op"><a onclick="storeStockTip()">门店库存</a><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">下架</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
-                      <tr data-st="off_sale"><td>100000415</td><td><div class="pcell"><span class="pthumb">⌚</span><div><b>智能运动手表 S2</b><span class="pill gray" style="font-size:11px;margin-left:4px">图片</span></div></div></td><td>数码配件 › 智能穿戴</td><td class="money" style="white-space:nowrap">¥799.00 ~ ¥899.00</td><td>0</td><td><span class="pill gray js-status">已下架</span></td><td>2026-10-22 16:45</td><td>2026-11-23 15:41</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">上架</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
-                      <tr data-st="pending"><td>100000362</td><td><div class="pcell"><span class="pthumb">☕</span><div><b>便携保温咖啡杯</b><span class="pill gray" style="font-size:11px;margin-left:4px">图片</span></div></div></td><td>家居生活 › 杯具</td><td class="money">¥59.00</td><td>76</td><td><span class="pill orange js-status">审核中</span> <span class="pill blue">首次发布</span></td><td>2026-11-02 09:18</td><td>2026-11-26 09:12</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
-                      <tr data-st="rejected" data-sel="1" data-rej="商品主图含水印（右下角带店铺二维码与第三方平台标识），请更换主图后重新提交"><td>100000351</td><td><div class="pcell"><span class="pthumb">🧥</span><div><b>轻薄羽绒服 冬季款</b><span class="pill gray" style="font-size:11px;margin-left:4px">图片</span><br><span class="pill green" style="font-size:11px">门店选品 · 1 家</span></div></div></td><td>服饰鞋包 › 男装 › 羽绒</td><td class="money" style="white-space:nowrap">¥399.00 ~ ¥459.00</td><td>210</td><td><span class="pill red js-status">审核驳回</span><div class="rej-link" title="商品主图含水印（右下角带店铺二维码与第三方平台标识），请更换主图后重新提交" onclick="showRej(this)">查看原因</div></td><td>2026-09-28 11:02</td><td>2026-11-22 20:18</td><td class="op"><a onclick="storeStockTip()">门店库存</a><a onclick="openProdForm('phy','edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
-                      <tr data-st="pending_sale"><td>100000330</td><td><div class="pcell"><span class="pthumb">🧣</span><div><b>羊毛混纺围巾</b><span class="pill gray" style="font-size:11px;margin-left:4px">图片</span></div></div></td><td>服饰鞋包 › 配饰</td><td class="money">¥129.00</td><td>88</td><td><span class="pill blue js-status">待上架</span></td><td>2026-10-30 15:27</td><td>2026-11-21 14:33</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">上架</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
+                      <tr data-st="on_sale" data-sel="1" data-pend="1"><td>100000238</td><td><div class="pcell"><span class="pthumb">🎧</span><div><b>无线蓝牙耳机 Pro</b><br><span class="pill green" style="font-size:11px">门店选品 · 3 家</span></div></div></td><td>数码配件 › 耳机</td><td class="money" style="white-space:nowrap">¥379.00 ~ ¥429.00</td><td>128</td><td><span class="pill green js-status">在售</span> <span class="pill orange" title="线上继续展示旧版，审核通过后自动更新">复审中</span><a class="pend-link" onclick="showPend('100000238')">复审内容</a></td><td>2026-10-08 14:20</td><td>2026-12-09 16:40</td><td class="op"><a onclick="storeStockTip()">门店库存</a><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">下架</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
+                      <tr data-st="on_sale" data-sel="1"><td>100000176</td><td><div class="pcell"><span class="pthumb">👕</span><div><b>纯棉圆领短袖 T 恤</b><br><span class="pill green" style="font-size:11px">门店选品 · 2 家</span></div></div></td><td>服饰鞋包 › 男装 › T恤</td><td class="money" style="white-space:nowrap">¥89.00 ~ ¥119.00</td><td>543</td><td><span class="pill green js-status">在售</span></td><td>2026-09-15 10:36</td><td>2026-11-24 10:05</td><td class="op"><a onclick="storeStockTip()">门店库存</a><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">下架</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
+                      <tr data-st="off_sale"><td>100000415</td><td><div class="pcell"><span class="pthumb">⌚</span><div><b>智能运动手表 S2</b></div></div></td><td>数码配件 › 智能穿戴</td><td class="money" style="white-space:nowrap">¥799.00 ~ ¥899.00</td><td>0</td><td><span class="pill gray js-status">已下架</span></td><td>2026-10-22 16:45</td><td>2026-11-23 15:41</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">上架</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
+                      <tr data-st="pending"><td>100000362</td><td><div class="pcell"><span class="pthumb">☕</span><div><b>便携保温咖啡杯</b></div></div></td><td>家居生活 › 杯具</td><td class="money">¥59.00</td><td>76</td><td><span class="pill orange js-status">审核中</span> <span class="pill blue">首次发布</span></td><td>2026-11-02 09:18</td><td>2026-11-26 09:12</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
+                      <tr data-st="rejected" data-sel="1" data-rej="商品主图含水印（右下角带店铺二维码与第三方平台标识），请更换主图后重新提交"><td>100000351</td><td><div class="pcell"><span class="pthumb">🧥</span><div><b>轻薄羽绒服 冬季款</b><br><span class="pill green" style="font-size:11px">门店选品 · 1 家</span></div></div></td><td>服饰鞋包 › 男装 › 羽绒</td><td class="money" style="white-space:nowrap">¥399.00 ~ ¥459.00</td><td>210</td><td><span class="pill red js-status">审核驳回</span><div class="rej-link" title="商品主图含水印（右下角带店铺二维码与第三方平台标识），请更换主图后重新提交" onclick="showRej(this)">查看原因</div></td><td>2026-09-28 11:02</td><td>2026-11-22 20:18</td><td class="op"><a onclick="storeStockTip()">门店库存</a><a onclick="openProdForm('phy','edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
+                      <tr data-st="pending_sale"><td>100000330</td><td><div class="pcell"><span class="pthumb">🧣</span><div><b>羊毛混纺围巾</b></div></div></td><td>服饰鞋包 › 配饰</td><td class="money">¥129.00</td><td>88</td><td><span class="pill blue js-status">待上架</span></td><td>2026-10-30 15:27</td><td>2026-11-21 14:33</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">上架</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
                     </tbody>
                     <tbody><tr id="prodEmpty" style="display:none"><td colspan="9" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的商品</td></tr></tbody>
                   </table>
@@ -1572,10 +1574,22 @@ textarea.in{width:100%;height:64px;resize:none}
 
 <div class="drawer-mask" id="drawerMask" onclick="drawerMaskClose()"></div>
 
+<!-- ===== 复审内容抽屉（商品列表「复审中 - 复审内容」） ===== -->
+<div class="drawer" id="ov-pend" style="width:54%;min-width:640px">
+  <div class="ov-head" style="align-items:flex-start">
+    <div style="flex:1">
+      <b>复审内容</b>
+      <div class="hint" style="margin:3px 0 0;font-weight:400">审核通过后自动更新商品信息</div>
+    </div>
+    <span class="ov-close" onclick="closeOv('ov-pend')">×</span>
+  </div>
+  <div class="ov-body" id="pendDrawerBody"></div>
+</div>
+
 <!-- ===== 商品创建/编辑浮层 ===== -->
 <div class="drawer" id="ov-prod">
   <div class="ov-head">
-    <b id="pfTitle">发布商品</b>
+    <div style="display:flex;align-items:center;gap:8px;min-width:0"><b id="pfTitle">发布商品</b><span class="pill orange" id="pfPendTag" style="display:none" title="线上继续展示旧版，审核通过后自动更新">复审中</span></div>
     <span class="ov-close" onclick="closeOv('ov-prod')">×</span>
   </div>
   <div class="ov-body">
@@ -2047,8 +2061,7 @@ var NOTES={
     {t:'商品详情（图片 / 图文二选一）',g:'表单',biz:'phy',p:'商品详情支持<b>图片 / 图文两种形态二选一</b>（表单内切换，二选一保存）：<b>图文模式</b>为富文本编辑器（工具栏：加粗 / 斜体 / 下划线 / 删除线 / 标题 / 列表 / 居中 / 插图 / 清除格式，支持图文混排），<b>仅 PC 后台提供编辑</b>；<b>图片模式</b>与商家 APP 一致——纯图片按上传顺序纵向展示，<b>上传规则与 APP 端新增商品一致</b>（表单内展示「上传规则」卡）：最多 50 张、按添加顺序展示、可拖动调整顺序，格式 jpg / jpeg / gif / png / bmp，单张不超过 512KB、宽度 ≤ 750px，图片内容禁止第三方链接与联系方式。<b>多端字段级同步</b>：商家 APP 商品发布 / 编辑仅支持图片详情，APP 保存时<b>只覆盖其本次实际编辑的字段</b>——详情未被 APP 编辑的后台图文商品保持图文形态不变；商家在 APP 内编辑了详情，则该商品详情转为图片形态；C 端渲染兼容两种形态。<br>图片宽度自适应 750px、禁止第三方链接与联系方式；详情内容增删与<b>形态切换（图片 ⇄ 图文）</b>均属展示信息变更，保存后需复审；商品列表在商品名称旁以灰色小标展示当前形态（图文 / 图片），便于商家识别。'},
     {t:'商品视频',g:'表单',biz:'phy',p:'图集下方提供<b>三种视频位</b>，PC 端三栏并排展示（APP 端为二级页逐行）：<b>商品视频</b>（轮播图首位，提升转化，单个 ≤ 50MB、时长 ≤ 60 秒，最多 1 个）；<b>商品讲解视频</b>（商详悬浮窗，单个 ≤ 300MB、时长 ≤ 10 分钟，最多 1 个）；<b>商品详情视频</b>（商详图文顶部，单个 ≤ 100MB、时长 ≤ 120 秒，最多 5 个）。格式仅 MP4；达到上限后上传入口隐藏，可删除后重新上传（覆盖）；视频内容禁止第三方二维码、联系方式与违规画面；视频属展示信息，随商品保存进入审核（改后复审）；<b>本地生活商品无此模块</b>。'},
     {t:'字段级复审规则',g:'核心策略',biz:'phy',p:'编辑时<b>逐字段判定是否复审</b>（页面内以标签标注）：<b>需复审（展示合规类）</b>——类目、品牌、名称、标语、属性、规格名 / 值、图集、详情、生产厂家、产地、包装清单；<b>即时生效（经营 / 履约类）</b>——市场价、销售价、库存、运费模板、发货地、发货方式。两者都改时分别处理。<b>「改后复审」「即时生效」标签仅编辑模式展示，新增发布模式不展示</b>（标签通用口径见数据大屏「平台审核通用机制」，与商家 APP 口径一致）。必填口径：<b>商品图集必填</b>（C 端展示至少 1 张主图）、<b>规格与库存必填</b>（售价来自 SKU），未完成时拦截提交审核。'},
-    {t:'编辑后状态流转',g:'核心策略',biz:'phy',p:'<b>在售商品</b>改需复审字段 → 保持销售、标记「复审中」，C 端展示旧版本，过审后新版无缝生效；<b>非在售商品</b>改需复审字段 → 回到审核中并记录来源状态，审核通过后按来源回落（草稿 / 驳回 / 待上架 → 待上架，已下架 → 已下架，在售 → 在售），<b>上架动作始终由商家手动发起</b>。审核中商品编辑采用<b>覆盖提交</b>，不新增审核单。'},
-    {t:'发货方式与运费模板',g:'表单',biz:'phy',p:'发货方式为<b>「自行发货 / 平台仓发货」二选一</b>（同为快递履约，选项随入驻勾选的发货方式展示），<b>「门店选品」开关</b>（到店履约）可与任一快递方式并存；运费模板从<b>半屏弹窗</b>选择，列表与运费模板管理页<b>同源</b>，弹窗底部「新建运费模板」保存后<b>自动选用新模板且表单已填内容不清空</b>。'},
+    {t:'编辑后状态流转',g:'核心策略',biz:'phy',p:'商品改需复审字段 → <b>销售状态保持不变</b>（在售 / 待上架 / 已下架），状态旁标记橙色<b>「复审中」</b>，<b>商家后台列表与 C 端均继续展示旧版本（不展示待审新值）</b>，过审后整条替换为新版、标签消失；状态标签旁提供<b>「复审内容」入口</b>；<b>在售商品</b>复审期间继续正常销售，<b>非在售商品</b>（待上架 / 已下架）仍可正常上架、C 端同样展示旧版直至过审；<b>上架动作始终由商家手动发起</b>。<br>① 复审中的商品需支持查看<b>「复审内容」</b>，复审内容里<b>仅展示本次修改且需要审核的字段</b>（未修改 / 无需审核的字段不展示）；② 复审中的商品再次编辑，若修改的仍是<b>需要审核的字段</b>，提交时提示<b>「当前商品已在复审中，确认提交将会以最新修改为准。」</b>，上一笔待审核记录同步更新为<b>「已驳回」</b>，驳回原因<b>「商家端重新提交最新资料」</b>。'},{t:'发货方式与运费模板',g:'表单',biz:'phy',p:'发货方式为<b>「自行发货 / 平台仓发货」二选一</b>（同为快递履约，选项随入驻勾选的发货方式展示），<b>「门店选品」开关</b>（到店履约）可与任一快递方式并存；运费模板从<b>半屏弹窗</b>选择，列表与运费模板管理页<b>同源</b>，弹窗底部「新建运费模板」保存后<b>自动选用新模板且表单已填内容不清空</b>。'},
     {t:'商品发货地',g:'字段',biz:'phy',p:'省 / 市 / 区<b>三级联动</b>，<b>选择运费模板后自动带出该模板的发货地</b>，商家可手动修改，修改后保存<b>即时生效、不触发复审</b>。<br><b>与运费模板发货地的分工</b>——运费按运费模板计算，商品发货地仅用于 <b>C 端商品页展示商品维度的实际发货地</b>；两者不一致时以模板计费，商家需保证展示内容与实际发货一致。'},
     {t:'商品列表列与筛选',g:'结构',biz:'phy',p:'实物商品列表列序：<b>商品ID → 商品名称（左侧内嵌商品主图缩略图，开启门店选品的商品名称下方带绿色「门店选品 · N 家」小标）</b>→ 类目 → <b>价格（规格区间价：最低规格价 ~ 最高规格价，如「¥379.00 ~ ¥429.00」；单规格商品只展示单值）</b>→ 库存 → 状态 → <b>创建时间（商品首次创建成功的时刻）</b>→ 更新时间 → 操作。<b>筛选</b>：关键词（名称 / 商品ID）+ <b>创建时间区间</b>（起止日期选择，按创建日期过滤）+ <b>门店选品（全部 / 已开启 / 未开启）</b>，与状态 tab 叠加生效，重置一并清空。<b>门店库存按钮</b>：仅<b>开启门店选品的商品</b>在操作栏展示（未开启选品的商品无此按钮），点击提示「与线上环境的门店库存功能一致，查看所有门店选品库存情况」。'},
     {t:'本地生活商品表单',g:'表单',biz:'local',p:'首个区块为<b>服务类目选择</b>（本地生活独立服务类目树，2 级，弹窗交互与商品类目一致）；字段：<b>售价（必填）、原价（划线价，不得低于售价）、限售数量、使用有效期（购买后 N 天内可用，默认 30）、每人限购（默认 1 份）、套餐内容</b>（明细行增删，名称 ≤20 字）；<b>无属性 / 规格 SKU / 物流区块</b>（到店核销、无物流与收货地址）。'},
@@ -2146,9 +2159,9 @@ var NOTES={
   ],
   addata:[
     {t:'页面结构与入口',g:'导航',p:'由<b>广告活动列表「数据」按钮</b>进入的二级页（顶部「‹ 返回广告活动列表」回列表），<b>仅链接商品且已上线的广告（投放中 / 已结束 / 已终止）提供入口</b>：订单可按商品归因才能统计成交；<b>链接店铺主页的广告不提供</b>（带来的是店铺整体流量，无法归属到具体订单），<b>待审核 / 审核驳回 / 待投放未上线同样不提供</b>。页面自上而下：活动信息卡（活动名称、状态、投放位置、投放日期、观看奖励、链接商品、累计消耗）→ <b>下单订单 / 成交订单 / 成交金额</b>三项数据 → 买家信息搜索 → 归因订单列表（<b>仅含链接商品订单，无转化类型维度</b>）。'},
-    {t:'数据口径',g:'规则',p:'<b>下单订单</b>＝归因到本广告的订单笔数（含待支付、含已关闭）；<b>成交订单</b>＝其中已支付且未关闭的笔数；<b>成交金额</b>＝成交订单实付金额合计，<b>退款关闭与超时未付的订单不计入</b>。三项数值由订单池<b>实时统计</b>，与下方列表逐笔对得上（筛选不改变统计值，统计的是该活动全部归因订单）。'},
+    {t:'数据口径',g:'规则',p:'<b>下单订单</b>＝归因到本广告的订单笔数（含待支付、含已关闭）；<b>成交订单</b>＝其中已支付且未关闭的笔数；<b>成交金额</b>＝成交订单中<b>链接商品（广告商品）的实付金额合计</b>，<b>不是订单总实付</b>——一笔订单只买广告商品时计入该商品实付；订单含多个商品时<b>仅计入广告商品部分</b>；使用了<b>商家承担的优惠</b>（如门店优惠券）时，按<b>商品金额占比分摊</b>后从广告商品金额中扣除（运费不计入成交金额、不参与分摊），四舍五入到分；广告商品发生部分退款按退款金额扣减。三项数值由订单池<b>实时统计</b>，与下方列表逐笔对得上（筛选不改变统计值，统计的是该活动全部归因订单）。'},
 
-    {t:'订单记录',g:'规则',p:'按下单时间倒序展示归因订单（<b>均为链接商品订单，商品与规格列不再带转化标签</b>）：<b>订单号、买家（脱敏昵称 + 脱敏手机号）、商品与规格、实付金额、订单状态、下单时间</b>（无操作列，不提供查看订单入口）。搜索框按<b>买家昵称 / 手机号 / 订单号</b>模糊匹配；无归因订单时展示「暂无通过该广告下单的订单」，搜索无结果时展示「未找到匹配的订单」。'}
+    {t:'订单记录',g:'规则',p:'按下单时间倒序展示归因订单（<b>均为链接商品订单，商品与规格列不再带转化标签</b>）：<b>订单号、买家（脱敏昵称 + 脱敏手机号）、商品与规格、实付金额、订单状态、下单时间</b>（无操作列，不提供查看订单入口）。<b>商品与规格列仅展示广告商品（链接商品）</b>，订单内其他商品不展示；<b>实付金额列＝该订单中广告商品的实付金额</b>（按「数据口径」的分摊规则计算，非订单总实付）；列内金额合计与顶部「成交金额」一致。搜索框按<b>买家昵称 / 手机号 / 订单号</b>模糊匹配；无归因订单时展示「暂无通过该广告下单的订单」，搜索无结果时展示「未找到匹配的订单」。'}
   ],
   mkt:[
     {t:'页面结构',g:'导航',p:'营销账户页由侧边导航「营销账户」进入：页内顶部为<b>营销账户余额卡</b>，下方为<b>「充值记录 / 扣除记录」两个 tab</b>的记录列表；余额仅在本页展示与充值，广告活动列表页不再重复展示余额卡。'},
@@ -2675,6 +2688,7 @@ var AD_ORDERS={
   '蓝牙耳机限时推广':[
     {id:'20261202100231',buyer:'李**',tel:'138****2810',goods:'无线蓝牙耳机 Pro（颜色：曜石黑 / 版本：降噪版）',t:'link',amt:'299.00',st:'已支付',cls:'green',time:'12-02 10:22',paid:1},
     {id:'20261202140120',buyer:'王**',tel:'139****6621',goods:'无线蓝牙耳机 Pro（颜色：月岩白 / 版本：标准版）',t:'link',amt:'259.00',st:'已支付',cls:'green',time:'12-02 14:01',paid:1},
+    {id:'20261203112045',buyer:'赵**',tel:'136****3390',goods:'无线蓝牙耳机 Pro（颜色：月岩白 / 版本：标准版）',t:'link',multi:1,amt:'238.44',st:'已支付',cls:'green',time:'12-03 11:20',paid:1},
     {id:'20261201193307',buyer:'吴**',tel:'133****9902',goods:'无线蓝牙耳机 Pro（颜色：月岩白 / 版本：标准版）',t:'link',amt:'259.00',st:'已关闭',cls:'gray',time:'12-01 19:33',paid:0},
     {id:'20261202164855',buyer:'郑**',tel:'188****4471',goods:'无线蓝牙耳机 Pro（颜色：曜石黑 / 版本：降噪版）',t:'link',amt:'299.00',st:'已关闭',cls:'gray',time:'12-02 16:48',paid:0},
     {id:'20261203182013',buyer:'陈**',tel:'137****5588',goods:'无线蓝牙耳机 Pro（颜色：曜石黑 / 版本：降噪版）',t:'link',amt:'299.00',st:'待支付',cls:'orange',time:'12-03 18:20',paid:0}
@@ -2713,7 +2727,7 @@ function adDataOpen(a){
   adDataFilter();
   showPage('addata',navEl('ad'));
 }
-/* 三项数据由订单池实时统计：下单＝全部归因订单，成交＝已支付且未关闭，金额＝成交订单实付合计 */
+/* 三项数据由订单池实时统计：下单＝全部归因订单，成交＝已支付且未关闭，金额＝成交订单中广告商品实付合计（多商品订单按占比分摊商家承担优惠后仅计广告商品部分，见「数据口径」注释） */
 function adDataStat(){
   var rows=document.querySelectorAll('#adDataRows tr'),deal=0,gmv=0;
   for(var i=0;i<rows.length;i++){
@@ -2822,6 +2836,74 @@ function openModal(title,body,foot){
 }
 function closeModal(){document.getElementById('modal').classList.remove('show');_MCB=null;logiDropHide();}
 /* 审核驳回原因：列表状态下方「查看原因」入口，弹窗展示完整驳回原因 */
+/* 复审内容：按商品复审字段顺序列全（类目 / 名称 / 标语 / 品牌 / 属性 / 规格值 / 规格名 / 图集 / 视频 / 详情）
+   仅展示待审内容；本次修改项用金色标注；图集与视频用大尺寸图标；商品详情标注图文 / 图片模式；内容超出时抽屉内滚动 */
+var PEND_GOLD='#b8860b';
+var _icoImg='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5L5 20"/></svg>';
+var _icoPlay='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+/* 图集缩略条：44×44 大图标，hot>=0 时该张为本次换新（金色边框） */
+function pdThumbs(n,hot){
+  var h='<div style="display:flex;gap:6px;flex-wrap:wrap">';
+  for(var i=0;i<n;i++){
+    var on=(i===hot);
+    h+='<span style="width:64px;height:64px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;border:1px solid '+(on?PEND_GOLD:'#e4e8ee')+';background:'+(on?'#fff9ec':'#f4f6f9')+';color:'+(on?PEND_GOLD:'#98a2ae')+'">'+_icoImg+'</span>';
+  }
+  return h+'</div>';
+}
+/* 视频位：复刻商品编辑表单的三栏卡片（标题 / 说明 / 视频块），只读展示本次待审视频 */
+function pdVidTile(nm,dur){
+  return '<div style="display:flex;align-items:center;gap:6px;border:1px solid #d6e2ff;background:#fff;border-radius:6px;padding:6px 8px;font-size:11px;color:var(--blue);min-width:0">'
+    +'<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="flex:none"><path d="M8 5v14l11-7z"/></svg>'
+    +'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+nm+'</span>'
+    +'<span style="margin-left:auto;flex:none;color:var(--t3)">'+dur+'</span></div>';
+}
+function pdVidCards(cols){
+  var h='<div style="display:flex;gap:10px;align-items:stretch">';
+  cols.forEach(function(c){
+    h+='<div style="flex:1;min-width:0;border:1px solid #edf0f4;background:#fcfcfd;border-radius:8px;padding:10px">'
+      +'<div style="font-size:12px;font-weight:400;color:var(--t3);line-height:1.4">'+c.l+'</div>'
+      +'<div style="font-size:10px;color:var(--t3);line-height:1.6;margin:4px 0 8px">'+c.sub+'</div>'
+      +'<div style="display:flex;flex-direction:column;gap:6px">'+(c.tiles||[]).map(function(t){return pdVidTile(t[0],t[1]);}).join('')+'</div>'
+      +'</div>';
+  });
+  return h+'</div>';
+}
+var PEND_DIFF={
+  '100000238':[
+    {k:'商品类目',o:'数码配件 › 耳机',n:'数码配件 › 耳机',chg:0},
+    {k:'商品名称',o:'无线蓝牙耳机 Pro',n:'无线蓝牙耳机 Pro 2026 新款',chg:1},
+    {k:'商品标语',o:'主动降噪 · 40 小时续航',n:'主动降噪 · 40 小时续航 · 支持快充',chg:1},
+    {k:'商品品牌',o:'听风',n:'听风',chg:0},
+    {k:'商品属性',o:'材质：ABS+PC · 降噪方式：主动降噪 · 续航：40 小时',n:'材质：ABS+PC · 降噪方式：主动降噪 · 续航：40 小时',chg:0},
+    {k:'规格值',o:'标准版 / 长续航版',n:'标准版 / 长续航版',chg:0},
+    {k:'规格名',o:'版本',n:'版本',chg:0},
+    {k:'商品图集',o:pdThumbs(5,-1),n:pdThumbs(6,0),chg:1},
+    {k:'商品视频',wide:1,n:pdVidCards([
+      {l:'商品视频',sub:'轮播图首位，提升转化',tiles:[['商品视频1.mp4','00:28']]},
+      {l:'商品讲解视频',sub:'商详悬浮窗',tiles:[['商品讲解视频1.mp4','02:10']]},
+      {l:'商品详情视频（最多 5 个）',sub:'商详图文顶部',tiles:[['商品详情视频1.mp4','00:45']]}
+    ]),chg:1},
+    {k:'商品详情',o:pdThumbs(6,-1),n:'<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span class="pill blue" style="font-size:11px">图文模式</span></div>'+pdThumbs(6,-1),chg:0}
+  ]
+};
+function showPend(pid){
+  var rows=PEND_DIFF[pid]||[];
+  var body='';
+  if(!rows.length){body='<div class="hint">本次修改的字段正在复审，审核通过后自动更新商品信息。</div>';}
+  else{
+    body+='<table class="tbl" style="font-size:12px"><tr><th style="width:104px;white-space:nowrap">字段</th><th>待审内容</th></tr>';
+    rows.forEach(function(r){
+      if(r.wide){body+='<tr><td colspan="2" style="padding:8px 0 4px"><div style="font-size:12px;color:var(--t3);margin-bottom:8px">'+r.k+'</div>'+r.n+'</td></tr>';return;}
+      body+='<tr><td style="color:var(--t3);vertical-align:top;white-space:nowrap">'+r.k+'</td>'
+        +'<td style="vertical-align:top;color:'+PEND_GOLD+'">'+r.n+'</td></tr>';
+    });
+    body+='</table>';
+    body+='<div style="text-align:right;margin-top:16px"><button class="btn btn-ghost" onclick="closeOv(\'ov-pend\')">关闭</button></div>';
+  }
+  document.getElementById('pendDrawerBody').innerHTML=body;
+  document.getElementById('ov-pend').classList.add('show');
+  document.getElementById('drawerMask').classList.add('show');
+}
 function showRej(el){
   var t=el.getAttribute('title')||'';
   openModal('审核驳回原因','<div style="font-size:13px;line-height:1.9">'+t+'</div>','<button class="btn btn-primary" onclick="closeModal()">知道了</button>');
@@ -3257,7 +3339,8 @@ function shelf(a){
   p.className='pill '+(on?'gray':'green')+' js-status';
   tr.setAttribute('data-st',on?'off_sale':'on_sale');
   a.textContent=on?'上架':'下架';
-  toast(on?'商品已下架，买家端不可见':'商品已上架，买家端可见');
+  var rv=tr.querySelector('.rvTag');
+  toast(on?'商品已下架，买家端不可见':(rv?'商品已上架：内容复审中，C 端仍展示审核通过前的旧版本':'商品已上架，买家端可见'));
   applyTable(biz()==='phy'?'prod':'prodL');
 }
 function resubmit(a){
@@ -3716,9 +3799,9 @@ function catRow(label,fn,path,sel,leaf){
   if(s&&leaf)return '<div class="pk-row dis" onclick="catBlocked(\''+path+'\')">'+label+'<span class="cat-tag nd">未缴保证金</span></div>';
   return '<div class="pk-row cat-row'+(sel?' sel':'')+'" onclick="'+fn+'">'+label+(leaf?'':'<span class="r">›</span>')+'</div>';
 }
-var PF={biz:null,mode:null,edit:null,cat:'',brand:'',sku:null,skuN:0,galN:0,detailN:0,fromProd:false};
+var PF={biz:null,mode:null,edit:null,cat:'',brand:'',sku:null,skuN:0,galN:0,detailN:0,fromProd:false,pendNow:false,pendOk:false};
 function pfReset(){
-  PF.biz=null;PF.mode=null;PF.edit=null;PF.cat='';PF.brand='';PF.sku=null;PF.skuN=0;PF.galN=0;PF.detailN=0;PF.fromProd=false;
+  PF.biz=null;PF.mode=null;PF.edit=null;PF.cat='';PF.brand='';PF.sku=null;PF.skuN=0;PF.galN=0;PF.detailN=0;PF.fromProd=false;PF.pendNow=false;PF.pendOk=false;
   document.getElementById('pfCat').textContent='请选择商品类目 ›';
   renderPfBrand();
   document.getElementById('pfName').value='';document.getElementById('pfNameCnt').textContent='0/50';
@@ -3755,6 +3838,11 @@ function openProdForm(pbiz,mode,tr){
     pfTip.style.display=pfRej?'':'none';
     if(pfRej)document.getElementById('pfRejTxt').textContent=pfRej;
   }
+  /* 复审中商品：编辑浮层标题旁标记「复审中」，提交时二次确认覆盖待审内容 */
+  var pfPend=!!(mode==='edit'&&tr&&(tr.getAttribute('data-pend')==='1'||tr.querySelector('.rvTag')));
+  PF.pendNow=pfPend;PF.pendOk=false;
+  var ptag=document.getElementById('pfPendTag');
+  if(ptag)ptag.style.display=pfPend?'':'none';
   /* 存草稿按钮：仅新增商品或编辑草稿状态商品时展示；编辑非草稿商品只有「提交审核」 */
   var isDraft=mode==='edit'&&tr&&tr.getAttribute('data-st')==='draft';
   document.getElementById('pfDraftBtn').style.display=(mode==='create'||isDraft)?'':'none';
@@ -4190,7 +4278,24 @@ function prodRowHtml(o){
     :('<td class="money">'+o.price+'</td><td>'+o.stock+'</td><td><span class="pill '+stp[o.st][1]+' js-status">'+stp[o.st][0]+'</span>'+tag+'</td>');
   return '<tr data-st="'+o.st+'" data-brand="'+(o.brand||'')+'"><td>'+o.id+'</td><td>'+o.name+'</td><td>'+o.cat+'</td>'+price+'<td>2026-11-26 18:15</td><td class="op">'+ops+'</td></tr>';
 }
+/* 复审中但暂无演示数据时，动态补一个「复审内容」入口（与列表静态入口同款） */
+function addPendLink(tr){
+  if(!tr||tr.querySelector('.pend-link'))return;
+  var a=document.createElement('a');
+  a.className='pend-link';
+  a.textContent='复审内容';
+  a.onclick=function(){showPend(tr.cells[0].textContent.trim());};
+  var p=tr.querySelector('.js-status');
+  if(p)p.parentNode.appendChild(a);
+}
 function pfSave(kind){
+  /* 复审中商品再次提交：以最新修改覆盖上次待审内容，先二次确认 */
+  if(kind==='submit'&&PF.pendNow&&!PF.pendOk){
+    _MCB=function(){PF.pendOk=true;pfSave('submit');};
+    openModal('提交确认','<div style="font-size:13px;line-height:1.8">当前商品已在复审中，确认提交将会以最新修改为准。</div>',
+      '<button class="btn btn-ghost" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="modalOk()">确认提交</button>');
+    return;
+  }
   var local=(PF.biz==='local');
   var name=document.getElementById('pfName').value.trim();
   if(!name){toast((local?'商品名称':'商品名称')+'必填，为空时拦截提交');return;}
@@ -4226,7 +4331,7 @@ function pfSave(kind){
     var trHtml=prodRowHtml({biz:local?'local':'phy',tbl:tbl,st:st,id:local?'2000000'+Math.floor(Math.random()*90+100):'100000'+Math.floor(Math.random()*900+100),name:name,cat:PF.cat.replace(/ ›/g,'›'),price:price,stock:'100',brand:local?'':PF.brand});
     document.getElementById(tbl+'Rows').insertAdjacentHTML('afterbegin',trHtml);
     applyTable(tbl);
-    closeOv('ov-prod');
+    closeOv('ov-prod');PF.pendNow=false;PF.pendOk=false;
     toast(kind==='draft'?'已存入草稿：草稿可随时继续编辑并提交审核':'商品已提交审核：审核通过转待上架，上架动作由商家手动发起（首次发布）');
   }else{
     var tr=PF.edit;
@@ -4242,18 +4347,26 @@ function pfSave(kind){
         t.className='pill orange rvTag';t.textContent='复审中';
         p.parentNode.appendChild(t);
       }
-      toast('在售商品已保存：复审期间继续在售，C 端展示审核通过前的旧版本，过审后新版无缝生效');
+      addPendLink(tr);
+      if(PF.pendNow){toast('已以最新修改覆盖待审内容：复审期间继续在售，过审后按最新版本生效');}
+      else{toast('在售商品已保存：复审期间继续在售，C 端展示审核通过前的旧版本，过审后新版无缝生效');}
     }else if(stTxt==='待上架'||stTxt==='已下架'){
-      p.textContent='审核中';p.className='pill orange js-status';
-      tr.setAttribute('data-st','pending');
-      toast('非在售商品修改展示信息：回到审核中并记录来源状态（'+stTxt+'），审核通过后按来源状态回落，上架由商家手动发起');
+      /* 非在售商品：销售状态保持不变，仅标记复审中；仍可上架，C 端继续展示旧版直至过审 */
+      if(!tr.querySelector('.rvTag')){
+        var t2=document.createElement('span');
+        t2.className='pill orange rvTag';t2.textContent='复审中';
+        p.parentNode.appendChild(t2);
+      }
+      tr.setAttribute('data-pend','1');
+      addPendLink(tr);
+      toast(stTxt+'商品已提交复审：状态保持「'+stTxt+'」，仍可上架，C 端继续展示审核通过前的旧版本');
     }else if(stTxt==='审核中'){
       toast('审核中商品编辑采用覆盖提交：更新内容后沿用当前审核流程，不新增审核单');
     }else{
       toast('商品已保存');
     }
     applyTable(tbl);
-    closeOv('ov-prod');
+    closeOv('ov-prod');PF.pendNow=false;PF.pendOk=false;
   }
 }
 
@@ -6346,7 +6459,7 @@ function addrDefault(i){
 /* 将抽屉/表单浮层/弹窗/提示条挂载进原型浏览器框（.admin）内部：所有交互均发生在原型图区域内，右侧注释区始终可见 */
 (function(){
   var host=document.querySelector('.admin');
-  ['drawerMask','loadMask','ov-prod','ov-bg','ov-ad','ov-fr','ov-cpn','ov-perm','ov-gen','lgPage','modal','toast'].forEach(function(id){
+  ['drawerMask','loadMask','ov-pend','ov-prod','ov-bg','ov-ad','ov-fr','ov-cpn','ov-perm','ov-gen','lgPage','modal','toast'].forEach(function(id){
     var el=document.getElementById(id);
     if(el)host.appendChild(el);
   });
