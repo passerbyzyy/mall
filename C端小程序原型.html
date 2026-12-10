@@ -187,6 +187,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .pv-fab .pv-fab-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff}
 .pv-fab .pv-fab-play i{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center}
 .pv-fab .pv-fab-dur{position:absolute;right:5px;bottom:5px;font-size:9px;line-height:1;color:#fff;background:rgba(0,0,0,.45);border-radius:3px;padding:2px 4px}
+/* 悬浮讲解窗右上角关闭按钮（点击关闭，不影响拖动与播放） */
+.pv-fab .pv-fab-x{position:absolute;right:3px;top:3px;z-index:3;width:15px;height:15px;border-radius:50%;background:rgba(0,0,0,.42);color:#fff;font-size:9px;line-height:15px;text-align:center;cursor:pointer}
 .pv-vidcard{position:relative;width:100%;height:150px;border-radius:8px;background:#22262c;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
 .pv-vidcard .dur{position:absolute;right:8px;bottom:8px;font-size:10px;background:rgba(0,0,0,.5);padding:1px 5px;border-radius:4px}
 .pv-dt-h{font-size:12px;font-weight:600;color:var(--t1);margin:2px 0 7px}
@@ -934,7 +936,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
                 <span class="pv-ico" onclick="go('cart')"><b><i data-ic="list"></i></b>购物车<span class="cart-badge" id="cartBadge">2</span></span>
                 <button class="pv-cart" onclick="openSku('cart')">加入购物车</button>
                 <button class="pv-buy" onclick="openSku('buy')">立即购买</button>
-                <div class="pv-fab" id="pvFab"><span class="pv-fab-tag">讲解</span><span class="pv-fab-play"><i><i data-ic="play"></i></i></span><span class="pv-fab-dur">02:18</span></div>
+                <div class="pv-fab" id="pvFab"><span class="pv-fab-tag">讲解</span><span class="pv-fab-play"><i><i data-ic="play"></i></i></span><span class="pv-fab-dur">02:18</span><span class="pv-fab-x" onpointerdown="event.stopPropagation()" onclick="closeFab(event)">✕</span></div>
               </div>
             </div>
           </section>
@@ -1644,7 +1646,7 @@ var NOTES={
     {t:'店铺头',g:'规则',p:'店铺头像 + 店铺名（暂停营业时店名旁加<b>红色「暂停营业」标签</b>）+ <b>在售商品数 · 粉丝数</b> + <b>关注按钮</b> + 店内搜索按钮；下方瀑布流展示本店全部在售商品。'},
     {t:'领券入口（关注券 + 领券中心 banner）',g:'交互',p:'<b>① 关注按钮</b>：点击「关注」成为店铺粉丝（粉丝数联动），<b>关注本身不自动发券</b>；<b>② 关注券入口卡</b>（对应后台「场景设计：店铺页关注券入口」）：未关注点「关注领取」先引导关注、关注成功后券到账，已关注直接「领取」到账，已领取按钮置灰「已领取」；规则为领取后 N 天内可用、<b>每活动每人限领 1 张（不开放配置）</b>、限量发放领完即止、限领按「用户 × 活动」去重（跨活动可再领）、<b>已领券不因取关回收</b>；<b>③ 领券中心 banner</b>（关注券卡下方）：由门店后台自动驱动——店铺开启店铺满减券 / 商品立减券活动后 banner 自动展示，副标实时汇总本店可领券（如「满200减30 · 立减10」），两类券均未开启或已全部结束则<b>不渲染该入口</b>，券领完后副标改为「已领取全部可用优惠券，可在卡券包查看」；<b>④ 两类券分开领取</b>：关注券仅在上方「关注券」入口领取、<b>不在领券中心展示</b>，领券中心仅展示店铺满减券 / 商品立减券，点击打开领券中心弹窗领取、到账卡券包「未使用」。'},
     {t:'门店暂停营业态',g:'规则',p:'门店后台将店铺置为「暂停营业」后：店名旁展示<b>红色「暂停营业」标签</b> + 页顶红色提示条<b>「门店暂停营业中，恢复营业前暂无法下单，可继续浏览商品」</b>；商品仍可浏览，点击商品（热卖 / 瀑布流均可）进详情后<b>详情页顶部同步展示暂停营业提示、底部加入购物车 / 立即购买置灰不可点</b>（可看不可买）；返回店铺恢复正常浏览。演示入口：左侧导航<b>「店铺主页 → 暂停营业（演示）」</b>，或 #shop-closed / #goods-closed 直达。'},
-    {t:'装修模块',g:'交互',p:'<b>热卖商品</b>＝商家后台勾选的商品横滑卡，点击进商品详情；<b>轮播图 / 横图 1 / 横图 2</b>＝全宽图位，点击跳转活动页或商品详情；<b>瀑布流</b>＝本店在售商品两列卡片（价格 / 已售；店内商品不重复展示门店行）。'},
+    {t:'装修模块',g:'交互',p:'<b>热卖商品</b>＝商家后台勾选的商品横滑卡，<b>仅展示在售（已上架）商品</b>，点击进商品详情；<b>轮播图 / 横图 1 / 横图 2</b>＝全宽图位，点击跳转活动页或商品详情；<b>瀑布流</b>＝本店在售商品两列卡片（价格 / 已售；店内商品不重复展示门店行）。'},
     {t:'跳转',g:'交互',p:'<b>左上角返回按进入路径回上一页</b>（导航历史栈，无来路时回首页）；热卖 / 瀑布流商品卡 → 商品详情；搜索 → 店内搜索（演示提示）。店铺主页始终按商家装修完整展示，<b>券可用商品不在本页筛选</b>，由「券可用商品」二级页承接（见优惠券页注释）。'}
   ],
   goods:[
@@ -1877,6 +1879,18 @@ function initFabDrag(){
     if(!moved)toast('播放讲解视频（演示）');
   });
 }
+/* 关闭悬浮讲解窗：仅隐藏本次，重新进入商品详情页时恢复 */
+function closeFab(e){
+  if(e)e.stopPropagation();
+  var fab=$('pvFab');if(!fab)return;
+  fab.style.display='none';
+}
+/* 恢复悬浮讲解窗：清掉隐藏与拖动产生的定位，回到右下角默认位置 */
+function resetFab(){
+  var fab=$('pvFab');if(!fab)return;
+  fab.style.display='';
+  fab.style.position='';fab.style.left='';fab.style.top='';fab.style.right='';fab.style.bottom='';
+}
 function skuConfirm(){
   if(!sku.color||!sku.size){toast('请选择颜色和尺码');return}
   closeMask('skuMask');
@@ -2003,6 +2017,7 @@ function openOrderDetail(id){curOdId=id;go('order-detail')}
 /* 商品详情提示态：goodsOff=商品下架（再次购买兜底 / #goods-off）；shopClosed=来源店铺暂停营业（#shop-closed 后点商品） */
 var goodsOff=false;
 function applyGoodsState(){
+  resetFab(); /* 每次进入商品详情页恢复悬浮讲解窗（关闭仅对本次浏览生效） */
   var bar=$('goodsOffBar'),txt='';
   if(goodsOff)txt='该商品已下架，仅支持浏览，暂不可购买';
   else if(shopClosed)txt='门店暂停营业中，恢复营业前暂无法下单，可继续浏览商品';

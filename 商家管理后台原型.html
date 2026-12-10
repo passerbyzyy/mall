@@ -1412,7 +1412,7 @@ textarea.in{width:100%;height:64px;resize:none}
                   <div class="hot-strip" id="hotStrip"></div>
                   <div style="height:12px"></div>
                   <table class="tbl">
-                    <tr><th style="width:60px">顺序</th><th>商品信息</th><th style="width:110px">价格</th><th style="width:170px">操作</th></tr>
+                    <tr><th style="width:60px">顺序</th><th>商品信息</th><th style="width:110px">价格</th><th style="width:80px">商品状态</th><th style="width:170px">操作</th></tr>
                     <tbody id="hotRows"></tbody>
                   </table>
                 </div>
@@ -2179,7 +2179,7 @@ var NOTES={
   ],
   deco:[
     {t:'店铺装修与 C 端展示位',g:'结构',p:'<b>店铺装修页</b>维护 C 端店铺主页的展示位与领券中心入口，页内四个 <b>Tab：热卖商品 / 轮播图 / 横图 / 领券中心入口</b>；装修数据<b>按当前门店独立维护</b>（多门店各自装修互不影响，切换门店后本页刷新为所选门店的装修内容）。热卖商品展示在<b>C 端店铺主页顶部</b>，轮播图与横图为店铺主页内的<b>图片位</b>，两类图片位均须<b>关联商品</b>、买家点击图片直达对应商品详情；<b>领券中心入口</b>展示在<b>C 端领券中心顶部</b>（单图位、展示自动驱动，见下方专条）。'},
-    {t:'热卖商品（商品横向滚动）',g:'规则',p:'仅可选择<b>本店上架售卖（在售）的商品</b>，<b>最多选择 20 个</b>，超出拦截提示；重复添加同一商品自动去重；列表支持<b>上移 / 下移调整顺序、移除</b>，页面顶部提供<b>横向滚动预览区</b>（即 C 端实际展示效果）；C 端按此顺序在店铺主页顶部<b>横向滚动展示</b>，变更保存后<b>同步生效</b>。'},
+    {t:'热卖商品（商品横向滚动）',g:'规则',p:'仅可选择<b>本店上架售卖（在售）的商品</b>，<b>最多选择 20 个</b>，超出拦截提示；重复添加同一商品自动去重；列表支持<b>上移 / 下移调整顺序、移除</b>，并展示<b>商品状态</b>列（添加时均为在售；后续商品下架的同步展示「已下架」）；<b>C 端只展示在售的商品，已下架的商品不展示</b>（配置仍保留，重新上架后自动恢复展示），页面顶部提供<b>横向滚动预览区</b>（即 C 端实际展示效果）；C 端按此顺序在店铺主页顶部<b>横向滚动展示</b>，变更保存后<b>同步生效</b>。'},
     {t:'轮播图（关联商品）',g:'规则',p:'图片<b>宽度固定 359，最小高度 180、最大高度 460</b>，<b>关联商品非必选</b>（仅上传图片也可保存；关联时须为本店在售商品，买家点击图片直达商品详情；未关联时点击不跳转）；<b>状态：展示 / 隐藏</b>（隐藏的图不进 C 端轮播，但不删除）；<b>排序：数值越大展示越靠前</b>，C 端店铺主页轮播位按排序值自动轮播；列表支持编辑 / 删除，保存后同步生效。'},
     {t:'横图（关联商品）',g:'规则',p:'图片<b>宽度固定 359，最小支持高度 40、最大支持高度 460</b>，<b>关联商品非必选</b>（仅上传图片也可保存；关联时须为本店在售商品，买家点击图片直达商品详情；未关联时点击不跳转）；<b>状态：展示 / 隐藏</b>；<b>排序：数值越大展示越靠前</b>；C 端店铺主页在轮播图下方按排序纵向排列横图（点击图片直达关联商品详情）；列表支持编辑 / 删除，保存后同步生效。'},
     {t:'领券中心入口（单图位 · 展示自动驱动）',g:'规则',p:'C 端<b>领券中心顶部</b>的入口 banner，单图配置卡形态：<b>仅可上传 1 张</b>（无列表、无排序，重新上传即替换当前图片），建议尺寸 750×200，上传后进入内置裁剪工具自动适配。<b>无手动「状态」开关，展示由门店后台自动驱动</b>：店铺存在<b>进行中的店铺满减券或商品立减券</b>时入口自动展示；<b>两类券均未开启 / 已全部结束则不渲染该入口</b>（券过期、领完自动结束、停用都会实时反映）。买家点击入口直达领券中心；关注券不驱动此入口（关注券走店铺页关注券入口）；后台保存后 C 端同步生效。'}
@@ -5910,9 +5910,9 @@ function shopStSave(){
 /* ===== 店铺装修：热卖区域 / 轮播图 / 横图（数据按当前门店独立维护） ===== */
 var DECO={
   hot:[
-    {name:'无线蓝牙耳机 Pro',cat:'数码配件 › 耳机',price:'¥299.00'},
-    {name:'纯棉圆领短袖 T 恤',cat:'服饰鞋包 › 男装 › T恤',price:'¥89.00'},
-    {name:'智能运动手表 S2',cat:'数码配件 › 智能穿戴',price:'¥899.00'}
+    {name:'无线蓝牙耳机 Pro',cat:'数码配件 › 耳机',price:'¥299.00',st:'on'},
+    {name:'纯棉圆领短袖 T 恤',cat:'服饰鞋包 › 男装 › T恤',price:'¥89.00',st:'on'},
+    {name:'智能运动手表 S2',cat:'数码配件 › 智能穿戴',price:'¥899.00',st:'off'}
   ],
   bn:[
     {img:'轮播图',prod:'无线蓝牙耳机 Pro',st:true,sort:1},
@@ -5936,9 +5936,10 @@ function decoHotRender(){
     var p=DECO.hot[i];
     strip+='<div class="hot-card"><div class="hot-img">商品图</div><div class="hot-nm" title="'+p.name+'">'+p.name+'</div><div class="hot-pr">'+p.price+'</div></div>';
     rows+='<tr><td>'+(i+1)+'</td><td><b>'+p.name+'</b><span style="color:var(--t3);font-size:11px;margin-left:8px">'+p.cat+'</span></td><td>'+p.price+'</td>'+
+      '<td><span class="pill '+(p.st==='off'?'gray':'green')+'">'+(p.st==='off'?'已下架':'在售')+'</span></td>'+
       '<td class="op"><a onclick="decoHotMove('+i+',-1)'+(i===0?' style="color:var(--t3);cursor:default"':'')+'>上移</a><a onclick="decoHotMove('+i+',1)'+(i===DECO.hot.length-1?' style="color:var(--t3);cursor:default"':'')+'>下移</a><a class="gray danger" onclick="decoHotDel('+i+')">移除</a></td></tr>';
   }
-  if(!DECO.hot.length)rows='<tr><td colspan="4" style="text-align:center;color:var(--t3)">暂未选择商品：C 端店铺主页顶部将不展示热卖商品</td></tr>';
+  if(!DECO.hot.length)rows='<tr><td colspan="5" style="text-align:center;color:var(--t3)">暂未选择商品：C 端店铺主页顶部将不展示热卖商品</td></tr>';
   document.getElementById('hotStrip').innerHTML=strip||'<span style="font-size:11px;color:var(--t3)">预览区：已选商品按此顺序在 C 端横向滚动展示</span>';
   document.getElementById('hotRows').innerHTML=rows;
   document.getElementById('hotCnt').textContent='已选 '+DECO.hot.length+' / 20 个';
@@ -5954,7 +5955,7 @@ function decoHotAdd(names){
     var loc={'优品轻食双人套餐':'餐饮美食 › 轻食简餐|¥128.00','单人自助午餐':'餐饮美食 › 轻食简餐|¥68.00','下午茶双人券':'餐饮美食 › 饮品甜品|¥98.00'};
     var map=biz()==='phy'?phy:loc,m=map[names[i]]||'|';
     var mp=m.split('|');cat=mp[0];price=mp[1]||'¥0.00';
-    DECO.hot.push({name:names[i],cat:cat,price:price});
+    DECO.hot.push({name:names[i],cat:cat,price:price,st:'on'});
   }
   decoHotRender();
 }
