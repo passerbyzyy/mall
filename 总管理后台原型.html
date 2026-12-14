@@ -613,6 +613,65 @@ textarea.in{width:100%;height:64px;resize:none}
 .ostep .tm{display:block;font-size:11px;margin-top:2px}
 .ostep:not(:last-child)::after{content:'';position:absolute;top:10px;left:calc(50% + 15px);width:calc(100% - 30px);height:2px;background:#e7eaee}
 .ostep.done:not(:last-child)::after{background:var(--pri)}
+/* ===== 商城装修（首页配置） ===== */
+.md-wrap{display:flex;gap:14px;align-items:flex-start}
+.md-side{width:228px;flex:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 10px}
+.md-side-hd{font-size:12px;font-weight:600;color:var(--t1);padding:0 4px 9px;display:flex;align-items:center}
+.md-side-hd span{margin-left:auto;font-size:10px;color:var(--t3);font-weight:400}
+.md-list{display:flex;flex-direction:column;gap:3px}
+.md-item{display:flex;align-items:center;gap:7px;padding:8px;border-radius:8px;cursor:pointer;border:1px solid transparent;font-size:12px;color:var(--t2);transition:.15s}
+.md-item:hover{background:#f7f9fb}
+.md-item.on{background:var(--pri-l);border-color:#bfe3f5;color:var(--pri);font-weight:600}
+.md-item .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.md-item .sw{width:28px;height:16px;flex:none}
+.md-item .sw::after{width:12px;height:12px}
+.md-item .sw.on::after{left:14px}
+.md-side-ft{font-size:10px;color:var(--t3);line-height:1.7;padding:10px 4px 0;border-top:1px dashed var(--line);margin-top:10px}
+.md-pane{flex:1;min-width:0}
+.md-tip{background:#f7fbfe;border:1px solid #cfe8f6;border-radius:9px;padding:9px 12px;font-size:11px;color:var(--t2);line-height:1.75;margin-bottom:12px}
+.md-tip b{color:var(--pri-d)}
+.md-tip .warn{color:var(--orange)}
+.md-ic{width:30px;height:30px;border-radius:8px;background:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer}
+.md-ic:hover{background:var(--pri-l)}
+.md-ic-list{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.md-ic-list span{height:34px;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer}
+.md-ic-list span:hover,.md-ic-list span.on{border-color:var(--pri);background:var(--pri-l)}
+.md-pick{max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:9px}
+.md-empty{padding:26px 12px;text-align:center;color:var(--t3);font-size:12px}
+.md-pick .pr{display:flex;align-items:center;gap:10px;padding:8px 11px;border-bottom:1px solid var(--line);font-size:12px}
+.md-pick .pr:last-child{border-bottom:none}
+.md-pick .pr:hover{background:#fafbfc}
+.md-pick .pr.dis{opacity:.45;cursor:not-allowed}
+.md-pick .pr.dis:hover{background:none}
+.md-pick .th{width:34px;height:34px;border-radius:7px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+.md-pick .in2{flex:1;min-width:0}
+.md-pick .in2 b{display:block;font-weight:500}
+.md-pick .in2 small{color:var(--t3);font-size:11px}
+.md-sort{display:inline-flex;gap:2px}
+.md-sort a{width:18px;height:18px;border-radius:4px;border:1px solid var(--line);color:var(--t3);font-size:10px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.md-sort a:hover{color:var(--pri);border-color:var(--pri)}
+.md-tag{display:inline-block;font-size:10px;color:var(--t3);background:var(--bg);border-radius:4px;padding:1px 6px;margin-right:4px}
+.md-tag.blue{color:var(--pri);background:var(--pri-l)}
+.md-tag.gray{color:var(--t3);background:#f0f2f5}
+.md-sub{font-size:11px;color:var(--t3);margin-top:2px}
+/* 商城装修：tab 切换 / 图标上传 / 弹窗内商品筛选表 */
+.mbox.w-lg{width:820px}
+.md-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:2px 0 14px}
+.md-tabs span{font-size:12.5px;color:var(--t2);padding:8px 14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.md-tabs span:hover{color:var(--pri)}
+.md-tabs span.on{color:var(--pri);font-weight:600;border-bottom-color:var(--pri)}
+.md-up{width:84px;height:84px;border:1px dashed #cfd6e0;border-radius:10px;background:#fafbfc;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t3);font-size:11px;overflow:hidden;flex:none}
+.md-up:hover{border-color:var(--pri);color:var(--pri)}
+.md-up img{width:100%;height:100%;object-fit:cover}
+.md-up .up-t{line-height:1.4;text-align:center}
+.md-frow{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+/* 各面板底部保存栏：右下角固定 */
+.md-ft{display:flex;justify-content:flex-end;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.pk-g{display:flex;align-items:center;gap:9px}
+.pk-g b{font-weight:500}
+#mdPkBox{border:1px solid var(--line);border-radius:9px;overflow:hidden}
+#mdPkBox .tbl th{padding:9px 10px}
+#mdPkBox .tbl td{padding:8px 10px}
 @media (max-width:1400px){.layout{flex-wrap:wrap}.notes-area{width:100%;position:static;max-height:none}}
 </style>
 </head>
@@ -681,6 +740,9 @@ textarea.in{width:100%;height:64px;resize:none}
               <div class="nav-group-h" onclick="togGroup(this)">系统设置<span class="arr">⌄</span></div>
               <div class="nav-sub">
 
+                <div class="nav-item" data-pg="mallDeco" onclick="showPage('mallDeco',this)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9.5h17"/><path d="M9.5 9.5v11"/><path d="M13 14.5h4M13 17.5h3"/></svg>商城装修
+                </div>
                 <div class="nav-item" data-pg="sysconf" onclick="showPage('sysconf',this)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 4.2v2.4M12 17.4v2.4M4.2 12h2.4M17.4 12h2.4M6.4 6.4l1.7 1.7M15.9 15.9l1.7 1.7M17.6 6.4l-1.7 1.7M8.1 15.9l-1.7 1.7"/></svg>系统配置
                 </div>
@@ -1091,6 +1153,18 @@ textarea.in{width:100%;height:64px;resize:none}
                   </table>
                 </div>
                 <div style="font-size:12px;color:var(--t3);margin-top:10px" id="helpCount"></div>
+              </div>
+            </section>
+
+            <!-- 商城装修：C 端首页各模块的展示顺序 / 显隐 / 内容配置 -->
+            <section class="page" id="pg-mallDeco">
+              <div class="md-wrap">
+                <div class="md-side">
+                  <div class="md-side-hd">首页模块</div>
+                  <div class="md-list" id="mdList"></div>
+                  <div class="md-side-ft">关闭开关后该模块不在首页展示。</div>
+                </div>
+                <div class="md-pane" id="mdPane"></div>
               </div>
             </section>
 
@@ -2303,6 +2377,13 @@ var NOTES={
     {t:'FAQ 内容口径',g:'规则',p:'FAQ 按<b>入驻与账号 / 商品管理 / 订单与发货 / 售后与资金 / 本地生活核销</b>五大业务域分组维护，答案口径与平台规则、商家端各页注释一致；问题 ≤50 字、答案 ≤200 字；<b>排序数字越大越靠前</b>（APP 端分组内按此顺序展示）；停用后 APP 端不再展示，历史已浏览会话不受影响。'},
     {t:'联系客服（APP 端固定入口）',g:'规则',p:'APP 帮助中心底部「联系平台客服」为固定入口（工作时间 9:00-18:00），实际承接为平台客服会话（IM）/ 客服电话，不在本页维护。'}
   ],
+  mallDeco:[
+    {t:'页面定位',g:'结构',p:'位于<b>系统设置-商城装修</b>，配置<b>用户端首页</b>的全部运营模块。左侧模块<b>顺序固定</b>，开关控制是否展示；右侧为当前模块配置，<b>操作即时生效</b>。'},
+    {t:'排序规则',g:'规则',p:'所有列表用<b>排序值</b>维护，<b>数值越大越靠前</b>，不提供上移 / 下移 / 拖动；新增项默认排序值 1。'},
+    {t:'热门搜索 / 金刚区 1',g:'规则',p:'热门词<b>最多 10 个</b>，可启用 / 禁用。金刚区 1 固定 8 个入口，<b>名称不可改</b>，图标上传，可改显隐与排序。'},
+    {t:'金刚区 2 / 爆款好物',g:'规则',p:'金刚区 2 自定义分类，<b>图标上传</b>，需关联品牌（可重复关联）。爆款好物可添加<b>全平台任意门店商品</b>，首页展示前 6 个。'},
+    {t:'红包 / 专区 / 商家 / 瀑布流',g:'规则',p:'全场红包福利<b>只控显隐</b>（券由商家上架自动同步）；热卖专区三个 tab 各自配置名称、标签与商品；精选商家选门店；商品瀑布流三个 tab 固定，仅控显隐与排序。'}
+  ],
   afsReason:[
     {t:'用途与 C 端联动',g:'核心',p:'本页维护的<b>原因列表即 C 端用户申请售后时可选的原因</b>。用户在 C 端先选售后类型（仅退款 / 退货退款 / 换货 / 补发），再看到<b>该类型下</b>启用的原因列表，按「排序」降序展示（数字越大越靠前）。平台侧改动<b>即时生效</b>，无需发布版本；已提交的历史售后单保留原原因，不受后续停用或删除影响。'},
     {t:'四类分开维护',g:'规则',p:'四类售后原因的<b>数据结构、列表、增删改完全独立、互不共用</b>：同一个原因名称（如「商品与描述不符」）可以在多个类型下分别存在，各自维护排序与状态。<b>本地生活</b>：未核销退款由买家自助取消、不展示原因；<b>已核销退款走「仅退款」的原因集</b>。'},
@@ -2328,7 +2409,7 @@ var NOTES={
     {t:'校验与拦截',g:'规则',p:'逐单按<b>导入时刻订单状态</b>实时校验：已取消 / 售后中 / 已发货的订单跳过、不发货；「发货方式 = 商家自行发货」的订单拦截，由商家自行履约；同一订单重复导入按「订单号 + 运单号」去重。跳过与拦截原因见错误明细。'}
   ]
 };
-var PAGE_NAMES_BASE={dash:'数据大屏',brand:'品牌管理',mord:'商家订单',mafs:'商家售后',sysconf:'系统配置',merchant:'商家配置',agreement:'协议配置',help:'帮助中心',logi:'物流公司',exp:'导出记录',imp:'导入记录',login:'登录页',auditProduct:'商品审核',auditShop:'店铺资料审核',auditCoupon:'优惠券审核',auditBargain:'助力砍价审核',auditAd:'广告活动审核',afsReason:'售后原因配置'}
+var PAGE_NAMES_BASE={dash:'数据大屏',brand:'品牌管理',mord:'商家订单',mafs:'商家售后',sysconf:'系统配置',merchant:'商家配置',agreement:'协议配置',help:'帮助中心',logi:'物流公司',exp:'导出记录',imp:'导入记录',login:'登录页',auditProduct:'商品审核',auditShop:'店铺资料审核',auditCoupon:'优惠券审核',auditBargain:'助力砍价审核',auditAd:'广告活动审核',afsReason:'售后原因配置',mallDeco:'商城装修'}
 var CUR='dash';
 
 /* ===== 门店与业务 ===== */
@@ -2353,6 +2434,7 @@ function showPage(k,el){
   if(el)el.classList.add('active');
   document.getElementById('crumb').textContent=pageName(k);
   renderNotes(k);
+  if(k==='mallDeco')mdRender();
   var sc=document.querySelector('.notes-scroll');
   if(sc)sc.scrollTop=0;
 }
@@ -2961,10 +3043,12 @@ function batchDemo(){ordImport();}
 
 /* ===== 通用弹窗 ===== */
 var _MCB=null;
-function openModal(title,body,foot){
+function openModal(title,body,foot,wide){
   document.getElementById('mTitle').innerHTML=title;
   document.getElementById('mBody').innerHTML=body;
   document.getElementById('mFoot').innerHTML=foot||'<button class="btn btn-ghost" onclick="closeModal()">关闭</button>';
+  var box=document.querySelector('#modal .mbox');
+  if(box)box.classList.toggle('w-lg',!!wide);
   document.getElementById('modal').classList.add('show');
 }
 function closeModal(){document.getElementById('modal').classList.remove('show');_MCB=null;logiDropHide();}
@@ -6077,6 +6161,555 @@ afsRRender();
 logiRender();
 /* 广告「线下门店」下拉：点击面板以外区域自动收起 */
 document.addEventListener('click',function(){var m=document.getElementById('adStoreMul');if(m)m.classList.remove('open');});
+
+/* ==================== 商城装修（用户端首页配置） ==================== */
+/* 模块列表：顺序固定 = 用户端首页自上而下（不支持拖动）；on=是否在首页展示 */
+var MD_MODS=[
+  {k:'hotkw',n:'热门搜索关键词',on:1},
+  {k:'e1',n:'金刚区 1',on:1},
+  {k:'e2',n:'金刚区 2',on:1},
+  {k:'hot',n:'爆款好物',on:1},
+  {k:'redpack',n:'全场红包福利',on:1},
+  {k:'zones',n:'热卖专区',on:1},
+  {k:'shops',n:'精选商家',on:1},
+  {k:'wf',n:'商品瀑布流',on:1}
+];
+/* 所有列表统一用「排序值」维护：数值越大越靠前（列表按排序值降序展示），不提供上移 / 下移 */
+function mdSortList(a){return a.slice().sort(function(x,y){return (y.sort||0)-(x.sort||0)});}
+function mdPill(on){return on?'<span class="pill green">启用</span>':'<span class="pill gray">禁用</span>';}
+function mdStPill(st){return st==='下架'?'<span class="pill gray">下架</span>':'<span class="pill green">上架</span>';}
+function mdIcCell(ic,oc){
+  var inner=ic&&ic.indexOf('data:')===0
+    ?'<img src="'+ic+'" style="width:100%;height:100%;object-fit:cover;border-radius:8px">':(ic||'<span style="color:#c9cdd6">未上传</span>');
+  return '<span class="md-ic"'+(oc?' onclick="'+oc+'"':'')+'>'+inner+'</span>';
+}
+
+/* ---------- 数据 ---------- */
+/* 热门搜索关键词：on=启用/禁用，sort=排序值，最多 10 个 */
+var MD_HOTKW=[
+  {t:'羊毛大衣',on:1,sort:90},{t:'保温杯',on:1,sort:80},{t:'蓝牙耳机',on:1,sort:70},
+  {t:'行李箱',on:1,sort:60},{t:'坚果礼盒',on:1,sort:50},{t:'精酿啤酒',on:1,sort:40},
+  {t:'洗面奶',on:1,sort:30},{t:'跑步鞋',on:1,sort:20},{t:'脐橙',on:0,sort:10}
+];
+/* 金刚区 1：固定 8 个入口，名称不可改；可改图标 / 是否展示 / 排序 */
+var MD_E1=[
+  {n:'到店堂食',ic:'🍜',on:1,sort:80},{n:'外卖点餐',ic:'🚚',on:1,sort:70},
+  {n:'会员专区',ic:'👑',on:1,sort:60},{n:'今日速提',ic:'📦',on:1,sort:50},
+  {n:'精选商家',ic:'🏬',on:1,sort:40},{n:'砍价活动',ic:'⚡',on:1,sort:30},
+  {n:'签到活动',ic:'📅',on:1,sort:20},{n:'打卡活动',ic:'🎯',on:1,sort:10}
+];
+/* 金刚区 2：自定义分类，图标为上传；每个分类关联品牌（支持批量、支持重复关联） */
+var MD_E2=[
+  {n:'食品美食',ic:'🍰',brands:['三只松鼠','良品铺子','百草味'],on:1,sort:60},
+  {n:'酒水饮料',ic:'🥤',brands:['农夫山泉','元气森林'],on:1,sort:50},
+  {n:'3C 数码',ic:'🎧',brands:['华为','小米'],on:1,sort:40},
+  {n:'美妆个护',ic:'💄',brands:['珀莱雅','花西子'],on:1,sort:30},
+  {n:'服饰鞋包',ic:'👕',brands:['优衣库','太平鸟'],on:1,sort:20},
+  {n:'家居生活',ic:'🏠',brands:['网易严选','宜家'],on:1,sort:10}
+];
+/* 品牌池（全平台品牌管理中的品牌） */
+var MD_BRANDS=['三只松鼠','良品铺子','百草味','农夫山泉','元气森林','青岛啤酒','华为','小米','Apple','珀莱雅','花西子','欧莱雅','优衣库','太平鸟','回力','网易严选','宜家','罗莱','李宁','安踏','迪卡侬','盒马','永辉','叮咚买菜','babycare','好孩子','爱他美'];
+/* 商品池：爆款好物与热卖专区共用；st=商品状态，pr=价格区间 */
+var MD_GOODS_POOL=[
+  {id:'12',n:'无线蓝牙耳机 Pro',shop:'优品数码专营店',cat:'数码配件 › 耳机',pr:'199-299',p:'299.00',st:'上架',ic:'🎧'},
+  {id:'13',n:'纯棉圆领短袖 T 恤',shop:'优品生活旗舰店',cat:'服饰鞋包 › 男装 › T恤',pr:'69-99',p:'89.00',st:'上架',ic:'👕'},
+  {id:'14',n:'智能运动手表 S2',shop:'优品数码专营店',cat:'数码配件 › 智能穿戴',pr:'799-899',p:'899.00',st:'上架',ic:'⌚'},
+  {id:'15',n:'羊毛混纺围巾',shop:'优品生活旗舰店',cat:'服饰鞋包 › 配饰 › 围巾',pr:'99-129',p:'129.00',st:'下架',ic:'🧣'},
+  {id:'16',n:'加绒卫衣 保暖加厚',shop:'优品生活旗舰店',cat:'服饰鞋包 › 男装 › 卫衣',pr:'129-159',p:'159.00',st:'上架',ic:'👕'},
+  {id:'17',n:'智能保温杯 500ml',shop:'优品生活旗舰店',cat:'家居生活 › 水具',pr:'69-89',p:'89.00',st:'上架',ic:'🥤'},
+  {id:'18',n:'复古胶片相机 入门款',shop:'优品数码专营店',cat:'数码配件 › 相机',pr:'399-499',p:'499.00',st:'上架',ic:'📷'},
+  {id:'19',n:'旅行行李箱 20 寸',shop:'优选家居专营店',cat:'家居生活 › 箱包',pr:'299-359',p:'359.00',st:'下架',ic:'🧳'},
+  {id:'20',n:'全棉四件套 1.8m 床',shop:'优选家居专营店',cat:'家居生活 › 床品',pr:'259-299',p:'299.00',st:'上架',ic:'🛏'},
+  {id:'21',n:'坚果零食大礼包',shop:'优品生活旗舰店',cat:'食品美食 › 坚果',pr:'59-69',p:'69.00',st:'上架',ic:'🍪'},
+  {id:'22',n:'赣南脐橙 5 斤装',shop:'优品轻食（望京店）',cat:'生鲜果蔬 › 水果',pr:'29.90',p:'29.90',st:'上架',ic:'🍊'},
+  {id:'23',n:'男士休闲运动鞋',shop:'优品小站（回龙观店）',cat:'服饰鞋包 › 鞋靴',pr:'159-199',p:'199.00',st:'上架',ic:'👟'}
+];
+function mdPool(id){for(var i=0;i<MD_GOODS_POOL.length;i++)if(MD_GOODS_POOL[i].id===id)return MD_GOODS_POOL[i];return null;}
+function mdG(id,sort){
+  var g=mdPool(id);if(!g)return null;
+  var o={};for(var k in g)o[k]=g[k];
+  o.sort=sort===undefined?1:sort;
+  return o;
+}
+/* 爆款好物：全平台任意门店商品 */
+var MD_HOT=[mdG('16',60),mdG('12',50),mdG('17',40),mdG('13',30),mdG('18',20),mdG('19',10)];
+/* 热卖专区：固定 3 个（三个一起用 / 一起不用，由左侧模块开关控制）；名称与标签最多 6 个字符 */
+var MD_ZONES=[
+  {n:'电子好物',tag:'优选好物',goods:[mdG('12',30),mdG('14',20),mdG('18',10)]},
+  {n:'上新频道',tag:'NEW',goods:[mdG('16',20),mdG('15',10)]},
+  {n:'大牌专场',tag:'品质有保证',goods:[mdG('17',20),mdG('20',10)]}
+];
+var MD_ZONE_TAB=0;
+/* 精选商家 */
+var MD_SHOPS=[
+  {n:'优品生活旗舰店',self:1,sort:30},
+  {n:'优品数码专营店',self:0,sort:20},
+  {n:'时光钟表专卖店',self:0,sort:10}
+];
+/* 商品瀑布流：固定 3 个 tab；days=关注上新时间范围（天） */
+var MD_WF=[{n:'推荐',on:1,sort:30},{n:'平台自营',on:1,sort:20},{n:'关注上新',on:1,sort:10}];
+var MD_WF_DAYS=7;
+var MD_SEL='hotkw';   /* 当前选中模块 */
+var MD_TMPIC={e1:'',e2:''};   /* 上传图标临时值（金刚区 1 / 金刚区 2 共用上传组件） */
+
+function mdMod(k){for(var i=0;i<MD_MODS.length;i++)if(MD_MODS[i].k===k)return MD_MODS[i];return null;}
+function mdRender(){
+  var h='';
+  for(var i=0;i<MD_MODS.length;i++){
+    var m=MD_MODS[i];
+    h+='<div class="md-item'+(m.k===MD_SEL?' on':'')+'" data-k="'+m.k+'" onclick="mdSel(\''+m.k+'\')">'
+      +'<span class="nm">'+m.n+'</span>'
+      +'<span class="sw'+(m.on?' on':'')+'" onclick="event.stopPropagation();mdModToggle(\''+m.k+'\')"></span></div>';
+  }
+  document.getElementById('mdList').innerHTML=h;
+  mdPaneRender();
+}
+function mdSel(k){MD_SEL=k;mdRender();}
+function mdModToggle(k){var m=mdMod(k);m.on=m.on?0:1;mdRender();toast('「'+m.n+'」'+(m.on?'已在首页展示':'已从首页隐藏')+'，用户端即时生效');}
+function mdPaneRender(){
+  var k=MD_SEL;
+  if(k==='hotkw')return mdPaneHotkw();
+  if(k==='e1')return mdPaneE1();
+  if(k==='e2')return mdPaneE2();
+  if(k==='hot')return mdPaneHot();
+  if(k==='redpack')return mdPaneRedpack();
+  if(k==='zones')return mdPaneZones();
+  if(k==='shops')return mdPaneShops();
+  if(k==='wf')return mdPaneWf();
+}
+/* 通用：数字排序输入校验 */
+function mdNum(id,def){
+  var el=document.getElementById(id),v=parseInt((el.value||'').trim(),10);
+  if(isNaN(v)){toast('排序值需为数字');return null;}
+  return v;
+}
+
+/* ---------- 热门搜索关键词 ---------- */
+function mdPaneHotkw(){
+  var list=mdSortList(MD_HOTKW),rows='';
+  for(var i=0;i<list.length;i++){
+    var r=list[i],idx=MD_HOTKW.indexOf(r);
+    rows+='<tr><td><b>'+r.t+'</b></td><td>'+mdPill(r.on)+'</td><td>'+r.sort+'</td>'
+      +'<td class="op"><a onclick="mdKwForm('+idx+')">编辑</a><a class="danger" onclick="mdKwDel('+idx+')">删除</a></td></tr>';
+  }
+  document.getElementById('mdPane').innerHTML='<div class="card">'
+    +'<h4>热门搜索关键词</h4>'
+    +'<div class="search-row" style="margin-bottom:10px"><span class="hint">已配置 '+MD_HOTKW.length+' / 10 个</span><span style="flex:1"></span>'
+    +'<button class="btn btn-primary" onclick="mdKwForm(-1)">＋ 添加关键词</button></div>'
+    +'<table class="tbl"><tr><th>关键词</th><th style="width:110px">状态</th><th style="width:90px">排序</th><th class="op">操作</th></tr>'
+    +(rows||'<tr><td colspan="4" style="text-align:center;color:var(--t3);padding:24px">暂未配置热门搜索词</td></tr>')+'</table>'
+    +'</div>';
+}
+var MD_KW_EDIT=-1;
+function mdKwForm(i){
+  var r=i<0?{t:'',on:1,sort:1}:MD_HOTKW[i];
+  MD_KW_EDIT=i;
+  var h='<div class="frow"><label class="req">关键词内容</label><div class="fctl"><input class="in" id="mdKwTxt" maxlength="10" style="width:240px" placeholder="如：羊毛大衣" value="'+r.t+'"><span class="hint">最多 10 个字符</span></div></div>'
+    +'<div class="frow"><label>状态</label><div class="fctl"><span class="sw'+(r.on?' on':'')+'" id="mdKwOn" onclick="this.classList.toggle(\'on\')"></span></div></div>'
+    +'<div class="frow"><label>排序</label><div class="fctl"><input class="in" id="mdKwSort" style="width:110px" value="'+r.sort+'"><span class="hint">数值越大越靠前</span></div></div>';
+  openModal(i<0?'添加关键词':'编辑关键词',h,'<button class="btn btn-ghost" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="mdKwSave()">保存</button>');
+}
+function mdKwSave(){
+  var t=(document.getElementById('mdKwTxt').value||'').trim();
+  if(!t){toast('请填写关键词内容');return;}
+  if(t.length>10){toast('关键词最多 10 个字符');return;}
+  for(var i=0;i<MD_HOTKW.length;i++)if(i!==MD_KW_EDIT&&MD_HOTKW[i].t===t){toast('该关键词已存在');return;}
+  var v=mdNum('mdKwSort');if(v===null)return;
+  if(MD_KW_EDIT<0&&MD_HOTKW.length>=10){toast('最多配置 10 个热门关键词');return;}
+  var on=document.getElementById('mdKwOn').classList.contains('on')?1:0;
+  if(MD_KW_EDIT<0)MD_HOTKW.push({t:t,on:on,sort:v});
+  else{MD_HOTKW[MD_KW_EDIT].t=t;MD_HOTKW[MD_KW_EDIT].on=on;MD_HOTKW[MD_KW_EDIT].sort=v;}
+  closeModal();mdPaneRender();toast('已保存');
+}
+function mdKwDel(i){
+  confirmBox('确认删除关键词「'+MD_HOTKW[i].t+'」？',function(){
+    MD_HOTKW.splice(i,1);mdPaneRender();toast('已删除，用户端即时生效');
+  });
+}
+
+/* ---------- 金刚区 1（固定 8 个入口） ---------- */
+function mdPaneE1(){
+  var list=mdSortList(MD_E1),rows='';
+  for(var i=0;i<list.length;i++){
+    var r=list[i],idx=MD_E1.indexOf(r);
+    rows+='<tr><td>'+mdIcCell(r.ic)+'</td>'
+      +'<td><b>'+r.n+'</b></td>'
+      +'<td>'+(r.on?'<span class="pill green">展示</span>':'<span class="pill gray">不展示</span>')+'</td>'
+      +'<td>'+r.sort+'</td>'
+      +'<td class="op"><a onclick="mdE1Form('+idx+')">编辑</a></td></tr>';
+  }
+  document.getElementById('mdPane').innerHTML='<div class="card">'
+    +'<h4>金刚区 1</h4>'
+    +'<table class="tbl"><tr><th style="width:80px">图标</th><th>入口名称</th><th style="width:110px">是否展示</th><th style="width:90px">排序</th><th class="op">操作</th></tr>'+rows+'</table>'
+    +'</div>';
+}
+function mdE1Form(i){
+  var r=MD_E1[i];
+  MD_E1_EDIT=i;MD_TMPIC.e1=r.ic||'';
+  var h='<div class="frow"><label>入口名称</label><div class="fctl"><b style="font-size:13px">'+r.n+'</b></div></div>'
+    +'<div class="frow"><label class="req">入口图标</label><div class="fctl">'+mdUpBox(MD_TMPIC.e1,'e1')+'</div></div>'
+    +'<div class="frow"><label>是否展示</label><div class="fctl"><span class="sw'+(r.on?' on':'')+'" id="mdE1On" onclick="this.classList.toggle(\'on\')"></span></div></div>'
+    +'<div class="frow"><label>排序</label><div class="fctl"><input class="in" id="mdE1Sort" style="width:110px" value="'+r.sort+'"><span class="hint">数值越大越靠前</span></div></div>';
+  openModal('编辑入口 · '+r.n,h,'<button class="btn btn-ghost" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="mdE1Save()">保存</button>');
+}
+var MD_E1_EDIT=-1;
+function mdE1Save(){
+  var v=mdNum('mdE1Sort');if(v===null)return;
+  if(!MD_TMPIC.e1){toast('请上传入口图标');return;}
+  MD_E1[MD_E1_EDIT].ic=MD_TMPIC.e1;
+  MD_E1[MD_E1_EDIT].sort=v;
+  MD_E1[MD_E1_EDIT].on=document.getElementById('mdE1On').classList.contains('on')?1:0;
+  closeModal();mdPaneRender();toast('已保存');
+}
+
+/* ---------- 金刚区 2（自定义分类） ---------- */
+function mdPaneE2(){
+  var list=mdSortList(MD_E2),rows='';
+  for(var i=0;i<list.length;i++){
+    var r=list[i],idx=MD_E2.indexOf(r);
+    var bs=r.brands.length?r.brands.map(function(b){return '<span class="md-tag blue">'+b+'</span>'}).join(''):'<span class="md-tag gray">未关联品牌</span>';
+    rows+='<tr><td>'+mdIcCell(r.ic)+'</td>'
+      +'<td><b>'+r.n+'</b></td><td>'+bs+'</td>'
+      +'<td>'+(r.on?'<span class="pill green">展示</span>':'<span class="pill gray">不展示</span>')+'</td>'
+      +'<td>'+r.sort+'</td>'
+      +'<td class="op"><a onclick="mdE2Form('+idx+')">编辑</a><a onclick="mdE2Brand('+idx+')">关联品牌</a><a class="danger" onclick="mdE2Del('+idx+')">删除</a></td></tr>';
+  }
+  document.getElementById('mdPane').innerHTML='<div class="card">'
+    +'<h4>金刚区 2</h4>'
+    +'<div class="search-row" style="margin-bottom:10px"><span class="hint">共 '+MD_E2.length+' 个分类，其中展示 '+MD_E2.filter(function(x){return x.on}).length+' 个</span><span style="flex:1"></span>'
+    +'<button class="btn btn-primary" onclick="mdE2Form(-1)">＋ 新增分类</button></div>'
+    +'<table class="tbl"><tr><th style="width:80px">图标</th><th style="width:130px">入口名称</th><th>关联品牌</th><th style="width:110px">是否展示</th><th style="width:90px">排序</th><th class="op">操作</th></tr>'
+    +(rows||'<tr><td colspan="6" style="text-align:center;color:var(--t3);padding:24px">暂无分类</td></tr>')+'</table>'
+    +'</div>';
+}
+var MD_E2_EDIT=-1;
+function mdUpBox(v,key){
+  var prev=v?(v.indexOf('data:')===0?'<img src="'+v+'">':'<span style="font-size:26px">'+v+'</span>'):'<span class="up-t">＋ 上传图标</span>';
+  return '<label class="md-up" id="mdUp">'+prev+'<input type="file" accept="image/*" style="display:none" onchange="mdUpFile(this,\''+key+'\')"></label>'
+    +'<span class="hint" style="margin-left:10px">建议 200×200px，PNG / JPG，≤1MB</span>';
+}
+function mdUpFile(inp,key){
+  var f=inp.files&&inp.files[0];if(!f)return;
+  if(f.type.indexOf('image/')!==0){toast('请上传图片文件');return;}
+  if(f.size>1048576){toast('图片不能超过 1MB');return;}
+  var fr=new FileReader();
+  fr.onload=function(){
+    MD_TMPIC[key]=fr.result;
+    var box=document.getElementById('mdUp');
+    box.innerHTML='<img src="'+MD_TMPIC[key]+'"><input type="file" accept="image/*" style="display:none" onchange="mdUpFile(this,\''+key+'\')">';
+    toast('图标已上传');
+  };
+  fr.readAsDataURL(f);
+}
+function mdE2Form(i){
+  var r=i<0?{n:'',ic:'',on:1,sort:1}:MD_E2[i];
+  MD_E2_EDIT=i;MD_TMPIC.e2=r.ic||'';
+  var h='<div class="frow"><label class="req">分类名称</label><div class="fctl"><input class="in" id="mdE2Name" maxlength="8" style="width:240px" placeholder="如：食品美食" value="'+r.n+'"><span class="hint">最多 8 个字符</span></div></div>'
+    +'<div class="frow"><label class="req">分类图标</label><div class="fctl">'+mdUpBox(MD_TMPIC.e2,'e2')+'</div></div>'
+    +'<div class="frow"><label>是否展示</label><div class="fctl"><span class="sw'+(r.on?' on':'')+'" id="mdE2On" onclick="this.classList.toggle(\'on\')"></span></div></div>'
+    +'<div class="frow"><label>排序</label><div class="fctl"><input class="in" id="mdE2Sort" style="width:110px" value="'+r.sort+'"><span class="hint">数值越大越靠前</span></div></div>';
+  openModal(i<0?'新增分类':'编辑分类',h,'<button class="btn btn-ghost" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="mdE2Save()">保存</button>');
+}
+function mdE2Save(){
+  var n=(document.getElementById('mdE2Name').value||'').trim();
+  if(!n){toast('请填写分类名称');return;}
+  for(var i=0;i<MD_E2.length;i++)if(i!==MD_E2_EDIT&&MD_E2[i].n===n){toast('已存在同名分类「'+n+'」');return;}
+  if(!MD_TMPIC.e2){toast('请上传分类图标');return;}
+  var v=mdNum('mdE2Sort');if(v===null)return;
+  var on=document.getElementById('mdE2On').classList.contains('on')?1:0;
+  if(MD_E2_EDIT<0){MD_E2.push({n:n,ic:MD_TMPIC.e2,brands:[],on:on,sort:v});toast('已新增分类，请继续关联品牌');}
+  else{MD_E2[MD_E2_EDIT].n=n;MD_E2[MD_E2_EDIT].ic=MD_TMPIC.e2;MD_E2[MD_E2_EDIT].on=on;MD_E2[MD_E2_EDIT].sort=v;toast('已保存');}
+  closeModal();mdPaneRender();
+}
+function mdE2Del(i){
+  confirmBox('确认删除分类「'+MD_E2[i].n+'」？删除后用户端首页不再展示该分类入口，已关联的品牌关系一并解除。',function(){
+    MD_E2.splice(i,1);mdPaneRender();toast('已删除，用户端即时生效');
+  });
+}
+/* 关联品牌：批量多选 + 已被其他分类关联时提示但允许继续 */
+var MD_E2_BIDX=-1,MD_E2_SEL=[],MD_E2_BKW='',MD_E2_BST='';
+function mdE2Brand(i){
+  MD_E2_BIDX=i;MD_E2_SEL=MD_E2[i].brands.slice();MD_E2_BKW='';MD_E2_BST='';
+  var h='<div class="md-tip" style="margin-bottom:10px">当前分类：<b>'+MD_E2[i].n+'</b>　已关联 <b id="mdBrCnt">'+MD_E2_SEL.length+'</b> 个品牌。</div>'
+    +'<div class="md-frow">'
+    +'<input class="in" id="mdBrKw" style="width:180px" placeholder="搜索品牌名称" oninput="MD_E2_BKW=this.value;mdBrList()">'
+    +'<select class="mini-sel" id="mdBrSt" style="max-width:170px" onchange="MD_E2_BST=this.value;mdBrList()">'
+      +'<option value="">全部品牌</option><option value="1">已被其他入口关联</option><option value="0">未被其他入口关联</option></select>'
+    +'</div><div class="md-pick" id="mdBrList"></div>';
+  openModal('关联品牌 · '+MD_E2[i].n,h,'<button class="btn btn-ghost" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="mdE2BrandSave()">确定关联</button>');
+  mdBrList();
+}
+/* 品牌是否被其他入口（分类）关联 */
+function mdBrOwners(b,self){
+  var o=[];
+  for(var m=0;m<MD_E2.length;m++)if(m!==self&&MD_E2[m].brands.indexOf(b)>-1)o.push(MD_E2[m].n);
+  return o;
+}
+function mdBrList(){
+  var kw=(MD_E2_BKW||'').trim(),h='';
+  for(var j=0;j<MD_BRANDS.length;j++){
+    var b=MD_BRANDS[j],owned=mdBrOwners(b,MD_E2_BIDX).length>0;
+    if(kw&&b.indexOf(kw)<0)continue;
+    if(MD_E2_BST==='1'&&!owned)continue;
+    if(MD_E2_BST==='0'&&owned)continue;
+    h+='<label class="pr"><input type="checkbox" value="'+b+'"'+(MD_E2_SEL.indexOf(b)>-1?' checked':'')+' onchange="mdBrTog(this.value,this.checked)">'
+      +'<span class="in2"><b>'+b+'</b>'+(owned?'<small>已被其他入口关联</small>':'')+'</span></label>';
+  }
+  document.getElementById('mdBrList').innerHTML=h||'<div class="md-empty">没有符合条件的品牌</div>';
+}
+function mdBrTog(b,on){
+  var k=MD_E2_SEL.indexOf(b);
+  if(on){if(k<0)MD_E2_SEL.push(b);}
+  else if(k>-1)MD_E2_SEL.splice(k,1);
+  document.getElementById('mdBrCnt').textContent=MD_E2_SEL.length;
+}
+function mdE2BrandSave(){
+  MD_E2[MD_E2_BIDX].brands=MD_E2_SEL.slice();
+  closeModal();mdPaneRender();toast('已关联 '+MD_E2_SEL.length+' 个品牌，用户端即时生效');
+}
+
+/* ---------- 商品表格（爆款好物 / 热卖专区共用） ---------- */
+function mdGoodsTable(list,delFn,editFn){
+  var rows='';
+  if(!list.length)rows='<tr><td colspan="6" style="text-align:center;color:var(--t3);padding:24px">暂未添加商品</td></tr>';
+  else{
+    var s=mdSortList(list);
+    for(var i=0;i<s.length;i++){
+      var g=s[i],idx=list.indexOf(g);
+      rows+='<tr><td><div class="pk-g"><span class="md-ic">'+g.ic+'</span><div><b>'+g.n+'</b><div class="md-sub">ID:'+g.id+'</div></div></div></td>'
+        +'<td>'+g.shop+'</td><td class="money">¥'+g.p+'</td><td>'+mdStPill(g.st)+'</td><td>'+g.sort+'</td>'
+        +'<td class="op"><a onclick="'+editFn+'('+idx+')">编辑</a><a class="danger" onclick="'+delFn+'('+idx+')">移除</a></td></tr>';
+    }
+  }
+  return '<table class="tbl"><tr><th>商品</th><th style="width:150px">所属店铺</th><th style="width:100px">售价</th><th style="width:90px">商品状态</th><th style="width:80px">排序</th><th class="op">操作</th></tr>'+rows+'</table>';
+}
+/* 商品编辑（爆款好物 / 热卖专区共用）：商品信息只读，仅可改排序值 */
+var MD_GE={list:null,idx:-1};
+function mdGoodsEdit(list,i){
+  MD_GE={list:list,idx:i};
+  var g=list[i];
+  var h='<div class="frow"><label>商品</label><div class="fctl"><div class="pk-g"><span class="md-ic">'+g.ic+'</span>'
+      +'<div><b>'+g.n+'</b><div class="md-sub">ID:'+g.id+' · '+g.shop+'</div></div></div></div></div>'
+    +'<div class="frow"><label>排序</label><div class="fctl"><input class="in" id="mdGeSort" style="width:110px" value="'+g.sort+'"><span class="hint">数值越大越靠前</span></div></div>';
+  openModal('编辑商品 · '+g.n,h,'<button class="btn btn-ghost" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="mdGeSave()">保存</button>');
+}
+function mdGeSave(){
+  var v=mdNum('mdGeSort');if(v===null)return;
+  MD_GE.list[MD_GE.idx].sort=v;
+  closeModal();mdPaneRender();toast('已保存，用户端即时生效');
+}
+
+/* ---------- 爆款好物 ---------- */
+function mdPaneHot(){
+  document.getElementById('mdPane').innerHTML='<div class="card">'
+    +'<h4>爆款好物</h4>'
+    +'<div class="search-row" style="margin-bottom:10px"><span class="hint">已添加 '+MD_HOT.length+' 个商品</span><span style="flex:1"></span>'
+    +'<button class="btn btn-primary" onclick="mdPickOpen(\'hot\')">＋ 添加商品</button></div>'
+    +mdGoodsTable(MD_HOT,'mdHotDel','mdHotEdit')
+    +'</div>';
+}
+function mdHotEdit(i){mdGoodsEdit(MD_HOT,i);}
+function mdHotDel(i){MD_HOT.splice(i,1);mdPaneRender();toast('已移除，用户端即时生效');}
+
+/* ---------- 添加商品弹窗（爆款好物 / 热卖专区共用） ---------- */
+var MD_PICK={kind:'hot',zone:0};
+function mdPickOpen(kind,zone){
+  MD_PICK={kind:kind,zone:zone||0};
+  var shops={},opts='<option value="">全部店铺</option>';
+  for(var i=0;i<MD_GOODS_POOL.length;i++)shops[MD_GOODS_POOL[i].shop]=1;
+  Object.keys(shops).forEach(function(s){opts+='<option value="'+s+'">'+s+'</option>'});
+  var h='<div class="md-frow">'
+    +'<select class="mini-sel" id="mdPkState"><option value="">全部状态</option><option value="上架">上架</option><option value="下架">下架</option></select>'
+    +'<input class="in" id="mdPkKw" style="width:150px" placeholder="商品名称/ID" onkeydown="if(event.key===\'Enter\')mdPickQuery()">'
+    +'<select class="mini-sel" id="mdPkShop" style="max-width:190px">'+opts+'</select>'
+    +'<button class="btn btn-primary" onclick="mdPickQuery()">查询</button>'
+    +'<button class="btn btn-ghost" onclick="mdPickReset()">重置</button>'
+    +'</div><div id="mdPkBox"></div>';
+  openModal(kind==='zone'?('添加商品 · '+MD_ZONES[zone].n):'添加商品',h,
+    '<button class="btn btn-ghost" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="mdPickSave()">确认</button>',1);
+  mdPickQuery();
+}
+function mdPickTarget(){return MD_PICK.kind==='zone'?MD_ZONES[MD_PICK.zone].goods:MD_HOT;}
+function mdPickQuery(){
+  var st=document.getElementById('mdPkState').value,
+      kw=(document.getElementById('mdPkKw').value||'').trim().toLowerCase(),
+      shop=document.getElementById('mdPkShop').value;
+  var target=mdPickTarget(),rows='';
+  for(var i=0;i<MD_GOODS_POOL.length;i++){
+    var g=MD_GOODS_POOL[i];
+    if(st&&g.st!==st)continue;
+    if(shop&&g.shop!==shop)continue;
+    if(kw&&g.n.toLowerCase().indexOf(kw)<0&&g.id.indexOf(kw)<0)continue;
+    var added=false;
+    for(var j=0;j<target.length;j++)if(target[j].id===g.id)added=true;
+    rows+='<tr'+(added?' style="opacity:.45"':'')+'>'
+      +'<td style="width:34px"><input type="checkbox" value="'+g.id+'"'+(added?' disabled':'')+'></td>'
+      +'<td><div class="pk-g"><span class="md-ic">'+g.ic+'</span><div><b>'+g.n+'</b><div class="md-sub">ID:'+g.id+(added?' · 已添加':'')+'</div></div></div></td>'
+      +'<td class="hint">'+g.cat+'</td><td>'+g.shop+'</td><td class="money">'+g.pr+'</td><td>'+mdStPill(g.st)+'</td></tr>';
+  }
+  document.getElementById('mdPkBox').innerHTML='<table class="tbl"><tr><th></th><th>商品信息</th><th>类目</th><th style="width:150px">所属店铺</th><th style="width:90px">价格（元）</th><th style="width:80px">状态</th></tr>'
+    +(rows||'<tr><td colspan="6" style="text-align:center;color:var(--t3);padding:24px">没有符合条件的商品</td></tr>')+'</table>';
+}
+function mdPickReset(){
+  document.getElementById('mdPkState').value='';
+  document.getElementById('mdPkKw').value='';
+  document.getElementById('mdPkShop').value='';
+  mdPickQuery();
+}
+function mdPickSave(){
+  var box=document.querySelectorAll('#mdPkBox input[type=checkbox]'),target=mdPickTarget(),n=0;
+  for(var i=0;i<box.length;i++)if(box[i].checked){var g=mdG(box[i].value,0);if(g){target.push(g);n++;}}
+  closeModal();mdPaneRender();toast(n?('已添加 '+n+' 个商品，用户端即时生效'):'未选择商品');
+}
+
+/* ---------- 全场红包福利（仅控制显隐） ---------- */
+function mdPaneRedpack(){
+  var on=mdMod('redpack').on;
+  document.getElementById('mdPane').innerHTML='<div class="card">'
+    +'<h4>全场红包福利</h4>'
+    +'<div class="frm" style="margin-bottom:0"><div class="frow"><label>首页展示</label><div class="fctl"><span class="sw'+(on?' on':'')+'" onclick="mdModToggle(\'redpack\')"></span></div></div></div>'
+    +'<div class="md-ft"><button class="btn btn-primary" onclick="toast(\'已保存，用户端首页即时更新\')">保 存</button></div>'
+    +'</div>';
+}
+
+/* ---------- 热卖专区（三个 tab 分开管理商品） ---------- */
+function mdPaneZones(){
+  var z=MD_ZONES[MD_ZONE_TAB],tabs='';
+  for(var i=0;i<MD_ZONES.length;i++)tabs+='<span class="'+(i===MD_ZONE_TAB?' on':'')+'" onclick="mdZoneTab('+i+')">'+MD_ZONES[i].n+'</span>';
+  document.getElementById('mdPane').innerHTML='<div class="card">'
+    +'<h4>热卖专区</h4>'
+    +'<div class="md-tabs">'+tabs+'</div>'
+    +'<div class="frm"><div class="frow"><label class="req">模块名称</label><div class="fctl">'
+      +'<input class="in" style="width:180px" maxlength="6" value="'+z.n+'" oninput="mdZoneName('+MD_ZONE_TAB+',this.value)"><span class="hint">最多 6 个字符</span></div></div>'
+    +'<div class="frow"><label class="req">模块标签</label><div class="fctl">'
+      +'<input class="in" style="width:180px" maxlength="6" value="'+z.tag+'" oninput="mdZoneTag('+MD_ZONE_TAB+',this.value)"><span class="hint">最多 6 个字符</span></div></div></div>'
+    +'<div class="search-row" style="margin-bottom:10px"><span class="hint">已添加 '+z.goods.length+' 个商品</span><span style="flex:1"></span>'
+    +'<button class="btn btn-primary" onclick="mdPickOpen(\'zone\','+MD_ZONE_TAB+')">＋ 添加商品</button></div>'
+    +mdGoodsTable(z.goods,'mdZoneDel','mdZoneEdit')
+    +'</div>';
+}
+function mdZoneTab(i){MD_ZONE_TAB=i;mdPaneRender();}
+function mdZoneName(i,v){
+  MD_ZONES[i].n=v;
+  var t=document.querySelectorAll('#mdPane .md-tabs span');
+  if(t[i])t[i].textContent=v||'未命名';
+}
+function mdZoneTag(i,v){MD_ZONES[i].tag=v;}
+function mdZoneEdit(i){mdGoodsEdit(MD_ZONES[MD_ZONE_TAB].goods,i);}
+function mdZoneDel(i){
+  MD_ZONES[MD_ZONE_TAB].goods.splice(i,1);
+  mdPaneRender();toast('已移除，用户端即时生效');
+}
+
+/* ---------- 精选商家 ---------- */
+function mdPaneShops(){
+  var list=mdSortList(MD_SHOPS),rows='';
+  for(var i=0;i<list.length;i++){
+    var s=list[i],idx=MD_SHOPS.indexOf(s);
+    rows+='<tr><td><b>'+s.n+'</b>'+(s.self?'<span class="md-tag blue" style="margin-left:6px">平台自营</span>':'')+'</td>'
+      +'<td>'+s.sort+'</td>'
+      +'<td class="op"><a onclick="mdShopEdit('+idx+')">编辑</a><a class="danger" onclick="mdShopDel('+idx+')">移除</a></td></tr>';
+  }
+  document.getElementById('mdPane').innerHTML='<div class="card">'
+    +'<h4>精选商家</h4>'
+    +'<div class="search-row" style="margin-bottom:10px"><span class="hint">已选择 '+MD_SHOPS.length+' 个门店</span><span style="flex:1"></span>'
+    +'<button class="btn btn-primary" onclick="mdShopPick()">＋ 选择门店</button></div>'
+    +'<table class="tbl"><tr><th>门店名称</th><th style="width:120px">排序</th><th class="op">操作</th></tr>'
+    +(rows||'<tr><td colspan="3" style="text-align:center;color:var(--t3);padding:24px">暂未选择门店</td></tr>')+'</table>'
+    +'</div>';
+}
+var MD_SHOP_EDIT=-1;
+function mdShopEdit(i){
+  var s=MD_SHOPS[i];MD_SHOP_EDIT=i;
+  var h='<div class="frow"><label>门店名称</label><div class="fctl"><b style="font-size:13px">'+s.n+'</b>'
+      +(s.self?'<span class="md-tag blue" style="margin-left:6px">平台自营</span>':'')+'</div></div>'
+    +'<div class="frow"><label>排序</label><div class="fctl"><input class="in" id="mdShopSortV" style="width:110px" value="'+s.sort+'"><span class="hint">数值越大越靠前</span></div></div>';
+  openModal('编辑门店 · '+s.n,h,'<button class="btn btn-ghost" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="mdShopSave()">保存</button>');
+}
+function mdShopSave(){
+  var v=mdNum('mdShopSortV');if(v===null)return;
+  MD_SHOPS[MD_SHOP_EDIT].sort=v;
+  closeModal();mdPaneRender();toast('已保存，用户端即时生效');
+}
+function mdShopDel(i){MD_SHOPS.splice(i,1);mdPaneRender();toast('已移除，用户端即时生效');}
+var MD_SHOP_POOL=[{n:'优品生活旗舰店',type:'企业店'},{n:'优品数码专营店',type:'专营店'},{n:'时光钟表专卖店',type:'专卖店'},{n:'优选家居专营店',type:'专营店'},{n:'优品轻食（望京店）',type:'个体店'},{n:'优品小站（回龙观店）',type:'个人店'}];
+var MD_SHOP_SEL=[],MD_SHOP_KW='',MD_SHOP_ST='';
+function mdShopPick(){
+  MD_SHOP_SEL=MD_SHOPS.map(function(x){return x.n});MD_SHOP_KW='';MD_SHOP_ST='';
+  var h='<div class="md-frow">'
+    +'<input class="in" id="mdShKw" style="width:180px" placeholder="搜索门店名称" oninput="MD_SHOP_KW=this.value;mdShList()">'
+    +'<select class="mini-sel" id="mdShSt" style="max-width:150px" onchange="MD_SHOP_ST=this.value;mdShList()">'
+      +'<option value="">全部门店</option><option value="1">已选择</option><option value="0">未选择</option></select>'
+    +'</div><div class="md-pick" id="mdShList"></div>';
+  openModal('选择门店',h,'<button class="btn btn-ghost" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="mdShopPickSave()">确认</button>');
+  mdShList();
+}
+function mdShList(){
+  var kw=(MD_SHOP_KW||'').trim(),h='';
+  for(var i=0;i<MD_SHOP_POOL.length;i++){
+    var s=MD_SHOP_POOL[i],sel=MD_SHOP_SEL.indexOf(s.n)>-1;
+    if(kw&&s.n.indexOf(kw)<0)continue;
+    if(MD_SHOP_ST==='1'&&!sel)continue;
+    if(MD_SHOP_ST==='0'&&sel)continue;
+    /* 已选择的门店置灰、不可再点（移除请回列表点「移除」） */
+    h+='<label class="pr'+(sel?' dis':'')+'"><input type="checkbox" value="'+i+'"'+(sel?' checked disabled':'')+' onchange="mdShTog(this.value,this.checked)">'
+      +'<span class="th">🏬</span><span class="in2"><b>'+s.n+'</b><small>'+s.type+(sel?' · 已选择':'')+'</small></span></label>';
+  }
+  document.getElementById('mdShList').innerHTML=h||'<div class="md-empty">没有符合条件的门店</div>';
+}
+function mdShTog(i,on){
+  var n=MD_SHOP_POOL[+i].n,k=MD_SHOP_SEL.indexOf(n);
+  if(on){if(k<0)MD_SHOP_SEL.push(n);}
+  else if(k>-1)MD_SHOP_SEL.splice(k,1);
+}
+function mdShopPickSave(){
+  var arr=[],add=0;
+  for(var i=0;i<MD_SHOP_SEL.length;i++){
+    var n=MD_SHOP_SEL[i],ex=null;
+    for(var j=0;j<MD_SHOPS.length;j++)if(MD_SHOPS[j].n===n)ex=MD_SHOPS[j];
+    if(!ex){ex={n:n,self:n==='优品生活旗舰店'?1:0,sort:1};add++;}
+    arr.push(ex);
+  }
+  MD_SHOPS=arr;
+  closeModal();mdPaneRender();toast(add?('已添加 '+add+' 个门店，用户端即时生效'):'门店已同步，用户端即时生效');
+}
+
+/* ---------- 商品瀑布流（固定 3 个 tab） ---------- */
+function mdPaneWf(){
+  var list=mdSortList(MD_WF),rows='';
+  for(var i=0;i<list.length;i++){
+    var w=list[i],idx=MD_WF.indexOf(w);
+    rows+='<tr><td><b>'+w.n+'</b></td>'
+      +'<td>'+(w.on?'<span class="pill green">展示</span>':'<span class="pill gray">不展示</span>')+'</td>'
+      +'<td>'+w.sort+'</td>'
+      +'<td class="op"><a onclick="mdWfForm('+idx+')">编辑</a></td></tr>';
+  }
+  document.getElementById('mdPane').innerHTML='<div class="card">'
+    +'<h4>商品瀑布流</h4>'
+    +'<table class="tbl"><tr><th>列表名称</th><th style="width:110px">是否展示</th><th style="width:90px">排序</th><th class="op">操作</th></tr>'+rows+'</table>'
+    +'<div class="frow" style="margin-top:16px"><label class="req">关注上新时间范围</label><div class="fctl">'
+      +'<input class="in" id="mdWfDays" style="width:90px" value="'+MD_WF_DAYS+'" onchange="mdWfDaysChange()"><span class="hint">天内上架的商品，默认 7 天</span></div></div>'
+    +'</div>';
+}
+var MD_WF_EDIT=-1;
+function mdWfForm(i){
+  var w=MD_WF[i];MD_WF_EDIT=i;
+  var h='<div class="frow"><label>列表名称</label><div class="fctl"><b style="font-size:13px">'+w.n+'</b></div></div>'
+    +'<div class="frow"><label>是否展示</label><div class="fctl"><span class="sw'+(w.on?' on':'')+'" id="mdWfOn" onclick="this.classList.toggle(\'on\')"></span></div></div>'
+    +'<div class="frow"><label>排序</label><div class="fctl"><input class="in" id="mdWfSort" style="width:110px" value="'+w.sort+'"><span class="hint">数值越大越靠前</span></div></div>';
+  openModal('编辑列表 · '+w.n,h,'<button class="btn btn-ghost" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="mdWfSave()">保存</button>');
+}
+function mdWfSave(){
+  var v=mdNum('mdWfSort');if(v===null)return;
+  MD_WF[MD_WF_EDIT].sort=v;
+  MD_WF[MD_WF_EDIT].on=document.getElementById('mdWfOn').classList.contains('on')?1:0;
+  closeModal();mdPaneRender();toast('已保存');
+}
+function mdWfDaysChange(){
+  var el=document.getElementById('mdWfDays'),v=parseInt(el.value,10);
+  if(!(v>=1&&v<=90)){toast('时间范围需为 1-90 天');el.value=MD_WF_DAYS;return;}
+  MD_WF_DAYS=v;toast('关注上新时间范围已设为 '+v+' 天，用户端即时生效');
+}
 </script>
 </body>
 </html>
