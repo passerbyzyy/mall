@@ -1693,6 +1693,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 
         <!-- SKU 图片：本地上传（规格名前图片位）→ 内置裁剪弹层（固定 1:1，拖动调整位置、滑杆缩放） -->
         <input type="file" id="skuImgFile" accept="image/png,image/jpeg" style="display:none" onchange="skuImgChosen(this)">
+        <!-- 复审中再次提交二次确认弹窗：修改需复审字段保存时提示，确认后待审内容以最新修改为准 -->
+        <div class="mask center" id="pendSaveCfMask" onclick="if(event.target===this)pendSaveCfCancel()"><div class="sheet" style="text-align:center"><h3>提交确认</h3><p style="font-size:13px;color:var(--t2);line-height:1.7;margin:10px 0 16px">当前商品已在复审中，确认提交将会以最新修改为准。</p><div style="display:flex;gap:10px"><button class="btn btn-gray" style="flex:1" onclick="pendSaveCfCancel()">取消</button><button class="btn btn-primary" style="flex:1" onclick="pendSaveCfOk()">确认提交</button></div></div></div>
         <div class="mask" id="skuCropMask"><div class="sheet"><h3>裁剪规格图</h3><div class="hint" style="margin-bottom:10px">拖动调整位置 · 滑杆缩放，固定 1:1 裁剪</div><div class="sku-crop-box" id="skuCropBox"><img id="skuCropImg" draggable="false" alt=""><div class="sku-crop-grid"></div></div><input type="range" id="skuCropZoom" class="sku-crop-zoom" min="1" max="3" step="0.01" value="1" oninput="skuCropZoom(this.value)"><button class="btn btn-primary" onclick="skuCropConfirm()">确认裁剪</button><button class="btn btn-gray" onclick="skuCropCancel()" style="width:100%;margin-top:8px">取消</button></div></div>
 <div class="mask" id="batchMask"><div class="sheet"><h3>批量设置 SKU</h3><div class="form-card" style="background:#fff;border-radius:12px;padding:4px 14px;margin-bottom:12px"><div class="form-row" style="display:flex;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px"><label style="width:74px;color:var(--t2);flex:none">统一市场价</label><input id="batchMarket" placeholder="¥ 划线价" style="border:none;flex:1 1 0%;font-size:13px;text-align:right"></div><div class="form-row" style="display:flex;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px"><label style="width:74px;color:var(--t2);flex:none">统一销售价</label><input id="batchPrice" placeholder="¥ 成交价" style="border:none;flex:1 1 0%;font-size:13px;text-align:right"></div><div class="form-row" style="display:flex;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px"><label style="width:74px;color:var(--t2);flex:none">统一库存</label><input id="batchStock" placeholder="件" style="border:none;flex:1 1 0%;font-size:13px;text-align:right"></div><div class="form-row" style="display:flex;align-items:center;padding:13px 0;font-size:13px"><label style="width:74px;color:var(--t2);flex:none">统一重量</label><input id="batchWeight" placeholder="kg，小数 ≤ 2 位" style="border:none;flex:1 1 0%;font-size:13px;text-align:right"></div></div><button class="btn btn-primary" onclick="doBatch()">应用到全部 SKU</button><button class="btn btn-gray" onclick="closeBatch()" style="width:100%;margin-top:8px">取消</button></div></div>
 
@@ -2137,7 +2139,7 @@ var NOTES={
     {t:'售罄不是独立状态',g:'库存',p:'售罄<b>不占用状态机</b>，状态仍为「在售」。判定口径：<b>在售商品全部 SKU 库存为 0</b> 时，系统在「在售」状态旁挂<b>「售罄」角标</b>，列表提供「售罄」筛选；C 端同步不可下单。商家补货（库存 > 0）后角标自动消失、恢复正常售卖，全程<b>由库存自动触发</b>，无需商家操作，也不经过审核。售罄商品仍可编辑、可下架。'},
     {t:'搜索口径',g:'R-04',p:'支持按<b>商品名称（模糊）</b>与<b>商品ID（精确）</b>搜索，并与状态筛选联动。'},
     {t:'编辑入口',g:'R-02',p:'<b>全部状态</b>商品均可编辑（草稿/审核中/驳回/待上架/在售/已下架）。编辑复用<b>发布商品的完整表单</b>，字段与新增一致，进入时回填该商品数据。审核中商品编辑采用<b>覆盖提交</b>：更新内容后沿用当前审核流程，不新增审核单，规避审核与编辑并发冲突。'},
-    {t:'编辑后状态',g:'核心策略',p:'按<b>变更字段风险分级</b>（逐字段清单见发布商品页「字段级复审规则」注释）：<br><b>① 展示信息</b>（名称 / 图集 / 详情 / 属性 / 类目 / 服务类目）→ <b>必须复审</b>；<br><b>② 经营信息</b>（市场价 / 销售价 / 库存）→ <b>免审即时生效</b>。两者都改时分别处理。<br><b>非在售商品</b>（待上架 / 已下架）改展示信息 → 回到审核中并记录来源状态，审核通过后按来源状态回落，上架动作由商家手动发起（状态回落细节见「审核通过后回落」）；<br><b>在售商品</b>改展示信息 → 保持销售状态、标记「修改审核中」，C 端展示审核通过前的旧版本，过审后新版无缝生效。'},
+    {t:'编辑后状态',g:'核心策略',p:'按<b>变更字段风险分级</b>（逐字段清单见发布商品页「字段级复审规则」注释）：<br><b>① 展示信息</b>（名称 / 图集 / 详情 / 属性 / 类目 / 服务类目）→ <b>必须复审</b>；<br><b>② 经营信息</b>（市场价 / 销售价 / 库存）→ <b>免审即时生效</b>。两者都改时分别处理。<br><b>非在售商品</b>（待上架 / 已下架）改展示信息 → 回到审核中并记录来源状态，审核通过后按来源状态回落，上架动作由商家手动发起（状态回落细节见「审核通过后回落」）；<br><b>在售商品</b>改展示信息 → 保持销售状态、标记「修改审核中」，C 端展示审核通过前的旧版本，过审后新版无缝生效。<br><b>复审中再次修改</b>——复审中的商品再次修改需复审字段，保存时提示<b>「当前商品已在复审中，确认提交将会以最新修改为准。」</b>（取消 / 确认提交），确认后待审内容以本次最新修改为准。'},
     {t:'查看复审内容',g:'入口',p:'列表「复审中」标签后提供<b>「复审内容」文字链</b>，点击进入独立二级页。<b>字段与商家后台「复审内容」抽屉完全一致，全部列出</b>（商品类目 / 商品名称 / 商品标语 / 商品品牌 / 商品属性 / 规格值 / 规格名 / 商品图集 / 商品视频 / 商品详情），商品图集以缩略块呈现、商品视频按视频位列出文件名与时长、商品详情标注「图片模式」与张数；顶部说明「审核期间线上继续展示旧版本，审核通过后自动更新」。'},
     {t:'审核通过后回落',g:'状态机',p:'<b>审核通过不等于自动上架</b>。进入审核时记录来源状态（auditFrom），通过后按来源回落：<br>· 草稿 / 审核驳回 / 待上架 → <b>待上架</b>；<br>· 已下架 → <b>已下架</b>；<br>· 在售 → <b>在售</b>（清除复审标记）。<br>审核由平台侧触发，商家端无审核通过入口；上架动作始终由商家手动发起。'}
   ],
@@ -3038,7 +3040,7 @@ function openEdit(n){
   go('product-create');
 }
 /* 编辑保存：逐字段比对，精确到具体字段决定复审 / 即时生效 */
-function saveEdit(){
+function saveEdit(pendOk){
   var p=editTarget;if(!p)return;
   if(ptype!=='local'&&!validateShipWay())return;   /* 商品履约方式至少一项；本地生活为到店核销 */
   var editName=document.getElementById('pname').value.trim();
@@ -3067,6 +3069,10 @@ function saveEdit(){
   REVIEW_FIELDS.forEach(function(f){if(f.get()!==editSnapshot.review[f.k])changedReview.push(typeof f.label==='function'?f.label():f.label)});
   LIVE_FIELDS.forEach(function(f){if(f.get()!==editSnapshot.live[f.k])changedLive.push(typeof f.label==='function'?f.label():f.label)});
   if(!changedReview.length&&!changedLive.length){prodView=ptype==='local'?'local':'phy';go(ptype==='local'?'product-local':'product');toast('未检测到修改');return}
+  /* 复审中商品再次修改需复审字段：保存前二次确认，确认后待审内容以本次最新修改为准 */
+  if(!pendOk&&p.audit&&changedReview.length){
+    document.getElementById('pendSaveCfMask').classList.add('show');return;
+  }
   // 经营信息即时生效
   if(changedLive.length){
     if(ptype==='local'){
@@ -3130,6 +3136,9 @@ function saveEdit(){
   renderProducts(prodCurSt());
   toast(msg);
 }
+/* 复审中再次提交确认弹窗：确认后继续保存（以待审最新修改为准），取消留在编辑页 */
+function pendSaveCfOk(){document.getElementById('pendSaveCfMask').classList.remove('show');saveEdit(true)}
+function pendSaveCfCancel(){document.getElementById('pendSaveCfMask').classList.remove('show')}
 
 /* ---------- 商品品牌：品牌库由平台维护，商家仅可选择（非必填） ---------- */
 var BRAND_LIB=[
