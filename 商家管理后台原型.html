@@ -484,6 +484,8 @@ textarea.in{width:100%;height:64px;resize:none}
 .lg-err{font-size:11px;color:var(--red);height:15px;line-height:15px;margin:2px 0 4px}
 .lg-err:empty{margin:0}
 .lg-tip{display:flex;justify-content:flex-end;font-size:12px;margin:4px 0 16px}
+/* 账号级登录提示：锁定、未入驻、审核中、停用统一走这条，位于「登录」按钮上方 */
+.lg-alert{background:var(--red-l);border:1px solid #f6cfca;color:var(--red);font-size:12px;line-height:1.6;padding:9px 11px;border-radius:8px;margin:-8px 0 12px}
 .lg-tip span{color:var(--t3);cursor:pointer}
 .lg-tip span:hover{color:var(--pri)}
 .lg-back{display:inline-block;font-size:13px;color:var(--t2);cursor:pointer;margin-bottom:6px}
@@ -891,7 +893,7 @@ textarea.in{width:100%;height:64px;resize:none}
                   </div>
                   <div class="tool-row">
                     <div class="tabs" style="margin-bottom:0">
-                      <span class="on" data-st="all" onclick="tabClick(this,'afs')">全部(15)</span><span data-st="pending" onclick="tabClick(this,'afs')">待处理(6)</span><span data-st="mid" onclick="tabClick(this,'afs')">处理中(2)</span><span data-st="wait_return" onclick="tabClick(this,'afs')">待寄回(1)</span><span data-st="returned" onclick="tabClick(this,'afs')">已寄回(2)</span><span data-st="sent" onclick="tabClick(this,'afs')">已寄出(1)</span><span data-st="done" onclick="tabClick(this,'afs')">已完结(1)</span><span data-st="rejected" onclick="tabClick(this,'afs')">已拒绝(1)</span><span data-st="user_cancel" onclick="tabClick(this,'afs')">用户取消(1)</span>
+                      <span class="on" data-st="all" onclick="tabClick(this,'afs')">全部(15)</span><span data-st="pending" onclick="tabClick(this,'afs')">待处理(6)</span><span data-st="mid" onclick="tabClick(this,'afs')">处理中(1)</span><span data-st="wait_return" onclick="tabClick(this,'afs')">待寄回(1)</span><span data-st="returned" onclick="tabClick(this,'afs')">已寄回(2)</span><span data-st="done" onclick="tabClick(this,'afs')">已完结(2)</span><span data-st="rejected" onclick="tabClick(this,'afs')">已拒绝(1)</span><span data-st="user_cancel" onclick="tabClick(this,'afs')">用户取消(1)</span>
                     </div>
                   </div>
                   <div class="tbl-wrap">
@@ -915,9 +917,9 @@ textarea.in{width:100%;height:64px;resize:none}
                       <tr class="ord-head afs-head" data-st="exchanging" data-gr="processing" data-aid="SH261122005"><td colspan="5"><div class="om-row"><span><span class="pill gray">换货</span><span class="pill blue js-status">换货中</span></span><span><em>售后单号</em>SH261122005</span><span><em>关联订单号</em><a onclick="afsJumpOrder('2026111200012')">2026111200012</a></span><span><em>申请时间</em>2026-11-22 10:15</span></div></td></tr>
                       <tr data-st="exchanging" data-gr="processing" data-type="exchange" data-aid="SH261122005" data-ord="2026111200012" data-prod="纯棉圆领 T 恤" data-ty="换货" data-amt="" data-tm="11-22 10:15"><td><div class="pcell"><span class="pthumb">👕</span><div><b>纯棉圆领 T 恤</b><br><span class="pmut">白色 M ×1　¥89.00</span></div></div></td><td>周**<br><span class="pmut">ID：2105835900</span><br><span class="pmut">138****3322</span></td><td>退款金额：<b>-</b></td><td><span class="pmut">退回：</span>圆通 YT7688991166<br><span class="pmut">寄出：</span>-</td><td class="afs-note">-</td><td class="op"><div class="om-op"><a onclick="afsSendOut(this)">寄出新商品</a><a class="gray" onclick="afsDetail(this)">详情</a></div></td></tr>
                       <tr class="ord-head afs-head" data-st="reissuing" data-gr="processing" data-aid="SH261121006"><td colspan="5"><div class="om-row"><span><span class="pill gray">补发</span><span class="pill blue js-status">补发中</span></span><span><em>售后单号</em>SH261121006</span><span><em>关联订单号</em><a onclick="afsJumpOrder('2026111100013')">2026111100013</a></span><span><em>申请时间</em>2026-11-21 18:47</span></div></td></tr>
-                      <tr data-st="reissuing" data-gr="processing" data-type="reissue" data-aid="SH261121006" data-ord="2026111100013" data-prod="智能运动手表 S2" data-ty="补发" data-amt="" data-tm="11-21 18:47"><td><div class="pcell"><span class="pthumb">⌚</span><div><b>智能运动手表 S2</b><br><span class="pmut">曜石黑 ×1　¥899.00</span></div></div></td><td>吴**<br><span class="pmut">ID：2104471902</span><br><span class="pmut">135****6688</span></td><td>退款金额：<b>-</b></td><td><span class="pmut">退回：</span>-<br><span class="pmut">寄出：</span>-</td><td class="afs-note">已按新地址寄出，买家确认收货中</td><td class="op"><div class="om-op"><a onclick="afsSendOut(this)">寄出补发商品</a><a onclick="afsRemark(this)">备注</a><a class="gray" onclick="afsDetail(this)">详情</a></div></td></tr>
-                      <tr class="ord-head afs-head" data-st="sent" data-gr="processing" data-aid="SH261120007"><td colspan="5"><div class="om-row"><span><span class="pill gray">换货</span><span class="pill blue js-status">已寄出</span></span><span><em>售后单号</em>SH261120007</span><span><em>关联订单号</em><a onclick="afsJumpOrder('2026111000014')">2026111000014</a></span><span><em>申请时间</em>2026-11-20 12:33</span></div></td></tr>
-                      <tr data-st="sent" data-gr="processing" data-type="exchange" data-aid="SH261120007" data-ord="2026111000014" data-prod="便携保温咖啡杯" data-ty="换货" data-amt="" data-tm="11-20 12:33"><td><div class="pcell"><span class="pthumb">☕</span><div><b>便携保温咖啡杯</b><br><span class="pmut">奶白 ×1　¥59.00</span></div></div></td><td>郑**<br><span class="pmut">ID：1044729018</span><br><span class="pmut">136****5544</span></td><td>退款金额：<b>-</b></td><td><span class="pmut">退回：</span>中通 ZT6621881122<br><span class="pmut">寄出：</span>顺丰 SF1234567803</td><td class="afs-note">-</td><td class="op"><div class="om-op"><a class="gray" onclick="afsSign(this)">演示：物流签收</a><a class="gray" onclick="afsDetail(this)">详情</a></div></td></tr>
+                      <tr data-st="reissuing" data-gr="processing" data-type="reissue" data-aid="SH261121006" data-ord="2026111100013" data-prod="智能运动手表 S2" data-ty="补发" data-amt="" data-tm="11-21 18:47"><td><div class="pcell"><span class="pthumb">⌚</span><div><b>智能运动手表 S2</b><br><span class="pmut">曜石黑 ×1　¥899.00</span></div></div></td><td>吴**<br><span class="pmut">ID：2104471902</span><br><span class="pmut">135****6688</span></td><td>退款金额：<b>-</b></td><td><span class="pmut">退回：</span>-<br><span class="pmut">寄出：</span>-</td><td class="afs-note">已与买家电话确认寄回原订单地址，仓库拣货中</td><td class="op"><div class="om-op"><a onclick="afsSendOut(this)">寄出补发商品</a><a onclick="afsRemark(this)">备注</a><a class="gray" onclick="afsDetail(this)">详情</a></div></td></tr>
+                      <tr class="ord-head afs-head" data-st="done" data-gr="done" data-aid="SH261120007"><td colspan="5"><div class="om-row"><span><span class="pill gray">换货</span><span class="pill green js-status">已完结</span></span><span><em>售后单号</em>SH261120007</span><span><em>关联订单号</em><a onclick="afsJumpOrder('2026111000014')">2026111000014</a></span><span><em>申请时间</em>2026-11-20 12:33</span></div></td></tr>
+                      <tr data-st="done" data-gr="done" data-type="exchange" data-aid="SH261120007" data-ord="2026111000014" data-prod="便携保温咖啡杯" data-ty="换货" data-amt="" data-tm="11-20 12:33"><td><div class="pcell"><span class="pthumb">☕</span><div><b>便携保温咖啡杯</b><br><span class="pmut">奶白 ×1　¥59.00</span></div></div></td><td>郑**<br><span class="pmut">ID：1044729018</span><br><span class="pmut">136****5544</span></td><td>退款金额：<b>-</b></td><td><span class="pmut">退回：</span>中通 ZT6621881122<br><span class="pmut">寄出：</span>顺丰 SF1234567803</td><td class="afs-note">-</td><td class="op"><div class="om-op"><a class="gray" onclick="afsDetail(this)">详情</a></div></td></tr>
                       <tr class="ord-head afs-head" data-st="done" data-gr="done" data-aid="SH261119008"><td colspan="5"><div class="om-row"><span><span class="pill gray">仅退款</span><span class="pill green js-status">已完结</span></span><span><em>售后单号</em>SH261119008</span><span><em>关联订单号</em><a onclick="afsJumpOrder('2026110900015')">2026110900015</a></span><span><em>申请时间</em>2026-11-19 20:11</span></div></td></tr>
                       <tr data-st="done" data-gr="done" data-type="refund" data-aid="SH261119008" data-ord="2026110900015" data-prod="轻薄羽绒服 冬季款" data-ty="仅退款" data-amt="¥399.00" data-tm="11-19 20:11"><td><div class="pcell"><span class="pthumb">🧥</span><div><b>轻薄羽绒服 冬季款</b><br><span class="pmut">军绿 M ×1　¥399.00</span></div></div></td><td>冯**<br><span class="pmut">ID：2099001187</span><br><span class="pmut">139****1102</span></td><td>退款金额：<b>¥399.00</b></td><td><span class="pmut">退回：</span>-<br><span class="pmut">寄出：</span>-</td><td class="afs-note">-</td><td class="op"><div class="om-op"><a class="gray" onclick="afsDetail(this)">详情</a></div></td></tr>
                       <tr class="ord-head afs-head" data-st="rejected" data-gr="rejected" data-aid="SH261118009"><td colspan="5"><div class="om-row"><span><span class="pill gray">退货退款</span><span class="pill gray js-status">已拒绝</span></span><span><em>售后单号</em>SH261118009</span><span><em>关联订单号</em><a onclick="afsJumpOrder('2026110800016')">2026110800016</a></span><span><em>申请时间</em>2026-11-18 11:26</span></div></td></tr>
@@ -1630,10 +1632,11 @@ textarea.in{width:100%;height:64px;resize:none}
       <span class="upload-line" onclick="addAttrRow()">＋ 添加属性</span>
     </div>
     <div class="frm" id="pfSkuBlk">
-      <h5 class="req">规格与库存<span class="ftag rev eo">规格名/值改后复审</span><span class="ftag now eo">价格/库存/重量即时生效</span><span class="hint" id="skuNTag" style="font-weight:400">未生成 SKU</span></h5>
+      <h5 class="req">规格与库存<span class="ftag rev eo">规格名/值/图改后复审</span><span class="ftag now eo">价格/库存/重量即时生效</span><span class="hint" id="skuNTag" style="font-weight:400">未生成 SKU</span></h5>
       <div id="skuSpecs"></div>
       <div class="frow" style="margin-top:8px"><label>批量设置</label><div class="fctl"><input class="in" id="bm" placeholder="市场价" style="width:90px"><input class="in" id="bs" placeholder="销售价" style="width:90px"><input class="in" id="bq" placeholder="库存" style="width:70px"><input class="in" id="bw" placeholder="重量kg" style="width:80px"><span class="upload-line" onclick="skuBatch()">应用到全部 SKU</span></div></div>
       <div id="skuTableWrap"></div>
+      <input type="file" id="skuImgFile" accept="image/png,image/jpeg" style="display:none" onchange="skuImgChosen(this)">
       <div class="err" id="skuErr" style="display:none"></div>
     </div>
     <div class="frm">
@@ -2002,6 +2005,7 @@ textarea.in{width:100%;height:64px;resize:none}
         <div class="lg-err" id="lgCodeE"></div>
       </div>
       <div class="lg-tip" id="lgFgTip"><span onclick="lgView('fg')">忘记密码？</span></div>
+      <div class="lg-alert" id="lgAlertBox" style="display:none"></div>
       <button class="btn btn-primary" style="width:100%;height:40px;font-size:14px" onclick="doLogin()">登 录</button>
       <div style="text-align:center;margin-top:14px"><span id="lgRegion" onclick="lgRegionSw()" style="font-size:12px;color:var(--t2);cursor:pointer">港澳商家登录</span></div>
     </div>
@@ -2058,9 +2062,10 @@ var NOTES={
     {t:'商品品牌',g:'表单',biz:'phy',p:'位于<b>基本信息下方</b>的独立区块，<b>非必填</b>（区块标题右侧标注「选填」）。<b>品牌库由平台维护</b>，商家<b>只能从库内选择、不支持手动输入</b>：点击「品牌」行打开<b>居中弹窗</b>，顶部搜索框按品牌名称<b>模糊匹配</b>，首行<b>「不设置品牌」</b>用于清除已选品牌（选填字段可随时取消选择）。库内未收录的品牌<b>不提供自助新增</b>，字段右侧提示联系平台补充品牌库。选中后回填品牌名称；新建商品默认未选择，编辑商品回显已选品牌（原型以行内 <b>data-brand</b> 暂存，列表不单独展示品牌列）。<b>品牌属展示合规字段，编辑保存后需复审</b>；<b>本地生活商品无品牌区块</b>（服务类商品不适用品牌）。'},
     {t:'规格与 SKU',g:'表单',biz:'phy',p:'规格与 SKU 在发布表单内<b>直接配置（页内区块，不弹窗）</b>：规格名 / 规格值逐行添加（规格项支持删除），系统<b>自动按笛卡尔积生成 SKU 表</b>（上限 100 个），逐行填写市场价 / 销售价 / 库存 / 重量，已填数据按组合自动保留；表单顺序为<b>添加规格 → 批量设置 → SKU 组合表</b>；批量设置<b>按应用后结果预演，有一个 SKU 不合规则整体不应用</b>（toast 提示）；<b>市场价仅用于划线价展示，销售价为实际成交价</b>；<b>同一 SKU 市场价不得低于销售价</b>（相等合法且不展示划线价），违规在区块内标红并拦截提交。'},
     {t:'SKU 重量',g:'字段',biz:'phy',p:'每个 SKU 单独填写<b>重量（kg）</b>，保留 2 位小数，单件上限 1000kg（超限提交时拦截）。<br><b>必填条件</b>——商品所选运费模板为<b>按重量计费</b>时必填，提交审核时逐行校验，未填即阻断；运费模板为<b>按件数计费</b>时选填。<br><b>取值用途</b>——运费模板为「首重 + 续重」计费时，按该 SKU 重量计算续重费用。<br><b>批量设置</b>——重量与价格 / 库存同在批量设置行，填写后一次应用到全部 SKU。'},
+    {t:'SKU 图片',g:'字段',biz:'phy',p:'SKU 表格<b>规格组合前提供图片位</b>，每个 SKU 可<b>选填 1 张图片</b>，点击后从<b>本地上传</b>，上传后进入<b>内置裁剪</b>：固定 <b>1:1 裁剪框</b>（拖动调整位置、滑杆缩放），确认后裁剪为展示图（单张 ≤2MB，右上角 × 可清除）；<b>未设置的 SKU 按商品主图展示</b>。SKU 图片属展示信息，修改后与商品图集同口径触发重新审核（改后复审），复审内容中展示各 SKU 的图片设置。'},
     {t:'商品详情（图片 / 图文二选一）',g:'表单',biz:'phy',p:'商品详情支持<b>图片 / 图文两种形态二选一</b>（表单内切换，二选一保存）：<b>图文模式</b>为富文本编辑器（工具栏：加粗 / 斜体 / 下划线 / 删除线 / 标题 / 列表 / 居中 / 插图 / 清除格式，支持图文混排），<b>仅 PC 后台提供编辑</b>；<b>图片模式</b>与商家 APP 一致——纯图片按上传顺序纵向展示，<b>上传规则与 APP 端新增商品一致</b>（表单内展示「上传规则」卡）：最多 50 张、按添加顺序展示、可拖动调整顺序，格式 jpg / jpeg / gif / png / bmp，单张不超过 512KB、宽度 ≤ 750px，图片内容禁止第三方链接与联系方式。<b>多端字段级同步</b>：商家 APP 商品发布 / 编辑仅支持图片详情，APP 保存时<b>只覆盖其本次实际编辑的字段</b>——详情未被 APP 编辑的后台图文商品保持图文形态不变；商家在 APP 内编辑了详情，则该商品详情转为图片形态；C 端渲染兼容两种形态。<br>图片宽度自适应 750px、禁止第三方链接与联系方式；详情内容增删与<b>形态切换（图片 ⇄ 图文）</b>均属展示信息变更，保存后需复审；商品列表在商品名称旁以灰色小标展示当前形态（图文 / 图片），便于商家识别。'},
     {t:'商品视频',g:'表单',biz:'phy',p:'图集下方提供<b>三种视频位</b>，PC 端三栏并排展示（APP 端为二级页逐行）：<b>商品视频</b>（轮播图首位，提升转化，单个 ≤ 50MB、时长 ≤ 60 秒，最多 1 个）；<b>商品讲解视频</b>（商详悬浮窗，单个 ≤ 300MB、时长 ≤ 10 分钟，最多 1 个）；<b>商品详情视频</b>（商详图文顶部，单个 ≤ 100MB、时长 ≤ 120 秒，最多 5 个）。格式仅 MP4；达到上限后上传入口隐藏，可删除后重新上传（覆盖）；视频内容禁止第三方二维码、联系方式与违规画面；视频属展示信息，随商品保存进入审核（改后复审）；<b>本地生活商品无此模块</b>。'},
-    {t:'字段级复审规则',g:'核心策略',biz:'phy',p:'编辑时<b>逐字段判定是否复审</b>（页面内以标签标注）：<b>需复审（展示合规类）</b>——类目、品牌、名称、标语、属性、规格名 / 值、图集、详情、生产厂家、产地、包装清单；<b>即时生效（经营 / 履约类）</b>——市场价、销售价、库存、运费模板、发货地、发货方式。两者都改时分别处理。<b>「改后复审」「即时生效」标签仅编辑模式展示，新增发布模式不展示</b>（标签通用口径见数据大屏「平台审核通用机制」，与商家 APP 口径一致）。必填口径：<b>商品图集必填</b>（C 端展示至少 1 张主图）、<b>规格与库存必填</b>（售价来自 SKU），未完成时拦截提交审核。'},
+    {t:'字段级复审规则',g:'核心策略',biz:'phy',p:'编辑时<b>逐字段判定是否复审</b>（页面内以标签标注）：<b>需复审（展示合规类）</b>——类目、品牌、名称、标语、属性、规格名 / 值 / 规格图、图集、详情、生产厂家、产地、包装清单；<b>即时生效（经营 / 履约类）</b>——市场价、销售价、库存、运费模板、发货地、发货方式。两者都改时分别处理。<b>「改后复审」「即时生效」标签仅编辑模式展示，新增发布模式不展示</b>（标签通用口径见数据大屏「平台审核通用机制」，与商家 APP 口径一致）。必填口径：<b>商品图集必填</b>（C 端展示至少 1 张主图）、<b>规格与库存必填</b>（售价来自 SKU），未完成时拦截提交审核。'},
     {t:'编辑后状态流转',g:'核心策略',biz:'phy',p:'商品改需复审字段 → <b>销售状态保持不变</b>（在售 / 待上架 / 已下架），状态旁标记橙色<b>「复审中」</b>，<b>商家后台列表与 C 端均继续展示旧版本（不展示待审新值）</b>，过审后整条替换为新版、标签消失；状态标签旁提供<b>「复审内容」入口</b>；<b>在售商品</b>复审期间继续正常销售，<b>非在售商品</b>（待上架 / 已下架）仍可正常上架、C 端同样展示旧版直至过审；<b>上架动作始终由商家手动发起</b>。<br>① 复审中的商品需支持查看<b>「复审内容」</b>，复审内容里<b>仅展示本次修改且需要审核的字段</b>（未修改 / 无需审核的字段不展示）；② 复审中的商品再次编辑，若修改的仍是<b>需要审核的字段</b>，提交时提示<b>「当前商品已在复审中，确认提交将会以最新修改为准。」</b>，上一笔待审核记录同步更新为<b>「已驳回」</b>，驳回原因<b>「商家端重新提交最新资料」</b>。'},{t:'发货方式与运费模板',g:'表单',biz:'phy',p:'发货方式为<b>「自行发货 / 平台仓发货」二选一</b>（同为快递履约，选项随入驻勾选的发货方式展示），<b>「门店选品」开关</b>（到店履约）可与任一快递方式并存；运费模板从<b>半屏弹窗</b>选择，列表与运费模板管理页<b>同源</b>，弹窗底部「新建运费模板」保存后<b>自动选用新模板且表单已填内容不清空</b>。'},
     {t:'商品发货地',g:'字段',biz:'phy',p:'省 / 市 / 区<b>三级联动</b>，<b>选择运费模板后自动带出该模板的发货地</b>，商家可手动修改，修改后保存<b>即时生效、不触发复审</b>。<br><b>与运费模板发货地的分工</b>——运费按运费模板计算，商品发货地仅用于 <b>C 端商品页展示商品维度的实际发货地</b>；两者不一致时以模板计费，商家需保证展示内容与实际发货一致。'},
     {t:'商品列表列与筛选',g:'结构',biz:'phy',p:'实物商品列表列序：<b>商品ID → 商品名称（左侧内嵌商品主图缩略图，开启门店选品的商品名称下方带绿色「门店选品 · N 家」小标）</b>→ 类目 → <b>价格（规格区间价：最低规格价 ~ 最高规格价，如「¥379.00 ~ ¥429.00」；单规格商品只展示单值）</b>→ 库存 → 状态 → <b>创建时间（商品首次创建成功的时刻）</b>→ 更新时间 → 操作。<b>筛选</b>：关键词（名称 / 商品ID）+ <b>创建时间区间</b>（起止日期选择，按创建日期过滤）+ <b>门店选品（全部 / 已开启 / 未开启）</b>，与状态 tab 叠加生效，重置一并清空。<b>门店库存按钮</b>：仅<b>开启门店选品的商品</b>在操作栏展示（未开启选品的商品无此按钮），点击提示「与线上环境的门店库存功能一致，查看所有门店选品库存情况」。'},
@@ -2096,9 +2101,9 @@ var NOTES={
     {t:'业务聚合结构',g:'规则',p:'售后页<b>无业务切换 tab</b>：按<b>当前门店经营业务</b>展示对应售后单——实物商品门店展示商品售后（物流类售后），本地生活门店展示本地生活售后（券退款）。两类售后单据<b>不混排</b>，与订单管理同一套按门店业务展示的模式。'},
     {t:'侧边导航（一级菜单）',g:'导航',p:'侧边导航为<b>四个可收起一级菜单 + 数据大屏</b>：<b>经营</b>（商品管理 / 订单管理 / 运费模板 / 导出管理 / 导入管理）、<b>售后</b>（售后管理 / 退货地址）、<b>营销</b>（优惠券 / 助力砍价 / 广告活动 / 营销账户）、<b>店铺</b>（店铺信息 / 店铺装修 / 子账号管理）。<b>售后相关页面（售后管理、退货地址）独立为「售后」一级菜单</b>，不再挂在经营分组下——售后处理与退货配置是独立工作流，与商品 / 订单 / 物流模板的经营配置区分；菜单权限（RBAC）按页面粒度配置，与分组归属无关。'},
     {t:'售后列表（分组式）',g:'结构',biz:'phy',p:'列表为<b>分组式布局（一笔售后单一组，参照平台售后列表样式）</b>：<b>组头行（浅蓝底、通栏）</b>左侧展示<b>售后类型标签（黑色 / 灰色标签，不区分颜色）+ 当前状态（彩色标签区分状态）</b>、<b>售后单号</b>，<b>售后单号后直接紧跟关联订单号（蓝色链接，点击跳订单管理按单号查看）与申请时间</b>（顺序排布、不做右侧独立定位）；<b>内容行</b>列：<b>商品信息</b>（缩略图 + 名称 + 规格 × 数量 + 单价）、<b>用户信息</b>（申请人 + ID + 手机号）、<b>售后金额</b>（仅展示退款金额；换货 / 补发无退款展示「-」）、<b>物流</b>（<b>退回</b>：买家寄回物流 / <b>寄出</b>：商家寄出物流，未发生展示「-」）、<b>售后备注</b>（<b>展示最新一条</b>追加的商家备注，完整记录见详情「商家备注」区块；无备注展示「-」；<b>本地生活视图无此列</b>）、<b>操作</b>（按状态展示对应动作，<b>纵向排列、一行一个</b>）；本地生活视图同结构，<b>无物流列</b>（到店核销无物流）。筛选区：<b>申请时间起止 + 售后单号 / 订单号 + 商品名称 + 售后类型</b>，配「查询（主按钮）/ 重置 / 导出数据」。'},
-    {t:'状态 tab 与筛选口径',g:'结构',biz:'phy',p:'状态 tab 按售后<b>状态细粒度</b>拆分并展示<b>数量徽章</b>：<b>全部(15) / 待处理(6) / 处理中(2) / 待寄回(1) / 已寄回(2) / 已寄出(1) / 已完结(1) / 已拒绝(1) / 用户取消(1)</b>；<b>无「待审核」tab</b>，<b>无「已关闭」状态</b>（系统不提供超时未寄回自动关单能力）。<b>分组口径</b>：「处理中」tab 合并换货中 + 补发中；<b>「已完结」= 售后流程正向完成</b>（退款到账 / 换货补发完成）；<b>「已拒绝」= 商家审核拒绝、「用户取消」= 买家申请后主动取消——两者均为独立终态 tab，不并入已完结</b>；本地生活视图 tab 为 <b>全部(2) / 待处理(1) / 已完结(1)</b>（同口径：已完结 = 正向完成）；<b>支持按售后单号 / 订单号实时搜索</b>。'},
+    {t:'状态 tab 与筛选口径',g:'结构',biz:'phy',p:'状态 tab 按售后<b>状态细粒度</b>拆分并展示<b>数量徽章</b>：<b>全部(15) / 待处理(6) / 处理中(1) / 待寄回(1) / 已寄回(2) / 已完结(2) / 已拒绝(1) / 用户取消(1)</b>；<b>无「待审核」tab、无「已寄出」tab（换货 / 补发商家寄出即完结，不存在该停留态）</b>，<b>无「已关闭」状态</b>（系统不提供超时未寄回自动关单能力）。<b>分组口径</b>：「处理中」tab 合并换货中 + 补发中；<b>「已完结」= 售后流程正向完成</b>（退款到账 / 换货补发完成）；<b>「已拒绝」= 商家审核拒绝、「用户取消」= 买家申请后主动取消——两者均为独立终态 tab，不并入已完结</b>；本地生活视图 tab 为 <b>全部(2) / 待处理(1) / 已完结(1)</b>（同口径：已完结 = 正向完成）；<b>支持按售后单号 / 订单号实时搜索</b>。'},
     {t:'商品售后类型',g:'规则',biz:'phy',p:'商品售后支持四类：<b>仅退款</b>（<b>无需寄回商品</b>：未发货或已发货在途均可申请，同意后平台直接原路退款，无退货环节；已发货场景口径见「已发货订单的仅退款」）、<b>退货退款</b>（买家寄回、商家确认收货后退款）、<b>换货</b>（买家寄回后商家寄出新商品，不涉及退款）、<b>补发</b>（少件 / 漏发配件，商家补寄、买家无需寄回）。'},
-    {t:'商品售后状态机',g:'流程',biz:'phy',p:'<b>仅退款</b>：待处理 →（同意）已完成 /（拒绝）已拒绝。<b>退货退款</b>：待处理 →（同意，推送退货地址）待寄回 →（买家寄出）已寄回 →（确认收货并退款）已完成。<b>换货</b>：待处理 → 待寄回 → 已寄回 →（<b>确认收货，寄出新商品：点击后直接弹出物流输入弹窗，确认收货 + 录入物流一步完成</b>）已寄出 →（物流签收系统自动完成）已完成；「换货中」为确认收货与寄出分离时的过渡态，标准流程可一步跳过。<b>补发</b>：待处理 →（<b>同意补发：二次确认弹窗提示寄往原订单收货地址</b>）补发中 →（寄出补发商品，弹物流输入弹窗）已寄出 →（签收自动完成）已完成。<b>买家主动撤回申请 → 用户取消（终态）</b>，售后单关闭、订单继续正常履约。<b>系统不提供「超时未寄回自动关单」能力</b>：买家长时间未寄回由商家线下跟进（催寄 / 沟通后买家取消）或商家手动拒绝申请，系统不做自动关闭动作。'},
+    {t:'商品售后状态机',g:'流程',biz:'phy',p:'<b>仅退款</b>：待处理 →（同意）已完成 /（拒绝）已拒绝。<b>退货退款</b>：待处理 →（同意，推送退货地址）待寄回 →（买家寄出）已寄回 →（确认收货并退款）已完成。<b>换货</b>：待处理 → 待寄回 → 已寄回 →（<b>确认收货，寄出新商品：点击后直接弹出物流输入弹窗，确认收货 + 录入物流一步完成，寄出即转「已完结」终态</b>）；「换货中」为确认收货与寄出分离时的过渡态，标准流程可一步跳过。<b>补发</b>：待处理 →（<b>同意补发：二次确认弹窗提示寄往原订单收货地址</b>）补发中 →（寄出补发商品，弹物流输入弹窗，<b>寄出即转「已完结」终态</b>）。<b>换货 / 补发均为商家寄出即完结</b>——系统<b>未接入物流跟踪、监听不到签收状态</b>，寄出动作直接触发终态，不设「已寄出」中间停留态；寄出运单留存售后单供回看。<b>买家主动撤回申请 → 用户取消（终态）</b>，售后单关闭、订单继续正常履约。<b>系统不提供「超时未寄回自动关单」能力</b>：买家长时间未寄回由商家线下跟进（催寄 / 沟通后买家取消）或商家手动拒绝申请，系统不做自动关闭动作。'},
     {t:'退货寄回规则',g:'规则',biz:'phy',p:'<b>退货退款 / 换货</b>商家同意时<b>弹出退货地址选择弹窗</b>（默认地址默认选中，支持改选），确认后将所选地址<b>以快照形式推送给买家</b>；<b>待寄回状态下可「重新推送收货地址」</b>再次改选重推（不改变售后状态）；买家寄出后填写物流进入「已寄回」，商家端展示买家寄回物流；<b>买家寄回后商家先验收</b>：验收通过确认收货并退款，<b>验收不通过（影响二次销售）时商家可拒绝退款并填写拒绝说明（同拒绝申请口径）</b>，买家可申请平台介入。地址选项展示<b>名称 + 完整联系电话（不脱敏）+ 所在地区 + 详细地址</b>两行结构。'},
     {t:'换货补发的库存与运费',g:'规则',p:'换货 / 补发<b>寄出商品正常扣减商品库存</b>（与销售发货同口径）；<b>寄出运费由商家承担</b>（平台规则，系统不做运费结算与展示）。'},
     {t:'售后商家备注（不提供修改收货地址）',g:'规则',biz:'phy',p:'售后单提供<b>「备注」入口（补发中行内 + 详情「商家备注」区块）</b>：备注机制与订单「商家备注」一致（追加制、仅商家可见买家不可见、不覆盖旧记录、≤50 字，见订单管理「商家备注」条目），<b>售后列表「售后备注」列展示最新一条</b>（无备注展示「-」，新增后列表实时刷新）。<b>不提供「修改收货地址」</b>：补发为线下动作，系统地址仅参考——改址会造成系统记录与实际寄出不符（假数据），商家按买家沟通结果线下寄出即可，改址约定写入备注留痕（如「买家要求寄至 XX，已电话确认」）；详情「寄出收货地址」只读展示原订单地址快照；系统内订单 / 售后均<b>不设改址按钮与权限</b>。'},
@@ -2107,9 +2112,9 @@ var NOTES={
     {t:'售后与订单状态联动',g:'规则',p:'统一口径：<b>全额退款成功且交易未达成 → 订单流转「已关闭」</b>（仅退款 / 退货退款完结，详见「订单状态机」）；<b>部分退款 / 换货 / 补发 → 订单状态不变</b>（换货 / 补发为商品流转、不走退款；本地生活已核销退款属履约后赔付，保持已完成）；<b>部分退款不改订单实付</b>——订单费用明细与实付金额不扣减，退款金额以售后单记录，对账以售后单为准；退款金额与商品流转以售后单记录，<b>退款一律原路退回</b>。'},
     {t:'已发货订单的仅退款',g:'规则',p:'<b>已发货 / 在途订单买家同样可申请仅退款</b>（拒收、未收到货、协商不退货等）：商家同意 → 平台原路退款（订单关闭按「售后与订单状态联动」口径；货在途由商家线下联系快递拦截 / 拒收退回，系统不做拦截动作、不提供拦截入口）；商家拒绝 → 买家可申请平台介入。仅退款不涉及商品寄回；退货退款 / 换货类在途订单仍走寄回流程。退款金额按商品实付口径（见「优惠分摊与售后退款口径」）。'},
     {t:'本地生活售后',g:'规则',biz:'local',p:'本地生活商品到店核销履约，售后<b>仅「已核销退款」一类、无退货环节</b>（服务 / 券无法退回）：本列表只处理<b>核销后</b>产生的退款争议（如到店体验不符），商家审核决定同意 / 拒绝；<b>未核销时买家自助取消</b>与<b>券过期自动退款</b>均由系统直接处理，<b>不产生售后单、不进入本列表</b>。处理进度为「买家申请 → 商家审核 → 平台退款」三步。'},
-    {t:'寄出商品弹窗',g:'交互',biz:'phy',p:'<b>换货已寄回的「确认收货，寄出新商品」</b>点击后<b>直接弹出物流输入弹窗（与订单发货弹窗一致：物流公司平台字典可搜索 + 运单号必填）</b>，确认后一步完成「确认收货 + 寄出」，售后进入「已寄出」；<b>补发中「寄出补发商品」</b>同样弹出寄出弹窗；<b>物流签收后系统自动完成换货 / 补发</b>，商家无操作。<b>换货 / 补发运单仅记录在售后单</b>（买家在售后进度中查看物流），<b>不写入订单物流列与订单详情</b>——订单物流列只展示买家购买商品的原始发货运单。'},
+    {t:'寄出商品弹窗',g:'交互',biz:'phy',p:'<b>换货已寄回的「确认收货，寄出新商品」</b>点击后<b>直接弹出物流输入弹窗（与订单发货弹窗一致：物流公司平台字典可搜索 + 运单号必填）</b>，确认后一步完成「确认收货 + 寄出」，售后<b>直接转「已完结」终态（商家寄出即完结——系统未接入物流跟踪、监听不到签收，无「已寄出」停留态）</b>；<b>补发中「寄出补发商品」</b>同样弹出寄出弹窗，确认后同样直接完结。<b>换货 / 补发运单仅记录在售后单</b>（买家在售后进度中查看物流），<b>不写入订单物流列与订单详情</b>——订单物流列只展示买家购买商品的原始发货运单。'},
     {t:'售后详情（抽屉布局）',g:'交互',p:'行内「详情」打开<b>售后详情右侧抽屉（分区版式，标题仅「售后详情」、不重复展示售后单号）</b>：<b>顶部卡</b>（售后类型 / 处理进度节点与时间 + <b>蓝色「操作记录」入口</b> / 物流行<b>按业务场景展示</b>——仅退款与已核销退款不展示物流、退货退款仅寄回物流、换货展示寄回+寄出、补发仅寄出，未发生不占行）；<b>售后信息</b>区（灰底摘要<b>仅展示退款金额</b>（换货 / 补发为「-（不退款）」）、商品寄回地址（可重新推送）/ 补发寄出地址（只读快照）、售后单号 / 申请时间 / 售后方式 / 申请人 / 售后原因 / 问题描述 / <b>售后凭证（图片）缩略图支持点击弹窗预览大图</b>（<b>无「下载」按钮</b>；视频存在时同样点击预览，样例为「暂无售后凭证」）；<b>不含一键复制与质量问题字段</b>）；<b>商家备注</b>区块（追加制、买家不可见，<b>蓝色「新增备注」入口</b>）；<b>售后商品信息</b>表（商品 / 规格 / 单价 / 售后数量 / 优惠 / 总计 / 实付）；<b>订单信息</b>区（订单编号 / 发货物流 / 收件人 / 收货地址，<b>不展示订单商品数据</b>——售后商品已在上方明细，整单商品到订单详情查看；<b>不设「查看订单」跳转按钮</b>；<b>无「同订单售后数据」模块</b>——暂不需要）。<b>不含运费险、客服备注、积分抵扣等未上线能力。</b>'},
-    {t:'操作记录与操作人角色',g:'规则',p:'<b>「操作记录」为时间线弹窗</b>（详情顶部卡蓝色入口）：内容 / 时间 · 操作人 / 留言；<b>操作人分角色</b>——<b>买家本人</b>（申请售后 / 取消售后 / 填写寄回物流等买家动作，展示申请人姓名）、<b>店铺端子账号</b>（同意 / 拒绝 / 确认收货 / 寄出等商家动作，展示「子账号·昵称」，与售后备注备注人口径一致）、<b>系统</b>（物流签收自动完结换货 / 补发等系统动作）。'},
+    {t:'操作记录与操作人角色',g:'规则',p:'<b>「操作记录」为时间线弹窗</b>（详情顶部卡蓝色入口）：内容 / 时间 · 操作人 / 留言；<b>操作人分角色</b>——<b>买家本人</b>（申请售后 / 取消售后 / 填写寄回物流等买家动作，展示申请人姓名）、<b>店铺端子账号</b>（同意 / 拒绝 / 确认收货 / 寄出等商家动作，展示「子账号·昵称」，与售后备注备注人口径一致）、<b>系统</b>（退款原路退回回执等系统动作；换货 / 补发为商家寄出即完结，无系统签收动作）。'},
     {t:'一单多次售后',g:'规则',p:'一笔订单多商品 / 多件时<b>支持分别多次申请售后</b>（按「商品 × 数量」拆分，各售后单独立流转）；同一商品同一时间仅一笔进行中售后；<b>累计退款金额 ≤ 订单实付款</b>；换货 / 补发为商品流转、不占用退款额度。'},
     {t:'优惠分摊与售后退款口径',g:'规则',p:'<b>公式</b>：商品分摊优惠 = 优惠总额 × 商品小计 ÷ <b>分摊基数</b>（尾差计入最后一个商品）；<b>分摊基数按券类型区分</b>——全店通用券（满减券 / 关注券）为<b>订单商品总额</b>；<b>指定商品券（立减券）只在其适用范围内分摊</b>：基数 = 适用范围内商品小计合计，<b>范围外商品分摊优惠为 0、实付 = 总计（不参与分摊）</b>——否则未享受优惠的商品会被扣减实付、退款时多退；订单内无适用商品时该券下单端不可用。售后行「优惠」= 分摊优惠 × 售后数量 ÷ 购买数量；「实付」= 总计 − 优惠；<b>退款金额 = 商品实付</b>（优惠已折入实付，不重复扣减）。<br><b>例 1 · 全店通用券</b>：订单买 ¥299 耳机 + ¥29 收纳套 = ¥328，用 −¥5 关注券 → 基数 ¥328，耳机分摊 5 × 299 ÷ 328 = <b>¥4.56</b>、实付 ¥294.44，仅退款退 <b>¥294.44</b>；收纳套分摊 5 × 29 ÷ 328 = ¥0.44、实付 ¥28.56（售后不涉及它就不退）。<br><b>例 2 · 指定商品券</b>：同样订单（¥299 耳机 + ¥29 收纳套）改用<b>绑定耳机的 −¥5 立减券</b> → 分摊基数只算适用商品 ¥299，<b>耳机分摊 ¥5.00、实付 ¥294.00</b>；收纳套<b>不在券适用范围，优惠 ¥0.00、实付 ¥29.00</b>（不参与分摊；退收纳套时按实付全额退 ¥29.00，不折券款）。一笔订单 2 个商品、仅 1 个在券适用范围内即此场景；若 2 个商品都在范围内，则按各自小计占适用范围合计的比例分摊。<br><b>例 3 · 砍价</b>：砍价属订单级「其他优惠」，与券<b>同口径分摊</b>；<b>砍价活动仅支持 1 个数量、下单固定 1 件</b>——T 恤 ¥89，砍减 ¥12 → 分摊 ¥12.00、实付 ¥77.00、退款 ¥77.00（单件商品「优惠」即砍减金额，无按件均摊；按件折算仅适用于优惠券多件购买场景）。<br>换货 / 补发不退款，商品行展示同样的分摊快照；订单详情「费用明细」仍为订单级展示（优惠券 / 其他优惠 / 总计），两处口径一致。'}
   ],
@@ -2186,7 +2191,8 @@ var NOTES={
     {t:'营业状态',g:'交互',p:'营业状态为<b>营业中 / 暂停营业</b>（逻辑按商家 APP）：暂停期间<b>买家不可下单，已支付订单照常履约</b>；切换即时生效，状态标签同步变色（绿 / 橙）。'}
   ],
   sacc:[
-    {t:'子账号与角色权限',g:'权限',p:'页内两个 <b>Tab：子账号 / 角色管理</b>。<b>子账号 Tab</b> 列表操作栏仅保留<b>编辑 / 删除</b>：新增填写姓名、<b>11 位手机号（登录账号，唯一）</b>、初始密码、角色与<b>状态（正常 / 停用）</b>；编辑不可改手机号，<b>登录密码在编辑弹窗内直接输入新密码修改</b>（不回显原密码，留空则不修改，8 位以上含字母大小写 / 数字 / 字符）；<b>账号停用 / 启用统一在新增 / 编辑弹窗内通过状态切换</b>（列表不再设停用启用按钮），停用后立即失去后台与 APP 访问能力；子账号<b>通过下拉选择角色</b>获得权限，不在账号表单内直接勾权限。'},
+    {t:'子账号登录锁定与解锁',g:'安全',p:'子账号连续 3 次密码错误或 3 次验证码错误锁定 30 分钟后，列表<b>状态列增加红色「已锁定」标签</b>，操作栏出现<b>「解锁」</b>；主账号点击并确认后<b>立即解除锁定</b>，该账号可马上用密码登录，不必等 30 分钟。解锁<b>只解除登录锁定（密码与验证码失败计数一并清零），不改变账号启用 / 停用状态</b>（停用账号需先在编辑弹窗启用）。<b>主账号自身被锁定时本列表无法解锁</b>——主账号没有子账号条目，只能等 <b>30 分钟自动解锁</b>，或用<b>「忘记密码」重置成功解除锁定</b>；锁定期间<b>验证码登录与验证码下发同样被拦</b>，不能用验证码绕过。解锁动作记录操作人（主账号）与时间，便于追责。'},
+    {t:'子账号与角色权限',g:'权限',p:'页内两个 <b>Tab：子账号 / 角色管理</b>。<b>子账号 Tab</b> 列表操作栏为<b>编辑 / 删除</b>（账号被登录锁定时额外出现<b>「解锁」</b>）：新增填写姓名、<b>11 位手机号（登录账号，唯一）</b>、初始密码、角色与<b>状态（正常 / 停用）</b>；编辑不可改手机号，<b>登录密码在编辑弹窗内直接输入新密码修改</b>（不回显原密码，留空则不修改，8 位以上含字母大小写 / 数字 / 字符）；<b>账号停用 / 启用统一在新增 / 编辑弹窗内通过状态切换</b>（列表不再设停用启用按钮），停用后立即失去后台与 APP 访问能力；子账号<b>通过下拉选择角色</b>获得权限，不在账号表单内直接勾权限。'},
     {t:'角色管理（基本信息与权限分离）',g:'权限',p:'<b>角色管理 Tab</b>：<b>添加 / 编辑角色</b>仅填<b>角色名称（只能中文，≤20 字，唯一）</b>、角色描述（≤100 字，选填）、<b>状态（正常 / 停用）</b>；列表不展示权限范围摘要。<b>权限在操作栏分端配置：点击「后台权限」「APP权限」两个按钮，分别从右侧拉出半屏抽屉独立配置</b>（非弹窗）——<b>管理后台权限 = 页面查看 + 按钮操作两级</b>（勾选页面授页面查看权限，页面下勾选按钮操作权限，按钮权限依赖页面权限）；<b>APP 权限</b>对应商家 APP 菜单独立勾选；各自 ≥1 项方可保存。<b>权限保存后自动同步到所有关联子账号</b>（重新登录生效）；<b>角色状态（正常 / 停用）在添加 / 编辑弹窗内切换</b>，列表不再设停用启用按钮，停用角色后关联子账号失去该角色全部权限；<b>已关联子账号的角色不可删除</b>（须先调整子账号角色）；<b>角色决定可见菜单与可执行操作</b>，主账号拥有全部权限不受角色限制；子账号越权操作须被拒绝，关键操作留日志。'},
     {t:'APP 权限各项的 APP 端效果',g:'权限',p:'勾选后子账号在<b>商家 APP 端可见对应菜单 / 入口并可使用其功能</b>，未勾选则<b>隐藏对应入口、直接访问也会被拦截</b>（回工作台）；APP 权限<b>独立于后台权限</b>（两者互不影响），变更后<b>重新登录生效</b>。<b>工作台为首页容器：其金刚区快捷入口按其他已分配权限动态渲染</b>。逐项效果：<b>① 工作台</b>——分配后展示<b>今日经营数据概览（订单 / 销售额 / 待办）与门店切换</b>，金刚区<b>仅按已分配的其他权限展示快捷入口</b>（未分配的不出现）；<b>建议任何角色至少勾选工作台</b>，否则登录后无首页可用；<b>② 商品管理</b>——商品列表与<b>发布 / 编辑商品</b>（实物商品），本地生活账号对应「本地生活」发布 / 编辑入口；<b>分配后工作台金刚区才展示「发布商品」「商品管理」快捷入口</b>；<b>③ 订单管理</b>——订单列表与详情，实物订单<b>发货（填写物流单号）</b>，本地生活订单查看与核销；<b>本地生活商家分配后金刚区额外展示「扫码核销」入口</b>（核销属订单履约动作、随订单管理分配，实物商家无此入口）；<b>④ 售后管理</b>——售后列表与详情，<b>同意 / 拒绝售后、收货 / 退款处理</b>等售后履约操作；<b>退货地址的查看与维护入口跟随本权限</b>（业务上售后退货必须使用退货地址：同意退货时需向买家提供寄回地址，避免「有售后权限却无地址可维护」的空档）；<b>⑤ 营销管理</b>——营销工具：<b>优惠券 / 助力砍价 / 广告活动</b>的列表与新建编辑、<b>营销账户充值与收支记录</b>；<b>⑥ 店铺信息</b>——仅<b>店铺资料查看与维护</b>（头像 / 名称修改送审）与<b>营业状态设置</b>（暂停营业 / 恢复营业）；<b>「账号与安全」不纳入权限管控</b>——修改登录密码属账号自身凭据的自助管理，子账号登录后即可操作，不随权限分配、不受角色限制。'}
   ],
@@ -2207,10 +2213,10 @@ var NOTES={
     {t:'登录方式',g:'规则',p:'大陆商家支持<b>账号密码</b>（<b>默认</b>）与<b>短信验证码</b>两种登录，Tab 切换；获取验证码前先校验手机号格式与入驻状态；验证码登录为常见后台补充方式，密码登录为主路径。'},
     {t:'登录密码',g:'规则',p:'忘记密码通过登录页「忘记密码」用<b>手机号 + 短信验证码</b>重置（未注册手机号拦截）；密码规则：<b>包含字母大小写、数字和字符，8 位以上</b>；重置需<b>二次输入确认</b>新密码，成功后回登录视图。'},
     {t:'商家区域切换',g:'规则',p:'登录按钮下方提供<b>「港澳商家登录」切换入口</b>：<b>港澳商家仅支持账号密码登录</b>（隐藏验证码登录 Tab）、<b>不提供忘记密码</b>（密码重置依赖大陆短信通道，港澳手机号不适用）；切换后入口文本变为<b>「大陆商家」</b>，点击切回；入驻状态校验两种区域一致。'},
-    {t:'异常流程',g:'校验',p:'空值 / 格式错误<b>字段下方红字提示</b>（与 APP 一致，非仅 toast）；密码错误仅提示「密码错误」、<b>可无限次重试不做锁定</b>；验证码区分「错误」与「已过期」。账号状态等服务端校验以服务端为准。'},
+    {t:'异常流程',g:'校验',p:'空值 / 格式错误<b>字段下方红字提示</b>（与 APP 一致，非仅 toast）；<b>密码与验证码错误均按三级提示并各自累计</b>：密码第 1、2 次「密码输入错误」、第 3 次「密码错误次数过多，请 30 分钟后重试」；验证码第 1、2 次「验证码错误，请重新输入」、第 3 次「验证码错误次数过多，请 30 分钟后重试」；<b>两者各满 3 次都锁定 30 分钟</b>，计数分开（密码错 2 次后再错验证码，验证码仍要自己错满 3 次）。锁定提示<b>给出具体解锁时刻</b>「账号已锁定，请于 22:38 后重试，或联系管理员解锁」，跨天显示「明天 HH:MM」，剩余不足 1 分钟按「1 分钟」算。锁定期间两种方式都拦，<b>不校验、不发请求</b>，<b>获取验证码也不下发</b>。解锁三条路径：<b>30 分钟到期自动解锁、忘记密码重置成功即解锁（主账号 / 子账号通用）、子账号由主账号在「子账号管理」列表解锁</b>。锁定期间找回密码的验证码照常发送——那是身份验证不是登录。验证码「过期」重发即可、<b>不计错误次数</b>。账号状态与服务端锁定状态以后端为准。'},
     {t:'登录后进入',g:'交互',p:'登录成功<b>直接进入所属门店的数据大屏</b>：PC 后台不设 APP 端「选择门店」页，也不设「全部门店总览」落地页——<b>混营商家（同时有实物与本地生活门店）登录后直进单个门店</b>（默认首店），再由<b>顶栏门店切换器</b>选择 / 切换门店（切换不需重新登录）；单店账号行为一致。'},
     {t:'退出登录',g:'账号',p:'顶栏头像菜单「退出登录」<b>二次确认</b>后回到<b>登录页</b>；登录页可完整演示登录 / 找回密码 / 区域切换流程。'},
-    {t:'演示触发',g:'体验',p:'任意 ≥6 位密码即登录成功（<b>wrong</b> 模拟密码错误）；验证码 <b>123456</b> 成功、<b>000000</b> 过期、其他错误；手机号 <b>130 开头</b>演示未入驻、<b>audit</b> 开头演示审核中、<b>stop</b> 开头演示已停用、<b>13000000000</b> 演示未注册（找回密码）；合规新密码示例 <b>Aa1!1234</b>。'}
+    {t:'演示触发',g:'体验',p:'任意 ≥6 位密码即登录成功（<b>wrong</b> 模拟密码错误）；验证码 <b>123456</b> 成功、<b>000000</b> 过期（不计次）、其他错误（错满 3 次同样锁定）；手机号 <b>130 开头</b>演示未入驻、<b>audit</b> 开头演示审核中、<b>stop</b> 开头演示已停用、<b>13000000000</b> 演示未注册（找回密码）；合规新密码示例 <b>Aa1!1234</b>。<b>锁定演示</b>：密码连填 3 次 <b>wrong</b> 即锁定（第 3 次提示「密码错误次数过多…」），之后密码登录被拦；切「验证码登录」被拦、获取验证码不下发，需等 30 分钟到期或由主账号在列表解锁。<b>子账号解锁演示</b>：李华（159****3320）已预置为锁定，进「店铺 → 子账号管理」点「解锁」即可恢复。'}
   ],
   export:[
     {t:'导出管理（导出记录）',g:'结构',p:'经营分组下的<b>异步导出任务列表</b>（实物电商门店专属，本地生活门店隐藏本菜单；数据按当前门店隔离）：列包含<b>报表名称（「订单报表 + 时间范围」自动命名）/ 导出时间 / 导出进度（进度条）/ 导出行数 / 操作人 / 操作</b>；筛选：<b>导出时间范围、导出状态（导出中 / 已完成 / 导出失败）</b>，查询 / 重置按钮统一样式。导出类型目前仅「订单导出」一种（订单报表统一口径，不再区分发货 / 普通类型，筛选与列已省略）。'},
@@ -2586,7 +2592,7 @@ function afsDetail(a){
   var back='',out='';
   if(!isLocal){var lg=tr.cells[3].innerHTML.split('<br>');back=lg[0].replace('退回：','').trim();out=(lg[1]||'').replace('寄出：','').trim();}
   var reason={'仅退款':'七天无理由退换货','退货退款':'发的商品式样和材质和描述的不一致','换货':'商品尺寸 / 型号选错，需更换','补发':'包裹少件 / 漏发配件','已核销退款':'到店后无法核销，券未使用'}[type]||'七天无理由退换货';
-  var prog={待处理:'买家已提交申请，待商家处理',待寄回:'商家已同意，等待买家寄回商品',已寄回:'买家已寄回商品，待商家确认收货',换货中:'商家已确认收货，待寄出新商品',补发中:'商家已同意补发，待寄出补发商品',已寄出:'新商品已寄出，等待物流签收',已完结:'售后已完结',已拒绝:'商家已拒绝售后申请',用户取消:'买家已取消售后申请，售后单关闭',已关闭:'售后已关闭'}[st]||'待商家处理';
+  var prog={待处理:'买家已提交申请，待商家处理',待寄回:'商家已同意，等待买家寄回商品',已寄回:'买家已寄回商品，待商家确认收货',换货中:'商家已确认收货，待寄出新商品',补发中:'商家已同意补发，待寄出补发商品',已完结:'售后已完结',已拒绝:'商家已拒绝售后申请',用户取消:'买家已取消售后申请，售后单关闭',已关闭:'售后已关闭'}[st]||'待商家处理';
   var db=ORD_DB[oid];
   var addr=AFS_ADDR[oid]||(db?db.recv.split('　')[2]:'-');
   var ordLogi=(db&&db.pkg&&db.pkg.length)?db.pkg.map(function(p){return p.com+' '+p.no;}).join('；'):(AFS_LOGI[oid]||'-');
@@ -2640,13 +2646,12 @@ function afsDetail(a){
   /* ── 操作记录（时间线日志，按当前状态生成） ── */
   var logs=[[tm,userName,'用户主动申请售后「'+type+'」，原因：'+reason]];
   if(st==='待寄回')logs.push([afsAddH(tm,2),'子账号·王小明','商家同意售后申请，已向用户推送退货地址（默认退货仓，到付拒收）']);
-  if(st==='已寄回'||st==='换货中'||st==='已寄出')logs.push([afsAddH(tm,2),'子账号·王小明','商家同意售后申请，已向用户推送退货地址（默认退货仓，到付拒收）'],[afsAddH(tm,20),userName,'用户填写了寄回物流单号：'+back]);
+  if(st==='已寄回'||st==='换货中')logs.push([afsAddH(tm,2),'子账号·王小明','商家同意售后申请，已向用户推送退货地址（默认退货仓，到付拒收）'],[afsAddH(tm,20),userName,'用户填写了寄回物流单号：'+back]);
   if(st==='换货中')logs.push([afsAddH(tm,26),'子账号·王小明','商家确认收到退回商品，换货处理中']);
   if(st==='补发中')logs.push([afsAddH(tm,2),'子账号·王小明','商家同意补发申请，已向用户推送寄回地址']);
-  if(st==='已寄出')logs.push([afsAddH(tm,30),'子账号·王小明','商家填写了寄出物流单号：'+out]);
   if(st==='已完结'){
     if(type.indexOf('退款')>=0)logs.push([afsAddH(tm,3),'子账号·王小明','商家同意退款，平台原路退款给用户'],[afsAddH(tm,4),'系统','退款成功，售后单完结']);
-    else logs.push([afsAddH(tm,30),'子账号·王小明','商家填写了寄出物流单号'],[afsAddH(tm,40),'系统','物流已签收，售后单完结']);
+    else logs.push([afsAddH(tm,30),'子账号·王小明','商家填写了寄出物流单号'],[afsAddH(tm,40),'系统','商家寄出即完结售后单（未接入物流跟踪，无签收回传）']);
   }
   if(st==='已拒绝')logs.push([afsAddH(tm,3),'子账号·王小明','商家拒绝了售后申请（拒绝说明买家可见），买家可申请平台介入']);
   if(st==='用户取消')logs.push([afsAddH(tm,1),userName,'用户取消了售后申请，售后单关闭']);
@@ -2871,6 +2876,7 @@ var PEND_DIFF={
     {k:'商品品牌',o:'听风',n:'听风',chg:0},
     {k:'商品属性',o:'材质：ABS+PC · 降噪方式：主动降噪 · 续航：40 小时',n:'材质：ABS+PC · 降噪方式：主动降噪 · 续航：40 小时',chg:0},
     {k:'规格名：规格值',o:'版本：标准版 / 长续航版',n:'版本：标准版 / 长续航版',chg:0},
+    {k:'SKU 图片',o:'标准版：未设置（按商品主图展示） · 长续航版：未设置（按商品主图展示）',n:'标准版：已上传 · 长续航版：未设置（按商品主图展示）',chg:1},
     {k:'商品图集',o:pdThumbs(5,-1),n:pdThumbs(6,0),chg:1},
     {k:'商品视频',wide:1,n:pdVidCards([
       {l:'商品视频',sub:'轮播图首位，提升转化',tiles:[['商品视频1.mp4','00:28']]},
@@ -2935,6 +2941,11 @@ function lgView(v){
   document.getElementById('lgFg').style.display=(v==='fg')?'':'none';
 }
 function lgSwitch(mode){
+  if(mode==='code'){
+    var la=document.getElementById('lgAcct').value.trim();
+    if(la&&pwdLocked(la)){lgAlert(lockMsg(la));return;}   /* 锁定后不可改用验证码登录，提示贴按钮上方 */
+  }
+  lgAlert('');   /* 正常切换先收起上一次的账号级提示 */
   LG_TAB=mode;
   document.getElementById('lgTabPwd').classList.toggle('on',mode==='pwd');
   document.getElementById('lgTabCode').classList.toggle('on',mode==='code');
@@ -2952,8 +2963,10 @@ function lgApplyRegion(){
   document.getElementById('lgRegion').textContent=hk?'大陆商家':'港澳商家登录';
   if(hk&&LG_TAB==='code')lgSwitch('pwd');
 }
-function lgErr(f,m){document.getElementById(f).classList.add('err');document.getElementById(f+'E').textContent=m;}
-function lgClr(f){document.getElementById(f).classList.remove('err');document.getElementById(f+'E').textContent='';}
+/* 字段容器 id 带 F 后缀（lgAcctF），错误提示元素不带（lgAcctE）：取 id 时去掉末尾 F 再拼 E */
+function lgErrId(f){return f.charAt(f.length-1)==='F'?f.slice(0,-1)+'E':f+'E';}
+function lgErr(f,m){document.getElementById(f).classList.add('err');var e=document.getElementById(lgErrId(f));if(e)e.textContent=m;}
+function lgClr(f){document.getElementById(f).classList.remove('err');var e=document.getElementById(lgErrId(f));if(e)e.textContent='';}
 /* 入驻状态：登录前须为「已入驻且状态正常」，未缴保证金不影响登录（与商家APP一致） */
 function merchantStatus(a){
   a=(a||'').trim();
@@ -2970,7 +2983,8 @@ function lgSendCode(btn,pfx){
   if(pfx==='lg'){
     if(!v){lgErr('lgPhoneF','请输入手机号');return;}
     if(!PHONE_RE.test(v)){lgErr('lgPhoneF','手机号格式不正确');return;}
-    var oe=lgOnboardErr(v);if(oe){lgErr('lgPhoneF',oe);return;}
+    if(pwdLocked(v)){lgAlert(lockMsg(v));return;}   /* 锁定后验证码也不下发 */
+    var oe=lgOnboardErr(v);if(oe){lgAlert(oe);return;}
   }else{
     if(!v){lgErr('fgPhoneF','请输入注册手机号');return;}
     if(!PHONE_RE.test(v)){lgErr('fgPhoneF','手机号格式不正确');return;}
@@ -2980,23 +2994,92 @@ function lgSendCode(btn,pfx){
   var n=60;btn.classList.add('disabled');btn.textContent=n+'s 后重发';
   var t=setInterval(function(){n--;if(n<=0){clearInterval(t);btn.classList.remove('disabled');btn.textContent='获取验证码';}else{btn.textContent=n+'s 后重发';}},1000);
 }
+/* ---------- 登录失败锁定（与商家 APP 同一套规则） ----------
+   同一账号 15 分钟内连续 3 次密码错误、或连续 3 次短信验证码错误 → 锁定 30 分钟；
+   密码与验证码各自计数（各满 3 次触发），锁定后两条登录路径都不可用（获取验证码也不下发），
+   没有「换个登录方式绕过」的路径，登录成功即清空对应计数；
+   解锁：① 30 分钟到期自动解锁；② 忘记密码重置成功即解锁（主账号 / 子账号通用）；③ 子账号由主账号在「子账号管理」列表手动解锁。
+   主账号无列表入口，只能等自动到期。状态以服务端为准，原型用内存对象模拟。 */
+var PWD_WIN_MS=15*60*1000,PWD_MAX_FAIL=3,PWD_LOCK_MS=30*60*1000;
+var PWD_FAILS={};   /* phone -> {n, first, cn, cfirst, lockUntil}：密码次数 / 验证码次数分别记 */
+function pwdRec(phone){
+  var r=PWD_FAILS[phone];
+  if(!r)return null;
+  if(r.lockUntil&&r.lockUntil<=Date.now()){delete PWD_FAILS[phone];return null;}   /* 到期自动解锁 */
+  return r;
+}
+function pwdLocked(phone){var r=pwdRec(phone);return !!(r&&r.lockUntil);}
+function pwdFail(phone){
+  var now=Date.now(),r=PWD_FAILS[phone]||{};
+  if(!r.first||now-r.first>PWD_WIN_MS){r.n=0;r.first=now;}   /* 超出 15 分钟窗口重新计数，不清验证码计数 */
+  r.n++;
+  if(r.n>=PWD_MAX_FAIL)r.lockUntil=now+PWD_LOCK_MS;
+  PWD_FAILS[phone]=r;
+  return r;
+}
+/* 验证码错误单独计数：与密码各算各的，验证码错满 3 次同样锁定整个账号 */
+function codeFail(phone){
+  var now=Date.now(),r=PWD_FAILS[phone]||{};
+  if(!r.cfirst||now-r.cfirst>PWD_WIN_MS){r.cn=0;r.cfirst=now;}   /* 同为 15 分钟窗口 */
+  r.cn++;
+  if(r.cn>=PWD_MAX_FAIL)r.lockUntil=now+PWD_LOCK_MS;
+  PWD_FAILS[phone]=r;
+  return r;
+}
+function pwdClearCode(phone){var r=PWD_FAILS[phone];if(r){r.cn=0;r.cfirst=0;}}
+function pwdUnlock(phone){delete PWD_FAILS[phone];}
+/* 锁定提示给出具体解锁时刻：当天只给时分，跨天带「明天」或月日，剩余不足 1 分钟按 1 分钟算 */
+function fmtLockTime(ts){
+  var now=Date.now();
+  if(ts-now<60*1000)return '1 分钟';
+  var d=new Date(ts),hm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  if(d.toDateString()===new Date(now).toDateString())return hm;
+  if(d.toDateString()===new Date(now+86400000).toDateString())return '明天 '+hm;
+  return (d.getMonth()+1)+' 月 '+d.getDate()+' 日 '+hm;
+}
+function lockMsg(phone){
+  var r=PWD_FAILS[phone],t=(r&&r.lockUntil)?fmtLockTime(r.lockUntil):'';
+  if(!t)return '账号已锁定，请 30 分钟后重试，或联系管理员解锁';
+  return /分钟$/.test(t)?'账号已锁定，请 '+t+'后重试，或联系管理员解锁':'账号已锁定，请于 '+t+' 后重试，或联系管理员解锁';
+}
+/* 账号级提示统一贴在「登录」按钮上方；传空串收起 */
+function lgAlert(msg){
+  var b=document.getElementById('lgAlertBox');if(!b)return;
+  b.textContent=msg||'';b.style.display=msg?'':'none';
+}
+
 function doLogin(){
   ['lgAcctF','lgPwdF','lgPhoneF','lgCodeF'].forEach(lgClr);
+  lgAlert('');   /* 每次提交先收起上一次提示 */
   if(LG_TAB==='pwd'){
     var acct=document.getElementById('lgAcct').value.trim(),pwd=document.getElementById('lgPwdI').value;
     if(!acct){lgErr('lgAcctF','请输入手机号');return;}
+    if(pwdLocked(acct)){lgAlert(lockMsg(acct));return;}   /* 锁定期间不校验密码；账号级提示不挂字段 */
     if(!pwd){lgErr('lgPwdF','请输入密码');return;}
-    var oe=lgOnboardErr(acct);if(oe){lgErr('lgAcctF',oe);return;}
-    if(pwd==='wrong'||pwd.length<6){lgErr('lgPwdF','密码错误');return;}
+    var oe=lgOnboardErr(acct);if(oe){lgAlert(oe);return;}   /* 未入驻 / 审核中 / 停用属账号级，统一走按钮上方提示 */
+    if(pwd==='wrong'||pwd.length<6){
+      var pr=pwdFail(acct);
+      if(pr.lockUntil){lgErr('lgPwdF','密码错误次数过多');lgAlert(lockMsg(acct));}   /* 第 3 次：本次错误在字段下，锁定状态上提示条 */
+      else{lgErr('lgPwdF','密码输入错误');}   /* 第 1、2 次 */
+      return;
+    }
+    pwdUnlock(acct);   /* 密码正确，清空累计错误 */
     lgSuccess(acct);
   }else{
     var phone=document.getElementById('lgPhone').value.trim(),code=document.getElementById('lgCodeI').value.trim();
     if(!phone){lgErr('lgPhoneF','请输入手机号');return;}
     if(!PHONE_RE.test(phone)){lgErr('lgPhoneF','手机号格式不正确');return;}
-    var oe2=lgOnboardErr(phone);if(oe2){lgErr('lgPhoneF',oe2);return;}
+    if(pwdLocked(phone)){lgAlert(lockMsg(phone));return;}   /* 锁定后验证码登录同样拒绝 */
+    var oe2=lgOnboardErr(phone);if(oe2){lgAlert(oe2);return;}
     if(!code){lgErr('lgCodeF','请输入短信验证码');return;}
-    if(code==='000000'){lgErr('lgCodeF','验证码已过期，请重新获取');return;}
-    if(code!=='123456'){lgErr('lgCodeF','验证码错误，请重新输入');return;}
+    if(code==='000000'){lgErr('lgCodeF','验证码已过期，请重新获取');return;}   /* 过期重发即可，不计错误次数 */
+    if(code!=='123456'){
+      var cr=codeFail(phone);
+      if(cr.lockUntil){lgErr('lgCodeF','验证码错误次数过多');lgAlert(lockMsg(phone));}   /* 第 3 次：锁定整个账号 */
+      else{lgErr('lgCodeF','验证码错误，请重新输入');}   /* 第 1、2 次 */
+      return;
+    }
+    pwdClearCode(phone);   /* 验证码登录成功清空验证码计数；密码锁仍不解 */
     lgSuccess(phone);
   }
 }
@@ -3018,8 +3101,11 @@ function lgResetPwd(){
   if(!PWD_RE.test(p1)){lgErr('fgPwdF','密码需包含大小写字母、数字和字符，且不少于 8 位');return;}
   if(!p2){lgErr('fgPwd2F','请再次输入新密码');return;}
   if(p1!==p2){lgErr('fgPwd2F','两次输入的密码不一致');return;}
+  var wasLocked=pwdLocked(phone);
+  pwdUnlock(phone);   /* 重置成功即解除登录锁定：密码与验证码失败计数一并清零，主账号 / 子账号同一路径 */
   lgView('main');
-  toast('密码重置成功，请使用新密码登录');
+  document.getElementById('lgAcct').value=phone;   /* 回填手机号，省一次输入 */
+  toast(wasLocked?'密码重置成功，登录锁定已解除，请用新密码登录':'密码重置成功，请使用新密码登录');
 }
 
 /* ===== 列表筛选 / 搜索（叠加生效，支持处理中分组） ===== */
@@ -3640,8 +3726,8 @@ function afsConfirmRecv(a){
     },'确认退款');
   }else{
     openShipModal('send',function(pkgs){
-      setAfsState(tr,'已寄出','blue','sent','processing','<a class="gray" onclick="afsSign(this)">演示：物流签收</a><a class="gray" onclick="afsDetail(this)">详情</a>');
-      toast('已确认收货并寄出新商品：'+pkgs[0].com+' '+pkgs[0].no+'，物流签收后系统自动完成');
+      setAfsState(tr,'已完结','green','done','done','<a class="gray" onclick="afsDetail(this)">详情</a>');
+      toast('已确认收货并寄出新商品：'+pkgs[0].com+' '+pkgs[0].no+'，寄出即完结售后单');
     });
   }
 }
@@ -3649,15 +3735,9 @@ function afsSendOut(a){
   var tr=a.closest('tr'),tp=tr.getAttribute('data-type');
   openShipModal('send',function(pkgs){
     var com=pkgs[0].com,no=pkgs[0].no;
-    var ops='<a class="gray" onclick="afsSign(this)">演示：物流签收</a><a class="gray" onclick="afsDetail(this)">详情</a>';
-    setAfsState(tr,'已寄出','blue','sent','processing',ops);
-    toast((tp==='reissue'?'补发物流':'换货物流')+'已录入：'+com+' '+no+'，物流签收后系统自动完成');
+    setAfsState(tr,'已完结','green','done','done','<a class="gray" onclick="afsDetail(this)">详情</a>');
+    toast((tp==='reissue'?'补发物流':'换货物流')+'已录入：'+com+' '+no+'，寄出即完结售后单');
   });
-}
-function afsSign(a){
-  var tr=a.closest('tr');
-  setAfsState(tr,'已完结','green','done','done','<a class="gray" onclick="afsDetail(this)">详情</a>');
-  toast('物流签收，系统自动完成换货 / 补发，商家无操作');
 }
 var AFS_NOTES={/* 售后商家备注（追加制，按售后单号存储，仅商家可见）；列表「售后备注」列展示最新一条 */
   'SH261121006':[['买家要求寄至公司地址，已电话确认，补发按新地址线下寄出','管理员·李云','2026-11-22 09:30:12'],['已按新地址寄出，买家确认收货中','子账号·王小明','2026-11-22 15:40:08']],
@@ -4091,7 +4171,10 @@ function renderSkuInline(){
     var s=SKU.specs[i];
     h+='<div class="frow"><label>规格名</label><div class="fctl"><input class="in" style="width:120px" value="'+s.name+'" placeholder="如：颜色" oninput="skuSpecName('+i+',this)"><a style="font-size:12px;margin-left:10px;color:var(--red);cursor:pointer" onclick="skuDelSpec('+i+')">删除规格</a></div></div>';
     h+='<div class="frow"><label></label><div class="fctl"><span style="font-size:12px;color:var(--t3);margin:4px 4px 0 0;flex:none">规格值</span>';
-    for(var v=0;v<s.vals.length;v++)h+='<span class="chip on">'+s.vals[v]+'<b onclick="skuDelVal('+i+','+v+')" style="cursor:pointer;margin-left:4px">×</b></span>';
+    for(var v=0;v<s.vals.length;v++){
+      if(skuValEdit&&skuValEdit.gi===i&&skuValEdit.vi===v)h+='<span class="chip on" style="padding:0 6px"><input id="skuValEditIn" value="'+s.vals[v]+'" maxlength="20" style="border:none;outline:none;background:transparent;font-size:12px;width:120px" onclick="event.stopPropagation()" onkeydown="if(event.key===\'Enter\')skuValEditOk('+i+','+v+');if(event.key===\'Escape\')skuValEditCancel()" onblur="skuValEditOk('+i+','+v+')"></span>';
+      else h+='<span class="chip on" style="cursor:pointer" title="点击修改规格值" onclick="skuValEditStart('+i+','+v+')">'+s.vals[v]+'<b onclick="event.stopPropagation();skuDelVal('+i+','+v+')" style="cursor:pointer;margin-left:4px">×</b></span>';
+    }
     h+='<input class="in" placeholder="添加规格值 ≤20 字，回车确认" style="width:280px" onkeydown="if(event.key===\'Enter\')skuAddVal('+i+',this)"></div></div>';
   }
   h+='<span class="upload-line" onclick="skuAddSpec()">＋ 添加规格</span>';
@@ -4101,7 +4184,10 @@ function renderSkuInline(){
     t+='<table class="tbl" style="margin:2px 0 8px"><tr><th>规格组合</th><th>市场价（元）</th><th>销售价（元）</th><th>库存</th><th>重量（kg）</th></tr>';
     for(var c=0;c<r.combos.length;c++){
       var k=r.combos[c].join('/'),p=SKU.prices[k]||{m:'',s:'',q:''};
-      t+='<tr><td>'+k+'</td><td><input class="in sku-m" data-k="'+k+'" value="'+p.m+'" style="width:150px" placeholder="≤8位整数.2位"></td><td><input class="in sku-s" data-k="'+k+'" value="'+p.s+'" style="width:150px" placeholder="实际成交价"></td><td><input class="in sku-q" data-k="'+k+'" value="'+p.q+'" style="width:70px" placeholder="≤8位"></td><td><input class="in sku-w" data-k="'+k+'" value="'+(p.w||'')+'" style="width:90px" placeholder="≤1000"></td></tr>';
+      var imC=p.img
+        ?'<span style="display:inline-flex;width:34px;height:34px;border-radius:6px;align-items:center;justify-content:center;cursor:pointer;flex:none;position:relative;background:#eef3fb url('+p.img+') center/cover no-repeat;border:1px solid #c9dbf2" data-k="'+k+'" title="点击更换，内置 1:1 裁剪" onclick="skuImgPick(this)"><b style="position:absolute;top:-6px;right:-6px;width:15px;height:15px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:10px;line-height:15px;text-align:center;font-weight:400" onclick="skuImgClear(event,\''+k+'\')">×</b></span>'
+        :'<span style="display:inline-flex;width:34px;height:34px;border-radius:6px;align-items:center;justify-content:center;font-size:11px;cursor:pointer;flex:none;border:1px dashed var(--line);color:var(--t3)" data-k="'+k+'" title="点击上传，内置 1:1 裁剪" onclick="skuImgPick(this)">＋</span>';
+      t+='<tr><td><span style="display:inline-flex;align-items:center;gap:7px">'+imC+'<span style="white-space:nowrap">'+k+'</span></span></td><td><input class="in sku-m" data-k="'+k+'" value="'+p.m+'" style="width:150px" placeholder="≤8位整数.2位"></td><td><input class="in sku-s" data-k="'+k+'" value="'+p.s+'" style="width:150px" placeholder="实际成交价"></td><td><input class="in sku-q" data-k="'+k+'" value="'+p.q+'" style="width:70px" placeholder="≤8位"></td><td><input class="in sku-w" data-k="'+k+'" value="'+(p.w||'')+'" style="width:90px" placeholder="≤1000"></td></tr>';
     }
     t+='</table>';
   }
@@ -4109,6 +4195,67 @@ function renderSkuInline(){
   PF.skuN=r.combos.length;
   document.getElementById('skuNTag').textContent=r.combos.length?('已生成 '+r.combos.length+' 个 SKU'):'未生成 SKU';
 }
+/* SKU 图片：每个 SKU 可选填 1 张，点击规格组合前图片位从本地上传 → 内置裁剪弹窗（固定 1:1，拖动调整位置、滑杆缩放）→ 确认后裁剪为展示图（≤2MB）；未设置的 SKU 按商品主图展示 */
+var SKU_IMG_K=null,CROP=null,CROP_BOX=320,CROP_OUT=160;
+function skuImgPick(el){
+  SKU_IMG_K=el.getAttribute('data-k');
+  var f=document.getElementById('skuImgFile');f.value='';f.click();
+}
+function skuImgChosen(inp){
+  var file=inp.files&&inp.files[0],k=SKU_IMG_K;inp.value='';SKU_IMG_K=null;
+  if(!file||!k)return;
+  if(!/^image\//.test(file.type)){toast('请选择图片文件');return;}
+  if(file.size>2*1024*1024){toast('单张图片 ≤ 2MB');return;}
+  var fr=new FileReader();
+  fr.onload=function(){
+    var im=new Image();
+    im.onload=function(){
+      CROP={img:im,scale:1,ox:0,oy:0,k:k};
+      openModal('裁剪规格图',
+        '<div class="hint" style="margin-bottom:10px">拖动调整位置 · 滑杆缩放，固定 1:1 裁剪</div>'
+        +'<div id="cropBox" style="position:relative;width:320px;height:320px;margin:0 auto 12px;overflow:hidden;border-radius:10px;background:#111;touch-action:none;cursor:move;user-select:none">'
+        +'<img id="cropImg" draggable="false" alt="" style="position:absolute;left:0;top:0;pointer-events:none;user-select:none">'
+        +'<div style="position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,rgba(255,255,255,.25) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.25) 1px,transparent 1px);background-size:33.34% 33.34%"></div></div>'
+        +'<input type="range" id="cropZoom" min="1" max="3" step="0.01" value="1" style="width:100%;accent-color:var(--blue)" oninput="skuCropZoom(this.value)">',
+        '<button class="btn btn-ghost" onclick="skuCropCancel()">取消</button><button class="btn btn-primary" onclick="skuCropConfirm()">确认裁剪</button>');
+      skuCropRender();skuCropCenter();skuCropBind();
+    };
+    im.onerror=function(){toast('图片读取失败，请换一张试试');};
+    im.src=fr.result;
+  };
+  fr.readAsDataURL(file);
+}
+function skuCropBase(){var im=CROP.img,k=CROP_BOX/Math.min(im.width,im.height);return {w:im.width*k,h:im.height*k};}
+function skuCropClamp(){var b=skuCropBase(),w=b.w*CROP.scale,h=b.h*CROP.scale;CROP.ox=Math.min(0,Math.max(CROP_BOX-w,CROP.ox));CROP.oy=Math.min(0,Math.max(CROP_BOX-h,CROP.oy));}
+function skuCropApply(){var b=skuCropBase(),el=document.getElementById('cropImg');el.style.width=b.w*CROP.scale+'px';el.style.height=b.h*CROP.scale+'px';el.style.transform='translate('+CROP.ox+'px,'+CROP.oy+'px)';}
+function skuCropRender(){document.getElementById('cropImg').src=CROP.img.src;skuCropApply();}
+function skuCropCenter(){var b=skuCropBase(),w=b.w*CROP.scale,h=b.h*CROP.scale;CROP.ox=(CROP_BOX-w)/2;CROP.oy=(CROP_BOX-h)/2;skuCropApply();}
+function skuCropZoom(v){
+  if(!CROP)return;
+  var b=skuCropBase(),cx=(CROP_BOX/2-CROP.ox)/(b.w*CROP.scale),cy=(CROP_BOX/2-CROP.oy)/(b.h*CROP.scale);
+  CROP.scale=parseFloat(v)||1;
+  var w=b.w*CROP.scale,h=b.h*CROP.scale;
+  CROP.ox=CROP_BOX/2-cx*w;CROP.oy=CROP_BOX/2-cy*h;
+  skuCropClamp();skuCropApply();
+}
+function skuCropBind(){
+  var box=document.getElementById('cropBox');if(!box||box.dataset.bound)return;box.dataset.bound='1';
+  var drag=null;
+  box.addEventListener('pointerdown',function(e){if(!CROP)return;drag={x:e.clientX,y:e.clientY,ox:CROP.ox,oy:CROP.oy};try{box.setPointerCapture(e.pointerId)}catch(err){}});
+  box.addEventListener('pointermove',function(e){if(!drag||!CROP)return;CROP.ox=drag.ox+(e.clientX-drag.x);CROP.oy=drag.oy+(e.clientY-drag.y);skuCropClamp();skuCropApply()});
+  box.addEventListener('pointerup',function(){drag=null;});
+  box.addEventListener('pointercancel',function(){drag=null;});
+}
+function skuCropConfirm(){
+  if(!CROP)return;
+  var k=CROP_OUT/CROP_BOX,b=skuCropBase(),c=document.createElement('canvas');
+  c.width=CROP_OUT;c.height=CROP_OUT;
+  c.getContext('2d').drawImage(CROP.img,CROP.ox*k,CROP.oy*k,b.w*CROP.scale*k,b.h*CROP.scale*k,0,0,CROP_OUT,CROP_OUT);
+  var p=SKU.prices[CROP.k]||(SKU.prices[CROP.k]={m:'',s:'',q:'',w:''});p.img=c.toDataURL('image/jpeg',.85);
+  CROP=null;renderSkuInline();closeModal();toast('已裁剪为 1:1 并设置为规格图');
+}
+function skuCropCancel(){CROP=null;closeModal();}
+function skuImgClear(e,k){if(e)e.stopPropagation();var p=SKU.prices[k];if(p)p.img='';renderSkuInline();toast('已清除，该 SKU 按商品主图展示');}
 function skuSpecName(i,inp){SKU.specs[i].name=inp.value;}
 function skuAddVal(i,inp){
   var v=inp.value.trim();
@@ -4121,6 +4268,26 @@ function skuAddVal(i,inp){
 function skuDelVal(i,v){
   SKU.specs[i].vals.splice(v,1);
   renderSkuInline();
+}
+/* 规格值编辑：点击规格值标签原位改字，回车 / 失焦确认、Esc 取消；改名按组合保留已填价格 / 库存 / 规格图 */
+var skuValEdit=null;
+function skuValEditStart(gi,vi){skuValEdit={gi:gi,vi:vi};renderSkuInline();var inp=document.getElementById('skuValEditIn');if(inp){inp.focus();inp.select();}}
+function skuValEditCancel(){skuValEdit=null;renderSkuInline();}
+function skuValEditOk(gi,vi){
+  if(!skuValEdit)return;
+  var inp=document.getElementById('skuValEditIn'),t=inp?inp.value.trim():'';
+  skuValEdit=null;
+  if(!inp){renderSkuInline();return;}
+  if(!t){renderSkuInline();toast('规格值不能为空');return;}
+  if(t===SKU.specs[gi].vals[vi]){renderSkuInline();return;}
+  if(t.length>20){renderSkuInline();toast('规格值 ≤20 字');return;}
+  if(SKU.specs[gi].vals.some(function(x){return x===t})){renderSkuInline();toast('该规格值已存在');return;}
+  var old=SKU.specs[gi].vals[vi],np={};
+  for(var k in SKU.prices){var nk=k.split('/').map(function(s){return s===old?t:s}).join('/');np[nk]=SKU.prices[k];}
+  SKU.prices=np;
+  SKU.specs[gi].vals[vi]=t;
+  renderSkuInline();
+  toast('规格值已改为「'+t+'」，已填价格 / 库存 / 规格图按组合保留');
 }
 function skuAddSpec(){
   if(SKU.specs.length>=3){toast('规格维度过多，演示支持最多 3 个规格');return;}
@@ -4136,7 +4303,8 @@ function skuDelSpec(i){
 function collectSkuPrices(){
   var ms=document.querySelectorAll('#pfSkuBlk .sku-m'),ss=document.querySelectorAll('#pfSkuBlk .sku-s'),qs=document.querySelectorAll('#pfSkuBlk .sku-q'),ws=document.querySelectorAll('#pfSkuBlk .sku-w');
   for(var i=0;i<ms.length;i++){
-    SKU.prices[ms[i].getAttribute('data-k')]={m:ms[i].value,s:ss[i].value,q:qs[i].value,w:ws[i]?ws[i].value:((SKU.prices[ms[i].getAttribute('data-k')]||{}).w||'')};
+    var _pk=ms[i].getAttribute('data-k');
+    SKU.prices[_pk]={m:ms[i].value,s:ss[i].value,q:qs[i].value,w:ws[i]?ws[i].value:((SKU.prices[_pk]||{}).w||''),img:((SKU.prices[_pk]||{}).img||'')};
   }
 }
 function skuBatch(){
@@ -4148,7 +4316,7 @@ function skuBatch(){
   var r=skuCombos();
   for(var i=0;i<r.combos.length;i++){
     var k=r.combos[i].join('/');
-    SKU.prices[k]={m:m,s:s,q:q,w:w||((SKU.prices[k]||{}).w||'')};
+    SKU.prices[k]={m:m,s:s,q:q,w:w||((SKU.prices[k]||{}).w||''),img:((SKU.prices[k]||{}).img||'')};
   }
   renderSkuInline();
   toast('批量设置已应用到全部 SKU');
@@ -6182,9 +6350,12 @@ var SACC_ROLES={
   '全部权限':{desc:'拥有管理后台与 APP 全部权限',st:true,admin:{pages:ALL_ADMIN_PAGES,btns:ALL_ADMIN_BTNS},app:ALL_APP_PAGES}
 };
 var SACC=[
-  {acc:'138****6671',name:'王小明',role:'订单处理',st:true},
-  {acc:'159****3320',name:'李华',role:'商品运营',st:true}
+  {acc:'138****6671',phone:'13812346671',name:'王小明',role:'订单处理',st:true},
+  {acc:'159****3320',phone:'15912343320',name:'李华',role:'商品运营',st:true}
 ];
+/* 演示预置：李华已连续输错密码进入锁定（剩余约 22 分钟），用于查看列表「已锁定 / 解锁」；
+   实际由服务端下发锁定状态，到期自动清除。 */
+PWD_FAILS['15912343320']={n:3,first:Date.now()-8*60*1000,lockUntil:Date.now()+22*60*1000};
 var SACC_EDIT=-1,ROLE_EDIT=-1,PERM_ROLE=null,PERM_SIDE='admin';
 function roleCount(r){var n=0;for(var i=0;i<SACC.length;i++)if(SACC[i].role===r)n++;return n;}
 function saccTab(k){
@@ -6196,12 +6367,21 @@ function saccTab(k){
 function saccRender(){
   var h='';
   for(var i=0;i<SACC.length;i++){
-    var s=SACC[i];
-    h+='<tr><td>'+s.acc+'</td><td>'+s.name+'</td><td>'+s.role+'</td><td><span class="pill '+(s.st?'green':'gray')+'">'+(s.st?'启用':'停用')+'</span></td>'+
-      '<td class="op"><a onclick="saccForm('+i+')">编辑</a><a class="gray danger" onclick="saccDel('+i+')">删除</a></td></tr>';
+    var s=SACC[i],lk=pwdLocked(s.phone);
+    h+='<tr><td>'+s.acc+'</td><td>'+s.name+'</td><td>'+s.role+'</td><td><span class="pill '+(s.st?'green':'gray')+'">'+(s.st?'启用':'停用')+'</span>'+(lk?' <span class="pill red">已锁定</span>':'')+'</td>'+
+      '<td class="op">'+(lk?'<a onclick="saccUnlock('+i+')">解锁</a>':'')+'<a onclick="saccForm('+i+')">编辑</a><a class="gray danger" onclick="saccDel('+i+')">删除</a></td></tr>';
   }
   document.getElementById('saccRows').innerHTML=h;
   pgSet('saccCount',SACC.length);
+}
+/* 主账号在子账号列表直接解锁：解除登录锁定（密码与验证码失败计数一并清零），不影响账号启停状态 */
+function saccUnlock(i){
+  var s=SACC[i];if(!s)return;
+  confirmBox('确认解除子账号「'+s.name+'」的登录锁定？解锁后可立即用密码或验证码登录。',function(){
+    pwdUnlock(s.phone);
+    saccRender();
+    toast('已解锁「'+s.name+'」，可重新使用密码登录');
+  });
 }
 function roleRender(){
   var h='';

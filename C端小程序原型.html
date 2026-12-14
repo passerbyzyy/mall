@@ -269,6 +269,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .oc-item .info p{font-size:11px;color:var(--t3);margin-top:4px}
 .oc-item .pr{flex:none;text-align:right;font-size:13px;font-weight:600}
 .oc-item .pr small{display:block;font-size:11px;color:var(--t3);font-weight:400;margin-top:4px}
+/* 商品行售后标签（售后类型-售后状态 ›）：展示在规格行下方，点击进售后详情 */
+.oc-as{display:inline-flex;align-items:center;margin-top:5px;font-size:11px;color:#ff7a1f;background:#fff4ea;border-radius:6px;padding:2px 7px;cursor:pointer}
 .oc-total{display:flex;justify-content:flex-end;align-items:baseline;gap:5px;font-size:12px;color:var(--t2);padding:9px 0;border-top:1px solid var(--line)}
 .oc-total b{font-size:14px;color:var(--t1)}
 .oc-countdown{font-size:10px;color:var(--red);background:var(--red-l);border-radius:5px;padding:2px 6px;display:inline-block;margin-right:auto}
@@ -1402,14 +1404,14 @@ var RF_STEPS={
   '换货':['买家申请','商家审核','待买家寄回','买家已寄回','商家寄出（完结）'],
   '补发':['买家申请','商家审核','商家补发寄出（完结）']
 };
-/* 售后演示样例（键即左侧导航 rf1 ~ rf8；rf9 ~ rf15 为「售后环节全景」补充样例，
-   与 rf1 ~ rf8 合计覆盖：四类售后 × 各自全部环节 + 终止态（商家已拒绝 / 已关闭），
+/* 售后演示样例（键即左侧导航 rf1 ~ rf8；rf9 ~ rf18 为「售后环节全景」补充样例，
+   与 rf1 ~ rf8 合计覆盖：四类售后 × 各自全部环节 + 终止态（商家拒绝 / 已关闭）+ 完成态（已退款 / 已完成 / 已补发），
    全部在订单列表「售后 / 退款」tab 按「售后类型 · 流程环节」逐一可见，供研发对照状态机） */
 var REFUNDS={
   rf1:{id:'SH202611190001',type:'仅退款',st:'待商家审核',
     goods:{ic:'headphone',n:'无线蓝牙耳机 Pro',spec:'釉白 · 白 x1'},amt:'129.00',
     reason:'不想要了',msg:'收到还没拆，帮我看下能退吗',time:'2026-11-19 10:21',oid:'2026101400021'},
-  rf2:{id:'SH202611170009',type:'仅退款',st:'退款成功',
+  rf2:{id:'SH202611170009',type:'仅退款',st:'已退款',
     goods:{ic:'tshirt',n:'纯棉圆领 T 恤',spec:'白色 · L x2'},amt:'178.00',
     reason:'拍错尺码',msg:'还没发货，帮我把订单整单退了吧',time:'2026-11-19 20:10',oid:'2026111700002',
     doneInfo:'2026-11-19 21:40 全额退款 ¥178.00 已原路退回，请注意查收'},
@@ -1417,20 +1419,20 @@ var REFUNDS={
     goods:{ic:'cup',n:'智能保温杯 500ml',spec:'白色 x1'},amt:'89.00',
     reason:'收到商品有瑕疵',msg:'地址发我，今天寄出',time:'2026-11-18 15:40',oid:'2026111600038',
     pushAddr:{name:'优品生活退货部',tel:'010-8888 6666',addr:'北京市 北京市 朝阳区 望京街道广顺北大街 88 号院 3 号仓'}},
-  rf4:{id:'SH202611140006',type:'退货退款',st:'商家已拒绝',
+  rf4:{id:'SH202611140006',type:'退货退款',st:'商家拒绝',
     goods:{ic:'user',n:'智能体温计',spec:'白色 x1'},amt:'129.00',
     reason:'不想要了',msg:'没用过，退了吧',time:'2026-11-14 13:20',oid:'2026111400025',
     rejNote:'商品已拆封使用且影响二次销售，不符合退货条件，无法办理退货退款'},
-  rf5:{id:'SH202611160009',type:'换货',st:'商家已寄出',
+  rf5:{id:'SH202611160009',type:'换货',st:'已完成',
     goods:{ic:'box',n:'儿童积木桌套装',spec:'原木色 x1'},amt:null,
     reason:'缺件较多，申请整件换新',msg:'等新件中',time:'2026-11-16 14:30',oid:'2026111600088',
     out:{title:'换货物流',co:'京东物流',no:'JD6688776655001'},
-    doneInfo:'2026-11-17 10:20 商家已寄出，换货自动完成；新商品物流可正常跟踪'},
-  rf6:{id:'SH202611220018',type:'补发',st:'商家已寄出',
+    doneInfo:'2026-11-17 10:20 商家已寄出，本次换货完成；新商品物流可正常跟踪'},
+  rf6:{id:'SH202611220018',type:'补发',st:'已补发',
     goods:{ic:'cup',n:'便携咖啡杯',spec:'米白 x1 · 配件'},amt:null,
     reason:'少件漏发',msg:'杯盖漏发了，麻烦补发一个',time:'2026-11-22 09:30',oid:'2026111500091',
     out:{title:'补发物流',co:'中通快递',no:'ZT8899776655441'},
-    doneInfo:'2026-11-22 15:05 商家已寄出，补发自动完成'},
+    doneInfo:'2026-11-23 08:40 补发商品已签收，本次补发完成'},
   rf7:{id:'SH202611190012',type:'退货退款',st:'已关闭',
     goods:{ic:'cup',n:'桌面加湿器',spec:'白色 x1'},amt:'89.00',
     reason:'误操作',msg:'',time:'2026-11-19 14:05',oid:'2026111900041',
@@ -1438,7 +1440,7 @@ var REFUNDS={
   rf8:{id:'SH202611180005',type:'换货',st:'待商家审核',
     goods:{ic:'tshirt',n:'冬季加绒卫衣',spec:'灰色 · L x1'},amt:null,
     reason:'尺码不合适',msg:'换个码就行，不用退款',time:'2026-11-19 08:45',oid:'2026111800056'},
-  rf9:{id:'SH202611110002',type:'仅退款',st:'商家已拒绝',
+  rf9:{id:'SH202611110002',type:'仅退款',st:'商家拒绝',
     goods:{ic:'box',n:'车载香薰摆件',spec:'黑色 x1'},amt:'39.00',
     reason:'商品与描述不符',msg:'香味和页面写的不一样',time:'2026-11-11 12:00',oid:'2026111100022',
     rejNote:'商品已拆封使用且香味属个人主观感受，不符合仅退款条件，建议协商换货'},
@@ -1450,7 +1452,7 @@ var REFUNDS={
     reason:'尺寸不合适',msg:'比想象的小，已寄回',time:'2026-11-20 14:22',oid:'2026112000077',
     pushAddr:{name:'优品生活退货部',tel:'010-8888 6666',addr:'北京市 北京市 朝阳区 望京街道广顺北大街 88 号院 3 号仓'},
     express:{co:'顺丰速运',no:'SF5544332211009'}},
-  rf12:{id:'SH202611120002',type:'退货退款',st:'退款成功',
+  rf12:{id:'SH202611120002',type:'退货退款',st:'已退款',
     goods:{ic:'cake',n:'大豆蜡香薰蜡烛',spec:'白茶味 x1'},amt:'49.00',
     reason:'商品与描述不符',msg:'味道很淡，退货',time:'2026-11-12 16:30',oid:'2026111200029',
     express:{co:'中通快递',no:'ZT6677889900112'},
@@ -1466,7 +1468,21 @@ var REFUNDS={
     express:{co:'圆通速运',no:'YT1122334455667'}},
   rf15:{id:'SH202611230006',type:'补发',st:'待商家审核',
     goods:{ic:'noodle',n:'304 不锈钢餐具四件套',spec:'银色 x1'},amt:null,
-    reason:'少件漏发',msg:'少了一把勺子，麻烦补发',time:'2026-11-23 17:20',oid:'2026112300066'}
+    reason:'少件漏发',msg:'少了一把勺子，麻烦补发',time:'2026-11-23 17:20',oid:'2026112300066'},
+  /* 演示：一笔订单多商品、仅部分商品有售后（陶瓷马克杯礼盒有换货售后，白瓷茶碟六件套无） */
+  rf16:{id:'SH202612140001',type:'换货',st:'待商家审核',
+    goods:{ic:'cup',n:'陶瓷马克杯礼盒',spec:'白色礼盒装 x1'},amt:null,
+    reason:'杯身有裂纹',msg:'麻烦换个新的',time:'2026-12-14 09:15',oid:'2026111700045'},
+  /* rf17 / rf18：换货终态「已完成」与补发中间态「商家同意」（完成态标签不带类型前缀） */
+  rf17:{id:'SH202611070003',type:'换货',st:'已完成',
+    goods:{ic:'box',n:'全棉四件套 1.8m 床品',spec:'浅灰 x1'},amt:null,
+    reason:'有色差',msg:'换一套颜色正的',time:'2026-11-07 21:00',oid:'2026110800077',
+    express:{co:'顺丰速运',no:'SF1022334455667'},
+    out:{title:'换货物流',co:'顺丰速运',no:'SF7788990011223'},
+    doneInfo:'2026-11-10 14:20 换货商品已签收，本次换货完成'},
+  rf18:{id:'SH202611060001',type:'补发',st:'商家同意',
+    goods:{ic:'cup',n:'玻璃水壶杯盖配件',spec:'通用款 x1'},amt:null,
+    reason:'少件漏发',msg:'只有壶没有盖，麻烦补发',time:'2026-11-05 20:30',oid:'2026110600018'}
 };
 /* 物流公司标准字典（与商家APP发货弹窗同一套，9 家常用） */
 var EXPRESS=['顺丰速运','京东物流','中通快递','圆通速运','韵达快递','EMS','极兔速运','申通快递','邮政快递包裹'];
@@ -1666,10 +1682,10 @@ var NOTES={
   orders:[
     {t:'页面结构',g:'导航',p:'由小程序「我的订单」或底部 tab「订单」进入。顶部为<b>业务线 tab（商城 / 点餐 / 购物）</b>，其下为<b>商城状态 tab（全部 / 待支付 / 待发货 / 待收货 / 已完成 / 售后·退款）</b>；列表按下单时间倒序，点击订单卡进入订单详情。底部带<b>全局 tab 导航栏（订单 tab 高亮）</b>，口径与首页一致。'},
     {t:'业务线 tab（商城 / 点餐 / 购物）',g:'规则',p:'<b>订单列表增加一个 tab 展示商城订单，且门店扫码点餐不展示商城订单 tab，扫码点餐默认勾选点餐 tab</b>。<b>购物 tab 里面的订单只展示今日速提下单的商品，类型包含自提和配送</b>。'},
-    {t:'售后/退款二级筛选（三段式）',g:'交互',p:'选中「售后 / 退款」tab 时，下方出现<b>三段式二级筛选 pills（全部 / 进行中 / 已完结），默认选中「全部」</b>——采用分段选中式而非"取消选中即查全部"：选中态可见、每次切换一次点击到位、无隐式筛选状态。<b>全部</b>＝有售后单的订单 + 已关闭订单（全量售后样例同屏）；<b>进行中</b>＝存在未完结售后单的订单（待审核 / 待寄回 / 已寄回）；<b>已完结</b>＝售后已完结（退款成功 / 商家已拒绝）或退款关闭的订单。切换回其他 tab 时二级筛选隐藏。<b>该 tab 只处理售后</b>：订单卡仅展示「售后详情」（有售后单时）与「再次购买」，<b>不出现确认收货、查看物流按钮</b>——物流与收货操作请回「待收货」tab 处理。<b>点击商品区域直接进入该售后单的售后详情</b>（订单卡其他区域仍进订单详情；线上按商品行匹配对应售后单）。'},
-    {t:'订单卡结构',g:'规则',p:'订单卡自上而下：<b>店铺行（店铺名 + 状态）→ 商品行（图 / 名称 / 规格 / 价格 × 数量）→ 合计行（共 N 件 · 实付款）→ 按状态按钮区</b>；参与助力砍价活动的订单在<b>状态旁展示红色「砍价」标签</b>。<b>售后 / 退款 tab 下，状态行只展示「售后类型 · 流程环节」彩色标签（如「换货 · 待商家审核」「退货退款 · 已寄回」），不展示订单履约状态</b>——该 tab 聚焦售后进度，订单状态（待收货 / 已完成）并存易混淆且在此无对应操作（淘宝 / 拼多多售后列表同口径），订单全貌点卡片进订单详情查看；标签颜色按环节：<b>进行中＝橙 / 商家已拒绝＝红 / 退款成功 · 商家已寄出＝绿 / 已关闭＝灰</b>；其他 tab 展示订单状态 + 进行中售后时的橙色「售后中」简标。'},
-    {t:'售后环节全景（研发对照状态机）',g:'规则',p:'售后四类型 × 各自全部环节，样例在「售后 / 退款」tab 全部可见（演示 rf1 ~ rf15，15 笔售后单 / 每笔独立售后单号）。<b>① 仅退款</b>（3 步：买家申请→商家审核→平台退款）：待商家审核 / 商家已拒绝 / 退款成功；<b>② 退货退款</b>（5 步：买家申请→商家审核→待买家寄回→买家已寄回→确认退款）：待商家审核 / 待寄回 / 已寄回 / 商家已拒绝 / 退款成功 / 已关闭（买家撤回）；<b>③ 换货</b>（5 步：买家申请→商家审核→待买家寄回→买家已寄回→商家寄出＝完结）：待商家审核 / 待寄回 / 已寄回 / 商家已寄出（终态）；<b>④ 补发</b>（3 步：买家申请→商家审核→商家补发寄出＝完结）：待商家审核 / 商家已寄出（终态）。<b>完结规则</b>：换货 / 补发<b>商家寄出即完结售后单</b>，不依赖物流签收回传；<b>通用规则</b>：待商家审核可撤回（撤回后已关闭）；商家已拒绝 / 已关闭为终止态、可再次申请；换货 / 补发为商品流转不产生退款，仅退款 / 退货退款展示退款金额（按实付款封顶）。'},
-    {t:'按状态操作',g:'交互',p:'<b>待支付</b>＝继续支付 + 取消订单（展示支付倒计时）；<b>待发货</b>＝取消订单；<b>待收货</b>＝查看物流 + 确认收货；<b>已完成 / 已关闭</b>＝再次购买。订单存在进行中售后单（待审核 / 待寄回 / 已寄回）时，状态旁加<b>橙色「售后中」标签</b>，按钮区出现<b>「售后详情」</b>（与标签联动；多笔售后进行中优先跳该笔）；<b>仅完结售后</b>（退款成功 / 商家已拒绝 / 已关闭）时其他 tab 不展示该按钮，从订单详情「售后信息」区块逐笔查看——<b>售后 / 退款 tab 例外</b>：该 tab 为售后视角，有售后单即展示「售后详情」（含完结单，可查看退款结果）。售后完结后「售后中」标签消失。'},
+    {t:'售后/退款二级筛选（三段式）',g:'交互',p:'选中「售后 / 退款」tab 时，下方出现<b>三段式二级筛选 pills（全部 / 进行中 / 已完结），默认选中「全部」</b>——采用分段选中式而非"取消选中即查全部"：选中态可见、每次切换一次点击到位、无隐式筛选状态。<b>全部</b>＝有售后单的订单 + 已关闭订单（全量售后样例同屏）；<b>进行中</b>＝存在未完结售后单的订单（待商家审核 / 待寄回 / 已寄回 / 商家同意）；<b>已完结</b>＝售后已完结（已退款 / 已完成 / 已补发 / 商家拒绝）或已关闭的订单。切换回其他 tab 时二级筛选隐藏。<b>该 tab 只处理售后</b>：订单卡<b>不出现确认收货、查看物流、售后详情按钮</b>（售后进度入口统一由商品行承接）——物流与收货操作请回「待收货」tab 处理。<b>点击商品行直接进入该商品的售后详情</b>（含已关闭售后单；订单卡其他区域仍进订单详情）。'},
+    {t:'订单卡结构',g:'规则',p:'订单卡自上而下：<b>店铺行（店铺名 + 状态）→ 商品行（图 / 名称 / 规格 / 价格 × 数量）→ 合计行（共 N 件 · 实付款）→ 按状态按钮区</b>；商品存在售后单时，<b>规格下方展示售后标签</b>，文案为「售后类型-售后状态 ›」，全部组合如下。<b>仅退款</b>：仅退款-待商家审核 › / 仅退款-商家拒绝 › / <b>已退款 ›</b>；<b>退货退款</b>：退货退款-待商家审核 › / 退货退款-待寄回 › / 退货退款-已寄回 › / 退货退款-商家拒绝 › / <b>已退款 ›</b>；<b>换货</b>：换货-待商家审核 › / 换货-待寄回 › / 换货-已寄回 › / 换货-商家拒绝 › / <b>已完成 ›</b>；<b>补发</b>：补发-待商家审核 › / 补发-商家同意 › / 补发-商家拒绝 › / <b>已补发 ›</b>。<b>完成态（已退款 / 已完成 / 已补发）不带类型前缀</b>（已完成的事不必再念类型）；<b>已关闭（买家撤回）不展示标签</b>——撤回即视为无售后，售后单仍可在售后 / 退款 tab 查看；<b>点击进售后详情</b>（订单详情「商品清单」同口径；多商品订单各商品的售后标签分别挂在各自商品行下）；参与助力砍价活动的订单在<b>状态旁展示红色「砍价」标签</b>。<b>售后 / 退款 tab 下，状态行只展示「售后类型 · 流程环节」彩色标签（如「换货 · 待商家审核」「退货退款 · 已寄回」），不展示订单履约状态</b>。'},
+    {t:'售后环节全景（研发对照状态机）',g:'规则',p:'售后四类型 × 各自全部环节，样例在「售后 / 退款」tab 全部可见（演示 rf1 ~ rf18，18 笔售后单 / 每笔独立售后单号）。<b>① 仅退款</b>（3 步：买家申请→商家审核→平台退款）：待商家审核 / 商家拒绝 / 已退款；<b>② 退货退款</b>（5 步：买家申请→商家审核→待买家寄回→买家已寄回→确认退款）：待商家审核 / 待寄回 / 已寄回 / 商家拒绝 / 已退款 / 已关闭（买家撤回）；<b>③ 换货</b>（5 步：买家申请→商家审核→待买家寄回→买家已寄回→商家寄出＝完结）：待商家审核 / 待寄回 / 已寄回 / 已完成（商家寄出即完结） / 商家拒绝；<b>④ 补发</b>（3 步：买家申请→商家审核→商家补发寄出＝完结）：待商家审核 / 商家同意（审核通过、待商家发货） / 商家拒绝 / 已补发（商家寄出即完结）。<b>完成规则</b>：系统<b>未接入物流跟踪、监听不到签收状态</b>，换货 / 补发<b>商家寄出（后台发货操作）即完结售后单</b>、直接转终态「已完成 / 已补发」，不设「商家已发货」在途态；<b>通用规则</b>：待商家审核可撤回（撤回后已关闭）；商家拒绝 / 已关闭为终止态、可再次申请；换货 / 补发为商品流转不产生退款，仅退款 / 退货退款展示退款金额（按实付款封顶）。'},
+    {t:'按状态操作',g:'交互',p:'<b>待支付</b>＝继续支付 + 取消订单（展示支付倒计时）；<b>待发货</b>＝取消订单；<b>待收货</b>＝查看物流 + 确认收货（售后 / 退款 tab 下不出现）；<b>已完成 / 已关闭</b>＝再次购买。<b>不设独立「售后详情」按钮</b>——售后进度入口统一由商品行的售后标签承接（点击进售后详情）；订单存在进行中售后单（待审核 / 待寄回 / 已寄回 / 商家同意）时，状态旁加<b>橙色「售后中」标签</b>；已关闭售后单无标签，可在售后 / 退款 tab 点击商品行查看；订单详情「售后信息」区块逐笔列出全部售后单。售后完结后「售后中」标签消失。'},
     {t:'再次购买（按原规格快速加购）',g:'交互',p:'点击「再次购买」<b>默认直接按原规格加入购物车</b>（不进商品详情，符合快速复购心智；新加购商品置于购物车全局第一、其店铺置顶，与购物车排序规则一致），toast 提示 + tab 角标联动；<b>原商品已下架 / 已售罄时无法静默加购</b>——toast 说明原因并跳转商品详情：<b>下架商品详情页仍可进入浏览</b>（页顶灰色提示条「该商品已下架，仅支持浏览」，底部加入购物车 / 立即购买置灰不可点），只是不可购买（演示：已关闭订单 T恤已下架）。'},
     {t:'取消订单',g:'规则',p:'<b>待支付取消</b>未扣款、订单即时关闭；<b>待发货取消</b>原路退款、订单关闭，均<b>不经商家审核</b>。点击「取消订单」弹出二次确认弹窗：待发货取消文案为<b>「取消后订单将关闭，已支付款项将原路退回，预计 1-3 个工作日内到账，具体以支付渠道为准」</b>——不向用户承诺秒级到账（防支付渠道延迟引发客诉）、「不经商家审核」属后台口径仅落在注释，确认后订单转「已关闭」。'},
     {t:'空态',g:'交互',p:'当前筛选下无订单时展示空态提示（如「暂无待支付订单」）。'}
@@ -1708,10 +1724,10 @@ var NOTES={
     {t:'商品信息',g:'交互',p:'商品信息卡<b>整卡可点击，进入商品详情</b>（卡内右侧带「›」提示）。'},
     {t:'待寄回',g:'交互',p:'展示商家推送的<b>退货地址卡</b>（收件人 / 电话 / 详细地址，可复制）；点击「填写寄回物流」弹窗选择物流公司（支持搜索）与运单号，扫码图标模拟扫码自动填入单号；确认寄出后进入「商家确认退款」。'},
     {t:'寄回与寄出物流',g:'规则',p:'买家寄出后展示「我寄出的」物流卡（物流公司 + 运单号）；换货 / 补发寄出新商品后分别展示<b>「换货物流 / 补发物流」</b>卡——寄出即完结售后单，新商品物流走正常订单物流跟踪，买家无需任何操作。'},
-    {t:'寄出即完结机制（换货 / 补发闭环）',g:'规则',p:'换货 / 补发的售后单<b>在商家寄出（后台发货操作）时即转终态「商家已寄出」，绿色完结态，C端不提供确认按钮</b>：不再依赖物流签收回传，减少「寄出→签收」等待环节与回调异常兜底成本。完结后<b>新商品物流照常配送</b>，在订单物流中正常跟踪（与普通订单一致）；若新商品配送异常（丢失 / 拒收），售后单已完结、按正常物流问题处理，买家可再次申请补发售后，商家后台也可主动跟进。'},
+    {t:'寄出即完结机制（换货 / 补发闭环）',g:'规则',p:'系统<b>未接入物流跟踪、监听不到签收状态</b>，换货 / 补发的售后单<b>在商家寄出（后台发货操作）时即转终态「已完成 / 已补发」，绿色完成态，C端不提供确认按钮</b>：不依赖物流签收回传，避免「商家已发货」在途态因无回传而永久滞留；「商家同意」仅用于补发审核通过后、等待商家发货的中间态。完结后<b>新商品物流照常配送</b>，在订单物流中正常跟踪（与普通订单一致）；若新商品配送异常（丢失 / 拒收），售后单已完结、按正常物流问题处理，买家可再次申请售后，商家后台也可主动跟进。'},
     {t:'撤回申请',g:'交互',p:'「待商家审核」状态展示撤回按钮，点击弹二次确认；确认后售后关闭（可再次发起），订单继续正常履约。'},
     {t:'已拒绝与已关闭',g:'规则',p:'<b>已拒绝</b>展示商家填写的拒绝说明，可再次申请；<b>已关闭</b>展示关闭原因（买家撤回），订单继续正常履约，可再次申请。'},
-    {t:'演示样例',g:'说明',p:'左侧导航 8 个代表性样例覆盖四类型与各状态：仅退款（待商家审核 / 退款成功）、退货退款（待寄回 / 商家已拒绝）、换货（待商家审核 / 商家已寄出＝完结）、补发（商家已寄出＝完结）、售后已关闭（买家撤回）；<b>全部 15 笔样例（含退货退款·待商家审核 / 已寄回 / 退款成功、仅退款·商家已拒绝、换货·待寄回 / 已寄回、补发·待商家审核）在订单列表「售后 / 退款」tab 按「类型 · 环节」逐一可见</b>，可从此处点击进入对应售后详情。'}
+    {t:'演示样例',g:'说明',p:'左侧导航 8 个代表性样例覆盖四类型与各状态：仅退款（待商家审核 / 已退款）、退货退款（待寄回 / 商家拒绝）、换货（待商家审核 / 已完成＝商家寄出即完结）、补发（已补发＝商家寄出即完结）、售后已关闭（买家撤回）；<b>全部 18 笔样例（含退货退款·待商家审核 / 已寄回 / 已退款、仅退款·商家拒绝、换货·待寄回 / 已寄回、补发·待商家审核 / 商家同意）在订单列表「售后 / 退款」tab 按「类型 · 环节」逐一可见</b>，可从此处点击进入对应售后详情。'}
   ]
 };
 
@@ -1929,9 +1945,11 @@ function updateCartBadge(){
 var ordFilter='全部';
 /* 售后/退款 tab 的二级筛选：三段式分段控件（全部 / 进行中 / 已完结），默认「全部」——
    选中态可见、切换一次点击到位（相比"取消选中即查全部"的 toggle 方式，无隐式状态、不易误触）：
-   全部＝该店有售后单的订单 + 已关闭订单；进行中＝存在未完结售后；已完结＝退款成功 / 商家已寄出（换货补发寄出即完结） / 已拒绝 / 已关闭 */
+   全部＝该店有售后单的订单 + 已关闭订单；进行中＝存在未完结售后；已完结＝已退款 / 已完成 / 已补发（完成态） / 商家拒绝 / 已关闭 */
 var ordSub='全部';
-var AS_ONGOING={'待商家审核':1,'待寄回':1,'已寄回':1};
+var AS_ONGOING={'待商家审核':1,'待寄回':1,'已寄回':1,'商家同意':1};
+/* 完成态：标签不带类型前缀，直接展示「已退款 / 已完成 / 已补发」 */
+var AS_FINAL={'已退款':1,'已完成':1,'已补发':1};
 function asOngoing(st){return !!AS_ONGOING[st]}
 /* 订单的全部售后单：动态扫 REFUNDS（提交新售后 / 撤回改状态后，订单列表 / 详情联动展示） */
 function orderRfs(o){
@@ -1976,29 +1994,45 @@ function matchOrdFilter(o){
 }
 var FILTER_LABEL={'售后/退款':'售后 / 退款'};
 function hasLiveAs(o){return orderRfs(o).length>0}
+/* 商品行售后单匹配：按售后单商品快照名称匹配该商品的售后单（列表 / 详情共用） */
+function itemAs(o,it){
+  var rfs=orderRfs(o);
+  for(var i=0;i<rfs.length;i++){var g=rfs[i].r.goods;if(g&&g.n===it.n)return rfs[i]}
+  return null;
+}
+/* 商品行售后标签：该商品存在售后单时，规格行下方展示「售后类型-售后状态 ›」，点击进售后详情（订单列表与订单详情商品清单同口径；已关闭不展示标签） */
+function itemAsTag(o,it){
+  var hit=itemAs(o,it);
+  if(!hit||hit.r.st==='已关闭')return '';
+  var t=AS_FINAL[hit.r.st]?hit.r.st:hit.r.type+'-'+hit.r.st;
+  return '<span class="oc-as" onclick="event.stopPropagation();openRf(\''+hit.k+'\')">'+t+' ›</span>';
+}
 function orderCard(o){
   var btns='';
   var ongAs=orderAsOngoing(o),allAs=orderRfs(o);
   /* 售后/退款 tab 状态行与商品行点击的定位目标：进行中优先，无进行中取第一笔完结 */
   var asRf=ongAs||(allAs.length?allAs[0]:null);
-  /* 售后详情按钮：进行中售后时各 tab 均展示（与「售后中」标签联动）；仅完结售后仅在售后/退款 tab 展示（该 tab 售后视角，需可查看退款结果），其他 tab 不展示（点卡片进详情「售后信息」区查看）。
-     多笔售后：进行中优先跳该笔，多笔进行中跳第一笔；全部售后单在订单详情「售后信息」区逐笔查看 */
-  var asBtn=((ordFilter==='售后/退款'&&asRf)||ongAs)?'<span class="oc-btn ghost" onclick="event.stopPropagation();openRf(\''+asRf.k+'\')">售后详情</span>':'';
+  /* 售后进度入口统一由商品行售后标签承接（点击进售后详情）；售后/退款 tab 下商品行本身可点击（含已关闭售后单），
+     不设独立「售后详情」按钮——按钮与标签功能重复 */
   if(o.st==='待支付')btns='<span class="oc-countdown">请在 <span class="cd-live">'+cdTxt()+'</span> 内完成支付</span><span class="oc-btn ghost" onclick="event.stopPropagation();cancelOrder(\''+o.id+'\')">取消订单</span><span class="oc-btn solid" onclick="event.stopPropagation();toast(\'即将跳转收银台（演示）\')">继续支付</span>';
   else if(o.st==='待发货')btns='<span class="oc-btn ghost" onclick="event.stopPropagation();cancelOrder(\''+o.id+'\')">取消订单</span>';
   else if(o.st==='待使用')btns='<span class="oc-btn ghost" onclick="event.stopPropagation();refundLocal(\''+o.id+'\')">申请退款</span><span class="oc-btn solid" onclick="event.stopPropagation();openOrderDetail(\''+o.id+'\')">查看券码</span>';
-  else if(o.st==='待收货')btns=(ordFilter==='售后/退款'?asBtn:asBtn+'<span class="oc-btn ghost" onclick="event.stopPropagation();toast(\'物流跟踪不在本期原型范围\')">查看物流</span><span class="oc-btn solid" onclick="event.stopPropagation();confirmReceipt(\''+o.id+'\')">确认收货</span>');
-  else if(o.st==='已完成')btns=asBtn+'<span class="oc-btn ghost" onclick="event.stopPropagation();buyAgain(\''+o.id+'\')">再次购买</span>';
+  else if(o.st==='待收货')btns=(ordFilter==='售后/退款'?'':'<span class="oc-btn ghost" onclick="event.stopPropagation();toast(\'物流跟踪不在本期原型范围\')">查看物流</span><span class="oc-btn solid" onclick="event.stopPropagation();confirmReceipt(\''+o.id+'\')">确认收货</span>');
+  else if(o.st==='已完成')btns='<span class="oc-btn ghost" onclick="event.stopPropagation();buyAgain(\''+o.id+'\')">再次购买</span>';
   else if(o.st==='已关闭')btns='<span class="oc-btn ghost" onclick="event.stopPropagation();buyAgain(\''+o.id+'\')">再次购买</span>';
   /* 售后/退款 tab：状态行只展示「售后类型 · 流程环节」彩色标签（对齐商家后台售后列表口径），
      不展示订单履约状态——该 tab 聚焦售后进度，双状态并存易混淆且无对应操作（订单状态回订单详情 / 其他 tab 查看）；
-     颜色按环节：进行中=橙 / 商家已拒绝=红 / 退款成功·商家已寄出=绿 / 已关闭=灰；其他 tab 维持「订单状态+售后中简标」 */
-  var asPillCls={'商家已拒绝':'red','退款成功':'green','商家已寄出':'green','已关闭':'gray'}[asRf?asRf.r.st:'']||'orange';
+     颜色按环节：进行中（含商家同意 / 商家已发货）=橙 / 商家拒绝=红 / 已退款·已完成·已补发=绿 / 已关闭=灰；其他 tab 维持「订单状态+售后中简标」 */
+  var asPillCls={'商家拒绝':'red','已退款':'green','已完成':'green','已补发':'green','已关闭':'gray'}[asRf?asRf.r.st:'']||'orange';
   var stRow=(ordFilter==='售后/退款'&&asRf?'<span class="pill '+asPillCls+'">'+asRf.r.type+' · '+asRf.r.st+'</span>':o.st+(ongAs?' <span class="pill orange">售后中</span>':''))+(o.kind==='local'&&o.st!=='已关闭'?' <span class="pill blue">到店核销</span>':'')+(o.bj?' <span class="pill red">砍价</span>':'');
+  /* 售后/退款 tab：只展示存在售后单的商品行（无售后的商品不出现），行点击进该商品对应的售后单；该 tab 不展示商品行售后标签（售后状态由状态行彩色标签承载） */
+  var isAsTab=ordFilter==='售后/退款';
+  var showItems=isAsTab?o.items.filter(function(it){return itemAs(o,it)}):o.items;
   return '<div class="order-card" onclick="openOrderDetail(\''+o.id+'\')">'
     +'<div class="oc-shop"><span class="s"><i data-ic="store"></i>'+o.shop+'</span><span class="st">'+stRow+'</span></div>'
-    +o.items.map(function(it){return '<div class="oc-item"'+(ordFilter==='售后/退款'&&asRf?' style="cursor:pointer" onclick="event.stopPropagation();openRf(\''+asRf.k+'\')"':'')+'><div class="thumb"><i data-ic="'+it.ic+'"></i></div><div class="info"><h4>'+it.n+'</h4><p>'+it.spec+'</p></div><div class="pr">¥'+it.p+'<small>× '+it.q+'</small></div></div>'}).join('')
-    +'<div class="oc-total"><span>共 '+o.items.reduce(function(s,it){return s+it.q},0)+' 件 · 实付款</span><b>¥'+o.pay+'</b></div>'
+    +showItems.map(function(it){var hit=isAsTab?itemAs(o,it):null;
+      return '<div class="oc-item"'+(hit?' style="cursor:pointer" onclick="event.stopPropagation();openRf(\''+hit.k+'\')"':'')+'><div class="thumb"><i data-ic="'+it.ic+'"></i></div><div class="info"><h4>'+it.n+'</h4><p>'+it.spec+'</p>'+(isAsTab?'':itemAsTag(o,it))+'</div><div class="pr">¥'+it.p+'<small>× '+it.q+'</small></div></div>'}).join('')
+    +'<div class="oc-total"><span>共 '+showItems.reduce(function(s,it){return s+it.q},0)+' 件 · 实付款</span><b>¥'+o.pay+'</b></div>'
     +(o.st==='待支付'?'':'<div class="oc-btns">'+btns+'</div>')
     +(o.st==='待支付'?'<div class="oc-btns">'+btns+'</div>':'')
     +'</div>';
@@ -2114,7 +2148,7 @@ function renderOrderDetail(){
   /* 商品清单（卡顶店铺行：店铺名 + 进店入口，点击进店铺主页，与购物车门店名同口径） */
   h+='<div class="card"><div class="sec-title">商品清单</div>'
     +'<div style="display:flex;align-items:center;gap:6px;padding:2px 0 10px;cursor:pointer" onclick="go(\'shop\')"><i data-ic="store"></i><span style="font-size:13px;font-weight:600;color:var(--t1)">'+o.shop+'</span><span style="color:var(--t3);font-size:12px;margin-left:auto">进店 ›</span></div>'
-    +o.items.map(function(it){return '<div class="oc-item"><div class="thumb"><i data-ic="'+it.ic+'"></i></div><div class="info"><h4>'+it.n+'</h4><p>'+it.spec+'</p></div><div class="pr">¥'+it.p+'<small>× '+it.q+'</small></div></div>'}).join('')+'</div>';
+    +o.items.map(function(it){return '<div class="oc-item"><div class="thumb"><i data-ic="'+it.ic+'"></i></div><div class="info"><h4>'+it.n+'</h4><p>'+it.spec+'</p>'+itemAsTag(o,it)+'</div><div class="pr">¥'+it.p+'<small>× '+it.q+'</small></div></div>'}).join('')+'</div>';
   /* 金额明细：商品小计带共 N 件；助力订单首行展示「其他优惠」并括注活动名快照；优惠券行展示券类型快照（不含商家券名）+ 抵扣金额（用券订单展示） */
   h+='<div class="card"><div class="sec-title">金额明细</div>'
     +'<div class="od-kv"><span class="k">商品小计<span style="color:var(--t3);font-weight:400;margin-left:4px">共 '+o.items.reduce(function(s,it){return s+it.q},0)+' 件</span></span><span class="v">¥'+o.sub+'</span></div>'
@@ -2136,7 +2170,7 @@ function renderOrderDetail(){
     var rfs=orderRfs(o);
     if(rfs.length){
       h+='<div class="card"><div class="sec-title">售后信息</div>'
-        +rfs.map(function(x){return '<div class="as-row" onclick="openRf(\''+x.k+'\')"><span class="l"><span class="no">'+x.r.id+'</span><span class="pill blue">'+x.r.type+'</span></span><span style="display:flex;align-items:center;gap:8px"><span class="pill '+({'待商家审核':'red','待寄回':'orange','已寄回':'orange','商家已寄出':'green','退款成功':'green'}[x.r.st]||'gray')+'">'+x.r.st+'</span><span style="color:var(--t3)">›</span></span></div>'}).join('')
+        +rfs.map(function(x){return '<div class="as-row" onclick="openRf(\''+x.k+'\')"><span class="l"><span class="no">'+x.r.id+'</span><span class="pill blue">'+x.r.type+'</span></span><span style="display:flex;align-items:center;gap:8px"><span class="pill '+({'待商家审核':'red','待寄回':'orange','已寄回':'orange','商家同意':'orange','已退款':'green','已完成':'green','已补发':'green','商家拒绝':'red','已关闭':'gray'}[x.r.st]||'gray')+'">'+x.r.st+'</span><span style="color:var(--t3)">›</span></span></div>'}).join('')
         +'</div>';
     }
   })();
@@ -2279,16 +2313,16 @@ function rfBack(){
   goBack(r?'order-detail':'orders');
 }
 function rfHeroDesc(st){
-  return {'待商家审核':'商家正在审核，一般 48 小时内处理','退款成功':'退款已原路退回支付账户，请注意查收','待寄回':'商家已同意，请按退货地址寄回商品并填写寄回物流','已寄回':'寄回商品在途，商家确认收货后退款','商家已拒绝':'商家拒绝了本次售后申请，可查看拒绝说明','商家已寄出':'商家已寄出商品，换货 / 补发即告完成，新商品物流可正常跟踪','已关闭':'售后已关闭'}[st]||'';
+  return {'待商家审核':'商家正在审核，一般 48 小时内处理','已退款':'退款已原路退回支付账户，请注意查收','待寄回':'商家已同意，请按退货地址寄回商品并填写寄回物流','已寄回':'寄回商品在途，商家确认收货后退款','商家拒绝':'商家拒绝了本次售后申请，可查看拒绝说明','商家同意':'商家已同意补发，将尽快安排寄出','已完成':'商家已寄出换货商品，本次换货完成','已补发':'商家已补寄商品，本次补发完成','已关闭':'售后已关闭'}[st]||'';
 }
 /* 各样例的步骤进度：done 数 / 当前步下标 / 终止式（与 RF_STEPS 状态机一一对应，
-   四类型通用：待商家审核 / 商家已拒绝 / 已关闭；分类型：各流程环节） */
+   四类型通用：待商家审核 / 商家拒绝 / 已关闭；分类型：各流程环节） */
 function rfProgress(r){
   var d;
   if(r.st==='待商家审核')d={done:1,cur:1};
-  else if(r.st==='商家已拒绝')d={terminal:['买家申请','商家审核','商家拒绝（流程终止）'],stop:'red'};
+  else if(r.st==='商家拒绝')d={terminal:['买家申请','商家审核','商家拒绝（流程终止）'],stop:'red'};
   else if(r.st==='已关闭')d={terminal:['买家申请','商家审核','买家撤回申请（售后关闭）'],stop:'gray'};
-  else if(r.type==='仅退款')d=(r.st==='退款成功')?{done:3,cur:-1}:{done:1,cur:1};
+  else if(r.type==='仅退款')d=(r.st==='已退款')?{done:3,cur:-1}:{done:1,cur:1};
   else if(r.type==='退货退款'){
     if(r.st==='待寄回')d={done:2,cur:2};
     else if(r.st==='已寄回')d={done:3,cur:3};
@@ -2297,11 +2331,15 @@ function rfProgress(r){
   else if(r.type==='换货'){
     if(r.st==='待寄回')d={done:2,cur:2};
     else if(r.st==='已寄回')d={done:3,cur:3};
-    else if(r.st==='商家已寄出')d={done:5,cur:-1};
-    else d={done:2,cur:2};
+    else d={done:5,cur:-1};
   }
-  /* 商家已寄出＝售后单终态（寄出即完结，不依赖物流签收回传）；新商品物流走正常订单物流跟踪 */
-  else if(r.type==='补发')d=(r.st==='商家已寄出')?{done:3,cur:-1}:{done:2,cur:2};
+  /* 商家寄出（后台发货操作）即完结售后单：系统未接入物流跟踪、监听不到签收，
+     完成态「已完成 / 已补发」由寄出动作直接触发；新商品物流走正常订单物流跟踪 */
+  else if(r.type==='补发'){
+    if(r.st==='待商家审核')d={done:1,cur:1};
+    else if(r.st==='商家同意')d={done:2,cur:2};
+    else d={done:3,cur:-1};
+  }
   return d;
 }
 function renderRf(){
@@ -2319,7 +2357,7 @@ function renderRf(){
     else if(!prog.terminal&&i===prog.cur)desc={'待寄回':'请按退货地址寄回商品并填写寄回物流','已寄回':'寄回商品在途，商家确认后推进流程','待商家审核':'请耐心等待商家审核，期间可撤回申请'}[r.st]||'';
     tl+='<div class="'+cls+'"><span class="tl-dot"></span><div class="tl-body"><h5>'+steps[i]+'</h5>'+(desc?'<p>'+desc+'</p>':'')+'</div></div>';
   }
-  var h='<div class="rf-hero'+(r.st==='已关闭'?' gray':'')+'"><div class="hic"><i data-ic="'+(r.st==='已关闭'||r.st==='商家已拒绝'?'info':'shield')+'"></i></div><h3>'+r.st+'</h3><p>'+rfHeroDesc(r.st)+'</p></div>';
+  var h='<div class="rf-hero'+(r.st==='已关闭'?' gray':'')+'"><div class="hic"><i data-ic="'+(r.st==='已关闭'||r.st==='商家拒绝'?'info':'shield')+'"></i></div><h3>'+r.st+'</h3><p>'+rfHeroDesc(r.st)+'</p></div>';
   h+='<div class="card"><div class="sec-title">处理进度</div><div class="tl">'+tl+'</div></div>';
   /* 商品信息（点击进商品详情） */
   h+='<div class="card"><div class="sec-title">商品信息<span style="font-size:10px;color:var(--t3);font-weight:400;margin-left:6px">点击查看商品</span></div><div class="oc-item" style="padding-top:2px;cursor:pointer" onclick="go(\'goods\')"><div class="thumb"><i data-ic="'+r.goods.ic+'"></i></div><div class="info"><h4>'+r.goods.n+'</h4><p>'+r.goods.spec+'</p></div><span style="flex:none;color:var(--t3);font-size:14px">›</span></div></div>';
@@ -2351,7 +2389,7 @@ function renderRf(){
   var b='';
   if(r.st==='待商家审核')b='<button class="btn btn-ghost" style="width:100%" onclick="withdrawRf()">撤回申请</button>';
   else if(r.st==='待寄回')b='<button class="btn btn-primary" onclick="openRfExpress()">填写寄回物流</button>';
-  else if(r.st==='商家已拒绝'||r.st==='已关闭')b='<button class="btn btn-ghost" style="width:100%" onclick="openRa()">再次申请</button>';
+  else if(r.st==='商家拒绝'||r.st==='已关闭')b='<button class="btn btn-ghost" style="width:100%" onclick="openRa()">再次申请</button>';
   if(b)h+='<div style="padding:6px 0 4px">'+b+'</div>';
   $('rfBody').innerHTML=h;
   hydrateIcons();
