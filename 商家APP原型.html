@@ -670,6 +670,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
         <div class="nav-item" data-act="prodNew" data-sec="product-create"><span class="dot"></span>发布商品</div>
         <div class="nav-item" data-act="prodEdit" data-sec="product-create"><span class="dot"></span>编辑商品</div>
         <div class="nav-item" data-go="product-pend"><span class="dot"></span>复审内容</div>
+        <div class="nav-item" data-go="product-pend-rej"><span class="dot"></span>复审驳回原因</div>
       </div>
       <div class="nav-item lv1" data-go="product-local" data-biz="local"><span class="dot"></span>本地生活<span class="nav-tw" onclick="navTw(event,'ns-plocal')">▸</span></div>
       <div class="nav-sub" id="ns-plocal" data-biz="local">
@@ -1173,6 +1174,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
           <section class="screen" id="product-pend">
             <div class="hd"><span class="back" onclick="go(pendFrom)">‹</span>复审内容</div>
             <div class="pad" id="pendBody"></div>
+          </section>
+
+          <!-- 复审驳回原因：复审驳回（在售商品复审被拒），拒绝原因 + 上次修改内容 + 重新编辑 / 放弃修改 -->
+          <section class="screen" id="product-pend-rej">
+            <div class="hd"><span class="back" onclick="go(rejFrom||pendFrom)">‹</span>复审驳回原因</div>
+            <div class="pad" id="pendRejBody"></div>
           </section>
 
           <!-- 本地生活商品 -->
@@ -1710,6 +1717,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
         <div class="mask center" id="rcbPurgeMask" onclick="if(event.target===this)rcbPurgeCancel()"><div class="sheet" style="text-align:center"><h3>彻底删除</h3><p style="font-size:13px;color:var(--t2);line-height:1.7;margin:10px 0 16px">彻底删除后商品数据不可恢复，也无法再从回收站找回，确认删除？</p><div style="display:flex;gap:10px"><button class="btn btn-gray" style="flex:1" onclick="rcbPurgeCancel()">取消</button><button class="btn btn-primary" style="flex:1" onclick="rcbPurgeOk()">彻底删除</button></div></div></div>
         <!-- 复审中再次提交二次确认弹窗：修改需复审字段保存时提示，确认后待审内容以最新修改为准 -->
         <div class="mask center" id="pendSaveCfMask" onclick="if(event.target===this)pendSaveCfCancel()"><div class="sheet" style="text-align:center"><h3>提交确认</h3><p style="font-size:13px;color:var(--t2);line-height:1.7;margin:10px 0 16px">当前商品已在复审中，确认提交将会以最新修改为准。</p><div style="display:flex;gap:10px"><button class="btn btn-gray" style="flex:1" onclick="pendSaveCfCancel()">取消</button><button class="btn btn-primary" style="flex:1" onclick="pendSaveCfOk()">确认提交</button></div></div></div>
+        <!-- 放弃修改二次确认：清除被拒草稿，移除复审驳回标签与复审驳回原因入口 -->
+        <div class="mask center" id="pendRejCfMask" onclick="if(event.target===this)pendRejCfCancel()"><div class="sheet" style="text-align:center"><h3>放弃修改确认</h3><p style="font-size:13px;color:var(--t2);line-height:1.7;margin:10px 0 16px">确认放弃本次修改？放弃后待审的修改内容将被清除，需重新填写并提交审核。</p><div style="display:flex;gap:10px"><button class="btn btn-gray" style="flex:1" onclick="pendRejCfCancel()">取消</button><button class="btn btn-primary" style="flex:1" onclick="pendRejCfOk()">确认放弃</button></div></div></div>
         <div class="mask" id="skuCropMask"><div class="sheet"><h3>裁剪规格图</h3><div class="hint" style="margin-bottom:10px">拖动调整位置 · 滑杆缩放，固定 1:1 裁剪</div><div class="sku-crop-box" id="skuCropBox"><img id="skuCropImg" draggable="false" alt=""><div class="sku-crop-grid"></div></div><input type="range" id="skuCropZoom" class="sku-crop-zoom" min="1" max="3" step="0.01" value="1" oninput="skuCropZoom(this.value)"><button class="btn btn-primary" onclick="skuCropConfirm()">确认裁剪</button><button class="btn btn-gray" onclick="skuCropCancel()" style="width:100%;margin-top:8px">取消</button></div></div>
 <div class="mask" id="batchMask"><div class="sheet"><h3>批量设置 SKU</h3><div class="form-card" style="background:#fff;border-radius:12px;padding:4px 14px;margin-bottom:12px"><div class="form-row" style="display:flex;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px"><label style="width:74px;color:var(--t2);flex:none">统一市场价</label><input id="batchMarket" placeholder="¥ 划线价" style="border:none;flex:1 1 0%;font-size:13px;text-align:right"></div><div class="form-row" style="display:flex;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px"><label style="width:74px;color:var(--t2);flex:none">统一销售价</label><input id="batchPrice" placeholder="¥ 成交价" style="border:none;flex:1 1 0%;font-size:13px;text-align:right"></div><div class="form-row" style="display:flex;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px"><label style="width:74px;color:var(--t2);flex:none">统一库存</label><input id="batchStock" placeholder="件" style="border:none;flex:1 1 0%;font-size:13px;text-align:right"></div><div class="form-row" style="display:flex;align-items:center;padding:13px 0;font-size:13px"><label style="width:74px;color:var(--t2);flex:none">统一重量</label><input id="batchWeight" placeholder="kg，小数 ≤ 2 位" style="border:none;flex:1 1 0%;font-size:13px;text-align:right"></div></div><button class="btn btn-primary" onclick="doBatch()">应用到全部 SKU</button><button class="btn btn-gray" onclick="closeBatch()" style="width:100%;margin-top:8px">取消</button></div></div>
 
@@ -1940,7 +1949,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 </div>
 
 <script>
-var TITLES={splash:'启动页',privacy:'首启隐私弹窗',agPrivacy:'隐私政策',agUser:'用户协议',login:'登录',forgot:'找回密码',home:'工作台','store-pick':'选择门店',product:'商品管理','product-local':'本地生活商品','product-pend':'复审内容','prod-recycle':'商品回收站','product-create':'发布商品','sku-edit':'规格与库存（SKU）','detail-edit':'商品详情','video-edit':'商品视频','freight-list':'运费模板管理','freight-create':'新建运费模板',marketing:'营销工具','coupon-list':'优惠券','bargain-list':'助力砍价','bargain-edit':'新建助力砍价','bargain-friend':'可助力好友类型','bargain-data':'活动数据','ad-list':'广告活动','ad-data':'广告数据','ad-edit':'新建广告活动','ad-recharge':'充值','ad-logs':'营销账户记录','coupon-create':'新建优惠券','coupon-goods':'选择适用商品',aftersale:'售后管理','aftersale-detail':'售后详情','addr-list':'退货地址','addr-edit':'编辑退货地址',verify:'扫码核销',preview:'商品预览',order:'订单管理','order-detail':'订单详情',data:'数据中心（含退款）',me:'我的 / 设置','shop-info':'店铺信息',account:'账号与安全',help:'帮助中心',about:'关于商家APP'};
+var TITLES={splash:'启动页',privacy:'首启隐私弹窗',agPrivacy:'隐私政策',agUser:'用户协议',login:'登录',forgot:'找回密码',home:'工作台','store-pick':'选择门店',product:'商品管理','product-local':'本地生活商品','product-pend':'复审内容','product-pend-rej':'复审驳回原因','prod-recycle':'商品回收站','product-create':'发布商品','sku-edit':'规格与库存（SKU）','detail-edit':'商品详情','video-edit':'商品视频','freight-list':'运费模板管理','freight-create':'新建运费模板',marketing:'营销工具','coupon-list':'优惠券','bargain-list':'助力砍价','bargain-edit':'新建助力砍价','bargain-friend':'可助力好友类型','bargain-data':'活动数据','ad-list':'广告活动','ad-data':'广告数据','ad-edit':'新建广告活动','ad-recharge':'充值','ad-logs':'营销账户记录','coupon-create':'新建优惠券','coupon-goods':'选择适用商品',aftersale:'售后管理','aftersale-detail':'售后详情','addr-list':'退货地址','addr-edit':'编辑退货地址',verify:'扫码核销',preview:'商品预览',order:'订单管理','order-detail':'订单详情',data:'数据中心（含退款）',me:'我的 / 设置','shop-info':'店铺信息',account:'账号与安全',help:'帮助中心',about:'关于商家APP'};
 var TABS={home:1,order:1,me:1};
 
 /* 店铺业务类型：每家门店单一业务（phy=实物商品 / local=本地生活，入驻时二选一）；地址加 ?shop=phy / ?shop=local 可强制预览对应业务形态。实际以服务端开通类型为准 */
@@ -2156,17 +2165,26 @@ var NOTES={
     {t:'售罄不是独立状态',g:'库存',p:'售罄<b>不占用状态机</b>，状态仍为「在售」。判定口径：<b>在售商品全部 SKU 库存为 0</b> 时，系统在「在售」状态旁挂<b>「售罄」角标</b>，列表提供「售罄」筛选；C 端同步不可下单。商家补货（库存 > 0）后角标自动消失、恢复正常售卖，全程<b>由库存自动触发</b>，无需商家操作，也不经过审核。售罄商品仍可编辑、可下架。'},
     {t:'搜索口径',g:'R-04',p:'支持按<b>商品名称（模糊）</b>与<b>商品ID（精确）</b>搜索，并与状态筛选联动。'},
     {t:'编辑入口',g:'R-02',p:'<b>全部状态</b>商品均可编辑（草稿/审核中/驳回/待上架/在售/已下架）。编辑复用<b>发布商品的完整表单</b>，字段与新增一致，进入时回填该商品数据。审核中商品编辑采用<b>覆盖提交</b>：更新内容后沿用当前审核流程，不新增审核单，规避审核与编辑并发冲突。'},
-    {t:'操作按钮规则',g:'交互',p:'<b>编辑</b>——全部状态商品均可编辑（草稿 / 审核中 / 审核驳回 / 待上架 / 在售 / 已下架），编辑复用发布商品的完整表单并回填该商品数据。<br><b>删除</b>——<b>在售商品不展示删除按钮</b>（已有销量与 C 端展示，需先下架，下架后删除按钮出现）；<b>草稿 / 审核中 / 审核驳回 / 待上架 / 已下架</b>展示删除，点击弹<b>二次确认弹窗</b>，确认后<b>移入商品回收站</b>、列表与计数同步更新（回收站规则见「商品回收站」注释）。<br><b>上架 / 下架</b>——「在售」与「已下架」展示销售开关（拨动即上下架、不经过审核）；「待上架」展示「上架」按钮；草稿 / 审核中 / 审核驳回无上架入口（未过审不可对外）。<br><b>复审内容</b>——「复审中」的商品提供「复审内容」文字链（见「查看复审内容」）。'},
-    {t:'编辑后状态',g:'核心策略',p:'按<b>变更字段风险分级</b>（逐字段清单见发布商品页「字段级复审规则」注释）：<br><b>① 展示信息</b>（名称 / 图集 / 详情 / 属性 / 类目 / 服务类目）→ <b>必须复审</b>；<br><b>② 经营信息</b>（市场价 / 销售价 / 库存）→ <b>免审即时生效</b>。两者都改时分别处理。<br><b>非在售商品</b>（待上架 / 已下架）改展示信息 → 回到审核中并记录来源状态，审核通过后按来源状态回落，上架动作由商家手动发起（状态回落细节见「审核通过后回落」）；<br><b>在售商品</b>改展示信息 → 保持销售状态、标记「修改审核中」，C 端展示审核通过前的旧版本，过审后新版无缝生效。<br><b>复审中再次修改</b>——复审中的商品再次修改需复审字段，保存时提示<b>「当前商品已在复审中，确认提交将会以最新修改为准。」</b>（取消 / 确认提交），确认后待审内容以本次最新修改为准。'},
-    {t:'查看复审内容',g:'入口',p:'列表「复审中」标签后提供<b>「复审内容」文字链</b>，点击进入独立二级页。<b>字段与商家后台「复审内容」抽屉完全一致，全部列出</b>（商品类目 / 商品名称 / 商品标语 / 商品品牌 / 商品属性 / 规格值 / 规格名 / 商品图集 / 商品视频 / 商品详情），商品图集以缩略块呈现、商品视频按视频位列出文件名与时长、商品详情标注「图片模式」与张数；顶部说明「审核期间线上继续展示旧版本，审核通过后自动更新」。'},
-    {t:'审核通过后回落',g:'状态机',p:'<b>审核通过不等于自动上架</b>。进入审核时记录来源状态（auditFrom），通过后按来源回落：<br>· 草稿 / 审核驳回 / 待上架 → <b>待上架</b>；<br>· 已下架 → <b>已下架</b>；<br>· 在售 → <b>在售</b>（清除复审标记）。<br>审核由平台侧触发，商家端无审核通过入口；上架动作始终由商家手动发起。'}
+    {t:'操作按钮规则',g:'交互',p:'<b>编辑</b>——全部状态商品均可编辑（草稿 / 审核中 / 审核驳回 / 待上架 / 在售 / 已下架），编辑复用发布商品的完整表单并回填该商品数据。<br><b>删除</b>——<b>在售商品不展示删除按钮</b>（已有销量与 C 端展示，需先下架，下架后删除按钮出现）；<b>草稿 / 审核中 / 审核驳回 / 待上架 / 已下架</b>展示删除，点击弹<b>二次确认弹窗</b>，确认后<b>移入商品回收站</b>、列表与计数同步更新（回收站规则见「商品回收站」注释）。<br><b>上架 / 下架</b>——「在售」与「已下架」展示销售开关（拨动即上下架、不经过审核）；「待上架」展示「上架」按钮；草稿 / 审核中 / 审核驳回无上架入口（未过审不可对外）。'},
+    {t:'编辑后状态',g:'核心策略',p:'按<b>变更字段风险分级</b>（逐字段清单见发布商品页「字段级复审规则」注释）：<br><b>① 展示信息</b>（名称 / 图集 / 详情 / 属性 / 类目 / 服务类目）→ <b>必须复审</b>；<br><b>② 经营信息</b>（市场价 / 销售价 / 库存）→ <b>免审即时生效</b>。两者都改时分别处理。<br><b>非在售商品</b>（待上架 / 已下架）改展示信息 → <b>销售状态保持不变</b>、状态旁标记「复审中」，<b>仍可正常上架</b>，C 端同样展示审核通过前的旧版直至过审；<br><b>在售商品</b>改展示信息 → 保持销售状态、标记「修改审核中」，C 端展示审核通过前的旧版本，过审后新版无缝生效。<br><b>复审中再次修改</b>——复审中的商品再次修改需复审字段，保存时提示<b>「当前商品已在复审中，确认提交将会以最新修改为准。」</b>（取消 / 确认提交），确认后待审内容以本次最新修改为准。<br><b>复审被拒</b>——复审驳回时销售状态保持「在售」、商品不下架不停售，C 端继续按旧版本展示与售卖；标签由橙色「复审中」换为红色「复审驳回」，原「复审内容」入口变为「复审驳回原因」（处理出口见「复审驳回原因」页注释）。'},
+    {t:'查看复审内容',g:'入口',p:'列表「复审中」标签后提供<b>「复审内容」文字链</b>，点击进入独立二级页。<b>字段仅展示提交需要审核的字段，无修改或无需审核的字段不用展示</b>。'},
+    {t:'审核通过后回落',g:'状态机',p:'<b>审核通过不等于自动上架</b>。<b>首次审核</b>（草稿 / 审核驳回提交）通过 → <b>待上架</b>；<b>复审</b>通过 → 销售状态保持不变（在售 / 待上架 / 已下架），清除「复审中」标记、新版生效。<br>审核由平台侧触发，商家端无审核通过入口；上架动作始终由商家手动发起。'}
+  ],
+  'product-pend':[
+    {t:'页面入口',g:'导航',p:'商品列表<b>「复审中」标签旁的「复审内容」文字链</b>进入本页（左侧导航「商品管理 › 复审内容」可直达演示）。'},
+    {t:'展示内容',g:'规则',p:'正文<b>仅展示提交需要审核的字段，无修改或无需审核的字段不用展示</b>。'},
+  ],
+  'product-pend-rej':[
+    {t:'页面入口',g:'导航',p:'<b>在售商品复审被拒</b>后，商品列表<b>「复审驳回」标签旁的「复审驳回原因」文字链</b>进入本页（左侧导航「商品管理 › 复审驳回原因」可直达演示）。'},
+    {t:'展示内容',g:'规则',p:'顶部红卡展示<b>拒绝原因</b>；下方展示<b>上次修改内容</b>。'},
+    {t:'处理出口',g:'交互',p:'底部两个按钮——<b>「重新编辑」</b>（进入编辑页并带出上次被拒的修改内容，改后提交即重新进入「复审中」，红色标签换回橙色）与<b>「放弃修改」</b>（二次确认后不再展示复审驳回标签与复审驳回原因入口）。'},
   ],
   'product-create':[
     {t:'发货方式',g:'规则',p:'独立模块，两行：<b>「发货方式」行展示快递发货归属单选（自行发货 / 平台仓发货 radio）、「门店选品」行为开关</b>（默认关闭）。可选方式为<b>商家入驻时勾选的发货方式</b>（自行物流 / 平台仓物流 / 线下门店（配送或自提）三项多选，各门店独立配置，多门店账号按当前进入门店生效）：<b>入驻未勾选的方式对应选项不展示</b>（如未勾平台仓物流则单选组中不出现「平台仓发货」；三种均未涉及的极端情况不展示对应行）。<br><b>自行发货与平台仓发货互斥单选</b>：两者同为快递履约，同一商品只能择一作为快递发货归属（避免两边都发或两边都不发）；<b>门店选品为到店履约（蜂鸟配送 / 到店自提），可与任一快递方式并存</b>，勾选后买家可在线上下单由线下门店履约。自行发货的运费模板与发货地在「物流与其他信息」区配置（始终展示）。'},
     {t:'平台仓发货',g:'规则',p:'发货方式单选项（<b>入驻勾选平台仓物流后展示</b>，<b>与自行发货二选一</b>）：<b>选中后</b>买家下单由<b>平台仓发货配送</b>，无需商家自行发货。修改后保存<b>即时生效、不触发复审</b>。'},
     {t:'门店选品',g:'规则',p:'「发货方式」模块内的<b>「门店选品」开关</b>（默认关闭，<b>入驻勾选「线下门店（配送或自提）」后展示</b>）：<b>开启后</b>——买家可在线上下单，由线下门店<b>通过蜂鸟配送发货，或买家到店自提</b>履约；<b>关闭则</b>仅按所选快递方式履约。<b>编辑回显</b>——编辑商品时回显该商品当前设置；修改后保存<b>即时生效、不触发复审</b>。'},
     {t:'发货地',g:'字段',p:'发货地为<b>商品维度</b>字段：<b>选择运费模板后按模板发货地自动带出</b>（省 / 市 / 区拼为一段文本，如「北京市 北京市 朝阳区」），商家可手动修改；已手动填写的内容不会被后续更换模板覆盖。字段 ≤<b>50 字</b>，属<b>即时生效</b>字段，修改不触发复审。<br><b>与运费模板发货地的分工</b>——运费一律按<b>运费模板</b>计算（模板发货地归属计费与区域规则）；商品发货地用于 <b>C 端商品页展示该商品的实际发货地</b>，两者不一致时以模板计费，商家需保证展示内容与实际发货一致。'},
-    {t:'复用表单',g:'R-02',p:'本页同时承载<b>新增</b>与<b>编辑</b>两种模式，字段完全一致。从商品管理点「编辑」进入时回填该商品数据、标题显示"编辑商品"、按钮为"保存修改"；从发布入口进入为空白新增表单。'},
+    {t:'复用表单',g:'R-02',p:'本页同时承载<b>新增</b>与<b>编辑</b>两种模式，字段完全一致。从商品管理点「编辑」进入时回填该商品数据、标题显示"编辑商品"、按钮为"保存修改"；<b>编辑草稿商品</b>时展示<b>「存草稿 + 提交审核」</b>（提交后转「审核中」）；从发布入口进入为空白新增表单。'},
     {t:'规格二级页',g:'交互',p:'<b>规格与 SKU 不在本页操作</b>：本页仅展示规格摘要（如「已生成 10 个 SKU」/「未设置」），点击进入独立的<b>「规格与库存（SKU）」二级页面</b>配置——规格名 / 规格值增删改、批量设置、逐行填写市场价 / 销售价 / 库存均在二级页完成。<br><b>二级页底部「保存」</b>——市场价 / 销售价校验通过后返回本页，规格与 SKU 数据保留、规格摘要实时联动；校验不通过时阻断保存并定位到违规提示。顶部返回箭头回本页，已填内容不清空；价格合规在提交商品时再次兜底校验。<br><b>「规格名/值/图改后复审」「即时生效」标签仅编辑模式展示</b>，新增模式不展示。<br>本页表单区块为<b>类目、基本信息、属性、图集、物流</b>；商品详情在独立的<b>「商品详情」二级页</b>管理（摘要入口联动）。'},
     {t:'商品类目选择',g:'交互',p:'新增商品时<b>类目默认不选择</b>，展示「请选择商品类目」占位；点击打开<b>半屏弹窗</b>，弹窗<b>只展示商家已添加的店铺经营类目</b>（未添加的不展示、不可选）。弹窗内支持两种方式：<br><b>① 搜索</b>——输入关键词<b>模糊匹配</b>一级 / 二级 / 三级类目名称，命中任意层级即返回其叶子类目并展示完整路径（如搜索"男装"列出男装下所有三级类目），点击结果行即选中；无匹配展示空态。<br><b>② 逐级浏览</b>——弹窗<b>只先展示一级类目列</b>，点选一级后展开二级列、点选二级后展开三级列，<b>不预选任何类目</b>，点击三级类目即选中；<b>已添加但未缴保证金的类目可正常逐级浏览</b>，选到叶子级时该行<b>置灰并标注橙色「未缴保证金」</b>、不可选，点击提示「该类目未缴纳保证金，请缴纳后再试」。<br>选中后回填表单类目路径并关闭弹窗。<b>编辑商品时回填该商品已选类目</b>作为默认值，再次打开弹窗时<b>自动逐级定位并高亮当前类目</b>，可直接改选其他类目。类目为需复审字段，编辑保存后需重新审核。'},
     {t:'商品品牌',g:'交互',p:'位于<b>商品属性上方</b>的独立区块，<b>非必填</b>（区块右上角标注「选填」）。<b>品牌库由平台维护</b>，商家<b>只能从库内选择、不支持手动输入</b>：点击「品牌」行打开<b>半屏弹窗</b>，顶部搜索框按品牌名称<b>模糊匹配</b>，列表逐行展示品牌并标注名称首字母；首行<b>「不设置品牌」</b>用于清除已选品牌（选填字段可随时取消选择）。库内未收录的品牌<b>不提供自助新增</b>，弹窗底部提示联系平台补充品牌库。选中后回填品牌名称并关闭弹窗；新建商品默认未选择，编辑商品回显已选品牌。<b>品牌属展示合规字段，编辑保存后需复审</b>。'},
@@ -2272,7 +2290,7 @@ var NOTES={
     {t:'与商品的关系',g:'规则',p:'两套商品<b>互不混排</b>：商品在「商品管理」页管理、本地生活商品在本页管理；创建入口独立（金刚区「发布商品」= 商品、本页「＋ 发布」= 本地生活），编辑各自商品回各自列表。'}
   ],
   'prod-recycle':[
-    {t:'恢复规则',g:'交互',p:'点<b>「恢复」</b>先弹<b>二次确认弹窗</b>（恢复本身可再删，弹窗用于防误点）：非审核状态<b>回落删除前状态</b>（草稿 / 审核驳回 / 待上架 / 已下架），恢复后按常规状态规则继续操作。<b>审核中删除按审核类型分两种</b>：<b>首次提交审核</b>（来自草稿 / 审核驳回，从未上线）删除 → 恢复回<b>「草稿」</b>；<b>复审</b>（原状态已下架 / 待上架，曾通过审核）删除 → 恢复回<b>「已下架」</b>。两种情况<b>审核单均已随删除关闭、需重新提交审核</b>。恢复后商品资料（类目 / 属性 / SKU / 图集 / 详情）原样保留，库存与价格需商家自行核对。'},
+    {t:'恢复规则',g:'交互',p:'点<b>「恢复」</b>先弹<b>二次确认弹窗</b>（恢复本身可再删，弹窗用于防误点）：非审核状态<b>回落删除前状态</b>（草稿 / 审核驳回 / 待上架 / 已下架），恢复后按常规状态规则继续操作。<b>审核中删除按审核类型分两种</b>：<b>首次提交审核</b>（来自草稿 / 审核驳回，从未上线）删除 → 恢复回<b>「草稿」</b>；<b>复审中</b>的商品（待上架 / 已下架，在售复审中不可删除）删除 → 恢复回<b>删除前状态</b>并清除复审标记。两种情况<b>审核单均已随删除关闭、需重新提交审核</b>。<b>复审驳回</b>的商品恢复后<b>保留「复审驳回」标签与「复审驳回原因」入口</b>（审核结论已出、不随删除关闭，被拒草稿一并保留，可继续重新编辑或放弃修改）。恢复后商品资料（类目 / 属性 / SKU / 图集 / 详情）原样保留，库存与价格需商家自行核对。'},
     {t:'操作按钮规则',g:'交互',p:'卡片底部只展示<b>「恢复」「彻底删除」</b>两个操作，<b>不提供编辑与上下架</b>（回收站为暂存态，需先恢复再操作）。<b>彻底删除</b>点击弹二次确认弹窗<b>「彻底删除后商品数据不可恢复，也无法再从回收站找回」</b>，确认后从系统移除，该操作<b>不可撤销</b>。列表底部展示「共 N 件已删除商品」。'}
   ],
   data:[
@@ -2366,6 +2384,12 @@ var NAV_RENDER={
     if(box&&box.getAttribute('data-pid'))return;   /* 已由列表入口渲染，保留当前商品 */
     var p=products.filter(function(x){return x.audit})[0];
     if(p){pendFrom=p.type==='local'?'product-local':'product';renderProdPend(p);}
+  },
+  'product-pend-rej':function(){
+    var box=document.getElementById('pendRejBody');
+    if(box&&box.getAttribute('data-pid'))return;   /* 已由列表入口渲染，保留当前商品 */
+    var p2=products.filter(function(x){return x.auditRej})[0];
+    if(p2){rejFrom=p2.type==='local'?'product-local':'product';renderProdPend(p2,true);}
   },
   'order':function(){renderOrders()},
   'order-detail':function(){var o=(typeof curOrderId!=='undefined')?orders.filter(function(x){return x.id===curOrderId})[0]:null;if(!o&&orders.length){openOrderDetail(orders[0].id);return}if(o)renderOrderDetail(o)},
@@ -2810,6 +2834,7 @@ var products=[
   {id:'100000246',n:'五座轿车精致洗车券',type:'local',c:'本地生活',cat:'汽车养护 › 洗车',p:'39.00',orig:'59.00',s:0,st:'on_sale',e:'car',bg:'#e8f3ff',days:30,limit:1,pack:[{k:'精致洗车（含内饰吸尘）',v:'1 次'}]},
   {id:'100000244',n:'双人下午茶自助券',type:'local',c:'本地生活',cat:'餐饮美食 › 自助餐',p:'128.00',orig:'168.00',s:300,st:'rejected',e:'cake',bg:'#fce4ec',days:30,limit:2,pack:[{k:'双人下午茶自助',v:'1 份'},{k:'指定饮品',v:'2 杯'}],rej:'驳回原因：套餐内容与实拍图不符，请修改后重新提交'},
   {id:'100000238',n:'无线蓝牙耳机 Pro',brand:'听风',c:'数码配件',p:'299.00',s:128,st:'on_sale',e:'headphone',bg:'#eef2ff',storePick:true,freight:'新疆西藏满5件包邮默认模板',audit:true,auditFrom:'on_sale',pend:{n:'无线蓝牙耳机 Pro 2026 新款',cp:'数码配件 › 耳机',slogan:'主动降噪 · 40 小时续航 · 支持快充',brand:'听风',attr:[['材质','ABS+PC'],['降噪方式','主动降噪'],['续航','40 小时']],specVal:'标准版 / 长续航版',specName:'版本',detailMode:'图文模式',changed:['商品名称','商品标语','商品图集','商品视频','商品详情'],galleryCount:6,detailCount:6,videoSlots:{main:{max:1,label:'商品视频',list:[{id:1,name:'商品视频1.mp4',dur:'00:28',size:'58.3MB'}]},explain:{max:1,label:'商品讲解视频',list:[{id:2,name:'商品讲解视频1.mp4',dur:'02:10',size:'126.8MB'}]},detail:{max:5,label:'商品详情视频',list:[{id:3,name:'商品详情视频1.mp4',dur:'00:45',size:'72.6MB'}]}}}},
+  {id:'100000299',n:'智能体脂秤 家用款',brand:'云岭',c:'数码配件',cp:'数码配件 › 智能硬件',p:'129.00',s:86,st:'on_sale',e:'watch',bg:'#f0f4ff',auditRej:true,auditFrom:'on_sale',rejInfo:{reason:'商品详情第 3 张图片含有第三方二维码与联系方式，不符合平台商品信息发布规范，请删除相关内容后重新提交审核。'},pend:{n:'智能体脂秤 家用款',cp:'数码配件 › 智能硬件',slogan:'精准测脂 · APP 数据管理',brand:'云岭',attr:[['最大称重','180kg'],['分度值','50g'],['测量指标','体脂率 / 肌肉量 / 内脏脂肪']],specName:'颜色',specVal:'白色 / 黑色',skuImg:'["1",null]',galleryCount:5,detailMode:'图片模式',detailCount:4,changed:['商品详情'],videoSlots:{main:{max:1,label:'商品视频',list:[{id:1,name:'商品视频1.mp4',dur:'00:20',size:'32.1MB'}]},explain:{max:1,label:'商品讲解视频',list:[{id:2,name:'商品讲解视频1.mp4',dur:'01:32',size:'88.5MB'}]},detail:{max:5,label:'商品详情视频',list:[{id:3,name:'商品详情视频1.mp4',dur:'00:38',size:'54.9MB'}]}}}},
   {id:'100000176',n:'纯棉圆领短袖 T 恤',brand:'简衣',c:'服饰鞋包',p:'89.00',s:543,st:'on_sale',e:'tshirt',bg:'#fef3e2',shipSelf:0,platShip:1},
   {id:'100000512',n:'每日现焙坚果大礼包',brand:'麦野',c:'食品饮料',p:'69.00',s:0,st:'on_sale',e:'nut',bg:'#fff7e6',freight:'新疆西藏满5件包邮默认模板'},
   {id:'100000415',n:'智能运动手表 S2',brand:'观野',c:'数码配件',p:'899.00',s:0,st:'off_sale',e:'watch',bg:'#e8f7ef'},
@@ -2843,8 +2868,8 @@ function renderProducts(f,view){
     var s=ST[p.st];var sw=canToggle[p.st]?'<div class="switch '+(p.st==='on_sale'?'on':'')+'" title="'+(p.st==='on_sale'?'点击下架':'点击上架')+'" onclick="toggleProd(\''+p.n+'\')"></div>':(p.st==='pending_sale'?'<span class="shelf-btn" onclick="shelfProd(\''+p.n+'\')">上架</span>':'');
     /* 删除按钮：本地生活商品本期不提供删除；实物商品在售时不展示（需先下架） */
     var edit='<span class="edit-btn" onclick="openEdit(\''+p.n+'\')">编辑</span>'+((view==='local'||p.st==='on_sale')?'':'<span class="del-btn" onclick="delProd(\''+escAttr(p.n)+'\')">删除</span>');
-    var statusTag=p.audit?'<span class="pill orange" style="margin-left:6px" title="线上继续展示旧版，审核通过后自动更新">复审中</span>':((p.st==='pending'&&p.auditFrom)?'<span class="pill blue" style="margin-left:6px">'+((p.auditFrom==='draft'||p.auditFrom==='rejected')?'首次发布':'复审 · 原状态 '+ST[p.auditFrom].t)+'</span>':'');
-    var pendEntry=p.audit?'<span class="pend-link" onclick="showProdPend(\''+escAttr(p.n)+'\')">复审内容</span>':'';
+    var statusTag=p.auditRej?'<span class="pill red" style="margin-left:6px" title="修改内容未通过审核，商品继续按修改前版本在售">复审驳回</span>':(p.audit?'<span class="pill orange" style="margin-left:6px" title="线上继续展示旧版，审核通过后自动更新">复审中</span>':((p.st==='pending'&&p.auditFrom)?'<span class="pill blue" style="margin-left:6px">'+((p.auditFrom==='draft'||p.auditFrom==='rejected')?'首次发布':'复审 · 原状态 '+ST[p.auditFrom].t)+'</span>':''));
+    var pendEntry=p.auditRej?'<span class="pend-link" onclick="showProdRej(\''+escAttr(p.n)+'\')">复审驳回原因</span>':(p.audit?'<span class="pend-link" onclick="showProdPend(\''+escAttr(p.n)+'\')">复审内容</span>':'');
     /* 售罄角标：在售且库存/限售名额为 0 时挂在状态旁，非独立状态 */
     var soldTag=(p.st==='on_sale'&&(p.s||0)===0)?'<span class="pill orange" style="margin-left:6px">售罄</span>':'';
     return '<div class="prod"><div class="thumb">'+ic(p.e,26)+'</div><div class="info"><h4>'+p.n+'</h4><div class="meta">ID '+p.id+' · '+(p.type==='local'?(p.cat||p.c):p.c)+' · '+(p.type==='local'?'限售':'库存')+' <b>'+p.s+'</b></div><div class="price">¥'+p.p+'</div>'+
@@ -2857,9 +2882,9 @@ document.querySelectorAll('#prodFilter span').forEach(function(s){s.addEventList
 document.querySelectorAll('#prodFilterL span').forEach(function(s){s.addEventListener('click',function(){prodView='local';document.querySelectorAll('#prodFilterL span').forEach(function(x){x.classList.remove('on')});s.classList.add('on');renderProducts(s.dataset.st,'local')})});
 /* 复审内容：字段与商家后台复审抽屉完全一致，全部列出（类目 / 名称 / 标语 / 品牌 / 属性 / 规格值 / 规格名 / 图集 / 视频 / 详情） */
 var pendFrom='product';
-function renderProdPend(p){
+function renderProdPend(p,rej){
   if(!p)return;
-  var box=document.getElementById('pendBody');if(!box)return;
+  var box=document.getElementById(rej?'pendRejBody':'pendBody');if(!box)return;
   box.setAttribute('data-pid',p.id||'');
   var d=p.pend||{};
   var row=function(k,v){return '<div class="pend-field"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>'};
@@ -2900,7 +2925,16 @@ function renderProdPend(p){
   if(d.detailCount){
     body+=row('商品详情','<span class="pend-mode">'+escAttr(d.detailMode||'图文模式')+'</span>'+thumbs(d.detailCount));
   }
-  box.innerHTML='<div class="pend-card">'+body+'</div>';
+  var pre='',post='';
+  if(rej){
+    var ri=p.rejInfo||{};
+    pre='<div style="background:#fdecea;border-radius:12px;padding:13px 14px;margin-bottom:12px">'
+      +'<div style="font-size:13px;line-height:1.8">'+(ri.reason||'—')+'</div>'
+      +'</div><div style="font-size:12px;color:var(--t3);margin:2px 0 8px">上次修改内容</div>';
+    post='<button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="pendRejEdit()">重新编辑</button>'
+      +'<button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="pendRejAbandonAsk()">放弃修改</button>';
+  }
+  box.innerHTML=pre+'<div class="pend-card">'+body+'</div>'+post;
 }
 function showProdPend(n){
   var p=products.filter(function(x){return x.n===n})[0];if(!p)return;
@@ -2908,9 +2942,34 @@ function showProdPend(n){
   renderProdPend(p);
   go('product-pend');
 }
+/* 复审驳回：仅展示拒绝原因 + 上次修改内容 + 重新编辑（带出草稿）/ 放弃修改（二次确认清草稿），商品不下架不停售、不设处理期限 */
+var rejFrom='product';
+function showProdRej(n){
+  var p=products.filter(function(x){return x.n===n})[0];if(!p)return;
+  rejFrom=p.type==='local'?'product-local':'product';
+  renderProdPend(p,true);
+  go('product-pend-rej');
+}
+function pendRejEdit(){
+  var pid=document.getElementById('pendRejBody').getAttribute('data-pid');
+  var p=products.filter(function(x){return x.id===pid})[0];
+  go(rejFrom);
+  if(p)openEdit(p.n);
+}
+function pendRejAbandonAsk(){document.getElementById('pendRejCfMask').classList.add('show')}
+function pendRejCfCancel(){document.getElementById('pendRejCfMask').classList.remove('show')}
+function pendRejCfOk(){
+  document.getElementById('pendRejCfMask').classList.remove('show');
+  var pid=document.getElementById('pendRejBody').getAttribute('data-pid');
+  var p=products.filter(function(x){return x.id===pid})[0];
+  if(p){p.auditRej=false;p.pend=null;p.rejInfo=null;}
+  go(rejFrom);
+  renderProducts(prodCurSt());
+  toast('已放弃修改：待审内容已清除，商品按原版本继续在售');
+}
 function onProdSearch(){renderProducts(prodCurSt())}
-function toggleProd(n){var p=products.filter(function(x){return x.n===n})[0];if(p){p.st=p.st==='on_sale'?'off_sale':'on_sale';renderProducts(prodCurSt());toast(p.st==='on_sale'?'已恢复上架':'已下架')}}
-function shelfProd(n){var p=products.filter(function(x){return x.n===n})[0];if(!p)return;p.st='on_sale';p.audit=false;renderProducts(prodCurSt());toast('已上架，商品已在 C 端展示')}
+function toggleProd(n){var p=products.filter(function(x){return x.n===n})[0];if(p){p.st=p.st==='on_sale'?'off_sale':'on_sale';if(p.st==='on_sale')p.auditFrom='on_sale';renderProducts(prodCurSt());toast(p.st==='on_sale'?(p.audit?'商品已上架：内容复审中，C 端仍展示审核通过前的旧版本':'已恢复上架'):'已下架')}}
+function shelfProd(n){var p=products.filter(function(x){return x.n===n})[0];if(!p)return;p.st='on_sale';p.auditFrom='on_sale';renderProducts(prodCurSt());toast(p.audit?'已上架：内容复审中，C 端仍展示审核通过前的旧版本':'已上架，商品已在 C 端展示')}
 /* 商品删除：仅实物商品支持（本地生活商品本期不提供删除）；在售商品不展示删除按钮（需先下架）；其余状态删除后移入「商品回收站」，长期保留、可随时恢复或彻底删除 */
 var prodDelName='';
 function delProd(n){
@@ -2963,7 +3022,7 @@ function renderRcb(){
   setAppRcbBadge();
 }
 /* 恢复：二次确认（恢复是无损操作，弹窗防误点）；审核中按审核类型定恢复状态 */
-/* 审核类型：''=非审核，first=首次提交审核（从未上线，恢复回草稿），re=复审（曾过审，恢复回已下架） */
+/* 审核类型：''=非审核，first=首次提交审核（从未上线，恢复回草稿），re=复审（曾过审，恢复回删除前状态并清除复审标记） */
 function rcbAuditKind(p){
   if(p.audit)return 're';                                   /* 复审中：线上旧版在售，按在售规则不展示删除按钮，兜底按复审处理 */
   if(p.st!=='pending')return '';
@@ -2975,7 +3034,7 @@ function rcbRestore(n){
   rcbRestoreName=n;
   var kind=rcbAuditKind(p),tip='恢复后商品回到商品列表，状态回落删除前状态，确认恢复？';
   if(kind==='first')tip='删除时为首次提交审核的商品（从未上线），审核单已随删除关闭；恢复后回「草稿」，需重新提交审核。确认恢复？';
-  else if(kind==='re')tip='删除时为复审中的商品（原状态「'+(ST[p.auditFrom]?ST[p.auditFrom].t:'已下架')+'」），审核单已随删除关闭；恢复后回「已下架」，需重新提交审核。确认恢复？';
+  else if(kind==='re')tip='删除时为复审中的商品，审核单已随删除关闭；恢复后回「'+ST[p.st].t+'」并清除复审标记，需重新提交审核。确认恢复？';
   document.getElementById('rcbRestoreTip').textContent=tip;
   document.getElementById('rcbRestoreMask').classList.add('show');
 }
@@ -2986,8 +3045,9 @@ function rcbRestoreOk(){
   if(!p)return;
   var kind=rcbAuditKind(p);p.deleted=false;p.delAt='';
   var back='';
-  if(kind){/* 审核单已随删除关闭，需重新提交审核：首次审核回草稿、复审回已下架 */
-    p.st=kind==='first'?'draft':'off_sale';
+  if(kind){/* 审核单已随删除关闭，需重新提交审核：首次审核回草稿；复审回删除前状态（待上架 / 已下架，在售复审中不可删除）并清除复审标记 */
+    if(kind==='first')p.st='draft';
+    else if(p.auditFrom!=='pending_sale'&&p.auditFrom!=='off_sale')p.st='off_sale';
     p.audit=false;p.pend=null;p.auditFrom='';p.rej='';
     back='，状态已回落「'+ST[p.st].t+'」，需重新提交审核';
   }
@@ -3112,8 +3172,10 @@ function openEdit(n){
   document.getElementById('video-edit').classList.add('editing');   /* 编辑模式：视频页展示「改后复审」标签 */
   // 回填完整表单：基本信息 / 类目 / 名称；图集、属性、规格、详情图、物流沿用示例数据
   document.getElementById('createHdTitle').textContent='编辑商品';
-  document.getElementById('btnSaveDraft').style.display='none';
-  document.getElementById('btnSubmitProduct').textContent='保存修改';
+  /* 草稿商品编辑：展示「存草稿 + 提交审核」（提交后转审核中）；非草稿商品仅「保存修改」 */
+  var isDraft=p.st==='draft';
+  document.getElementById('btnSaveDraft').style.display=isDraft?'':'none';
+  document.getElementById('btnSubmitProduct').textContent=isDraft?'提交审核':'保存修改';
   document.getElementById('pname').value=p.n;
   document.getElementById('pnameC').textContent=p.n.length+' / 50 字';
   /* 属性回填：兼容 [k,v] 数组与 {k,v} 对象两种数据形态（历史示例数据为数组形态） */
@@ -3238,29 +3300,24 @@ function saveEdit(pendOk){
       pend.skuImg=JSON.stringify(sku.map(function(r){return r.img||''}));
     }
     if(p.st==='on_sale'){
-      /* 在售商品改复审字段：线上继续展示旧版，待审内容整条存 pend，审核通过后替换；商家端列表同样只展示旧值 */
-      p.pend=pend;p.audit=true;p.auditFrom='on_sale';
-    }else{
+      /* 在售商品改复审字段：线上继续展示旧版，待审内容整条存 pend，审核通过后替换；商家端列表同样只展示旧值；复审驳回的商品重新提交 → 红标换回「复审中」重新审核 */
+      p.pend=pend;p.audit=true;p.auditFrom='on_sale';p.auditRej=false;p.rejInfo=null;
+    }else if(p.st==='pending'||p.st==='rejected'||p.st==='draft'){
+      /* 首次审核链路（草稿 / 审核驳回 / 审核中）：直接更新待审内容，草稿与驳回转「审核中」 */
       for(var pk3 in pend)p[pk3]=pend[pk3];
       if(p.st==='pending'&&p.auditFrom){p.audit=false;p.pend=null}
-      else if(p.st==='rejected'||p.st==='draft'||p.st==='pending_sale'||p.st==='off_sale'){p.auditFrom=p.st;p.st='pending';p.rej='';p.audit=false;p.pend=null}
+      else{p.auditFrom=p.st;p.st='pending';p.rej='';p.audit=false;p.pend=null}
+    }else{
+      /* 待上架 / 已下架改复审字段（与商家后台口径一致）：销售状态保持不变、标记「复审中」，仍可上架，C 端展示旧版直至过审；复审驳回的商品重新提交 → 红标换回「复审中」 */
+      p.pend=pend;p.audit=true;p.auditFrom=p.st;p.auditRej=false;p.rejInfo=null;
     }
-  }
-  var msg='';
-  if(changedReview.length&&changedLive.length){
-    msg='修改【'+changedReview.join('、')+'】需复审，【'+changedLive.join('、')+'】即时生效';
-  }else if(changedReview.length){
-    msg='修改【'+changedReview.join('、')+'】已提交复审';
-    if(p.st==='on_sale')msg+='，商品继续在售、展示原信息';
-  }else{
-    msg='【'+changedLive.join('、')+'】已更新，即时生效';
   }
   editTarget=null;editSnapshot={};
   var isLocal=ptype==='local';
   go(isLocal?'product-local':'product');
   prodView=isLocal?'local':'phy';
   renderProducts(prodCurSt());
-  toast(msg);
+  toast('保存成功');
 }
 /* 复审中再次提交确认弹窗：确认后继续保存（以待审最新修改为准），取消留在编辑页 */
 function pendSaveCfOk(){document.getElementById('pendSaveCfMask').classList.remove('show');saveEdit(true)}
