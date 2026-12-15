@@ -2798,8 +2798,6 @@ function shipTag(h){
 /* 精选商家卡（参考电商店铺卡排版）：店铺 logo + 店名 + 进店按钮 → 评分 / 粉丝 / 已售 → 服务标签 → 在售商品横滑
    服务标签 = 后台配置标签 + 达标指标标签（回购率 ≥85%、发货时长 ≤48 小时才展示，不达标不出标签） */
 function hmShopCard(s){
-  var n=Math.round(parseFloat(s.score)||5),stars='';
-  for(var i=0;i<5;i++)stars+='<em'+(i<n?'':' class="off"')+'>★</em>';
   var tags=(s.badges||[]).slice();
   if(s.repurchase>=85)tags.push('回购率 '+s.repurchase+'%');
   var st=shipTag(s.avgShip);if(st)tags.push(st);
@@ -2807,8 +2805,7 @@ function hmShopCard(s){
     +'<div class="hms-hd" onclick="go(\'shop\')">'
       +'<div class="lg"><i data-ic="store"></i></div>'
       +'<div class="in"><h5>'+s.name+(s.self?'<span class="hms-self">自营</span>':'')+'</h5>'
-        +'<div class="meta"><span class="sc">'+stars+'<b>'+(s.score||'5.0')+'分</b></span>'
-        +'<span class="dv">|</span><span>粉丝 '+s.fans+'</span><span class="dv">|</span><span>已售 '+s.sold+'</span></div></div>'
+        +'<div class="meta"><span>粉丝 '+s.fans+'</span><span class="dv">|</span><span>已售 '+s.sold+'</span></div></div>'
       +'<span class="go" onclick="event.stopPropagation();go(\'shop\')">进店</span>'
     +'</div>'
     +'<div class="hms-tags">'+tags.map(function(b,i){return '<i>'+(i===0?'⚡ ':'')+b+'</i>'}).join('')+'</div>'
