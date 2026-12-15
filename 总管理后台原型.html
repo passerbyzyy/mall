@@ -2381,7 +2381,7 @@ var NOTES={
     {t:'页面定位',g:'结构',p:'位于<b>系统设置-商城装修</b>，配置<b>用户端首页</b>的全部运营模块。左侧模块<b>顺序固定</b>，开关控制是否展示；右侧为当前模块配置，<b>操作即时生效</b>。'},
     {t:'排序规则',g:'规则',p:'所有列表用<b>排序值</b>维护，<b>数值越大越靠前</b>，不提供上移 / 下移 / 拖动；新增项默认排序值 1。'},
     {t:'热门搜索 / 金刚区 1',g:'规则',p:'热门词<b>最多 10 个</b>，可启用 / 禁用。金刚区 1 固定 8 个入口，<b>名称不可改</b>，图标上传，可改显隐与排序。'},
-    {t:'金刚区 2 / 爆款好物',g:'规则',p:'金刚区 2 自定义分类，<b>图标上传</b>，需关联品牌（可重复关联）。爆款好物可添加<b>全平台任意门店商品</b>，首页展示前 6 个。'},
+    {t:'金刚区 2 / 爆款好物',g:'规则',p:'金刚区 2 自定义入口，<b>图标上传</b>，需关联入口的品牌（可重复关联）。爆款好物可添加<b>全平台任意门店商品</b>，首页展示前 6 个。'},
     {t:'红包 / 专区 / 商家 / 瀑布流',g:'规则',p:'全场红包福利<b>只控显隐</b>（券由商家上架自动同步）；热卖专区三个 tab 各自配置名称、标签与商品；精选商家选门店；商品瀑布流三个 tab 固定，仅控显隐与排序。'}
   ],
   afsReason:[
@@ -6198,7 +6198,7 @@ var MD_E1=[
   {n:'精选商家',ic:'🏬',on:1,sort:40},{n:'砍价活动',ic:'⚡',on:1,sort:30},
   {n:'签到活动',ic:'📅',on:1,sort:20},{n:'打卡活动',ic:'🎯',on:1,sort:10}
 ];
-/* 金刚区 2：自定义分类，图标为上传；每个分类关联品牌（支持批量、支持重复关联） */
+/* 金刚区 2：自定义入口，图标为上传；每个入口关联品牌（支持批量、支持重复关联） */
 var MD_E2=[
   {n:'食品美食',ic:'🍰',brands:['三只松鼠','良品铺子','百草味'],on:1,sort:60},
   {n:'酒水饮料',ic:'🥤',brands:['农夫山泉','元气森林'],on:1,sort:50},
@@ -6246,7 +6246,7 @@ var MD_SHOPS=[
   {n:'优品数码专营店',self:0,sort:20},
   {n:'时光钟表专卖店',self:0,sort:10}
 ];
-/* 商品瀑布流：固定 3 个 tab；days=关注上新时间范围（天） */
+/* 商品瀑布流：固定 3 个 tab；days=关注上新时间范围（天），在「关注上新」的编辑弹窗内配置 */
 var MD_WF=[{n:'推荐',on:1,sort:30},{n:'平台自营',on:1,sort:20},{n:'关注上新',on:1,sort:10}];
 var MD_WF_DAYS=7;
 var MD_SEL='hotkw';   /* 当前选中模块 */
@@ -6362,7 +6362,7 @@ function mdE1Save(){
   closeModal();mdPaneRender();toast('已保存');
 }
 
-/* ---------- 金刚区 2（自定义分类） ---------- */
+/* ---------- 金刚区 2（自定义入口） ---------- */
 function mdPaneE2(){
   var list=mdSortList(MD_E2),rows='';
   for(var i=0;i<list.length;i++){
@@ -6376,22 +6376,22 @@ function mdPaneE2(){
   }
   document.getElementById('mdPane').innerHTML='<div class="card">'
     +'<h4>金刚区 2</h4>'
-    +'<div class="search-row" style="margin-bottom:10px"><span class="hint">共 '+MD_E2.length+' 个分类，其中展示 '+MD_E2.filter(function(x){return x.on}).length+' 个</span><span style="flex:1"></span>'
-    +'<button class="btn btn-primary" onclick="mdE2Form(-1)">＋ 新增分类</button></div>'
+    +'<div class="search-row" style="margin-bottom:10px"><span class="hint">共 '+MD_E2.length+' 个入口，其中展示 '+MD_E2.filter(function(x){return x.on}).length+' 个</span><span style="flex:1"></span>'
+    +'<button class="btn btn-primary" onclick="mdE2Form(-1)">＋ 新增入口</button></div>'
     +'<table class="tbl"><tr><th style="width:80px">图标</th><th style="width:130px">入口名称</th><th>关联品牌</th><th style="width:110px">是否展示</th><th style="width:90px">排序</th><th class="op">操作</th></tr>'
-    +(rows||'<tr><td colspan="6" style="text-align:center;color:var(--t3);padding:24px">暂无分类</td></tr>')+'</table>'
+    +(rows||'<tr><td colspan="6" style="text-align:center;color:var(--t3);padding:24px">暂无入口</td></tr>')+'</table>'
     +'</div>';
 }
 var MD_E2_EDIT=-1;
 function mdUpBox(v,key){
   var prev=v?(v.indexOf('data:')===0?'<img src="'+v+'">':'<span style="font-size:26px">'+v+'</span>'):'<span class="up-t">＋ 上传图标</span>';
   return '<label class="md-up" id="mdUp">'+prev+'<input type="file" accept="image/*" style="display:none" onchange="mdUpFile(this,\''+key+'\')"></label>'
-    +'<span class="hint" style="margin-left:10px">建议 200×200px，PNG / JPG，≤1MB</span>';
+    +'<span class="hint" style="margin-left:10px">建议 200×200px，PNG / JPG，≤500KB</span>';
 }
 function mdUpFile(inp,key){
   var f=inp.files&&inp.files[0];if(!f)return;
   if(f.type.indexOf('image/')!==0){toast('请上传图片文件');return;}
-  if(f.size>1048576){toast('图片不能超过 1MB');return;}
+  if(f.size>512000){toast('图片不能超过 500KB');return;}
   var fr=new FileReader();
   fr.onload=function(){
     MD_TMPIC[key]=fr.result;
@@ -6404,33 +6404,33 @@ function mdUpFile(inp,key){
 function mdE2Form(i){
   var r=i<0?{n:'',ic:'',on:1,sort:1}:MD_E2[i];
   MD_E2_EDIT=i;MD_TMPIC.e2=r.ic||'';
-  var h='<div class="frow"><label class="req">分类名称</label><div class="fctl"><input class="in" id="mdE2Name" maxlength="8" style="width:240px" placeholder="如：食品美食" value="'+r.n+'"><span class="hint">最多 8 个字符</span></div></div>'
-    +'<div class="frow"><label class="req">分类图标</label><div class="fctl">'+mdUpBox(MD_TMPIC.e2,'e2')+'</div></div>'
+  var h='<div class="frow"><label class="req">入口名称</label><div class="fctl"><input class="in" id="mdE2Name" maxlength="8" style="width:240px" placeholder="如：食品美食" value="'+r.n+'"><span class="hint">最多 8 个字符</span></div></div>'
+    +'<div class="frow"><label class="req">入口图标</label><div class="fctl">'+mdUpBox(MD_TMPIC.e2,'e2')+'</div></div>'
     +'<div class="frow"><label>是否展示</label><div class="fctl"><span class="sw'+(r.on?' on':'')+'" id="mdE2On" onclick="this.classList.toggle(\'on\')"></span></div></div>'
     +'<div class="frow"><label>排序</label><div class="fctl"><input class="in" id="mdE2Sort" style="width:110px" value="'+r.sort+'"><span class="hint">数值越大越靠前</span></div></div>';
-  openModal(i<0?'新增分类':'编辑分类',h,'<button class="btn btn-ghost" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="mdE2Save()">保存</button>');
+  openModal(i<0?'新增入口':'编辑入口',h,'<button class="btn btn-ghost" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="mdE2Save()">保存</button>');
 }
 function mdE2Save(){
   var n=(document.getElementById('mdE2Name').value||'').trim();
-  if(!n){toast('请填写分类名称');return;}
-  for(var i=0;i<MD_E2.length;i++)if(i!==MD_E2_EDIT&&MD_E2[i].n===n){toast('已存在同名分类「'+n+'」');return;}
-  if(!MD_TMPIC.e2){toast('请上传分类图标');return;}
+  if(!n){toast('请填写入口名称');return;}
+  for(var i=0;i<MD_E2.length;i++)if(i!==MD_E2_EDIT&&MD_E2[i].n===n){toast('已存在同名入口「'+n+'」');return;}
+  if(!MD_TMPIC.e2){toast('请上传入口图标');return;}
   var v=mdNum('mdE2Sort');if(v===null)return;
   var on=document.getElementById('mdE2On').classList.contains('on')?1:0;
-  if(MD_E2_EDIT<0){MD_E2.push({n:n,ic:MD_TMPIC.e2,brands:[],on:on,sort:v});toast('已新增分类，请继续关联品牌');}
+  if(MD_E2_EDIT<0){MD_E2.push({n:n,ic:MD_TMPIC.e2,brands:[],on:on,sort:v});toast('已新增入口，请继续关联品牌');}
   else{MD_E2[MD_E2_EDIT].n=n;MD_E2[MD_E2_EDIT].ic=MD_TMPIC.e2;MD_E2[MD_E2_EDIT].on=on;MD_E2[MD_E2_EDIT].sort=v;toast('已保存');}
   closeModal();mdPaneRender();
 }
 function mdE2Del(i){
-  confirmBox('确认删除分类「'+MD_E2[i].n+'」？删除后用户端首页不再展示该分类入口，已关联的品牌关系一并解除。',function(){
+  confirmBox('确认删除入口「'+MD_E2[i].n+'」？删除后用户端首页不再展示该入口，已关联的品牌关系一并解除。',function(){
     MD_E2.splice(i,1);mdPaneRender();toast('已删除，用户端即时生效');
   });
 }
-/* 关联品牌：批量多选 + 已被其他分类关联时提示但允许继续 */
+/* 关联品牌：批量多选 + 已被其他入口关联时提示但允许继续 */
 var MD_E2_BIDX=-1,MD_E2_SEL=[],MD_E2_BKW='',MD_E2_BST='';
 function mdE2Brand(i){
   MD_E2_BIDX=i;MD_E2_SEL=MD_E2[i].brands.slice();MD_E2_BKW='';MD_E2_BST='';
-  var h='<div class="md-tip" style="margin-bottom:10px">当前分类：<b>'+MD_E2[i].n+'</b>　已关联 <b id="mdBrCnt">'+MD_E2_SEL.length+'</b> 个品牌。</div>'
+  var h='<div class="md-tip" style="margin-bottom:10px">当前入口：<b>'+MD_E2[i].n+'</b>　已关联 <b id="mdBrCnt">'+MD_E2_SEL.length+'</b> 个品牌。</div>'
     +'<div class="md-frow">'
     +'<input class="in" id="mdBrKw" style="width:180px" placeholder="搜索品牌名称" oninput="MD_E2_BKW=this.value;mdBrList()">'
     +'<select class="mini-sel" id="mdBrSt" style="max-width:170px" onchange="MD_E2_BST=this.value;mdBrList()">'
@@ -6439,7 +6439,7 @@ function mdE2Brand(i){
   openModal('关联品牌 · '+MD_E2[i].n,h,'<button class="btn btn-ghost" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="mdE2BrandSave()">确定关联</button>');
   mdBrList();
 }
-/* 品牌是否被其他入口（分类）关联 */
+/* 品牌是否被其他入口（入口）关联 */
 function mdBrOwners(b,self){
   var o=[];
   for(var m=0;m<MD_E2.length;m++)if(m!==self&&MD_E2[m].brands.indexOf(b)>-1)o.push(MD_E2[m].n);
@@ -6687,8 +6687,6 @@ function mdPaneWf(){
   document.getElementById('mdPane').innerHTML='<div class="card">'
     +'<h4>商品瀑布流</h4>'
     +'<table class="tbl"><tr><th>列表名称</th><th style="width:110px">是否展示</th><th style="width:90px">排序</th><th class="op">操作</th></tr>'+rows+'</table>'
-    +'<div class="frow" style="margin-top:16px"><label class="req">关注上新时间范围</label><div class="fctl">'
-      +'<input class="in" id="mdWfDays" style="width:90px" value="'+MD_WF_DAYS+'" onchange="mdWfDaysChange()"><span class="hint">天内上架的商品，默认 7 天</span></div></div>'
     +'</div>';
 }
 var MD_WF_EDIT=-1;
@@ -6697,18 +6695,23 @@ function mdWfForm(i){
   var h='<div class="frow"><label>列表名称</label><div class="fctl"><b style="font-size:13px">'+w.n+'</b></div></div>'
     +'<div class="frow"><label>是否展示</label><div class="fctl"><span class="sw'+(w.on?' on':'')+'" id="mdWfOn" onclick="this.classList.toggle(\'on\')"></span></div></div>'
     +'<div class="frow"><label>排序</label><div class="fctl"><input class="in" id="mdWfSort" style="width:110px" value="'+w.sort+'"><span class="hint">数值越大越靠前</span></div></div>';
+  if(w.n==='关注上新'){
+    h+='<div class="frow"><label class="req">关注上新时间范围</label><div class="fctl">'
+      +'<input class="in" id="mdWfDays" style="width:90px" value="'+MD_WF_DAYS+'"><span class="hint">天内上架的商品</span></div></div>';
+  }
   openModal('编辑列表 · '+w.n,h,'<button class="btn btn-ghost" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="mdWfSave()">保存</button>');
 }
 function mdWfSave(){
   var v=mdNum('mdWfSort');if(v===null)return;
+  var dEl=document.getElementById('mdWfDays');
+  if(dEl){
+    var d=parseInt(dEl.value,10);
+    if(!(d>=1&&d<=90)){toast('时间范围需为 1-90 天');return;}
+    MD_WF_DAYS=d;
+  }
   MD_WF[MD_WF_EDIT].sort=v;
   MD_WF[MD_WF_EDIT].on=document.getElementById('mdWfOn').classList.contains('on')?1:0;
   closeModal();mdPaneRender();toast('已保存');
-}
-function mdWfDaysChange(){
-  var el=document.getElementById('mdWfDays'),v=parseInt(el.value,10);
-  if(!(v>=1&&v<=90)){toast('时间范围需为 1-90 天');el.value=MD_WF_DAYS;return;}
-  MD_WF_DAYS=v;toast('关注上新时间范围已设为 '+v+' 天，用户端即时生效');
 }
 </script>
 </body>
