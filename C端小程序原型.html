@@ -2529,7 +2529,7 @@ function renderRa(){
     h+='<div class="card"><div class="sec-title">选择售后商品</div>'
       +o.items.map(function(g,i){return '<div class="ra-goods ra-pick'+(i===raIt?' on':'')+'" onclick="pickRaIt('+i+')"><span class="ra-radio'+(i===raIt?' on':'')+'"></span><div class="thumb"><i data-ic="'+g.ic+'"></i></div><div class="g"><h4>'+g.n+'</h4><p>'+g.spec+'</p></div><div class="pr" style="font-size:13px;font-weight:600;flex:none">¥'+g.p+'<small>× '+g.q+'</small></div></div>'}).join('')+'</div>';
   }else{
-    h+='<div class="card"><div class="ra-goods"><div class="thumb"><i data-ic="'+it.ic+'"></i></div><div class="g"><h4>'+it.n+'</h4><p>'+it.spec+' · 订单 '+o.id+'</p></div><div class="pr" style="font-size:13px;font-weight:600;flex:none">¥'+it.p+'</div></div></div>';
+    h+='<div class="card"><div class="ra-goods"><div class="thumb"><i data-ic="'+it.ic+'"></i></div><div class="g"><h4>'+it.n+'</h4><p>'+it.spec+'</p></div><div class="pr" style="font-size:13px;font-weight:600;flex:none">¥'+it.p+'</div></div></div>';
   }
   h+='<div class="card"><div class="sec-title">选择售后类型</div><div class="ra-types">'+RA_TYPES.map(function(t){return '<div class="ra-type'+(raType===t.k?' on':'')+'" onclick="pickRaType(\''+t.k+'\')"><div class="tic"><i data-ic="'+t.ic+'"></i></div><h5>'+t.k+'</h5><p>'+t.d+'</p></div>'}).join('')+'</div></div>';
   h+='<div style="padding:6px 0 4px"><button class="btn btn-primary" onclick="raNext()">下一步</button></div>';
@@ -2557,7 +2557,7 @@ function renderRa2(){
   $('ra2Title').textContent=t;$('stageTitle').textContent=t;
   var h='';
   /* 页顶：所申请商品 + 售后类型 */
-  h+='<div class="card"><div class="ra-goods"><div class="thumb"><i data-ic="'+it.ic+'"></i></div><div class="g"><h4>'+it.n+'</h4><p>'+it.spec+' · 订单 '+o.id+'</p></div><span class="pill red" style="flex:none">'+raType+'</span></div></div>';
+  h+='<div class="card"><div class="ra-goods"><div class="thumb"><i data-ic="'+it.ic+'"></i></div><div class="g"><h4>'+it.n+'</h4><p>'+it.spec+'</p></div><span class="pill red" style="flex:none">'+raType+'</span></div></div>';
   /* 申请原因：下拉选择（原因集由平台在总管理后台按售后类型配置，此处为 C 端展示层） */
   h+='<div class="card"><div class="sec-title">申请原因</div><select class="ra-select" id="raReasonSel" onchange="raReasonPick(this.value)">'
     +'<option value="">请选择申请原因</option>'
