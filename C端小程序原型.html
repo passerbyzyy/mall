@@ -338,10 +338,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .ra-reasons{display:flex;flex-wrap:wrap;gap:8px}
 .ra-reasons span{font-size:12px;padding:6px 13px;border:1px solid var(--line);border-radius:16px;color:var(--t2);cursor:pointer;background:#fff}
 .ra-reasons span.on{border-color:var(--red);color:var(--red);background:var(--red-l);font-weight:600}
-.ra-amt{display:flex;align-items:center;justify-content:space-between;padding:12px 0 2px;font-size:13px}
+.ra-amt{display:flex;align-items:center;justify-content:space-between;padding:0;font-size:13px}
 .ra-amt .l{color:var(--t1)}
-.ra-amt .l small{display:block;font-size:11px;color:var(--t3);margin-top:3px;font-weight:400}
 .ra-amt input{border:none;outline:none;text-align:right;font-size:16px;font-weight:700;color:var(--red);width:110px;background:transparent}
+.ra-amt-tip{font-size:11px;color:var(--t3);margin-top:6px;line-height:1.5}
 .ra-note-hint{font-size:11px;color:var(--t3);background:#f7f8fa;border-radius:8px;padding:8px 10px;line-height:1.6;margin-top:8px}
 .ra-ta{width:100%;border:none;outline:none;resize:none;font-size:13px;color:var(--t1);background:transparent;min-height:64px;line-height:1.7;margin-top:8px}
 .ra-counter{font-size:10px;color:var(--t3);text-align:right;margin-top:4px}
@@ -525,7 +525,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .hl-grid .hg .pr{display:flex;align-items:baseline;gap:4px;padding:0 8px}
 .hl-grid .hg .pr b{font-size:13px;color:var(--red)}
 .hl-grid .hg .pr small{font-size:9px;color:var(--t3)}
-.hl-grid .hg em{font-style:normal;display:inline-block;margin:5px 8px 0;font-size:9px;color:var(--t2);background:var(--bg2);border-radius:4px;padding:1px 5px}
+.hl-grid .hg .wft{padding:0 8px;margin-top:4px}
 /* 全场红包福利页 */
 .rp-top{background:linear-gradient(135deg,#ff5a3c,#e1251b);color:#fff;padding:14px 14px 16px}
 .rp-top b{font-size:16px}
@@ -557,12 +557,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .wg .th{display:flex;align-items:center;justify-content:center;color:#8f96a3;font-size:36px;background:#f4f5f7}
 .wg .bd{padding:8px 10px 10px}
 .wg h4{font-size:12px;font-weight:500;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wfb{display:inline-block;font-style:normal;font-size:9px;line-height:1.4;font-weight:600;color:var(--red);background:var(--red-l);border-radius:3px;padding:1px 4px;margin-right:4px;vertical-align:1px}
+.wft{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.wft i{font-style:normal;font-size:9.5px;line-height:1.3;padding:1px 5px;border-radius:3px;border:1px solid var(--line);color:var(--t2);white-space:nowrap}
+.wft i.on{color:var(--red);border-color:rgba(225,37,27,.35);background:var(--red-l)}
 .wg .pr{display:flex;align-items:baseline;justify-content:space-between;padding-top:6px}
 .wg .pr b{color:var(--red);font-size:14px;font-weight:700}
 .wg .pr small{font-size:10px;color:var(--t3);font-weight:400}
 .wg .shop{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--t2);border-top:1px solid var(--line);margin-top:8px;padding-top:7px}
 .wg .shop i{font-size:12px;flex:none}
 .wg .shop span{flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.wg .shop .wself{display:inline-block;font-style:normal;font-size:9px;line-height:1.4;font-weight:600;color:var(--red);background:var(--red-l);border:1px solid rgba(225,37,27,.35);border-radius:3px;padding:0 3px;margin-right:3px;vertical-align:1px}
 /* ---------- 优惠券（卡券包） ---------- */
 .cw-card{display:flex;background:#fff;border-radius:12px;margin:12px 0;overflow:hidden;position:relative}
 .cw-face{width:104px;flex:none;background:linear-gradient(160deg,#e1251b,#ff6f3c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:12px 6px}
@@ -1571,35 +1576,38 @@ var REFUNDS={
   rf2:{id:'SH202611170009',type:'仅退款',st:'已退款',
     goods:{ic:'tshirt',n:'纯棉圆领 T 恤',spec:'白色 · L x2'},amt:'178.00',
     reason:'拍错尺码',msg:'还没发货，帮我把订单整单退了吧',time:'2026-11-19 20:10',oid:'2026111700002',
-    doneInfo:'2026-11-19 21:40 全额退款 ¥178.00 已原路退回，请注意查收'},
+    times:{'商家审核':'2026-11-19 20:35','平台退款':'2026-11-19 21:40'}},
   rf3:{id:'SH202611180003',type:'退货退款',st:'待寄回',
     goods:{ic:'cup',n:'智能保温杯 500ml',spec:'白色 x1'},amt:'89.00',
     reason:'收到商品有瑕疵',msg:'地址发我，今天寄出',time:'2026-11-18 15:40',oid:'2026111600038',
+    times:{'商家审核':'2026-11-18 16:20'},
     pushAddr:{name:'优品生活退货部',tel:'010-8888 6666',addr:'北京市 北京市 朝阳区 望京街道广顺北大街 88 号院 3 号仓'}},
   rf4:{id:'SH202611140006',type:'退货退款',st:'商家拒绝',
     goods:{ic:'user',n:'智能体温计',spec:'白色 x1'},amt:'129.00',
     reason:'不想要了',msg:'没用过，退了吧',time:'2026-11-14 13:20',oid:'2026111400025',
+    times:{'商家审核':'2026-11-14 16:05','商家拒绝（流程终止）':'2026-11-14 16:05'},
     rejNote:'商品已拆封使用且影响二次销售，不符合退货条件，无法办理退货退款'},
   rf5:{id:'SH202611160009',type:'换货',st:'已完成',
     goods:{ic:'box',n:'儿童积木桌套装',spec:'原木色 x1'},amt:null,
     reason:'缺件较多，申请整件换新',msg:'等新件中',time:'2026-11-16 14:30',oid:'2026111600088',
     out:{title:'换货物流',co:'京东物流',no:'JD6688776655001'},
-    doneInfo:'2026-11-17 10:20 商家已寄出，本次换货完成；新商品物流可正常跟踪'},
+    times:{'商家审核':'2026-11-16 15:10','待买家寄回':'2026-11-16 15:10','买家已寄回':'2026-11-16 18:20','商家寄出（完结）':'2026-11-17 10:20'}},
   rf6:{id:'SH202611220018',type:'补发',st:'已补发',
     goods:{ic:'cup',n:'便携咖啡杯',spec:'米白 x1 · 配件'},amt:null,
     reason:'少件漏发',msg:'杯盖漏发了，麻烦补发一个',time:'2026-11-22 09:30',oid:'2026111500091',
     out:{title:'补发物流',co:'中通快递',no:'ZT8899776655441'},
-    doneInfo:'2026-11-23 08:40 补发商品已签收，本次补发完成'},
+    times:{'商家审核':'2026-11-22 10:05','商家补发寄出（完结）':'2026-11-22 15:40'}},
   rf7:{id:'SH202611190012',type:'退货退款',st:'已关闭',
     goods:{ic:'cup',n:'桌面加湿器',spec:'白色 x1'},amt:'89.00',
     reason:'误操作',msg:'',time:'2026-11-19 14:05',oid:'2026111900041',
-    closeInfo:'买家主动撤回售后申请，售后关闭；订单继续正常履约'},
+    times:{'买家撤回申请（售后关闭）':'2026-11-19 14:18'}},
   rf8:{id:'SH202611180005',type:'换货',st:'待商家审核',
     goods:{ic:'tshirt',n:'冬季加绒卫衣',spec:'灰色 · L x1'},amt:null,
     reason:'尺码不合适',msg:'换个码就行，不用退款',time:'2026-11-19 08:45',oid:'2026111800056'},
   rf9:{id:'SH202611110002',type:'仅退款',st:'商家拒绝',
     goods:{ic:'box',n:'车载香薰摆件',spec:'黑色 x1'},amt:'39.00',
     reason:'商品与描述不符',msg:'香味和页面写的不一样',time:'2026-11-11 12:00',oid:'2026111100022',
+    times:{'商家审核':'2026-11-11 15:20','商家拒绝（流程终止）':'2026-11-11 15:20'},
     rejNote:'商品已拆封使用且香味属个人主观感受，不符合仅退款条件，建议协商换货'},
   rf10:{id:'SH202611230004',type:'退货退款',st:'待商家审核',
     goods:{ic:'image',n:'亚克力相框 6 寸',spec:'横版 x1'},amt:'29.00',
@@ -1607,20 +1615,23 @@ var REFUNDS={
   rf11:{id:'SH202611200007',type:'退货退款',st:'已寄回',
     goods:{ic:'box',n:'304 不锈钢保鲜盒三件套',spec:'银色 x1'},amt:'59.00',
     reason:'尺寸不合适',msg:'比想象的小，已寄回',time:'2026-11-20 14:22',oid:'2026112000077',
+    times:{'商家审核':'2026-11-20 15:05','待买家寄回':'2026-11-20 15:05','买家已寄回':'2026-11-21 09:40'},
     pushAddr:{name:'优品生活退货部',tel:'010-8888 6666',addr:'北京市 北京市 朝阳区 望京街道广顺北大街 88 号院 3 号仓'},
     express:{co:'顺丰速运',no:'SF5544332211009'}},
   rf12:{id:'SH202611120002',type:'退货退款',st:'已退款',
     goods:{ic:'cake',n:'大豆蜡香薰蜡烛',spec:'白茶味 x1'},amt:'49.00',
     reason:'商品与描述不符',msg:'味道很淡，退货',time:'2026-11-12 16:30',oid:'2026111200029',
-    express:{co:'中通快递',no:'ZT6677889900112'},
-    doneInfo:'2026-11-17 10:05 商家确认收货，退款 ¥49.00 已原路退回，请注意查收'},
+    times:{'商家审核':'2026-11-12 17:15','待买家寄回':'2026-11-12 17:15','买家已寄回':'2026-11-13 10:20','确认退款':'2026-11-17 10:05'},
+    express:{co:'中通快递',no:'ZT6677889900112'}},
   rf13:{id:'SH202611210005',type:'换货',st:'待寄回',
     goods:{ic:'hotpot',n:'儿童保温饭盒 不锈钢',spec:'粉色 x1'},amt:null,
     reason:'外观瑕疵',msg:'杯身划痕，申请换新',time:'2026-11-21 09:15',oid:'2026112100055',
+    times:{'商家审核':'2026-11-21 10:00'},
     pushAddr:{name:'优品生活退货部',tel:'010-8888 6666',addr:'北京市 北京市 朝阳区 望京街道广顺北大街 88 号院 3 号仓'}},
   rf14:{id:'SH202611200003',type:'换货',st:'已寄回',
     goods:{ic:'cup',n:'玻璃冷水壶 1.2L',spec:'透明 x1'},amt:null,
     reason:'外观瑕疵',msg:'壶嘴有裂纹，已按地址寄回',time:'2026-11-20 11:40',oid:'2026112000031',
+    times:{'商家审核':'2026-11-20 13:05','待买家寄回':'2026-11-20 13:05','买家已寄回':'2026-11-21 09:30'},
     pushAddr:{name:'优品生活退货部',tel:'010-8888 6666',addr:'北京市 北京市 朝阳区 望京街道广顺北大街 88 号院 3 号仓'},
     express:{co:'圆通速运',no:'YT1122334455667'}},
   rf15:{id:'SH202611230006',type:'补发',st:'待商家审核',
@@ -1634,12 +1645,13 @@ var REFUNDS={
   rf17:{id:'SH202611070003',type:'换货',st:'已完成',
     goods:{ic:'box',n:'全棉四件套 1.8m 床品',spec:'浅灰 x1'},amt:null,
     reason:'有色差',msg:'换一套颜色正的',time:'2026-11-07 21:00',oid:'2026110800077',
+    times:{'商家审核':'2026-11-08 10:15','待买家寄回':'2026-11-08 10:15','买家已寄回':'2026-11-08 16:40','商家寄出（完结）':'2026-11-09 11:05'},
     express:{co:'顺丰速运',no:'SF1022334455667'},
-    out:{title:'换货物流',co:'顺丰速运',no:'SF7788990011223'},
-    doneInfo:'2026-11-10 14:20 换货商品已签收，本次换货完成'},
+    out:{title:'换货物流',co:'顺丰速运',no:'SF7788990011223'}},
   rf18:{id:'SH202611060001',type:'补发',st:'商家同意',
     goods:{ic:'cup',n:'玻璃水壶杯盖配件',spec:'通用款 x1'},amt:null,
-    reason:'少件漏发',msg:'只有壶没有盖，麻烦补发',time:'2026-11-05 20:30',oid:'2026110600018'}
+    reason:'少件漏发',msg:'只有壶没有盖，麻烦补发',time:'2026-11-05 20:30',oid:'2026110600018',
+    times:{'商家审核':'2026-11-06 09:10'}}
 };
 /* 物流公司标准字典（与商家APP发货弹窗同一套，9 家常用） */
 var EXPRESS=['顺丰速运','京东物流','中通快递','圆通速运','韵达快递','EMS','极兔速运','申通快递','邮政快递包裹'];
@@ -1761,12 +1773,12 @@ var HOME_CAT_GOODS=[
 ];
 /* 爆款好物（后台配置，按排序展示）：首页展示前 6 个，「全部」进二级列表 */
 var HOME_HOT=[
-  {ic:'coat',n:'羊毛混纺大衣 中长款',p:'899.00',old:'1299.00',sold:'已售 320+',tag:'限量'},
-  {ic:'headphone',n:'无线蓝牙耳机 Pro',p:'299.00',old:'399.00',sold:'已售 5,632',tag:'爆款'},
-  {ic:'cup',n:'智能保温杯 500ml',p:'89.00',old:'129.00',sold:'已售 1.2万',tag:'热卖'},
-  {ic:'tshirt',n:'加绒卫衣 保暖加厚',p:'159.00',old:'219.00',sold:'已售 2.4万',tag:'爆款'},
-  {ic:'box',n:'旅行行李箱 20 寸',p:'359.00',old:'499.00',sold:'已售 890',tag:'特价'},
-  {ic:'camera',n:'复古胶片相机 入门款',p:'499.00',old:'699.00',sold:'已售 486',tag:'限量'}
+  {ic:'coat',n:'羊毛混纺大衣 中长款',p:'899.00',old:'1299.00',sold:'已售 320+',tag:'限量',brand:'优衣库'},
+  {ic:'headphone',n:'无线蓝牙耳机 Pro',p:'299.00',old:'399.00',sold:'已售 5,632',tag:'爆款',brand:'华为'},
+  {ic:'cup',n:'智能保温杯 500ml',p:'89.00',old:'129.00',sold:'已售 1.2万',tag:'热卖',brand:'富光'},
+  {ic:'tshirt',n:'加绒卫衣 保暖加厚',p:'159.00',old:'219.00',sold:'已售 2.4万',tag:'爆款',brand:'太平鸟'},
+  {ic:'box',n:'旅行行李箱 20 寸',p:'359.00',old:'499.00',sold:'已售 890',tag:'特价',brand:'新秀丽'},
+  {ic:'camera',n:'复古胶片相机 入门款',p:'499.00',old:'699.00',sold:'已售 486',tag:'限量',brand:'Apple'}
 ];
 /* 全场红包福利（首页领券中心）：全站门店可领券，仅店铺满减券 / 商品立减券，不含店铺关注券
    ssort=门店排序值（后台门店列表的排序，越小越靠前）；sjoin=门店入驻日期（排序兜底） */
@@ -1803,12 +1815,12 @@ var HOME_ZONES=[
    new=关注上新池商品；up=上架距今天数（0=今天上架），关注上新只取最近 WF_NEW_DAYS 天内的 */
 var WF_NEW_DAYS=7;
 var HOME_GOODS=[
-  {ic:'tshirt',n:'冬季加绒卫衣 保暖加厚宽松',p:'159.00',sold:'已售 2.4万',shop:'优品生活旗舰店',h:170,sv:100,self:true,new:true,up:1},
-  {ic:'coat',n:'新款羊毛混纺大衣 中长款直筒',p:'899.00',sold:'已售 320+',shop:'优品生活旗舰店',h:180,sv:95,self:true},
-  {ic:'cup',n:'智能保温杯 500ml 316 不锈钢内胆',p:'89.00',sold:'已售 1.2万',shop:'优品生活旗舰店',h:150,sv:90,self:true},
-  {ic:'headphone',n:'无线蓝牙耳机 Pro 主动降噪',p:'299.00',sold:'已售 5,632',shop:'优品数码专营店',h:160,sv:80,new:true,up:3},
-  {ic:'box',n:'旅行行李箱 20 寸登机箱',p:'359.00',sold:'已售 890',shop:'优品生活旗舰店',h:140,sv:70,self:true},
-  {ic:'camera',n:'复古胶片相机 学生入门款',p:'499.00',sold:'已售 486',shop:'优品数码专营店',h:130,sv:50,new:true,up:12}
+  {ic:'tshirt',n:'冬季加绒卫衣 保暖加厚宽松',p:'159.00',sold:'已售 2.4万',shop:'优品生活旗舰店',h:170,sv:100,self:true,new:true,up:1,shipFrom:'贵阳',brand:'太平鸟'},
+  {ic:'coat',n:'新款羊毛混纺大衣 中长款直筒',p:'899.00',sold:'已售 320+',shop:'优品生活旗舰店',h:180,sv:95,self:true,shipFrom:'贵阳',brand:'优衣库'},
+  {ic:'cup',n:'智能保温杯 500ml 316 不锈钢内胆',p:'89.00',sold:'已售 1.2万',shop:'优品生活旗舰店',h:150,sv:90,self:true,shipFrom:'贵阳',brand:'富光'},
+  {ic:'headphone',n:'无线蓝牙耳机 Pro 主动降噪',p:'299.00',sold:'已售 5,632',shop:'优品数码专营店',h:160,sv:80,new:true,up:3,shipFrom:'贵阳',brand:'华为'},
+  {ic:'box',n:'旅行行李箱 20 寸登机箱',p:'359.00',sold:'已售 890',shop:'优品生活旗舰店',h:140,sv:70,self:true,shipFrom:'贵阳',brand:'新秀丽'},
+  {ic:'camera',n:'复古胶片相机 学生入门款',p:'499.00',sold:'已售 486',shop:'优品数码专营店',h:130,sv:50,new:true,up:12,shipFrom:'贵阳',brand:'Apple'}
 ];
 /* 首页精选商家（实物电商门店，后台配置）：self=平台自营店铺（默认排第一）
    score=店铺评分；fans/sold=粉丝数 / 累计已售；badges=后台配置的店铺服务标签（如极速售后）
@@ -1826,6 +1838,17 @@ var SHOPS=[
    badges:['极速售后'],
    goods:[{ic:'watch',p:'1,299.00'},{ic:'watch',p:'699.00'},{ic:'cup',p:'79.00'},{ic:'box',p:'359.00'}]}
 ];
+/* 二级列表（分类 / 爆款好物 / 热卖专区）商品补齐标签字段（演示数据）：
+   self=自营门店在售（按自营店在售品牌判定）；shipFrom=发货地（统一取演示城市贵阳） */
+var WF_SELF_BRANDS=['优品生活','太平鸟','优衣库','富光','新秀丽'];
+(function(){
+  function fill(list){list.forEach(function(g){
+    if(!g.shipFrom)g.shipFrom='贵阳';
+    if(g.self===undefined)g.self=WF_SELF_BRANDS.indexOf(g.brand)>-1;
+  })}
+  fill(HOME_CAT_GOODS);fill(HOME_HOT);
+  HOME_ZONES.forEach(function(z){fill(z.goods)});
+})();
 /* 卡券包券列表（实物电商：满减 / 立减券，均为单店券展示门店名）
    name=券全名称（商家后台自拟，C端不直接展示，仅供商家侧查看）；
    C端券卡以「券类型标签 + 面额 + 门槛 + 适用范围」结构化组合展示；
@@ -1856,12 +1879,12 @@ var SHOP={
   fCoupon:{act:'关注有礼',name:'优品生活关注有礼立减券',face:'5',days:7,claimed:false},
   hot:[{ic:'coat',n:'新款羊毛混纺大衣',p:'899.00'},{ic:'tshirt',n:'冬季加绒卫衣',p:'159.00'},{ic:'cup',n:'智能保温杯 500ml',p:'89.00'},{ic:'headphone',n:'无线蓝牙耳机 Pro',p:'299.00'}],
   goods:[
-    {ic:'cup',n:'智能保温杯 500ml 316 不锈钢内胆',p:'89.00',sold:'已售 1.2万',h:150},
-    {ic:'tshirt',n:'冬季加绒卫衣 保暖加厚宽松',p:'159.00',sold:'已售 2.4万',h:170},
-    {ic:'coat',n:'新款羊毛混纺大衣 中长款直筒',p:'899.00',sold:'已售 320+',h:180},
-    {ic:'headphone',n:'无线蓝牙耳机 Pro 主动降噪',p:'299.00',sold:'已售 5,632',h:140},
-    {ic:'cup',n:'陶瓷马克杯礼盒 节日送礼',p:'79.00',sold:'已售 864',h:130},
-    {ic:'box',n:'儿童积木桌套装 原木色',p:'299.00',sold:'已售 217',h:160}
+    {ic:'cup',n:'智能保温杯 500ml 316 不锈钢内胆',p:'89.00',sold:'已售 1.2万',h:150,brand:'富光'},
+    {ic:'tshirt',n:'冬季加绒卫衣 保暖加厚宽松',p:'159.00',sold:'已售 2.4万',h:170,brand:'太平鸟'},
+    {ic:'coat',n:'新款羊毛混纺大衣 中长款直筒',p:'899.00',sold:'已售 320+',h:180,brand:'优衣库'},
+    {ic:'headphone',n:'无线蓝牙耳机 Pro 主动降噪',p:'299.00',sold:'已售 5,632',h:140,brand:'华为'},
+    {ic:'cup',n:'陶瓷马克杯礼盒 节日送礼',p:'79.00',sold:'已售 864',h:130,brand:'宜家'},
+    {ic:'box',n:'儿童积木桌套装 原木色',p:'299.00',sold:'已售 217',h:160,brand:'费雪'}
   ]
 };
 
@@ -1887,14 +1910,15 @@ var NOTES={
     {t:'金刚区 1 / 金刚区 2',g:'规则',p:'<b>仅展示后台配置的入口</b>。'},
     {t:'爆款好物 / 热卖专区',g:'规则',p:'<b>总管理后台配置</b>。'},
     {t:'全场红包福利',g:'规则',p:'<b>只含店铺满减券与商品立减券，不含店铺关注券</b>；首页为横幅，点击进二级页<b>按门店分组领取</b>。'},
-    {t:'精选商家',g:'规则',p:'<b>由后台配置</b>。<b>所有商家都展示「极速售后」标签</b>；服务标签中<b>回购率 ≥85%</b> 才展示（近 90 天下单 ≥2 次用户占比）；<b>平均发货时长按档位展示</b>（≤6 / 12 / 24 / 48 小时内发货，向上取档），<b>超 48 小时不展示</b>。'},
+    {t:'精选商家',g:'规则',p:'<b>由后台配置</b>。<b>所有商家固定展示「极速售后」「7天无理由」「正品保障」三个服务标签</b>；服务标签中<b>回购率 ≥85%</b> 才展示（近 90 天下单 ≥2 次用户占比）；<b>平均发货时长按档位展示</b>（≤6 / 12 / 24 / 48 小时内发货，向上取档），<b>超 48 小时不展示</b>。'},
     {t:'商品瀑布流',g:'规则',p:'<b>推荐</b>＝推荐池全部商品、<b>平台自营</b>＝仅自营店商品（均按<b>排序值降序，相同按销量降序</b>）；<b>关注上新</b>＝已关注店铺的上新，<b>按上架时间倒序，只展示最近 N 天内上架</b>（N 后台配置）。下架 / 缺货 / 暂停营业的不展示。'},
+    {t:'商品卡标签',g:'规则',p:'<b>品牌标签</b>：商品名称前展示商品所属品牌（取商品品牌字段，<b>无品牌不展示</b>）；<b>商品标签</b>：名称下展示，<b>自营</b>仅自营门店商品展示（<b>带门店行的卡片展示在门店名前</b>，其余卡片展示在标签行）、<b>正品保障</b>与<b>极速发货</b>全部商品展示、<b>{发货地}发货</b>取商品发货地（无发货地不展示）。<b>同一套规则用于金刚区 2 分类 / 爆款好物 / 热卖专区三个二级列表</b>；<b>店铺主页为单店上下文</b>，商品卡只展示品牌标签与商品级发货地，不挂店铺级服务标签。'},
     {t:'首页运营弹窗',g:'说明',p:'广告弹窗 / 助力砍价弹窗由左侧导航「C端首页」子级打开，<b>打开期间注释区切换为对应弹窗说明，关闭后恢复</b>。'}
   ],
   'hm-list':[
     {t:'页面来源与复用',g:'导航',p:'本页由<b>金刚区 2 分类入口、爆款好物「全部」、专区「更多」</b>三处进入，<b>共用同一套页面结构</b>（顶部标题 + 品牌筛选 + 商品双列），避免重复开发；左上角返回上一页。'},
     {t:'品牌筛选',g:'交互',p:'筛选行<b>横向滚动</b>，默认选中「全部」，选中项红色高亮；<b>品牌列表由管理后台按分类 / 专区维护</b>，切换品牌即时过滤商品，无结果时展示空态「该品牌暂无商品」；爆款好物列表不带品牌筛选（全部商品按后台排序展示）。'},
-    {t:'商品列表',g:'规则',p:'双列商品卡（图 / 名称两行截断 / 价格 + 已售 / 品牌标签），<b>点击进商品详情</b>；排序沿用后台配置顺序，下架 / 售罄商品不展示。'}
+    {t:'商品列表',g:'规则',p:'双列商品卡（图 / 名称两行截断，名称前品牌标签 / 标签行：自营、正品保障、极速发货、{发货地}发货 / 价格 + 已售），<b>标签规则与首页商品瀑布流一致</b>；<b>点击进商品详情</b>；排序沿用后台配置顺序，下架 / 售罄商品不展示。'}
   ],
   redpack:[
     {t:'页面定位',g:'规则',p:'<b>首页「全场红包福利」的二级页</b>（首页领券中心）：汇总<b>全站门店可领券</b>，<b>仅店铺满减券与商品立减券，不含店铺关注券</b>；关注券只在店铺主页关注链路发放，避免同一张券出现两个领取入口。'},
@@ -1955,7 +1979,7 @@ var NOTES={
     {t:'店铺头',g:'规则',p:'店铺头像 + 店铺名（暂停营业时店名旁加<b>红色「暂停营业」标签</b>）+ <b>在售商品数 · 粉丝数</b> + <b>关注按钮</b> + 店内搜索按钮；下方瀑布流展示本店全部在售商品。'},
     {t:'领券入口（关注券 + 领券中心 banner）',g:'交互',p:'<b>① 关注按钮</b>：点击「关注」成为店铺粉丝（粉丝数联动），<b>关注本身不自动发券</b>；<b>② 关注券入口卡</b>（对应后台「场景设计：店铺页关注券入口」）：未关注点「关注领取」先引导关注、关注成功后券到账，已关注直接「领取」到账，已领取按钮置灰「已领取」；规则为领取后 N 天内可用、<b>每活动每人限领 1 张（不开放配置）</b>、限量发放领完即止、限领按「用户 × 活动」去重（跨活动可再领）、<b>已领券不因取关回收</b>；<b>③ 领券中心 banner</b>（关注券卡下方）：由门店后台自动驱动——店铺开启店铺满减券 / 商品立减券活动后 banner 自动展示，副标实时汇总本店可领券（如「满200减30 · 立减10」），两类券均未开启或已全部结束则<b>不渲染该入口</b>，券领完后副标改为「已领取全部可用优惠券，可在卡券包查看」；<b>④ 两类券分开领取</b>：关注券仅在上方「关注券」入口领取、<b>不在领券中心展示</b>，领券中心仅展示店铺满减券 / 商品立减券，点击打开领券中心弹窗领取、到账卡券包「未使用」。'},
     {t:'门店暂停营业态',g:'规则',p:'门店后台将店铺置为「暂停营业」后：店名旁展示<b>红色「暂停营业」标签</b> + 页顶红色提示条<b>「门店暂停营业中，恢复营业前暂无法下单，可继续浏览商品」</b>；商品仍可浏览，点击商品（热卖 / 瀑布流均可）进详情后<b>详情页顶部同步展示暂停营业提示、底部加入购物车 / 立即购买置灰不可点</b>（可看不可买）；返回店铺恢复正常浏览。演示入口：左侧导航<b>「店铺主页 → 暂停营业（演示）」</b>，或 #shop-closed / #goods-closed 直达。'},
-    {t:'装修模块',g:'交互',p:'<b>热卖商品</b>＝商家后台勾选的商品横滑卡，<b>仅展示在售（已上架）商品</b>，点击进商品详情；<b>轮播图 / 横图 1 / 横图 2</b>＝全宽图位，点击跳转活动页或商品详情；<b>瀑布流</b>＝本店在售商品两列卡片（价格 / 已售；店内商品不重复展示门店行）。'},
+    {t:'装修模块',g:'交互',p:'<b>热卖商品</b>＝商家后台勾选的商品横滑卡，<b>仅展示在售（已上架）商品</b>，点击进商品详情；<b>轮播图 / 横图 1 / 横图 2</b>＝全宽图位，点击跳转活动页或商品详情；<b>瀑布流</b>＝本店在售商品两列卡片（价格 / 已售；店内商品不重复展示门店行），<b>商品卡只展示品牌标签与商品级发货地，不展示正品保障 / 极速发货等店铺级服务标签</b>。'},
     {t:'跳转',g:'交互',p:'<b>左上角返回按进入路径回上一页</b>（导航历史栈，无来路时回首页）；热卖 / 瀑布流商品卡 → 商品详情；搜索 → 店内搜索（演示提示）。店铺主页始终按商家装修完整展示，<b>券可用商品不在本页筛选</b>，由「券可用商品」二级页承接（见优惠券页注释）。'}
   ],
   goods:[
@@ -2484,10 +2508,10 @@ function openOrderAs(asId){ /* 兼容旧调用：按售后单号定位（新代�
 /* ---------- 申请售后（两步：第一步选商品+类型 → 第二步填原因/数量/金额/说明/凭证后提交） ---------- */
 var raType='',raReason='',raMsg='',raFrom='order-detail',raIt=0,raImgs=[],raQty=1;
 var RA_TYPES=[
-  {k:'仅退款',ic:'bolt',d:'未收到货 / 未发货商品，商家同意后平台原路退款，无退货环节'},
-  {k:'退货退款',ic:'box',d:'需寄回商品，商家确认收货后退款'},
-  {k:'换货',ic:'refresh',d:'尺码 / 破损等换新，寄回后商家寄出新商品，不涉及退款'},
-  {k:'补发',ic:'truck',d:'少件 / 漏发配件，商家补寄商品，无需寄回'}
+  {k:'仅退款',ic:'bolt',d:'未收到货或商家未发货，审核通过后原路退回'},
+  {k:'退货退款',ic:'box',d:'已收到货，需寄回商品，商家收货后退款'},
+  {k:'换货',ic:'refresh',d:'尺码不合 / 商品破损，寄回后商家换新'},
+  {k:'补发',ic:'truck',d:'少件 / 漏发配件，商家补寄'}
 ];
 function openRa(oid,from){raFrom=from||curPage||'order-detail';raType='';raReason='';raMsg='';raIt=0;raImgs=[];raQty=1;raOid=oid||curOdId||ORDERS[0].id;go('refund-apply')}
 var raOid='';
@@ -2502,7 +2526,7 @@ function renderRa(){
   var h='';
   /* 多商品订单：按商品行选择申请对象（同一商品同时仅一笔进行中售后） */
   if(o.items.length>1){
-    h+='<div class="card"><div class="sec-title">选择商品<small style="font-size:10px;color:var(--t3);font-weight:400">按商品行申请 · 同一商品同时仅可有一笔进行中的售后</small></div>'
+    h+='<div class="card"><div class="sec-title">选择售后商品</div>'
       +o.items.map(function(g,i){return '<div class="ra-goods ra-pick'+(i===raIt?' on':'')+'" onclick="pickRaIt('+i+')"><span class="ra-radio'+(i===raIt?' on':'')+'"></span><div class="thumb"><i data-ic="'+g.ic+'"></i></div><div class="g"><h4>'+g.n+'</h4><p>'+g.spec+'</p></div><div class="pr" style="font-size:13px;font-weight:600;flex:none">¥'+g.p+'<small>× '+g.q+'</small></div></div>'}).join('')+'</div>';
   }else{
     h+='<div class="card"><div class="ra-goods"><div class="thumb"><i data-ic="'+it.ic+'"></i></div><div class="g"><h4>'+it.n+'</h4><p>'+it.spec+' · 订单 '+o.id+'</p></div><div class="pr" style="font-size:13px;font-weight:600;flex:none">¥'+it.p+'</div></div></div>';
@@ -2543,7 +2567,9 @@ function renderRa2(){
   h+='<div class="card"><div class="sec-title">售后数量</div><div class="ra-qty"><span class="ct-qty"><b class="'+(raQty<=1?'dis':'')+'" onclick="raQtySet(-1)">−</b><i>'+raQty+'</i><b class="'+(raQty>=it.q?'dis':'')+'" onclick="raQtySet(1)">+</b></span><span class="ra-qty-max">最多可售后 '+it.q+' 件</span></div></div>';
   /* 退款金额：仅退款 / 退货退款展示，默认按实付款封顶；换货 / 补发为商品流转不展示金额区块 */
   if(refundable){
-    h+='<div class="card"><div class="ra-amt"><span class="l">退款金额<small>按商品行申请 · 累计退款不可超过订单实付款 ¥'+o.pay+'（用券等优惠分摊后，默认按实付款封顶）</small></span><span>¥ <input id="raAmt" value="'+Math.min(parseFloat(it.p)*raQty,parseFloat(o.pay)).toFixed(2)+'"></span></div></div>';
+    var maxAmt=Math.min(parseFloat(it.p)*raQty,parseFloat(o.pay)).toFixed(2);
+    var hasDisc=parseFloat(o.pay)<parseFloat(o.sub);
+    h+='<div class="card"><div class="ra-amt"><span class="l">退款金额</span><span>¥ <input id="raAmt" value="'+maxAmt+'" oninput="raAmtClamp(this)"></span></div><div class="ra-amt-tip">'+(hasDisc?'已按优惠后实付计算，':'')+'最多可退 ¥'+maxAmt+'</div></div>';
   }
   /* 问题描述与上传凭证：按所选原因的后台配置决定必填 / 选填；凭证支持图片 / 视频 */
   if(raReason){
@@ -2568,6 +2594,13 @@ function raQtySet(d){
   raQty=Math.max(1,Math.min(it.q,raQty+d));
   renderRa2();
 }
+function raAmtClamp(inp){
+  var o=findOrder(raOid)||ORDERS[0];
+  var it=o.items[raIt]||o.items[0];
+  var max=Math.min(parseFloat(it.p)*raQty,parseFloat(o.pay));
+  var v=parseFloat(inp.value);
+  if(!isNaN(v)&&v>max){inp.value=max.toFixed(2);toast('退款金额不能超过实付金额 ¥'+max.toFixed(2))}
+}
 /* 上传凭证：演示交替添加图片 / 视频凭证（线上由用户在相册 / 拍摄中选择类型） */
 function raAddImg(){if(raImgs.length>=9){toast('凭证最多上传 9 个');return}raImgs.push(raImgs.length%2?'video':'img');raRender()}
 function raDelImg(i){raImgs.splice(i,1);raRender()}
@@ -2583,7 +2616,7 @@ function submitRa(){
     var v=parseFloat($('raAmt').value);
     if(!v||v<=0){toast('请填写退款金额');return}
     var o=findOrder(raOid);
-    if(v>parseFloat(o.pay)){toast('退款金额不可超过订单实付款');return}
+    if(v>parseFloat(o.pay)){toast('退款金额不能超过实付金额 ¥'+parseFloat(o.pay).toFixed(2));return}
     amt=v.toFixed(2);
   }
   var it=findOrder(raOid).items[raIt]||findOrder(raOid).items[0];
@@ -2603,7 +2636,7 @@ function rfBack(){
   goBack(r?'order-detail':'orders');
 }
 function rfHeroDesc(st){
-  return {'待商家审核':'商家正在审核，一般 48 小时内处理','已退款':'退款已原路退回支付账户，请注意查收','待寄回':'商家已同意，请按退货地址寄回商品并填写寄回物流','已寄回':'寄回商品在途，商家确认收货后退款','商家拒绝':'商家拒绝了本次售后申请，可查看拒绝说明','商家同意':'商家已同意补发，将尽快安排寄出','已完成':'商家已寄出换货商品，本次换货完成','已补发':'商家已补寄商品，本次补发完成','已关闭':'售后已关闭'}[st]||'';
+  return {'待商家审核':'','已退款':'退款已原路退回支付账户，请注意查收','待寄回':'商家已同意，请按退货地址寄回商品并填写寄回物流','已寄回':'寄回商品在途，商家确认收货后退款','商家拒绝':'本次申请未通过，原因见下方，可再次申请','商家同意':'商家已同意补发，将尽快安排寄出','已完成':'商家已寄出换货商品，本次换货完成','已补发':'商家已补寄商品，本次补发完成','已关闭':''}[st]||'';
 }
 /* 各样例的步骤进度：done 数 / 当前步下标 / 终止式（与 RF_STEPS 状态机一一对应，
    四类型通用：待商家审核 / 商家拒绝 / 已关闭；分类型：各流程环节） */
@@ -2643,11 +2676,12 @@ function renderRf(){
     else{if(i<prog.done)cls+=' done';else if(i===prog.cur)cls+=' cur'}
     var desc='';
     if(i===0)desc=r.time+' 提交申请';
-    else if(prog.terminal&&i===steps.length-1)desc=(prog.stop==='gray'?'本次售后已结束，订单继续正常履约':'可查看商家拒绝说明，如需继续处理可再次申请');
-    else if(!prog.terminal&&i===prog.cur)desc={'待寄回':'请按退货地址寄回商品并填写寄回物流','已寄回':'寄回商品在途，商家确认后推进流程','待商家审核':'请耐心等待商家审核，期间可撤回申请'}[r.st]||'';
+    else if(r.times&&r.times[steps[i]])desc=r.times[steps[i]];
+    else if(!prog.terminal&&i===prog.cur)desc={'待寄回':'请按退货地址寄回商品并填写寄回物流','已寄回':'寄回商品在途，商家确认后推进流程'}[r.st]||'';
     tl+='<div class="'+cls+'"><span class="tl-dot"></span><div class="tl-body"><h5>'+steps[i]+'</h5>'+(desc?'<p>'+desc+'</p>':'')+'</div></div>';
   }
-  var h='<div class="rf-hero'+(r.st==='已关闭'?' gray':'')+'"><div class="hic"><i data-ic="'+(r.st==='已关闭'||r.st==='商家拒绝'?'info':'shield')+'"></i></div><h3>'+r.st+'</h3><p>'+rfHeroDesc(r.st)+'</p></div>';
+  var hdesc=rfHeroDesc(r.st);
+  var h='<div class="rf-hero'+(r.st==='已关闭'?' gray':'')+'"><div class="hic"><i data-ic="'+(r.st==='已关闭'||r.st==='商家拒绝'?'info':'shield')+'"></i></div><h3>'+r.st+'</h3>'+(hdesc?'<p>'+hdesc+'</p>':'')+'</div>';
   h+='<div class="card"><div class="sec-title">处理进度</div><div class="tl">'+tl+'</div></div>';
   /* 商品信息（点击进商品详情） */
   h+='<div class="card"><div class="sec-title">商品信息<span style="font-size:10px;color:var(--t3);font-weight:400;margin-left:6px">点击查看商品</span></div><div class="oc-item" style="padding-top:2px;cursor:pointer" onclick="go(\'goods\')"><div class="thumb"><i data-ic="'+r.goods.ic+'"></i></div><div class="info"><h4>'+r.goods.n+'</h4><p>'+r.goods.spec+'</p></div><span style="flex:none;color:var(--t3);font-size:14px">›</span></div></div>';
@@ -2661,13 +2695,10 @@ function renderRf(){
     +(r.msg?'<div class="od-kv"><span class="k">申请说明</span><span class="v">'+r.msg+'</span></div>':'')
     +(r.imgs?'<div class="od-kv"><span class="k">售后凭证</span><span class="v">'+r.imgs+' 个（图片 / 视频）</span></div>':'')
     +'<div class="od-kv"><span class="k">申请时间</span><span class="v">'+r.time+'</span></div>'
-    +(r.amt?'<div class="od-kv"><span class="k">退款金额</span><span class="v red">¥'+r.amt+'</span></div>':'<div class="od-kv"><span class="k">退款金额</span><span class="v muted" style="color:var(--t3)">商品流转售后，不产生退款</span></div>')
-    +(r.doneInfo?'<div class="od-kv"><span class="k">'+(r.type==='仅退款'||r.type==='退货退款'?'退款结果':'处理结果')+'</span><span class="v green">'+r.doneInfo+'</span></div>':'')
+    +(r.amt?'<div class="od-kv"><span class="k">退款金额</span><span class="v red">¥'+r.amt+'</span></div>':'')
     +'</div>';
   /* 已拒绝：拒绝说明 */
   if(r.rejNote)h+='<div class="card"><div class="sec-title">商家拒绝说明</div><div style="background:var(--red-l);border-radius:9px;padding:10px 12px;font-size:12px;color:var(--red);line-height:1.7">'+r.rejNote+'</div></div>';
-  /* 已关闭：关闭原因 */
-  if(r.closeInfo)h+='<div class="od-close-note" style="margin:0 0 12px">'+r.closeInfo+'</div>';
   /* 待寄回：退货地址卡 */
   if(r.pushAddr){
     h+='<div class="card"><div class="sec-title">退货地址<span style="font-size:11px;color:var(--t3);font-weight:400;margin-left:6px">商家推送</span></div><div class="addr-row"><span class="aic"><i data-ic="pin"></i></span><div><h4>'+r.pushAddr.name+' '+r.pushAddr.tel+'</h4><p>'+r.pushAddr.addr+'</p></div></div><div style="text-align:right;padding-top:8px"><span class="copy" style="font-size:11px;color:var(--red);cursor:pointer" onclick="copyTxt(\''+r.pushAddr.addr+'\')">复制地址</span></div></div>';
@@ -2685,9 +2716,9 @@ function renderRf(){
   hydrateIcons();
 }
 function withdrawRf(){
-  openConfirm('撤回申请','撤回后本次售后将关闭，可再次发起售后申请；订单继续正常履约。','撤回申请',function(){
+  openConfirm('撤回申请','撤回后本次售后将关闭，可再次申请；订单状态不受影响。','撤回申请',function(){
     var r=REFUNDS[curRfKey];if(!r)return;
-    r.st='已关闭';r.closeInfo='买家主动撤回售后申请，售后关闭；订单继续正常履约';
+    r.st='已关闭';
     renderRf();toast('售后已关闭，可再次发起申请');
   });
 }
@@ -2719,12 +2750,20 @@ function saveRfExpress(){
 
 /* ---------- C端首页 / 卡券包 / 店铺主页 ---------- */
 /* 首页运营位数据见 00-config.js（HOME_ENTRY1 / HOME_ENTRY2 / HOME_HOT / HOME_REDPACK / HOME_ZONES） */
-/* 瀑布流商品卡（withShop=带门店行，门店名点击进店铺主页） */
-function wfCard(g,withShop){
+/* 商品卡服务/属性标签（多店混排列表通用）：自营（自营门店商品才展示）/ 正品保障 / 极速发货 / {发货地}发货（有发货地才展示） */
+function wfTagsHtml(g,noSelf){
+  var isSelf=g.self||SHOPS.some(function(s){return s.name===g.shop&&s.self});
+  return (!noSelf&&isSelf?'<i class="on">自营</i>':'')+'<i>正品保障</i><i>极速发货</i>'+(g.shipFrom?'<i>'+g.shipFrom+'发货</i>':'');
+}
+/* 瀑布流商品卡（withShop=带门店行，门店名点击进店铺主页；noService=单店上下文，不展示 正品保障 / 极速发货 等店铺级服务标签） */
+function wfCard(g,withShop,noService){
+  /* 名称前展示商品实际品牌（有值才展示）；名称下多店列表展示全套标签，店铺主页只保留商品级发货地；带门店行时「自营」标签移到门店行 */
+  var tags=noService?(g.shipFrom?'<i>'+g.shipFrom+'发货</i>':''):wfTagsHtml(g,withShop);
+  var isSelf=g.self||SHOPS.some(function(s){return s.name===g.shop&&s.self});
   return '<div class="wg" onclick="go(\'goods\')">'
     +'<div class="th" style="height:'+(g.h||150)+'px"><i data-ic="'+g.ic+'"></i></div>'
-    +'<div class="bd"><h4>'+g.n+'</h4><div class="pr"><b>¥'+g.p+'</b><small>'+g.sold+'</small></div>'
-    +(withShop?'<div class="shop"><i data-ic="store"></i><span onclick="event.stopPropagation();go(\'shop\')">'+g.shop+'</span>'+(g.local?'<span class="pill blue" style="font-size:9px;padding:1px 6px">到店核销</span>':'')+'</div>':'')
+    +'<div class="bd"><h4>'+(g.brand?'<em class="wfb">'+g.brand+'</em>':'')+g.n+'</h4>'+(tags?'<div class="wft">'+tags+'</div>':'')+'<div class="pr"><b>¥'+g.p+'</b><small>'+g.sold+'</small></div>'
+    +(withShop?'<div class="shop"><i data-ic="store"></i><span onclick="event.stopPropagation();go(\'shop\')">'+(isSelf?'<em class="wself">自营</em>':'')+g.shop+'</span>'+(g.local?'<span class="pill blue" style="font-size:9px;padding:1px 6px">到店核销</span>':'')+'</div>':'')
     +'</div></div>';
 }
 /* 首页渲染（自上而下：定位搜索 → 金刚区1 → 金刚区2 → 爆款好物 → 全场红包福利 → 专区 → 精选商家 → 瀑布流 tab）
@@ -2799,7 +2838,8 @@ function shipTag(h){
 /* 精选商家卡（参考电商店铺卡排版）：店铺 logo + 店名 + 进店按钮 → 评分 / 粉丝 / 已售 → 服务标签 → 在售商品横滑
    服务标签 = 后台配置标签 + 达标指标标签（回购率 ≥85%、发货时长 ≤48 小时才展示，不达标不出标签） */
 function hmShopCard(s){
-  var tags=(s.badges||[]).slice();
+  /* 固定服务标签：极速售后 / 7天无理由 / 正品保障 + 达标指标标签（回购率 ≥85%、发货时长 ≤48 小时才展示，不达标不出标签） */
+  var tags=['极速售后','7天无理由','正品保障'];
   if(s.repurchase>=85)tags.push('回购率 '+s.repurchase+'%');
   var st=shipTag(s.avgShip);if(st)tags.push(st);
   return '<div class="hm-shop">'
@@ -2852,8 +2892,9 @@ function renderHmList(){
   var list=hmList.brand==='全部'?hmList.goods:hmList.goods.filter(function(g){return g.brand===hmList.brand});
   $('hlBody').innerHTML=list.length
     ? '<div class="hl-grid">'+list.map(function(g){
-        return '<div class="hg" onclick="go(\'goods\')"><div class="th"><i data-ic="'+g.ic+'"></i></div><h5>'+g.n+'</h5>'
-          +'<div class="pr"><b>¥'+g.p+'</b><small>'+g.sold+'</small></div>'+(g.brand?'<em>'+g.brand+'</em>':'')+'</div>';
+        return '<div class="hg" onclick="go(\'goods\')"><div class="th"><i data-ic="'+g.ic+'"></i></div><h5>'+(g.brand?'<em class="wfb">'+g.brand+'</em>':'')+g.n+'</h5>'
+          +'<div class="wft">'+wfTagsHtml(g)+'</div>'
+          +'<div class="pr"><b>¥'+g.p+'</b><small>'+g.sold+'</small></div></div>';
       }).join('')+'</div>'
     :'<div class="empty"><div class="em">🔍</div>该品牌暂无商品</div>';
   hydrateIcons();
@@ -2962,7 +3003,7 @@ function renderShop(){
   $('shHot').innerHTML=SHOP.hot.map(function(g){
     return '<div class="hi" onclick="go(\'goods\')"><div class="th"><i data-ic="'+g.ic+'"></i></div><h5>'+g.n+'</h5><p>¥'+g.p+'</p></div>';
   }).join('');
-  $('shopWf').innerHTML=SHOP.goods.map(function(g){return wfCard(g,false)}).join('');
+  $('shopWf').innerHTML=SHOP.goods.map(function(g){return wfCard(g,false,true)}).join('');
   hydrateIcons();
 }
 /* 关注券入口领取：未关注先引导关注（关注成功后券到账），已关注直接领取；限领按「用户 × 活动」去重 */

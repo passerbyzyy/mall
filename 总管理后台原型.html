@@ -2310,7 +2310,7 @@ var NOTES={
   ],
   mafs:[
     {t:'商家售后独立列表（平台特有）',g:'规则',p:'平台自营门店的售后由其在商家端处理，<b>本页展示全部商家的售后单（含平台自营门店）</b>，组头行展示<b>所属店铺</b>标签，筛选区提供<b>「商家店铺」下拉筛选</b>。售后类型 / 状态机 / 退款口径与商家后台一致（三个终态互斥：已完结 = 正向完成、已拒绝 = 审核拒绝、用户取消 = 买家主动撤销）。'},
-    {t:'商家售后平台只读（平台特有）',g:'规则',p:'<b>本页平台仅查看，不做任何处理操作</b>：同意 / 拒绝 / 寄回 / 寄出等全部处理动作由商家执行，平台仅查看、筛选、导出与监控（<b>超时未处理</b>通过数据大屏待办提醒承接）；争议与申诉由商家与买家协商解决，<b>本版本不提供「平台介入」仲裁入口</b>（后续版本按需增加）。'}
+    {t:'商家售后平台只读（平台特有）',g:'规则',p:'<b>本页平台仅查看，不做任何处理操作</b>：同意 / 拒绝 / 寄回 / 寄出等全部处理动作由商家执行，平台仅查看、筛选、导出与监控（<b>超时未处理</b>通过数据大屏待办提醒承接）；争议与申诉由商家与买家协商解决，<b>本版本不提供「平台介入」仲裁入口</b>（后续版本按需增加）；商家售后详情与列表均<b>不提供新增备注入口</b>（商家备注只读展示）。'}
   ],
   dash:[
     {t:'原型交互说明',g:'演示',p:'本原型为<b>可交互演示</b>：一级菜单收起/展开、列表筛选搜索、五类审核（通过 / 驳回 / 批量审核）、品牌维护与批量绑定商品、售后原因配置 / 系统配置 / 协议配置 / 帮助中心维护等均可直接点击生效；未纳入的页面以底部提示条说明。'},
@@ -2470,6 +2470,16 @@ function genShow(title,html){
   ovOpen('ov-gen');
 }
 /* ===== 订单详情（订单列表「详情」/ 砍价记录「查看订单」共用）：横向步骤条 + 订单信息 / 商品信息 / 费用明细 / 订单记录 ===== */
+/* 订单发货方式：取列表组头行 data-ship（self 自行发货 / plat 平台发货）；查不到按非平台发货处理 */
+function ordShipOf(oid){
+  if(!oid)return '';
+  var heads=document.querySelectorAll('tr.ord-head[data-oid="'+oid+'"]');
+  for(var i=0;i<heads.length;i++){
+    var v=heads[i].getAttribute('data-ship');
+    if(v)return v;
+  }
+  return '';
+}
 function odtlShow(o){
   var steps='<div class="osteps">';
   for(var i=0;i<o.steps.length;i++){
@@ -2505,7 +2515,10 @@ function odtlShow(o){
     '<tr><td class="money">'+o.fee.goods+'</td><td class="money">'+o.fee.freight+'</td><td class="money">'+o.fee.coupon+(o.fee.couponSrc?'<br><span class="pmut">('+o.fee.couponSrc+')</span>':'')+'</td><td class="money">'+(o.fee.bargain!=='-'?'<span style="color:var(--red)">'+o.fee.bargain+'</span>'+(o.fee.bargainSrc?'<br><span class="pmut">(砍价活动：'+o.fee.bargainSrc+')</span>':''):'-')+'</td><td class="money" style="color:var(--red);font-weight:700">'+o.fee.total+'</td></tr></table>';
   /* 商家备注（记录制，仅商家可见；口径与商家APP订单详情一致；置于订单记录上方） */
   var rks=o.remarks||[];
-  h+='<div class="pcap">商家备注<span style="font-weight:400;font-size:11px;color:var(--t3);margin-left:8px">仅商家可见，买家不可见</span><a style="float:right;font-weight:400" onclick="ordRemarkAdd(\''+o.id+'\')">+ 新增备注</a></div>';
+  var canRemark=(ordShipOf(o.id)==='plat');
+  h+='<div class="pcap">商家备注<span style="font-weight:400;font-size:11px;color:var(--t3);margin-left:8px">仅商家可见，买家不可见</span>'
+    +(canRemark?'<a style="float:right;font-weight:400" onclick="ordRemarkAdd(\''+o.id+'\')">+ 新增备注</a>':'')
+    +'</div>';
   if(!rks.length){
     h+='<div class="hint" style="margin-bottom:10px">暂无商家备注</div>';
   }else{
@@ -2577,6 +2590,12 @@ var ORD_DB={/* items[].disc = 该商品分摊的订单级优惠（优惠券 / �
     items:[{em:'👕',n:'纯棉圆领 T 恤',spec:'白色 L',qty:1,price:'¥89.00',sum:'¥89.00',disc:12}],
     fee:{goods:'¥89.00',freight:'¥0.00（包邮）',coupon:'-',bargain:'−¥12.00',bargainSrc:'双十二服饰砍价专场',total:'¥77.00'},
     logs:[['发起砍价（2 人助力共砍减 ¥12.00，成交价 ¥77.00）','2026-11-17 10:20:44','159****8841'],['按当前价下单支付（未砍至底价成交）','2026-11-17 10:34:05','系统'],['订单已提交，等待商家发货','2026-11-17 10:34:20','系统']]},
+  '2026111700009':{id:'2026111700009',local:false,st:'待发货',stPill:'red',
+    user:{name:'钱**',uid:'2073362418',tel:'132****4455'},orderTime:'2026-11-17 14:05:22',payTime:'2026-11-17 14:06:03',
+    source:'小程序',payWay:'微信支付',note:'越快发货越好，谢谢',recv:'钱**　132****4455　成都市 高新区 天府二街 66 号 2 栋 901',
+    items:[{em:'🧘',n:'天然乳胶瑜伽垫',spec:'紫色 8mm',qty:1,price:'¥139.00',sum:'¥139.00'}],
+    fee:{goods:'¥139.00',freight:'¥0.00（包邮）',coupon:'-',bargain:'-',total:'¥139.00'},
+    logs:[['买家支付成功','2026-11-17 14:06:03','系统'],['订单已提交，等待平台仓发货','2026-11-17 14:06:05','系统']]},
   '2026111600003':{id:'2026111600003',local:false,st:'已发货',stPill:'blue',
     user:{name:'王**',uid:'2089871193',tel:'137****2096'},orderTime:'2026-11-16 15:20:41',payTime:'2026-11-16 15:21:33',
     source:'小程序',payWay:'微信支付',recv:'王**　137****2096　上海市 浦东新区 张江高科 博云路 2 号 601',track:'圆通速递 YT7688991122',pkg:[{com:'圆通速递',no:'YT7688991122'}],
@@ -2638,7 +2657,7 @@ function ordDetail(a){
 /* 按订单编号渲染详情（详情入口与新增备注后刷新共用） */
 function ordDetailShow(oid){
   var db=ORD_DB[oid];
-  if(!db)return;
+  if(!db){toast('该订单暂无详情数据');return;}
   {
     var shipT='',finT='';
     if(db.logs)for(var i=0;i<db.logs.length;i++){
@@ -2657,6 +2676,7 @@ function nowStr(){
   return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
 }
 function ordRemarkAdd(oid){
+  if(ordShipOf(oid)!=='plat'){toast('商家自行发货订单不支持平台新增商家备注');return;}
   openModal('新增商家备注',
     ''+
     '<textarea class="in" id="noteIn" maxlength="50" placeholder="≤50 字" oninput="cntIn(this,\'noteCnt\')"></textarea><div class="cnt" id="noteCnt">0/50</div>',
@@ -2958,7 +2978,7 @@ function afsDetail(a){
     '<div style="grid-column:1/4"><span class="pmut">售后凭证（视频）：</span>暂无售后凭证</div></div>';
   /* ── 商家备注（追加制，仅商家可见） ── */
   var notes=AFS_NOTES[aid]||[];
-  h+='<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px"><b>商家备注</b><a style="color:var(--pri)" onclick="afsRemarkFrom(\''+aid+'\')">新增备注</a></div>';
+  h+='<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px"><b>商家备注</b></div>';
   h+=notes.length?notes.map(function(n){return '<div style="font-size:12px;padding:8px 0;border-top:1px solid var(--line)">'+n[0]+'<br><span class="pmut">'+n[2]+' · '+n[1]+'</span></div>';}).join(''):'<div class="pmut" style="font-size:12px;margin-top:4px">暂无备注</div>';
   /* ── 售后商品信息（优惠=该商品分摊的订单级优惠×售后数量/购买数量；实付=总计−优惠；退款按实付口径） ── */
   var oItem=null;
@@ -3522,6 +3542,7 @@ function wayPickGo(){
 }
 function ordNote(a){
   var oid=a.closest('tr').getAttribute('data-oid');
+  if(ordShipOf(oid)!=='plat'){toast('商家自行发货订单不支持平台新增商家备注');return;}
   openModal('新增商家备注',
     ''+
     '<textarea class="in" id="noteIn" maxlength="50" placeholder="≤50 字" oninput="cntIn(this,\'noteCnt\')"></textarea><div class="cnt" id="noteCnt">0/50</div>',
@@ -3625,8 +3646,8 @@ function afsAgree(a){
       toast('已同意换货，退货地址已推送给买家，待买家寄回');
     });
   }else if(tp==='reissue'){
-    confirmBox('同意后补发商品将寄往<b>原订单收货地址</b>（系统内地址不变更）；买家地址有变更时，可通过「备注」记录，线下按新地址寄出。',function(){
-      setAfsState(tr,'补发中','blue','reissuing','processing','<a onclick="afsSendOut(this)">寄出补发商品</a><a onclick="afsRemark(this)">备注</a><a class="gray" onclick="afsDetail(this)">详情</a>');
+    confirmBox('同意后补发商品将寄往<b>原订单收货地址</b>（系统内地址不变更）；买家地址有变更时，由商家线下按新地址寄出。',function(){
+      setAfsState(tr,'补发中','blue','reissuing','processing','<a onclick="afsSendOut(this)">寄出补发商品</a><a class="gray" onclick="afsDetail(this)">详情</a>');
       toast('已同意补发，收货地址默认取原订单收货地址');
     },'确认补发');
   }
