@@ -341,6 +341,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .ra-amt{display:flex;align-items:center;justify-content:space-between;padding:0;font-size:13px}
 .ra-amt .l{color:var(--t1)}
 .ra-amt .amt{text-align:right;font-size:16px;font-weight:700;color:var(--red)}
+.ra-ex-orig{font-size:11px;color:var(--t3);padding-bottom:2px}
+.ra-ex-row{display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer}
+.ra-ex-row .l{color:var(--t1)}
+.ra-ex-row .r{color:var(--t1);font-weight:500}
+.ra-ex-row .r.ph{color:var(--t3);font-weight:400}
+.ra-ex-row .r i{font-style:normal;color:var(--t3);margin-left:4px}
 .ra-note-hint{font-size:11px;color:var(--t3);background:#f7f8fa;border-radius:8px;padding:8px 10px;line-height:1.6;margin-top:8px}
 .ra-ta{width:100%;border:none;outline:none;resize:none;font-size:13px;color:var(--t1);background:transparent;min-height:64px;line-height:1.7;margin-top:8px}
 .ra-counter{font-size:10px;color:var(--t3);text-align:right;margin-top:4px}
@@ -1311,6 +1317,23 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
             </div>
           </div>
 
+          <!-- 换货规格选择弹窗：与商品详情 SKU 弹窗同款底部拉取样式（商品头 + 维度单选 chips + 确定） -->
+          <div class="mask" id="exMask">
+            <div class="sheet" style="position:relative">
+              <span class="sheet-close" onclick="closeMask('exMask')">✕</span>
+              <div class="sku-sum">
+                <div class="thumb" id="exThumb"></div>
+                <div class="sp">
+                  <div class="pr" id="exPrice"></div>
+                  <div class="sl" id="exSel">请选择</div>
+                  <div class="sl" id="exOrigTxt" style="margin-top:3px">原规格：—</div>
+                </div>
+              </div>
+              <div id="exBody"></div>
+              <div style="padding-top:12px"><button class="btn btn-primary" style="width:100%" onclick="closeMask('exMask')">确定</button></div>
+            </div>
+          </div>
+
           <!-- 填写寄回物流弹窗 -->
           <div class="mask" id="rfExprMask">
             <div class="sheet" style="position:relative">
@@ -1588,7 +1611,7 @@ var REFUNDS={
     times:{'商家拒绝':'2026-11-14 16:05'},
     rejNote:'商品已拆封使用且影响二次销售，不符合退货条件，无法办理退货退款'},
   rf5:{id:'SH202611160009',type:'换货',st:'已完成',
-    goods:{ic:'box',n:'儿童积木桌套装',spec:'原木色 x1'},amt:null,
+    goods:{ic:'box',n:'儿童积木桌套装',spec:'原木色 x1'},ex:'黑色',amt:null,
     reason:'缺件较多，申请整件换新',msg:'等新件中',time:'2026-11-16 14:30',oid:'2026111600088',
     out:{title:'换货物流',co:'京东物流',no:'JD6688776655001'},
     times:{'商家审核':'2026-11-16 15:10','寄回商品':'2026-11-16 18:20','商家寄出':'2026-11-17 10:20'}},
@@ -1602,7 +1625,7 @@ var REFUNDS={
     reason:'误操作',msg:'',time:'2026-11-19 14:05',oid:'2026111900041',
     times:{'已撤回申请':'2026-11-19 14:18'}},
   rf8:{id:'SH202611180005',type:'换货',st:'待商家审核',
-    goods:{ic:'tshirt',n:'冬季加绒卫衣',spec:'灰色 · L x1'},amt:null,
+    goods:{ic:'tshirt',n:'冬季加绒卫衣',spec:'灰色 · L x1'},ex:'黑色 · XL',amt:null,
     reason:'尺码不合适',msg:'换个码就行，不用退款',time:'2026-11-19 08:45',oid:'2026111800056'},
   rf9:{id:'SH202611110002',type:'仅退款',st:'商家拒绝',
     goods:{ic:'box',n:'车载香薰摆件',spec:'黑色 x1'},amt:'39.00',
@@ -1624,12 +1647,12 @@ var REFUNDS={
     times:{'商家审核':'2026-11-12 17:15','寄回商品':'2026-11-13 10:20','确认退款':'2026-11-17 10:05'},
     express:{co:'中通快递',no:'ZT6677889900112'}},
   rf13:{id:'SH202611210005',type:'换货',st:'待寄回',
-    goods:{ic:'hotpot',n:'儿童保温饭盒 不锈钢',spec:'粉色 x1'},amt:null,
+    goods:{ic:'hotpot',n:'儿童保温饭盒 不锈钢',spec:'粉色 x1'},ex:'白色',amt:null,
     reason:'外观瑕疵',msg:'杯身划痕，申请换新',time:'2026-11-21 09:15',oid:'2026112100055',
     times:{'商家审核':'2026-11-21 10:00'},
     pushAddr:{name:'优品生活退货部',tel:'010-8888 6666',addr:'北京市 北京市 朝阳区 望京街道广顺北大街 88 号院 3 号仓'}},
   rf14:{id:'SH202611200003',type:'换货',st:'已寄回',
-    goods:{ic:'cup',n:'玻璃冷水壶 1.2L',spec:'透明 x1'},amt:null,
+    goods:{ic:'cup',n:'玻璃冷水壶 1.2L',spec:'透明 x1'},ex:'白色',amt:null,
     reason:'外观瑕疵',msg:'壶嘴有裂纹，已按地址寄回',time:'2026-11-20 11:40',oid:'2026112000031',
     times:{'商家审核':'2026-11-20 13:05','寄回商品':'2026-11-21 09:30'},
     pushAddr:{name:'优品生活退货部',tel:'010-8888 6666',addr:'北京市 北京市 朝阳区 望京街道广顺北大街 88 号院 3 号仓'},
@@ -1639,11 +1662,11 @@ var REFUNDS={
     reason:'少件漏发',msg:'少了一把勺子，麻烦补发',time:'2026-11-23 17:20',oid:'2026112300066'},
   /* 演示：一笔订单多商品、仅部分商品有售后（陶瓷马克杯礼盒有换货售后，白瓷茶碟六件套无） */
   rf16:{id:'SH202612140001',type:'换货',st:'待商家审核',
-    goods:{ic:'cup',n:'陶瓷马克杯礼盒',spec:'白色礼盒装 x1'},amt:null,
+    goods:{ic:'cup',n:'陶瓷马克杯礼盒',spec:'白色礼盒装 x1'},ex:'黑色',amt:null,
     reason:'杯身有裂纹',msg:'麻烦换个新的',time:'2026-12-14 09:15',oid:'2026111700045'},
   /* rf17 / rf18：换货终态「已完成」与补发中间态「商家同意」（完成态标签不带类型前缀） */
   rf17:{id:'SH202611070003',type:'换货',st:'已完成',
-    goods:{ic:'box',n:'全棉四件套 1.8m 床品',spec:'浅灰 x1'},amt:null,
+    goods:{ic:'box',n:'全棉四件套 1.8m 床品',spec:'浅灰 x1'},ex:'白色',amt:null,
     reason:'有色差',msg:'换一套颜色正的',time:'2026-11-07 21:00',oid:'2026110800077',
     times:{'商家审核':'2026-11-08 10:15','寄回商品':'2026-11-08 16:40','商家寄出':'2026-11-09 11:05'},
     express:{co:'顺丰速运',no:'SF1022334455667'},
@@ -1692,6 +1715,13 @@ var RA_REASONS={
     {n:'配件缺失',d:1,p:1},
     {n:'其他原因',d:1,p:0}
   ]
+};
+
+/* 换货规格选项（按商品配置：维度 + 可换选项，取自商品 SKU）；未配置的商品按原规格维度给通用备选 */
+var EX_SPECS={
+  '新款羊毛混纺大衣':{颜色:['米灰','雾蓝','黑色'],尺码:['S','M','L']},
+  '冬季加绒卫衣':{颜色:['灰色','黑色','米白'],尺码:['S','M','L','XL']},
+  '纯棉圆领 T 恤':{颜色:['白色','黑色','藏青'],尺码:['S','M','L','XL']}
 };
 
 /* ---------- C端首页 / 卡券包 / 店铺主页 演示数据 ---------- */
@@ -2019,26 +2049,28 @@ var NOTES={
   'refund-apply':[
     {t:'页面结构（两步流程 · 第一步）',g:'导航',p:'由订单详情 / 订单列表「申请售后」进入，顶部返回箭头回来源页，<b>页面标题「选择售后类型」</b>。<b>申请售后为两步流程</b>：第一步<b>选择商品（多商品订单）+ 选择售后类型（四卡单选）→ 底部「下一步」</b>；第二步填写申请原因 / 售后数量 / 退款金额 / 问题描述 / 上传凭证，点<b>「提交申请」</b>提交。'},
     {t:'选择商品（按商品行申请）',g:'规则',p:'多商品订单先<b>勾选要申请售后的商品行</b>（单选，每次提交针对一个商品行）；<b>一笔订单支持同时存在多笔售后单</b>：不同商品可各自申请，<b>同一商品同一时间仅允许一笔进行中售后</b>，重复申请拦截；各售后单独立编号、独立状态机，在订单详情「售后信息」区块分别展示。'},
-    {t:'售后类型',g:'规则',p:'四类：<b>仅退款</b>（未收到货 / 未发货商品，商家同意后平台原路退款，无退货环节）、<b>退货退款</b>（需寄回商品，商家确认收货后退款）、<b>换货</b>（尺码 / 破损等换新，寄回后商家寄出新商品，不涉及退款）、<b>补发</b>（少件 / 漏发配件，商家补寄商品，无需寄回）。'},
-    {t:'下一步（拦截）',g:'交互',p:'<b>未选择售后类型点击「下一步」拦截提示</b>；选中后进入第二步（返回箭头固定回第一步，可重新选择商品 / 类型，已填信息清空重置）。第一步的返回按进入路径回上一页（导航历史栈）。'}
+    {t:'售后类型',g:'规则',p:'四类：<b>仅退款</b>（未收到货 / 未发货商品，商家同意后平台原路退款，无退货环节）、<b>退货退款</b>（需寄回商品，商家确认收货后退款）、<b>换货</b>（尺码不合 / 商品破损等，寄回后商家换新）、<b>补发</b>（少件 / 漏发等，需商家补寄）。'},
+    {t:'下一步（拦截）',g:'交互',p:'<b>未选择售后类型点击「下一步」拦截提示</b>；选中后进入第二步（返回箭头固定回第一步，可重新选择商品 / 类型；<b>不更换商品 / 类型时已填内容保留</b>，更换后清空重置）。第一步的返回按进入路径回上一页（导航历史栈）。'}
   ],
   'refund-apply2':[
-    {t:'页面结构（两步流程 · 第二步）',g:'导航',p:'由第一步「下一步」进入，<b>页面标题随类型展示「申请仅退款 / 申请退货退款 / 申请换货 / 申请补发」</b>；页顶展示<b>所申请商品 + 售后类型标签</b>；自上而下：<b>申请原因（下拉选择）→ 售后数量 → 退款金额（仅退款 / 退货退款展示，换货补发不展示金额区块）→ 问题描述 → 上传凭证 → 底部「提交申请」</b>。'},
+    {t:'页面结构（两步流程 · 第二步）',g:'导航',p:'由第一步「下一步」进入，<b>页面标题随类型展示「申请仅退款 / 申请退货退款 / 申请换货 / 申请补发」</b>；页顶展示<b>所申请商品 + 售后类型标签</b>；自上而下：<b>申请原因（下拉选择）→ 换货规格（仅换货展示）→ 售后数量 → 退款金额（仅退款 / 退货退款展示，换货 / 补发不展示金额区块）→ 问题描述 → 上传凭证 → 底部「提交申请」</b>。'},
+    {t:'换货规格（仅换货）',g:'规则',p:'换货由<b>顾客自选要换成的规格</b>：卡片行点击打开<b>选择弹窗（与商品详情 SKU 弹窗同款，底部拉取）</b>，弹窗头部展示<b>商品图 / 价格 / 已选规格 / 原规格</b>，按维度（颜色 / 尺码等）<b>逐项单选</b>，选项取商品 SKU 的可换规格；<b>必选</b>，且<b>至少一个维度与原规格不同</b>，与原规格完全相同时拦截提示「换货规格需与原规格不同」；确定后行内展示已选规格，提交后在售后详情「售后信息」展示<b>换货规格</b>。'},
     {t:'申请原因（下拉）',g:'交互',p:'申请原因以<b>下拉框选择</b>，选项为<b>该售后类型下的原因集</b>，与<b>总管理后台「售后原因配置」同一套数据</b>：四类原因在后台分开维护，C 端只展示<b>启用状态</b>的原因、按后台排序值倒序排列。'},
     {t:'售后数量',g:'规则',p:'数量步进选择本次申请售后的件数，<b>上限 = 该商品购买数量，行内标注「最多可售后 N 件」</b>（线上口径为购买数量减去已售出 / 已售后数量）；步进超上限时「+」置灰。售后单在售后详情展示「售后数量」。'},
-    {t:'退款金额',g:'规则',p:'仅退款 / 退货退款展示退款金额输入，<b>默认 = 单价 × 售后数量，并按订单实付款封顶</b>（订单用券等优惠分摊后，实付低于商品原价合计时默认取实付可退金额）；换数量自动重算；一笔订单多笔退款类售后<b>累计退款金额不超过订单实付款</b>，超出拦截。换货 / 补发为商品流转，<b>不展示金额</b>，展示「商品流转售后，不产生退款」说明。'},
+    {t:'退款金额',g:'规则',p:'仅退款 / 退货退款展示退款金额，<b>只读不可编辑</b>，<b>= 单价 × 售后数量，并按订单实付款封顶</b>（订单用券等优惠分摊后，实付低于商品原价合计时取实付可退金额）；换数量自动重算。一笔订单多笔退款类售后<b>累计退款金额不超过订单实付款</b>。换货 / 补发为商品流转，<b>不展示金额区块</b>。'},
     {t:'说明与凭证（按原因配置）',g:'规则',p:'选中原因后展示「问题描述」与「上传凭证」：<b>两项的必填 / 选填由后台按原因配置</b>（如「不想要了」均为选填，「商品与描述不符」必填说明 + 必传凭证）；凭证<b>支持图片 / 视频，最多 9 个</b>（视频凭证缩略图带 ▶ 角标），点击缩略图可删除；<b>格式与大小限制</b>：图片支持 JPG / PNG / WebP、单张 ≤ 10MB，视频支持 MP4、单个 ≤ 50MB 且时长 ≤ 60 秒——选择超限文件时前端即时拦截并 toast 提示（如「视频超过 50MB，请压缩后上传」），数量超出 9 个时「上传」入口隐藏；提交时<b>必填说明为空 / 必传凭证为空均拦截提示</b>。'},
-    {t:'提交规则',g:'规则',p:'提交后进入售后详情，状态「待商家审核」，售后信息区展示<b>申请原因 / 售后数量 / 问题描述 / 售后凭证张数</b>；被拒绝 / 已关闭 / 已完结后可再次申请。'},
+    {t:'提交规则',g:'规则',p:'提交后进入售后详情，状态「待商家审核」，售后信息区展示<b>申请原因 / 售后数量 / 换货规格（仅换货）/ 问题描述 / 售后凭证张数</b>；被拒绝 / 已关闭后可点「再次申请」，<b>回到原售后单所属订单并预选原商品</b>。'},
     {t:'演示数据',g:'说明',p:'演示入口携带「新款羊毛混纺大衣」订单（可退全额 ¥899.00）；#ra-need / #ra-need2 直达第二步「申请退货退款」必填联动态。'}
   ],
   'refund-detail':[
-    {t:'处理进度时间线',g:'流程',p:'按类型步数：<br><b>仅退款 3 步</b>（提交申请 → 商家审核 → 平台退款）<br><b>退货退款 4 步</b>（提交申请 → 商家审核 → 寄回商品 → 确认退款）<br><b>换货 4 步</b>（提交申请 → 商家审核 → 寄回商品 → 商家寄出）<br><b>补发 3 步</b>（提交申请 → 商家审核 → 商家寄出）。已完成节点带完成时间，当前步红色高亮；节点文案随状态：审核当前进行中为「待商家审核」，审核/寄回/寄出未完成时为「商家审核」「寄回商品」「商家寄出」，完成后为「商家已同意」「已寄回商品」「商家已寄出」「已退款」（确认退款 / 平台退款未完成时保持原动作名），拒绝为红色终止节点「商家已拒绝」（状态卡 / 列表状态仍为「商家拒绝」）；已拒绝 / 已关闭为终止式时间线，只展示实际经过步骤、后续步骤不展示：商家已拒绝＝提交申请 → 商家已拒绝；已撤回＝提交申请 → 已撤回申请（均不单列商家审核）。'},
+    {t:'处理进度时间线',g:'流程',p:'按类型步数：<br><b>仅退款 3 步</b>（提交申请 → 商家审核 → 平台退款）<br><b>退货退款 4 步</b>（提交申请 → 商家审核 → 寄回商品 → 确认退款）<br><b>换货 4 步</b>（提交申请 → 商家审核 → 寄回商品 → 商家寄出）<br><b>补发 3 步</b>（提交申请 → 商家审核 → 商家寄出）。已完成节点带完成时间，当前步红色高亮；节点文案随状态：审核当前进行中为「待商家审核」，审核/寄回/寄出未完成时为「商家审核」「寄回商品」「商家寄出」，完成后为「商家已同意」「已寄回商品」「商家已寄出」「已退款」（确认退款 / 平台退款未完成时保持原动作名），拒绝为红色终止节点「商家已拒绝」（状态卡 / 列表状态仍为「商家拒绝」）；已拒绝 / 已关闭为终止式时间线，只展示实际经过步骤、后续步骤不展示：商家已拒绝＝提交申请 → 商家已拒绝；已撤回只展示实际经过的环节：待商家审核时撤回＝提交申请 → 已撤回申请，待寄回时撤回＝提交申请 → 商家已同意 → 已撤回申请。'},
+    {t:'当前环节提示',g:'规则',p:'当前环节下方展示下一步提示，<b>按售后类型区分</b>：待寄回为「请按退货地址寄回商品并填写寄回物流」；已寄回时退货退款为「商家确认收货后退款」，换货为「已寄回，商家确认收货后寄出新商品」（换货不涉及退款）。'},
     {t:'商品信息',g:'交互',p:'商品信息卡<b>整卡可点击，进入商品详情</b>（卡内右侧带「›」提示）。'},
-    {t:'待寄回',g:'交互',p:'展示商家推送的<b>退货地址卡</b>（收件人 / 电话 / 详细地址，可复制）；点击「填写寄回物流」弹窗选择物流公司（支持搜索）与运单号，扫码图标模拟扫码自动填入单号；确认寄出后进入「商家确认退款」。'},
+    {t:'待寄回',g:'交互',p:'展示商家推送的<b>退货地址卡</b>（收件人 / 电话 / 详细地址，可复制）；点击「填写寄回物流」弹窗选择物流公司（支持搜索）与运单号，扫码图标模拟扫码自动填入单号；确认寄出后进入「商家确认收货」（退货退款 → 退款；换货 → 寄出新商品）。'},
     {t:'寄回与寄出物流',g:'规则',p:'买家寄出后展示「我寄出的」物流卡（物流公司 + 运单号）；换货 / 补发寄出新商品后分别展示<b>「换货物流 / 补发物流」</b>卡——寄出即完结售后单，新商品物流走正常订单物流跟踪，买家无需任何操作。'},
     {t:'寄出即完结机制（换货 / 补发闭环）',g:'规则',p:'系统<b>未接入物流跟踪、监听不到签收状态</b>，换货 / 补发的售后单<b>在商家寄出（后台发货操作）时即转终态「已完成 / 已补发」，绿色完成态，C端不提供确认按钮</b>：不依赖物流签收回传，避免「商家已发货」在途态因无回传而永久滞留；「商家同意」仅用于补发审核通过后、等待商家发货的中间态。完结后<b>新商品物流照常配送</b>，在订单物流中正常跟踪（与普通订单一致）；若新商品配送异常（丢失 / 拒收），售后单已完结、按正常物流问题处理，买家可再次申请售后，商家后台也可主动跟进。'},
-    {t:'撤回申请',g:'交互',p:'「待商家审核」状态展示撤回按钮，点击弹二次确认；确认后售后关闭（可再次发起），订单继续正常履约。'},
-    {t:'已拒绝与已关闭',g:'规则',p:'<b>已拒绝</b>展示商家填写的拒绝说明，可再次申请；<b>已关闭</b>展示关闭原因（买家撤回），订单继续正常履约，可再次申请。'},
+    {t:'撤回申请',g:'交互',p:'<b>「待商家审核」「待寄回」两个状态展示撤回按钮</b>（商家同意后、顾客寄出商品前仍可撤回），点击弹二次确认；确认后售后关闭（可再次发起），订单状态不受影响；关闭后不再展示退货地址。'},
+    {t:'已拒绝与已关闭',g:'规则',p:'<b>已拒绝</b>展示商家填写的拒绝说明，可再次申请；<b>已关闭</b>（顾客撤回）不展示额外说明，可再次申请。<b>商家一旦同意，后续环节不再拒绝</b>（寄回后不会出现商家拒收分支）。'},
     {t:'演示样例',g:'说明',p:'左侧导航 8 个代表性样例覆盖四类型与各状态：仅退款（待商家审核 / 已退款）、退货退款（待寄回 / 商家拒绝）、换货（待商家审核 / 已完成＝商家寄出即完结）、补发（已补发＝商家寄出即完结）、售后已关闭（买家撤回）；<b>全部 18 笔样例（含退货退款·待商家审核 / 已寄回 / 已退款、仅退款·商家拒绝、换货·待寄回 / 已寄回、补发·待商家审核 / 商家同意）在订单列表「售后 / 退款」tab 按「类型 · 环节」逐一可见</b>，可从此处点击进入对应售后详情。'}
   ]
 };
@@ -2514,8 +2546,10 @@ var RA_TYPES=[
   {k:'换货',ic:'refresh',d:'尺码不合 / 商品破损等，寄回后商家换新'},
   {k:'补发',ic:'truck',d:'少件 / 漏发等，需商家补寄'}
 ];
-function openRa(oid,from){raFrom=from||curPage||'order-detail';raType='';raReason='';raMsg='';raIt=0;raImgs=[];raQty=1;raOid=oid||curOdId||ORDERS[0].id;go('refund-apply')}
+function openRa(oid,from){raFrom=from||curPage||'order-detail';raType='';raReason='';raMsg='';raIt=0;raImgs=[];raQty=1;raEx={};raOid=oid||curOdId||ORDERS[0].id;go('refund-apply')}
 var raOid='';
+/* 换货规格：买家自选要换成的规格（按维度单选，至少一个维度与原规格不同） */
+var raEx={};
 function raBack(){goBack(raFrom)}
 function raBack2(){go('refund-apply',null,true)}
 function raRender(){if(curPage==='refund-apply2')renderRa2();else renderRa()}
@@ -2537,8 +2571,45 @@ function renderRa(){
   $('raBody').innerHTML=h;
   hydrateIcons();
 }
-function pickRaIt(i){raIt=i;raType='';raReason='';raMsg='';raImgs=[];raQty=1;renderRa()}
-function pickRaType(t){raType=t;raReason='';raMsg='';raImgs=[];raQty=1;renderRa()}
+function pickRaIt(i){raIt=i;raType='';raReason='';raMsg='';raImgs=[];raQty=1;raEx={};renderRa()}
+function pickRaType(t){raType=t;raReason='';raMsg='';raImgs=[];raQty=1;raEx={};renderRa()}
+/* 拆解原规格为维度：按「·」分段并去掉「x 数量」，尺码（S / M / L / XL / 500ml 等）归「尺码」，其余归「颜色」 */
+function exParse(spec){
+  var dims={};
+  String(spec||'').split('·').forEach(function(s){
+    s=s.trim().replace(/\s*x\d+\s*$/,'').trim();
+    if(!s||s==='配件'||s==='赠品')return;
+    var k=/^(X{0,2}[SML]|\d+(\.\d+)?\s?(cm|mm|ml|mL|L|kg|g)?)$/.test(s)?'尺码':'颜色';
+    dims[k]=dims[k]?dims[k]+' / '+s:s;
+  });
+  return dims;
+}
+/* 换货规格维度与选项：优先取商品配置 EX_SPECS，未配置的商品按原规格维度给通用备选 */
+function exDims(it){
+  var o=exParse(it.spec),c=EX_SPECS[it.n],dims={};
+  if(c){Object.keys(c).forEach(function(k){dims[k]={orig:o[k]||c[k][0],opts:c[k]}});return dims}
+  Object.keys(o).forEach(function(k){
+    var alt=k==='尺码'?['S','M','L','XL']:['白色','黑色'];
+    dims[k]={orig:o[k],opts:[o[k]].concat(alt).filter(function(v,i,a){return a.indexOf(v)===i})};
+  });
+  return dims;
+}
+function exOrigText(spec){return String(spec||'').split('·').map(function(s){return s.trim().replace(/\s*x\d+\s*$/,'').trim()}).filter(function(s){return s&&s!=='配件'&&s!=='赠品'}).join(' · ')}
+function pickEx(k,v){raEx[k]=v;renderRa2();openExPop()}
+/* 换货规格选择弹窗：与商品详情 SKU 弹窗同款底部拉取样式（商品头 + 维度单选 chips + 确定），点选即时同步不关闭 */
+function openExPop(){
+  var o=findOrder(raOid)||ORDERS[0],it=o.items[raIt]||o.items[0];
+  var dims=exDims(it),dks=Object.keys(dims);
+  $('exThumb').innerHTML='<i data-ic="'+it.ic+'"></i>';
+  $('exPrice').textContent='¥'+it.p;
+  $('exOrigTxt').textContent='原规格：'+exOrigText(it.spec);
+  $('exSel').textContent=dks.every(function(k){return raEx[k]})?'已选：'+dks.map(function(k){return raEx[k]}).join(' · '):'请选择 '+dks.join(' / ');
+  $('exBody').innerHTML=dks.map(function(k){
+    return '<div class="spec-group"><div class="pv-spec-name">'+k+'</div><div class="pv-spec-vals">'+dims[k].opts.map(function(v){
+      return '<span class="pv-spec-val'+(raEx[k]===v?' on':'')+'" onclick="pickEx(\''+k+'\',\''+v+'\')">'+v+'</span>'}).join('')+'</div></div>';
+  }).join('');
+  $('exMask').classList.add('show');
+}
 function raNext(){
   if(!raType){toast('请先选择售后类型');return}
   /* 同一商品同一时间仅允许一笔进行中的售后：重复申请拦截 */
@@ -2554,6 +2625,8 @@ function renderRa2(){
   var it=o.items[raIt]||o.items[0];
   var refundable=(raType==='仅退款'||raType==='退货退款');
   var rc=raCurReason();
+  /* 切换规格等局部操作会重渲染，先保留已输入的问题描述 */
+  var ta=$('raMsg');if(ta)raMsg=ta.value;
   var t='申请'+raType;
   $('ra2Title').textContent=t;$('stageTitle').textContent=t;
   var h='';
@@ -2564,6 +2637,12 @@ function renderRa2(){
     +'<option value="">请选择申请原因</option>'
     +RA_REASONS[raType].map(function(r){return '<option value="'+r.n+'"'+(raReason===r.n?' selected':'')+'>'+r.n+'</option>'}).join('')
     +'</select></div>';
+  /* 换货规格：仅换货展示，点击打开选择弹窗（与广告弹窗同款样式），行内展示已选规格 */
+  if(raType==='换货'){
+    var dks=Object.keys(exDims(it));
+    var exSel=dks.every(function(k){return raEx[k]})?dks.map(function(k){return raEx[k]}).join(' · '):'';
+    h+='<div class="card" onclick="openExPop()"><div class="ra-ex-row"><span class="l">换货规格<span class="ra-req"></span></span><span class="r'+(exSel?'':' ph')+'">'+(exSel||'请选择换货规格')+'<i>›</i></span></div></div>';
+  }
   /* 售后数量：上限 = 商品购买数量（线上口径为购买数量减去已售后数量） */
   h+='<div class="card"><div class="sec-title">售后数量</div><div class="ra-qty"><span class="ct-qty"><b class="'+(raQty<=1?'dis':'')+'" onclick="raQtySet(-1)">−</b><i>'+raQty+'</i><b class="'+(raQty>=it.q?'dis':'')+'" onclick="raQtySet(1)">+</b></span><span class="ra-qty-max">最多可售后 '+it.q+' 件</span></div></div>';
   /* 退款金额：仅退款 / 退货退款展示，系统按商品单价×售后数量、实付款封顶自动计算，只读不可编辑；换货 / 补发为商品流转不展示金额区块 */
@@ -2609,10 +2688,17 @@ function submitRa(){
   if(rc&&rc.d&&!$('raMsg').value.trim()){toast('该原因需填写问题描述');return}
   if(rc&&rc.p&&!raImgs.length){toast('该原因需上传售后凭证，至少 1 个');return}
   var refundable=(raType==='仅退款'||raType==='退货退款');
-  var amt='';
+  var amt='',ex='';
   if(refundable){amt=raAmtCalc().toFixed(2)}
+  if(raType==='换货'){
+    var dit=findOrder(raOid).items[raIt]||findOrder(raOid).items[0],dd=exDims(dit);
+    var dks=Object.keys(dd);
+    if(dks.some(function(k){return !raEx[k]})){toast('请选择换货规格');return}
+    if(dks.every(function(k){return raEx[k]===dd[k].orig})){toast('换货规格需与原规格不同');return}
+    ex=dks.map(function(k){return raEx[k]}).join(' · ');
+  }
   var it=findOrder(raOid).items[raIt]||findOrder(raOid).items[0];
-  REFUNDS.rfNew={id:'SH202612030001',type:raType,st:'待商家审核',goods:{ic:it.ic,n:it.n,spec:it.spec},cnt:raQty+' 件',amt:amt||null,reason:raReason,msg:$('raMsg').value,imgs:raImgs.length,time:'2026-12-03 21:25',oid:raOid,isNew:true};
+  REFUNDS.rfNew={id:'SH202612030001',type:raType,st:'待商家审核',goods:{ic:it.ic,n:it.n,spec:it.spec},cnt:raQty+' 件',amt:amt||null,ex:ex||null,reason:raReason,msg:$('raMsg').value,imgs:raImgs.length,time:'2026-12-03 21:25',oid:raOid,isNew:true};
   toast('售后申请已提交，等待商家审核');
   openRf('rfNew');
 }
@@ -2627,8 +2713,17 @@ function rfBack(){
   if(r)curOdId=r.oid;
   goBack(r?'order-detail':'orders');
 }
-function rfHeroDesc(st){
-  return {'待商家审核':'','已退款':'退款已原路退回支付账户，请注意查收','待寄回':'商家已同意，请按退货地址寄回商品并填写寄回物流','已寄回':'寄回商品在途，商家确认收货后退款','商家拒绝':'本次申请未通过，原因见下方，可再次申请','商家同意':'商家已同意补发，将尽快安排寄出','已完成':'商家已寄出换货商品，本次换货完成','已补发':'商家已补寄商品，本次补发完成','已关闭':''}[st]||'';
+function rfHeroDesc(r){
+  var m={'待商家审核':'','已退款':'退款已原路退回支付账户，请注意查收','待寄回':'商家已同意，请按退货地址寄回商品并填写寄回物流','商家拒绝':'本次申请未通过，原因见下方，可再次申请','商家同意':'商家已同意补发，将尽快安排寄出','已完成':'商家已寄出换货商品，本次换货完成','已补发':'商家已补寄商品，本次补发完成','已关闭':''};
+  /* 已寄回：退货退款等商家确认收货后退款；换货等商家确认收货后寄出新商品（不涉及退款） */
+  m['已寄回']=r.type==='换货'?'已寄回，商家确认收货后寄出新商品':'寄回商品在途，商家确认收货后退款';
+  return m[r.st]||'';
+}
+/* 当前环节的下一步提示（随售后类型区分：换货不涉及退款） */
+function rfCurTip(r){
+  if(r.st==='待寄回')return '请按退货地址寄回商品并填写寄回物流';
+  if(r.st==='已寄回')return r.type==='换货'?'已寄回，商家确认收货后寄出新商品':'商家确认收货后退款';
+  return '';
 }
 /* 各样例的步骤进度：done 数 / 当前步下标 / 终止式（与 RF_STEPS 状态机一一对应，
    四类型通用：待商家审核 / 商家拒绝 / 已关闭；分类型：各流程环节） */
@@ -2636,7 +2731,9 @@ function rfProgress(r){
   var d;
   if(r.st==='待商家审核')d={done:1,cur:1};
   else if(r.st==='商家拒绝')d={terminal:['提交申请','商家拒绝'],stop:'red'};
-  else if(r.st==='已关闭')d={terminal:['提交申请','已撤回申请'],stop:'gray'};
+  /* 已关闭（撤回）：只展示实际经过的环节——待商家审核时撤回＝提交申请 → 已撤回申请；
+     待寄回时撤回（商家已同意）＝提交申请 → 商家审核 → 已撤回申请 */
+  else if(r.st==='已关闭')d={terminal:(r.times&&r.times['商家审核'])?['提交申请','商家审核','已撤回申请']:['提交申请','已撤回申请'],stop:'gray'};
   else if(r.type==='仅退款')d=(r.st==='已退款')?{done:3,cur:-1}:{done:1,cur:1};
   else if(r.type==='退货退款'){
     if(r.st==='待寄回')d={done:2,cur:2};
@@ -2664,26 +2761,26 @@ function renderRf(){
   var tl='';
   for(var i=0;i<steps.length;i++){
     var cls='tl-step';
-    if(prog.terminal){if(i<steps.length-1){cls+=((prog.stop==='gray'&&i>0)?' skip':' done')}else cls+=' stop'+(prog.stop==='gray'?' graystop':'')}
+    if(prog.terminal){if(i<steps.length-1)cls+=' done';else cls+=' stop'+(prog.stop==='gray'?' graystop':'')}
     else{if(i<prog.done)cls+=' done';else if(i===prog.cur)cls+=' cur'}
     var desc='';
     if(i===0)desc=r.time;
     else if(r.times&&r.times[steps[i]])desc=r.times[steps[i]];
-    else if(!prog.terminal&&i===prog.cur)desc={'待寄回':'请按退货地址寄回商品并填写寄回物流','已寄回':'商家确认收货后退款'}[r.st]||'';
+    else if(!prog.terminal&&i===prog.cur)desc=rfCurTip(r);
     var label=steps[i];
     /* 节点文案随状态：未完成保持叙述式（商家审核 / 寄回商品 / 商家寄出），已完成改「已…」体现已发生：
        商家已同意、已寄回商品、商家已寄出；拒绝走终止节点「商家拒绝」 */
-    if(!prog.terminal){
-      if(i<prog.done){
-        if(label==='商家审核')label='商家已同意';
-        else if(label==='寄回商品')label='已寄回商品';
-        else if(label==='商家寄出')label='商家已寄出';
-        else if(label==='确认退款'||label==='平台退款')label='已退款';
-      }else if(i===prog.cur&&label==='商家审核')label='待商家审核';
-    }else if(i===steps.length-1&&label==='商家拒绝')label='商家已拒绝';
+    var finished=!prog.terminal?i<prog.done:(i<steps.length-1);
+    if(finished){
+      if(label==='商家审核')label='商家已同意';
+      else if(label==='寄回商品')label='已寄回商品';
+      else if(label==='商家寄出')label='商家已寄出';
+      else if(label==='确认退款'||label==='平台退款')label='已退款';
+    }else if(!prog.terminal&&i===prog.cur&&label==='商家审核')label='待商家审核';
+    else if(prog.terminal&&i===steps.length-1&&label==='商家拒绝')label='商家已拒绝';
     tl+='<div class="'+cls+'"><span class="tl-dot"></span><div class="tl-body"><h5>'+label+'</h5>'+(desc?'<p>'+desc+'</p>':'')+'</div></div>';
   }
-  var hdesc=rfHeroDesc(r.st);
+  var hdesc=rfHeroDesc(r);
   var h='<div class="rf-hero'+(r.st==='已关闭'?' gray':'')+'"><div class="hic"><i data-ic="'+(r.st==='已关闭'||r.st==='商家拒绝'?'info':'shield')+'"></i></div><h3>'+r.st+'</h3>'+(hdesc?'<p>'+hdesc+'</p>':'')+'</div>';
   h+='<div class="card"><div class="sec-title">处理进度</div><div class="tl">'+tl+'</div></div>';
   /* 商品信息（点击进商品详情） */
@@ -2692,18 +2789,19 @@ function renderRf(){
   h+='<div class="card"><div class="sec-title">售后信息</div>'
     +'<div class="od-kv"><span class="k">售后单号</span><span class="v">'+r.id+'<span class="copy" onclick="copyTxt(\''+r.id+'\')">复制</span></span></div>'
     +'<div class="od-kv"><span class="k">售后类型</span><span class="v">'+r.type+'</span></div>'
-    +(r.cnt?'<div class="od-kv"><span class="k">售后数量</span><span class="v">'+r.cnt+'</span></div>':'')
+    +(r.cnt?'<div class="od-kv"><span class="k">售后数量</span><span class="v">'+r.cnt+'</span></div>':(/x(\d+)/.test(r.goods.spec)?'<div class="od-kv"><span class="k">售后数量</span><span class="v">'+RegExp.$1+' 件</span></div>':''))
     +'<div class="od-kv"><span class="k">关联订单</span><span class="v">'+r.oid+'</span></div>'
     +'<div class="od-kv"><span class="k">申请原因</span><span class="v">'+r.reason+'</span></div>'
     +(r.msg?'<div class="od-kv"><span class="k">申请说明</span><span class="v">'+r.msg+'</span></div>':'')
     +(r.imgs?'<div class="od-kv"><span class="k">售后凭证</span><span class="v">'+r.imgs+' 个（图片 / 视频）</span></div>':'')
     +'<div class="od-kv"><span class="k">申请时间</span><span class="v">'+r.time+'</span></div>'
     +(r.amt?'<div class="od-kv"><span class="k">退款金额</span><span class="v red">¥'+r.amt+'</span></div>':'')
+    +(r.ex?'<div class="od-kv"><span class="k">换货规格</span><span class="v">'+r.ex+'</span></div>':'')
     +'</div>';
   /* 已拒绝：拒绝说明 */
   if(r.rejNote)h+='<div class="card"><div class="sec-title">商家拒绝说明</div><div style="background:var(--red-l);border-radius:9px;padding:10px 12px;font-size:12px;color:var(--red);line-height:1.7">'+r.rejNote+'</div></div>';
-  /* 待寄回：退货地址卡 */
-  if(r.pushAddr){
+  /* 退货地址卡：待寄回 / 已寄回展示；撤回关闭后不再展示 */
+  if(r.pushAddr&&r.st!=='已关闭'){
     h+='<div class="card"><div class="sec-title">退货地址<span style="font-size:11px;color:var(--t3);font-weight:400;margin-left:6px">商家推送</span></div><div class="addr-row"><span class="aic"><i data-ic="pin"></i></span><div><h4>'+r.pushAddr.name+' '+r.pushAddr.tel+'</h4><p>'+r.pushAddr.addr+'</p></div></div><div style="text-align:right;padding-top:8px"><span class="copy" style="font-size:11px;color:var(--red);cursor:pointer" onclick="copyTxt(\''+r.pushAddr.addr+'\')">复制地址</span></div></div>';
   }
   /* 已寄回（买家寄出）/ 已寄出（商家寄出）物流卡 */
@@ -2711,9 +2809,10 @@ function renderRf(){
   if(r.out)h+='<div class="card"><div class="sec-title">'+r.out.title+'</div><div class="od-kv"><span class="k">物流公司</span><span class="v">'+r.out.co+'</span></div><div class="od-kv"><span class="k">运单号</span><span class="v">'+r.out.no+'<span class="copy" onclick="copyTxt(\''+r.out.no+'\')">复制</span></span></div></div>';
   /* 操作按钮 */
   var b='';
+  /* 待商家审核：撤回申请；待寄回：填写寄回物流 + 仍可撤回申请（商家同意后、买家寄出前可撤回） */
   if(r.st==='待商家审核')b='<button class="btn btn-ghost" style="width:100%" onclick="withdrawRf()">撤回申请</button>';
-  else if(r.st==='待寄回')b='<button class="btn btn-primary" onclick="openRfExpress()">填写寄回物流</button>';
-  else if(r.st==='商家拒绝'||r.st==='已关闭')b='<button class="btn btn-ghost" style="width:100%" onclick="openRa()">再次申请</button>';
+  else if(r.st==='待寄回')b='<div style="display:flex;gap:10px"><button class="btn btn-ghost" style="flex:1" onclick="withdrawRf()">撤回申请</button><button class="btn btn-primary" style="flex:2" onclick="openRfExpress()">填写寄回物流</button></div>';
+  else if(r.st==='商家拒绝'||r.st==='已关闭')b='<button class="btn btn-ghost" style="width:100%" onclick="reApplyRf()">再次申请</button>';
   if(b)h+='<div style="padding:6px 0 4px">'+b+'</div>';
   $('rfBody').innerHTML=h;
   hydrateIcons();
@@ -2725,6 +2824,13 @@ function withdrawRf(){
     r.st='已关闭';r.times=r.times||{};r.times['已撤回申请']=nowStamp();
     renderRf();toast('售后已关闭，可再次发起申请');
   });
+}
+/* 再次申请：回到原售后单所属订单，并预选原售后商品行 */
+function reApplyRf(){
+  var r=REFUNDS[curRfKey];if(!r)return;
+  var o=findOrder(r.oid),i=0;
+  if(o){for(var k=0;k<o.items.length;k++)if(o.items[k].n===r.goods.n){i=k;break}}
+  openRa(r.oid,'refund-detail');raIt=i;renderRa();
 }
 /* 寄回物流弹窗 */
 var rfCo='';
