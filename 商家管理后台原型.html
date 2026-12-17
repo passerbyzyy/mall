@@ -124,6 +124,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .cal-nav a{color:var(--pri);cursor:pointer;font-size:16px;padding:0 8px;user-select:none}
 .dpr-sum{margin-top:10px;font-size:12px;color:var(--t2)}
 .cal-d.sel em{color:rgba(255,255,255,.85)}
+/* 锁定日期（审核通过后编辑：已开始的投放日期不可取消），选中项同样置灰 */
+.cal-d.lock{background:#d9dce3;border-color:#c2c6d0;color:#8a8f9c;cursor:not-allowed}
+.cal-d.lock:hover{border-color:#c2c6d0}
+.cal-d.lock.sel{background:#d9dce3;border-color:#c2c6d0;color:var(--t3)}
 
 /* 筛选 tab */
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
@@ -310,6 +314,8 @@ textarea.in{width:100%;height:64px;resize:none}
 .chip{font-size:12px;padding:5px 13px;border-radius:15px;background:#fff;border:1px solid var(--line);cursor:pointer;color:var(--t2)}
 .chip.dis{opacity:.45;cursor:not-allowed;background:#f5f7fa;color:var(--t3)}
 .chip.on{background:var(--pri);color:#fff;border-color:var(--pri);font-weight:600}
+/* 锁定 chip（含选中项）：置灰优先于选中蓝色；选中项灰度更深，便于与未选中项区分 */
+.chip.on.lock{background:#d9dce3;border-color:#c2c6d0;color:#616778;font-weight:600;cursor:not-allowed}
 .thumb{width:66px;height:50px;border-radius:8px;background:#f6f7f9;border:1px dashed #c9cdd6;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:var(--t3);margin:0 8px 8px 0;position:relative}
 .thumb.bg-cover{cursor:pointer;text-align:center;line-height:1.4;padding:0 4px}
 .thumb.bg-cover.done{color:var(--green);background:#eef8f2;border-style:solid;border-color:#bfe3cf}
@@ -737,19 +743,19 @@ textarea.in{width:100%;height:64px;resize:none}
                   </div>
                   <div class="tbl-wrap">
                   <table class="tbl">
-                    <tr><th>商品ID</th><th>商品名称</th><th>类目</th><th>价格</th><th>库存</th><th>状态</th><th>创建时间</th><th>更新时间</th><th>操作</th></tr>
+                    <tr><th>商品ID</th><th>商品名称</th><th>类目</th><th>价格</th><th>库存</th><th>销量</th><th>状态</th><th>创建时间</th><th>更新时间</th><th>操作</th></tr>
                     <tbody id="prodRows">
-                      <tr data-st="on_sale" data-sel="1" data-pend="1"><td>100000238</td><td><div class="pcell"><span class="pthumb">🎧</span><div><b>无线蓝牙耳机 Pro</b><br><span class="pill green" style="font-size:11px">门店选品 · 3 家</span></div></div></td><td>数码配件 › 耳机</td><td class="money" style="white-space:nowrap">¥379.00 ~ ¥429.00</td><td>128</td><td><span class="pill green js-status">在售</span> <span class="pill orange" title="线上继续展示旧版，审核通过后自动更新">复审中</span><a class="pend-link" onclick="showPend('100000238')">复审内容</a></td><td>2026-10-08 14:20</td><td>2026-12-09 16:40</td><td class="op"><a onclick="storeStockTip()">门店库存</a><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">下架</a></td></tr>
-                      <tr data-st="on_sale" data-rej="1"><td>100000299</td><td><div class="pcell"><span class="pthumb">⚖️</span><div><b>智能体脂秤 家用款</b></div></div></td><td>数码配件 › 智能硬件</td><td class="money" style="white-space:nowrap">¥129.00 ~ ¥159.00</td><td>86</td><td><span class="pill green js-status">在售</span> <span class="pill red rejTag" title="修改内容未通过审核，商品继续按修改前版本在售">复审驳回</span><a class="pend-link" onclick="showPendRej('100000299',this)">复审驳回原因</a></td><td>2026-10-21 10:05</td><td>2026-12-12 09:30</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">下架</a></td></tr>
-                      <tr data-st="on_sale" data-sel="1"><td>100000176</td><td><div class="pcell"><span class="pthumb">👕</span><div><b>纯棉圆领短袖 T 恤</b><br><span class="pill green" style="font-size:11px">门店选品 · 2 家</span></div></div></td><td>服饰鞋包 › 男装 › T恤</td><td class="money" style="white-space:nowrap">¥89.00 ~ ¥119.00</td><td>543</td><td><span class="pill green js-status">在售</span></td><td>2026-09-15 10:36</td><td>2026-11-24 10:05</td><td class="op"><a onclick="storeStockTip()">门店库存</a><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">下架</a></td></tr>
-                      <tr data-st="on_sale"><td>100000402</td><td><div class="pcell"><span class="pthumb">🧴</span><div><b>氨基酸洁面泡沫</b></div></div></td><td>美妆个护 › 面部护理</td><td class="money">¥69.00 ~ ¥89.00</td><td>0</td><td><span class="pill green js-status">在售</span> <span class="pill orange soldTag" title="在售商品库存为 0，补货后自动恢复可售">售罄</span></td><td>2026-09-02 11:24</td><td>2026-11-25 09:47</td><td class="op"><a onclick="storeStockTip()">门店库存</a><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">下架</a></td></tr>
-                      <tr data-st="off_sale"><td>100000415</td><td><div class="pcell"><span class="pthumb">⌚</span><div><b>智能运动手表 S2</b></div></div></td><td>数码配件 › 智能穿戴</td><td class="money" style="white-space:nowrap">¥799.00 ~ ¥899.00</td><td>0</td><td><span class="pill gray js-status">已下架</span></td><td>2026-10-22 16:45</td><td>2026-11-23 15:41</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">上架</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
-                      <tr data-st="pending"><td>100000362</td><td><div class="pcell"><span class="pthumb">☕</span><div><b>便携保温咖啡杯</b></div></div></td><td>家居生活 › 杯具</td><td class="money">¥59.00</td><td>76</td><td><span class="pill orange js-status">审核中</span> <span class="pill blue">首次发布</span></td><td>2026-11-02 09:18</td><td>2026-11-26 09:12</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
-                      <tr data-st="rejected" data-sel="1" data-rej="商品主图含水印（右下角带店铺二维码与第三方平台标识），请更换主图后重新提交"><td>100000351</td><td><div class="pcell"><span class="pthumb">🧥</span><div><b>轻薄羽绒服 冬季款</b><br><span class="pill green" style="font-size:11px">门店选品 · 1 家</span></div></div></td><td>服饰鞋包 › 男装 › 羽绒</td><td class="money" style="white-space:nowrap">¥399.00 ~ ¥459.00</td><td>210</td><td><span class="pill red js-status">审核驳回</span><div class="rej-link" title="商品主图含水印（右下角带店铺二维码与第三方平台标识），请更换主图后重新提交" onclick="showRej(this)">查看原因</div></td><td>2026-09-28 11:02</td><td>2026-11-22 20:18</td><td class="op"><a onclick="storeStockTip()">门店库存</a><a onclick="openProdForm('phy','edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
-                      <tr data-st="pending_sale"><td>100000330</td><td><div class="pcell"><span class="pthumb">🧣</span><div><b>羊毛混纺围巾</b></div></div></td><td>服饰鞋包 › 配饰</td><td class="money">¥129.00</td><td>88</td><td><span class="pill blue js-status">待上架</span></td><td>2026-10-30 15:27</td><td>2026-11-21 14:33</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">上架</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
-                      <tr data-st="draft"><td>100000527</td><td><div class="pcell"><span class="pthumb">🧦</span><div><b>加绒保暖卫衣（草稿）</b></div></div></td><td>服饰鞋包 › 男装 › 卫衣</td><td class="money" style="white-space:nowrap">¥159.00</td><td>120</td><td><span class="pill gray js-status">草稿</span></td><td>2026-12-13 09:15</td><td>2026-12-14 18:02</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
+                      <tr data-st="on_sale" data-sel="1" data-pend="1"><td>100000238</td><td><div class="pcell"><span class="pthumb">🎧</span><div><b>无线蓝牙耳机 Pro</b><br><span class="pill green" style="font-size:11px">门店选品 · 3 家</span></div></div></td><td>数码配件 › 耳机</td><td class="money" style="white-space:nowrap">¥379.00 ~ ¥429.00</td><td>128</td><td style="white-space:nowrap" title="总销量仅统计线上渠道；门店总销量为门店渠道单独统计、不计入线上总销量"><div>总销量：1286</div><div>近30天：96</div><div style="color:var(--t3);border-top:1px solid var(--line);margin-top:3px;padding-top:3px">门店总销量：512<br>门店近30天：41</div></td><td><span class="pill green js-status">在售</span> <span class="pill orange" title="线上继续展示旧版，审核通过后自动更新">复审中</span><a class="pend-link" onclick="showPend('100000238')">复审内容</a></td><td>2026-10-08 14:20</td><td>2026-12-09 16:40</td><td class="op"><a onclick="storeStockTip(this)">门店库存</a><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">下架</a></td></tr>
+                      <tr data-st="on_sale" data-rej="1"><td>100000299</td><td><div class="pcell"><span class="pthumb">⚖️</span><div><b>智能体脂秤 家用款</b></div></div></td><td>数码配件 › 智能硬件</td><td class="money" style="white-space:nowrap">¥129.00 ~ ¥159.00</td><td>86</td><td style="white-space:nowrap"><div>总销量：214</div><div>近30天：37</div></td><td><span class="pill green js-status">在售</span> <span class="pill red rejTag" title="修改内容未通过审核，商品继续按修改前版本在售">复审驳回</span><a class="pend-link" onclick="showPendRej('100000299',this)">复审驳回原因</a></td><td>2026-10-21 10:05</td><td>2026-12-12 09:30</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">下架</a></td></tr>
+                      <tr data-st="on_sale" data-sel="1"><td>100000176</td><td><div class="pcell"><span class="pthumb">👕</span><div><b>纯棉圆领短袖 T 恤</b><br><span class="pill green" style="font-size:11px">门店选品 · 2 家</span></div></div></td><td>服饰鞋包 › 男装 › T恤</td><td class="money" style="white-space:nowrap">¥89.00 ~ ¥119.00</td><td>543</td><td style="white-space:nowrap" title="总销量仅统计线上渠道；门店总销量为门店渠道单独统计、不计入线上总销量"><div>总销量：543</div><div>近30天：86</div><div style="color:var(--t3);border-top:1px solid var(--line);margin-top:3px;padding-top:3px">门店总销量：168<br>门店近30天：22</div></td><td><span class="pill green js-status">在售</span></td><td>2026-09-15 10:36</td><td>2026-11-24 10:05</td><td class="op"><a onclick="storeStockTip(this)">门店库存</a><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">下架</a></td></tr>
+                      <tr data-st="on_sale"><td>100000402</td><td><div class="pcell"><span class="pthumb">🧴</span><div><b>氨基酸洁面泡沫</b></div></div></td><td>美妆个护 › 面部护理</td><td class="money">¥69.00 ~ ¥89.00</td><td>0</td><td style="white-space:nowrap"><div>总销量：902</div><div>近30天：118</div></td><td><span class="pill green js-status">在售</span> <span class="pill orange soldTag" title="在售商品库存为 0，补货后自动恢复可售">售罄</span></td><td>2026-09-02 11:24</td><td>2026-11-25 09:47</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">下架</a></td></tr>
+                      <tr data-st="off_sale"><td>100000415</td><td><div class="pcell"><span class="pthumb">⌚</span><div><b>智能运动手表 S2</b></div></div></td><td>数码配件 › 智能穿戴</td><td class="money" style="white-space:nowrap">¥799.00 ~ ¥899.00</td><td>0</td><td style="white-space:nowrap"><div>总销量：357</div><div>近30天：12</div></td><td><span class="pill gray js-status">已下架</span></td><td>2026-10-22 16:45</td><td>2026-11-23 15:41</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">上架</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
+                      <tr data-st="pending"><td>100000362</td><td><div class="pcell"><span class="pthumb">☕</span><div><b>便携保温咖啡杯</b></div></div></td><td>家居生活 › 杯具</td><td class="money">¥59.00</td><td>76</td><td style="color:var(--t3)">-</td><td><span class="pill orange js-status">审核中</span> <span class="pill blue">首次发布</span></td><td>2026-11-02 09:18</td><td>2026-11-26 09:12</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
+                      <tr data-st="rejected" data-sel="1" data-rej="商品主图含水印（右下角带店铺二维码与第三方平台标识），请更换主图后重新提交"><td>100000351</td><td><div class="pcell"><span class="pthumb">🧥</span><div><b>轻薄羽绒服 冬季款</b><br><span class="pill green" style="font-size:11px">门店选品 · 1 家</span></div></div></td><td>服饰鞋包 › 男装 › 羽绒</td><td class="money" style="white-space:nowrap">¥399.00 ~ ¥459.00</td><td>210</td><td style="color:var(--t3)">-</td><td><span class="pill red js-status">审核驳回</span><div class="rej-link" title="商品主图含水印（右下角带店铺二维码与第三方平台标识），请更换主图后重新提交" onclick="showRej(this)">查看原因</div></td><td>2026-09-28 11:02</td><td>2026-11-22 20:18</td><td class="op"><a onclick="storeStockTip(this)">门店库存</a><a onclick="openProdForm('phy','edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
+                      <tr data-st="pending_sale"><td>100000330</td><td><div class="pcell"><span class="pthumb">🧣</span><div><b>羊毛混纺围巾</b></div></div></td><td>服饰鞋包 › 配饰</td><td class="money">¥129.00</td><td>88</td><td style="color:var(--t3)">-</td><td><span class="pill blue js-status">待上架</span></td><td>2026-10-30 15:27</td><td>2026-11-21 14:33</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a onclick="shelf(this)">上架</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
+                      <tr data-st="draft"><td>100000527</td><td><div class="pcell"><span class="pthumb">🧦</span><div><b>加绒保暖卫衣（草稿）</b></div></div></td><td>服饰鞋包 › 男装 › 卫衣</td><td class="money" style="white-space:nowrap">¥159.00</td><td>120</td><td style="color:var(--t3)">-</td><td><span class="pill gray js-status">草稿</span></td><td>2026-12-13 09:15</td><td>2026-12-14 18:02</td><td class="op"><a onclick="openProdForm('phy','edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'prod',true)">删除</a></td></tr>
                     </tbody>
-                    <tbody><tr id="prodEmpty" style="display:none"><td colspan="9" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的商品</td></tr></tbody>
+                    <tbody><tr id="prodEmpty" style="display:none"><td colspan="10" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的商品</td></tr></tbody>
                   </table>
                   </div>
                   <div style="font-size:12px;color:var(--t3);margin-top:10px" id="prodCount"></div>
@@ -801,6 +807,44 @@ textarea.in{width:100%;height:64px;resize:none}
                   </div>
                   <div style="font-size:12px;color:var(--t3);margin-top:10px" id="rcbCount"></div>
                 </div>
+              </div>
+            </section>
+
+            <!-- ===== 门店库存（二级页：商品列表「门店库存」进入，按门店分组查看各规格库存与销量） ===== -->
+            <section class="page" id="pg-storestock">
+              <div class="card">
+                <div class="tool-row" style="margin-bottom:2px">
+                  <a class="back-link" onclick="ssBack()">‹ 返回商品列表</a>
+                </div>
+                <div class="tbl-wrap" style="margin-top:10px">
+                  <table class="tbl fit">
+                    <tr><th style="width:90px">缩略图</th><th>商品信息</th><th style="width:180px">售价</th><th style="width:110px">销量</th></tr>
+                    <tbody><tr>
+                      <td><span class="pthumb" id="ssIcon" style="font-size:26px">🎧</span></td>
+                      <td><b id="ssName">—</b></td>
+                      <td class="money" id="ssPrice">—</td>
+                      <td id="ssSales">—</td>
+                    </tr></tbody>
+                  </table>
+                </div>
+                <div class="search-row" style="margin-top:14px">
+                  <span class="lb">门店名称</span>
+                  <input class="mini-in" id="ssKw" placeholder="输入门店名称/ID" style="width:190px">
+                  <span class="lb">库存状态</span>
+                  <select class="mini-sel" id="ssStockSt"><option value="">全部状态</option><option>正常</option><option>预警</option><option>缺货</option></select>
+                  <span class="lb">上下架状态</span>
+                  <select class="mini-sel" id="ssShelfSt"><option value="">全部状态</option><option>上架</option><option>下架</option></select>
+                  <button class="btn btn-primary" onclick="ssRender()">查询</button>
+                  <button class="btn btn-ghost" onclick="ssReset()">重置</button>
+                </div>
+                <div class="tbl-wrap" style="margin-top:10px">
+                  <table class="tbl fit">
+                    <tr><th>最近上架时间</th><th>规格</th><th>当前库存</th><th>近7日销量</th><th>近14日销量</th><th>近30日销量</th><th>预计可售天数</th><th>库存状态</th><th>规格状态</th></tr>
+                    <tbody id="ssRows"></tbody>
+                    <tbody><tr id="ssEmpty" style="display:none"><td colspan="9" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的门店库存记录</td></tr></tbody>
+                  </table>
+                </div>
+                <div id="ssPg" style="display:flex;justify-content:flex-end;margin-top:10px"></div>
               </div>
             </section>
 
@@ -915,7 +959,7 @@ textarea.in{width:100%;height:64px;resize:none}
                   </div>
                   <div class="tool-row">
                     <div class="tabs" style="margin-bottom:0">
-                      <span class="on" data-st="all" onclick="tabClick(this,'afs')">全部(16)</span><span data-st="pending" onclick="tabClick(this,'afs')">待处理(6)</span><span data-st="mid" onclick="tabClick(this,'afs')">处理中(1)</span><span data-st="wait_return" onclick="tabClick(this,'afs')">待寄回(1)</span><span data-st="returned" onclick="tabClick(this,'afs')">已寄回(2)</span><span data-st="done" onclick="tabClick(this,'afs')">已完结(3)</span><span data-st="rejected" onclick="tabClick(this,'afs')">已拒绝(1)</span><span data-st="user_cancel" onclick="tabClick(this,'afs')">用户取消(1)</span>
+                      <span class="on" data-st="all" onclick="tabClick(this,'afs')">全部(16)</span><span data-st="pending" onclick="tabClick(this,'afs')">待处理(6)</span><span data-st="mid" onclick="tabClick(this,'afs')">补发中(1)</span><span data-st="wait_return" onclick="tabClick(this,'afs')">待寄回(1)</span><span data-st="returned" onclick="tabClick(this,'afs')">已寄回(3)</span><span data-st="done" onclick="tabClick(this,'afs')">已完结(3)</span><span data-st="rejected" onclick="tabClick(this,'afs')">已拒绝(1)</span><span data-st="user_cancel" onclick="tabClick(this,'afs')">用户取消(1)</span>
                     </div>
                   </div>
                   <div class="tbl-wrap">
@@ -936,8 +980,8 @@ textarea.in{width:100%;height:64px;resize:none}
                       <tr data-st="returned" data-gr="processing" data-type="return" data-aid="SH261123004" data-ord="2026111300008" data-prod="羊毛混纺围巾" data-ty="退货退款" data-amt="¥129.00" data-tm="11-23 09:31"><td><div class="pcell"><span class="pthumb">🧣</span><div><b>羊毛混纺围巾</b><br><span class="pmut">驼色 ×1　¥129.00</span></div></div></td><td>赵**<br><span class="pmut">ID：2066302874</span><br><span class="pmut">133****9012</span></td><td>退款金额：<b>¥129.00</b></td><td><span class="pmut">退回：</span>申通 ST2656331101<br><span class="pmut">寄出：</span>-</td><td class="afs-note">验货时留意吊牌是否已拆，影响二次销售需拍照留证</td><td class="op"><div class="om-op"><a onclick="afsConfirmRecv(this)">确认收货并退款</a><a class="gray" onclick="afsDetail(this)">详情</a></div></td></tr>
                       <tr class="ord-head afs-head" data-st="returned" data-gr="processing" data-aid="SH261123010"><td colspan="5"><div class="om-row"><span><span class="pill gray">换货</span><span class="pill blue js-status">已寄回</span></span><span><em>售后单号</em>SH261123010</span><span><em>关联订单号</em><a onclick="afsJumpOrder('2026111200011')">2026111200011</a></span><span><em>申请时间</em>2026-11-23 16:08</span></div></td></tr>
                       <tr data-st="returned" data-gr="processing" data-type="exchange" data-aid="SH261123010" data-ord="2026111200011" data-prod="无线蓝牙耳机 Pro" data-ty="换货" data-ex="釉白" data-amt="" data-tm="11-23 16:08"><td><div class="pcell"><span class="pthumb">🎧</span><div><b>无线蓝牙耳机 Pro</b><br><span class="pmut">曜石黑 ×1　¥299.00</span></div></div></td><td>孙**<br><span class="pmut">ID：2077201456</span><br><span class="pmut">151****8012</span></td><td>退款金额：<b>-</b></td><td><span class="pmut">退回：</span>顺丰 SF1244567802<br><span class="pmut">寄出：</span>-</td><td class="afs-note">-</td><td class="op"><div class="om-op"><a onclick="afsConfirmRecv(this)">确认收货并寄出</a><a class="gray" onclick="afsDetail(this)">详情</a></div></td></tr>
-                      <tr class="ord-head afs-head" data-st="exchanging" data-gr="processing" data-aid="SH261122005"><td colspan="5"><div class="om-row"><span><span class="pill gray">换货</span><span class="pill blue js-status">换货中</span></span><span><em>售后单号</em>SH261122005</span><span><em>关联订单号</em><a onclick="afsJumpOrder('2026111200012')">2026111200012</a></span><span><em>申请时间</em>2026-11-22 10:15</span></div></td></tr>
-                      <tr data-st="exchanging" data-gr="processing" data-type="exchange" data-aid="SH261122005" data-ord="2026111200012" data-prod="纯棉圆领 T 恤" data-ty="换货" data-ex="白色 L" data-amt="" data-tm="11-22 10:15"><td><div class="pcell"><span class="pthumb">👕</span><div><b>纯棉圆领 T 恤</b><br><span class="pmut">白色 M ×1　¥89.00</span></div></div></td><td>周**<br><span class="pmut">ID：2105835900</span><br><span class="pmut">138****3322</span></td><td>退款金额：<b>-</b></td><td><span class="pmut">退回：</span>圆通 YT7688991166<br><span class="pmut">寄出：</span>-</td><td class="afs-note">-</td><td class="op"><div class="om-op"><a onclick="afsSendOut(this)">寄出商品</a><a class="gray" onclick="afsDetail(this)">详情</a></div></td></tr>
+                      <tr class="ord-head afs-head" data-st="returned" data-gr="processing" data-aid="SH261122005"><td colspan="5"><div class="om-row"><span><span class="pill gray">换货</span><span class="pill blue js-status">已寄回</span></span><span><em>售后单号</em>SH261122005</span><span><em>关联订单号</em><a onclick="afsJumpOrder('2026111200012')">2026111200012</a></span><span><em>申请时间</em>2026-11-22 10:15</span></div></td></tr>
+                      <tr data-st="returned" data-gr="processing" data-type="exchange" data-aid="SH261122005" data-ord="2026111200012" data-prod="纯棉圆领 T 恤" data-ty="换货" data-ex="白色 L" data-amt="" data-tm="11-22 10:15"><td><div class="pcell"><span class="pthumb">👕</span><div><b>纯棉圆领 T 恤</b><br><span class="pmut">白色 M ×1　¥89.00</span></div></div></td><td>周**<br><span class="pmut">ID：2105835900</span><br><span class="pmut">138****3322</span></td><td>退款金额：<b>-</b></td><td><span class="pmut">退回：</span>圆通 YT7688991166<br><span class="pmut">寄出：</span>-</td><td class="afs-note">-</td><td class="op"><div class="om-op"><a onclick="afsConfirmRecv(this)">确认收货并寄出</a><a class="gray" onclick="afsDetail(this)">详情</a></div></td></tr>
                       <tr class="ord-head afs-head" data-st="reissuing" data-gr="processing" data-aid="SH261121006"><td colspan="5"><div class="om-row"><span><span class="pill gray">补发</span><span class="pill blue js-status">补发中</span></span><span><em>售后单号</em>SH261121006</span><span><em>关联订单号</em><a onclick="afsJumpOrder('2026111100013')">2026111100013</a></span><span><em>申请时间</em>2026-11-21 18:47</span></div></td></tr>
                       <tr data-st="reissuing" data-gr="processing" data-type="reissue" data-aid="SH261121006" data-ord="2026111100013" data-prod="智能运动手表 S2" data-ty="补发" data-amt="" data-tm="11-21 18:47"><td><div class="pcell"><span class="pthumb">⌚</span><div><b>智能运动手表 S2</b><br><span class="pmut">曜石黑 ×1　¥899.00</span></div></div></td><td>吴**<br><span class="pmut">ID：2104471902</span><br><span class="pmut">135****6688</span></td><td>退款金额：<b>-</b></td><td><span class="pmut">退回：</span>-<br><span class="pmut">寄出：</span>-</td><td class="afs-note">已与买家电话确认寄回原订单地址，仓库拣货中</td><td class="op"><div class="om-op"><a onclick="afsSendOut(this)">寄出商品</a><a class="gray" onclick="afsDetail(this)">详情</a></div></td></tr>
                       <tr class="ord-head afs-head" data-st="done" data-gr="done" data-aid="SH261114012"><td colspan="5"><div class="om-row"><span><span class="pill gray">补发</span><span class="pill green js-status">已完结</span></span><span><em>售后单号</em>SH261114012</span><span><em>关联订单号</em><a onclick="afsJumpOrder('2026111400012')">2026111400012</a></span><span><em>申请时间</em>2026-11-14 10:05</span></div></td></tr>
@@ -1017,8 +1061,9 @@ textarea.in{width:100%;height:64px;resize:none}
                   <tr><th>券名称</th><th>券类型</th><th>状态</th><th>优惠</th><th>适用范围</th><th>领取时间</th><th>创建时间</th><th>每人限领</th><th>已领取 / 已使用</th><th>场景设计</th><th>操作</th></tr>
                   <tbody id="cpnRows">
                     <tr data-st="pending"><td>双十二满 199 减 30 券</td><td><span class="pill red">店铺满减券</span></td><td><span class="pill orange js-status">待审核</span></td><td>减 ¥30</td><td>全店商品 · 满 199 可用</td><td>12-12 ~ 12-20 · 领取后 10 天内可用</td><td>2026-12-02 10:20</td><td>1 张</td><td>0 / 0</td><td>商品详情页 · 店铺页领券中心</td><td class="op"><a onclick="openCpnForm('edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'cpn')">删除</a></td></tr>
-                    <tr data-st="rejected"><td>冬季新品 8 折券</td><td><span class="pill red">店铺满减券</span></td><td><span class="pill red js-status">审核驳回</span><div class="rej-link" title="券名称「冬季新品 8 折券」与实际优惠（满 100 减 50）不一致，请修改券名称后重新提交" onclick="showRej(this)">查看原因</div></td><td>减 ¥50</td><td>全店商品 · 满 100 可用</td><td>12-05 ~ 12-15 · 领取后 7 天内可用</td><td>2026-12-01 09:30</td><td>1 张</td><td>0 / 0</td><td>商品详情页 · 店铺页领券中心</td><td class="op"><a onclick="openCpnForm('edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'cpn')">删除</a></td></tr>
-                    <tr data-st="waitpub" data-total="限量 300 张"><td>周一福利满 59 减 10 券</td><td><span class="pill red">店铺满减券</span></td><td><span class="pill orange js-status">待发布</span></td><td>减 ¥10</td><td>全店商品 · 满 59 可用</td><td>12-08 ~ 12-14 · 领取后 7 天内可用</td><td>2026-12-04 15:42</td><td>1 张</td><td>0 / 0</td><td>商品详情页 · 店铺页领券中心</td><td class="op"><a onclick="cpnPublish(this)">发布</a><a onclick="openCpnForm('edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'cpn')">删除</a></td></tr>
+                    <tr data-st="rejected"><td>冬季新品 8 折券</td><td><span class="pill red">店铺满减券</span></td><td><span class="pill red js-status">审核驳回</span><div class="rej-link" title="该券满 100 减 50，面额接近使用门槛的一半，优惠力度表述涉嫌虚假优惠，请调整面额或门槛后重新提交" onclick="showRej(this)">查看原因</div></td><td>减 ¥50</td><td>全店商品 · 满 100 可用</td><td>12-05 ~ 12-15 · 领取后 7 天内可用</td><td>2026-12-01 09:30</td><td>1 张</td><td>0 / 0</td><td>商品详情页 · 店铺页领券中心</td><td class="op"><a onclick="openCpnForm('edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'cpn')">删除</a></td></tr>
+                    <tr data-st="waitpub" data-total="限量 300 张"><td>周一福利满 59 减 10 券</td><td><span class="pill red">店铺满减券</span></td><td><span class="pill orange js-status">待发布</span></td><td>减 ¥10</td><td>全店商品 · 满 59 可用</td><td>12-08 ~ 12-14 · 领取后 7 天内可用 · 限量 300 张</td><td>2026-12-04 15:42</td><td>1 张</td><td>0 / 0</td><td>商品详情页 · 店铺页领券中心</td><td class="op"><a onclick="cpnPublish(this)">发布</a><a onclick="openCpnForm('edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'cpn')">删除</a></td></tr>
+                    <tr data-st="upcoming" data-total="限量 500 张"><td>周末专享满 99 减 15 券</td><td><span class="pill red">店铺满减券</span></td><td><span class="pill blue js-status">未开始</span></td><td>减 ¥15</td><td>全店商品 · 满 99 可用</td><td>12-20 ~ 12-28 · 领取后 7 天内可用 · 限量 500 张</td><td>2026-12-06 11:08</td><td>1 张</td><td>0 / 0</td><td>商品详情页 · 店铺页领券中心</td><td class="op"><a onclick="openCpnForm('edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'cpn')">删除</a><a class="danger" onclick="cpnInvalidate(this)">失效</a></td></tr>
                     <tr data-st="ongoing"><td>年末满减大促</td><td><span class="pill red">店铺满减券</span></td><td><span class="pill green js-status">进行中</span></td><td>减 ¥30</td><td>全店商品</td><td>11-20 ~ 12-20 · 领取后 7 天内可用</td><td>2026-11-19 16:20</td><td>1 张</td><td>320 / 96</td><td>商品详情页 · 店铺页领券中心</td><td class="op"><a onclick="claimRecords(this)">领取记录</a><a onclick="openCpnForm('edit',this)">编辑</a><a class="danger" onclick="cpnInvalidate(this)">失效</a></td></tr>
                     <tr data-st="ended"><td>耳机立减 50</td><td><span class="pill orange">商品立减券</span></td><td><span class="pill gray js-status">已结束</span></td><td>减 ¥50</td><td>指定商品 1 个</td><td>11-01 ~ 11-15 · 领取后 7 天内可用</td><td>2026-10-30 09:42</td><td>1 张</td><td>156 / 88</td><td>商品详情页领券入口</td><td class="op"><a onclick="claimRecords(this)">领取记录</a></td></tr>
                     <tr data-st="ongoing"><td>关注有礼</td><td><span class="pill green">店铺关注券</span></td><td><span class="pill green js-status">进行中</span></td><td>减 ¥5</td><td>全店商品 · 无门槛</td><td>活动 11-10 ~ 12-10 · 领取后 7 天内可用</td><td>2026-11-09 14:08</td><td>1 张</td><td>412 / 205</td><td>店铺页关注券入口</td><td class="op"><a onclick="claimRecords(this)">领取记录</a><a onclick="openCpnForm('edit',this)">编辑</a><a class="danger" onclick="cpnInvalidate(this)">失效</a></td></tr>
@@ -1750,19 +1795,17 @@ textarea.in{width:100%;height:64px;resize:none}
     <span class="ov-close" onclick="closeOv('ov-cpn')">×</span>
   </div>
   <div class="ov-body">
-    <div class="rev-tip eo" id="cpnRevTip" style="display:none">编辑时仅<b>券名称</b>改动需重新提交平台审核（其余字段保存即生效）；<b>券类型创建后不可修改</b>，需更换类型请新建一张券并停用当前券。</div>
     <div class="frm">
-      <h5>券类型<span class="ftag lock eo">编辑不可修改</span></h5>
+      <h5>券类型</h5>
       <div class="fctl" id="cpnTypeGrp">
         <span class="chip on" data-v="full" onclick="cpnType(this)">店铺满减券</span>
         <span class="chip" data-v="item" onclick="cpnType(this)">商品立减券</span>
         <span class="chip" data-v="follow" onclick="cpnType(this)">店铺关注券</span>
       </div>
-      <div class="hint" id="cpnTypeHint" style="margin-top:8px">买家在商品详情页领券入口、店铺页领券中心主动领取</div>
     </div>
     <div class="frm">
       <h5>基本信息</h5>
-      <div class="frow"><label class="req">券名称</label><div class="fctl"><input class="in" id="cpnName" maxlength="20" placeholder="请输入券名称" oninput="cntIn(this,'cpnNameCnt')"> <span class="cnt" id="cpnNameCnt">0/20</span><span class="ftag rev eo">改后复审</span></div></div>
+      <div class="frow"><label class="req">券名称</label><div class="fctl"><input class="in" id="cpnName" maxlength="20" placeholder="请输入券名称" oninput="cntIn(this,'cpnNameCnt')"> <span class="cnt" id="cpnNameCnt">0/20</span></div></div>
       <div class="frow"><label class="req">券面额</label><div class="fctl"><input class="in" id="cpnAmt" type="number" min="0.01" placeholder="请输入券面额（元）"></div></div>
       <div class="frow" id="cpnThRow"><label>使用门槛</label><div class="fctl">
         <span class="chip on" data-v="none" onclick="cpnTh(this)">无门槛</span>
@@ -1775,12 +1818,12 @@ textarea.in{width:100%;height:64px;resize:none}
       <div class="frow"><label class="req" id="cpnStartLb">领取开始</label><div class="fctl"><input class="in" id="cpnStart" type="datetime-local" value="2026-12-01T00:00"></div></div>
       <div class="frow"><label class="req" id="cpnEndLb">领取结束</label><div class="fctl"><input class="in" id="cpnEnd" type="datetime-local" value="2026-12-31T23:59"></div></div>
       <div class="frow" id="cpnDaysRow"><label class="req" id="cpnDaysPrefix">领取后</label><div class="fctl"><input class="in" id="cpnDays" type="number" value="7" style="width:100px"><span class="hint" id="cpnDaysSuffix">天可用，到期自动失效</span></div></div>
-      <div class="frow" id="cpnLimitRow"><label>每人限领</label><div class="fctl"><input class="in" id="cpnLimit" type="number" value="1" style="width:100px"><span id="cpnLimitUnit"> 张</span><span class="hint" id="cpnLimitHint" style="display:none">关注券每活动每人限领 1 张，不开放配置</span></div></div>
-      <div class="frow"><label>发放总量</label><div class="fctl">
+      <div class="frow" id="cpnLimitRow"><label>每人限领</label><div class="fctl"><input class="in" id="cpnLimit" type="number" value="1" style="width:100px"><span id="cpnLimitUnit"> 张</span><span class="hint" id="cpnLimitHint" style="display:none">关注券每活动每人限领 1 张</span></div></div>
+      <div class="frow"><label>发放总量</label><div class="fctl" id="cpnTotalGrp">
         <span class="chip on" data-v="unl" onclick="cpnTotal(this)">不限量</span>
         <span class="chip" data-v="lim" onclick="cpnTotal(this)">限量</span>
         <input class="in" id="cpnTotalAmt" type="number" placeholder="发放张数" style="width:110px;display:none"><span id="cpnTotalUnit" style="display:none"> 张</span>
-        <span class="hint">限量发放时领完自动结束，买家端不可再领</span>
+        <span class="hint">限量发放时领完自动结束</span>
       </div></div>
     </div>
     <div class="frm" id="cpnScopeBlk">
@@ -1824,17 +1867,15 @@ textarea.in{width:100%;height:64px;resize:none}
     <span class="ov-close" onclick="closeOv('ov-bg')">×</span>
   </div>
   <div class="ov-body">
-    <div class="rev-tip eo" id="bgRevTip" style="display:none">编辑时仅<b>活动名称</b>、<b>分享文案</b>、<b>素材图</b>与<b>活动说明</b>改动需重新提交平台审核；开始 / 结束时间、助力底价、任务有效期、活动库存与助力活动规则改动保存即生效。</div>
-    <div id="bgLockTip" class="card" style="display:none;background:#fff8e6;border-color:#f0dc84"><b style="color:#8a6a00;font-size:12px">活动进行中：仅可修改活动名称、结束时间、分享文案、素材图、助力底价、任务有效期、活动库存、助力减额与活动说明；开始时间、活动商品与参与规则已锁定。改动活动名称 / 分享文案 / 素材图 / 活动说明会重新提交平台审核（活动照常运行、通过后替换），其余字段保存即生效。</b></div>
     <div class="frm">
       <h5>基础信息</h5>
-      <div class="frow"><label class="req">活动名称</label><div class="fctl"><input class="in" id="bgName" maxlength="20" placeholder="≤20 字" oninput="cntIn(this,'bgNameCnt')"> <span class="cnt" id="bgNameCnt">0/20</span><span class="ftag rev eo">改后复审</span></div></div>
+      <div class="frow"><label class="req">活动名称</label><div class="fctl"><input class="in" id="bgName" maxlength="20" placeholder="≤20 字" oninput="cntIn(this,'bgNameCnt')"> <span class="cnt" id="bgNameCnt">0/20</span></div></div>
       <div class="frow"><label class="req">开始时间</label><div class="fctl"><input class="in" id="bgStart" type="datetime-local" value="2026-12-05T00:00"></div></div>
       <div class="frow"><label class="req">结束时间</label><div class="fctl"><input class="in" id="bgEnd" type="datetime-local" value="2026-12-12T23:59"></div></div>
-      <div class="frow"><label class="req">分享文案</label><div class="fctl"><input class="in" id="bgShare" maxlength="30" placeholder="必填，≤30 字" oninput="cntIn(this,'bgShareCnt')"> <span class="cnt" id="bgShareCnt">0/30</span><span class="ftag rev eo">改后复审</span></div></div>
+      <div class="frow"><label class="req">分享文案</label><div class="fctl"><input class="in" id="bgShare" maxlength="30" placeholder="必填，≤30 字" oninput="cntIn(this,'bgShareCnt')"> <span class="cnt" id="bgShareCnt">0/30</span></div></div>
     </div>
     <div class="frm">
-      <h5>素材图 4 张<span class="ftag rev eo">改后复审</span></h5>
+      <h5>素材图 4 张</h5>
       <div class="fctl" style="gap:16px;flex-wrap:nowrap">
         <div style="flex:none">
           <div style="font-size:12px;font-weight:600;margin-bottom:6px">邀请海报 <span class="qmark" data-tip="展示位置：用于活动弹窗的展示">?</span></div>
@@ -1893,7 +1934,7 @@ textarea.in{width:100%;height:64px;resize:none}
       <div class="hint" style="margin-top:6px">活动规则以提交时配置为准</div>
     </div>
     <div class="frm">
-      <h5>活动说明<span class="ftag rev eo">改后复审</span></h5>
+      <h5>活动说明</h5>
       <div class="rt-bar">
         <span onclick="rtCmd('bold',null,'bgDescEditor')"><b>B</b></span>
         <span onclick="rtCmd('italic',null,'bgDescEditor')"><i>I</i></span>
@@ -1921,11 +1962,10 @@ textarea.in{width:100%;height:64px;resize:none}
     <span class="ov-close" onclick="closeOv('ov-ad')">×</span>
   </div>
   <div class="ov-body">
-    <div class="rev-tip eo" id="adRevTip" style="display:none">编辑时仅<b>活动名称</b>、<b>活动图片</b>、<b>广告视频</b>改动需重新提交平台审核；链接目标、投放位置、投放日期与观看奖励改动保存即生效。</div>
     <div class="frm">
       <h5>基本信息</h5>
-      <div class="frow"><label class="req">活动名称</label><div class="fctl"><input class="in" id="adName" maxlength="20" placeholder="≤20 字，不与现有广告重复" oninput="cntIn(this,'adNameCnt')"> <span class="cnt" id="adNameCnt">0/20</span><span class="ftag rev eo">改后复审</span></div></div>
-      <div class="frow"><label class="req">活动图片</label><div class="fctl"><div class="thumb" id="adImg" onclick="adImgUp(this)">点击上传<br>552×352</div><span class="hint">上传后进入内置裁剪工具，自动裁剪适配 552×352（单张）</span><span class="ftag rev eo">改后复审</span></div></div>
+      <div class="frow"><label class="req">活动名称</label><div class="fctl"><input class="in" id="adName" maxlength="20" placeholder="≤20 字，不与现有广告重复" oninput="cntIn(this,'adNameCnt')"> <span class="cnt" id="adNameCnt">0/20</span></div></div>
+      <div class="frow"><label class="req">活动图片</label><div class="fctl"><div class="thumb" id="adImg" onclick="adImgUp(this)">点击上传<br>552×352</div><span class="hint">上传后进入内置裁剪工具，自动裁剪适配 552×352（单张）</span></div></div>
     </div>
     <div class="frm">
       <h5>链接目标</h5>
@@ -1963,7 +2003,7 @@ textarea.in{width:100%;height:64px;resize:none}
     </div>
     <div class="frm">
       <h5>广告视频与观看奖励</h5>
-      <div class="frow"><label class="req">广告视频</label><div class="fctl"><span class="pick-row" id="adVideo" style="width:260px" onclick="adVidUp()">未上传 ›</span><span class="hint">仅 MP4 · 最大 50MB · 时长 ≤60 秒 · 仅 1 个，重传即覆盖</span><span class="ftag rev eo">改后复审</span></div></div>
+      <div class="frow"><label class="req">广告视频</label><div class="fctl"><span class="pick-row" id="adVideo" style="width:260px" onclick="adVidUp()">未上传 ›</span><span class="hint">仅 MP4 · 最大 50MB · 时长 ≤60 秒 · 仅 1 个，重传即覆盖</span></div></div>
       <div class="frow"><label>观看是否获得奖励</label><div class="fctl">
         <span class="chip on" data-v="no" onclick="adReward(this)">否</span>
         <span class="chip" data-v="yes" onclick="adReward(this)">是</span>
@@ -2087,7 +2127,7 @@ var NOTES={
     {t:'待办提醒',g:'待办',p:'大屏右栏待办卡：按<b>业务与状态拆分展示 8 类待办</b>，仅展示有量的待办——<b>实物商品门店 4 类</b>：待处理售后 / 待发货订单 / 商品审核中 / 商品审核驳回；<b>本地生活门店 4 类</b>：待处理售后 / 待核销订单 / 本地生活审核中 / 本地生活审核驳回。行序：<b>售后待办最前，订单时效类次之，商品审核类沉底</b>；点击待办直达对应列表页（待核销订单直达本地生活订单视图）；<b>待办按当前门店经营业务过滤</b>，非本店业务的待办不展示（原型演示含全部 8 类，切换门店可分别查看）。'},
     {t:'商品销量 TOP5',g:'数据',p:'按<b>当前门店经营业务</b>展示销量前五：实物商品门店为商品（件数 / 销售额），本地生活门店为套餐（份数 / 核销销售额）；统计口径与所选时段一致，切换门店联动刷新。'},
     {t:'抽屉打开与关闭交互（全站通用）',g:'交互',p:'右侧抽屉（<b>订单详情 / 售后详情 / 商品编辑 / 优惠券编辑 / 广告数据等</b>）打开时，<b>后台内容区覆盖半透明遮罩、视觉聚焦抽屉</b>；<b>点击遮罩（抽屉以外区域）自动收起抽屉</b>，与右上角 ×、底部「关闭」按钮等效；抽屉之上打开的<b>二级弹窗（发货 / 物流 / 凭证预览 / 二次确认）层级高于遮罩</b>，弹窗周边点击不会误关底层抽屉；切换门店时抽屉与遮罩一并关闭。'},
-    {t:'平台审核通用机制（全站通用）',g:'规则',p:'适用于<b>优惠券 / 商品 / 助力砍价 / 广告活动</b>等需平台审核的对象，各模块「平台审核」注释只写复审字段清单与本模块差异，机制统一为五条：①<b>新建一律提交平台审核</b>，审核通过前不对外展示、买家不可参与 / 不可见；②<b>编辑按字段判定是否重审</b>——只改各模块指定的<b>「复审字段」</b>回「待审核」重新走审核，改其他字段<b>保留原状态、保存即生效</b>；③表单内复审字段以<b>「改后复审」红标</b>标注，<b>仅编辑模式展示</b>（新增整单走审核，标签无意义）；④<b>审核驳回</b>后在状态下方提供<b>「查看原因」入口</b>，按原因修改后重新提交；⑤<b>进行中改复审字段</b>提交审核期间不下架 / 不下线、线上按原版本继续运行，状态旁标注橙色<b>「改版审核中」小标</b>，通过后自动替换；<b>审核由平台侧完成，商家端只负责提交与查看结果，不提供审核入口</b>。'}
+    {t:'平台审核通用机制（全站通用）',g:'规则',p:'适用于<b>商品</b>等需平台审核的对象（<b>优惠券 / 助力砍价 / 广告活动无复审字段：审核通过后承诺字段锁定、编辑不触发审核</b>，差异见各模块「平台审核」注释），机制统一为五条：①<b>新建一律提交平台审核</b>，审核通过前不对外展示、买家不可参与 / 不可见；②<b>商品编辑按字段判定是否重审</b>——只改「复审字段」回「待审核 / 复审中」重新走审核，改其他字段<b>保留原状态、保存即生效</b>；③商品表单内复审字段以<b>「改后复审」红标</b>标注，<b>仅编辑模式展示</b>（新增整单走审核，标签无意义）；④<b>审核驳回</b>后在状态下方提供<b>「查看原因」入口</b>，按原因修改后重新提交；⑤商品改复审字段提交审核期间不下架、线上按原版本继续运行（状态标注见商品模块口径）；<b>审核由平台侧完成，商家端只负责提交与查看结果，不提供审核入口</b>。'}
   ],
   product:[
     {t:'业务隔离',g:'规则',p:'商品按<b>当前门店经营业务</b>展示对应列表：<b>实物商品门店展示实物商品</b>，<b>本地生活门店展示本地生活商品</b>（套餐类）。两套商品<b>互不混排、互不干涉</b>，发布 / 编辑入口独立，状态机两类型一致。'},
@@ -2095,6 +2135,7 @@ var NOTES={
     {t:'审核驳回原因',g:'交互',p:'实物商品与本地生活商品的驳回态<b>均在状态下方提供「查看原因」入口</b>（与优惠券 / 助力砍价 / 广告活动一致）：列表列宽有限不铺长文本，点击弹窗展示平台填写的完整驳回原因（如主图含水印、套餐内容与实拍图不符等）；<b>从驳回行点「编辑」进入表单时，浮层顶部同步回显同一条驳回原因</b>，商家可边改边看，改完点「提交审核」重新送审。<b>驳回后商品保持驳回态可反复修改重提，不占用商品额度、不影响历史销售数据</b>。'},
     {t:'售罄不是独立状态',g:'库存',p:'售罄<b>不占用状态机</b>，状态仍为「在售」：<b>在售商品全部 SKU 库存为 0</b>（本地生活为限售名额 0）时挂<b>「售罄」角标</b>并支持筛选；补货后角标自动消失，全程由库存自动触发、不经过审核。售罄商品仍可编辑、可下架。'},
     {t:'操作按钮规则',g:'交互',p:'<b>编辑</b>——全部状态商品均可编辑（草稿 / 审核中 / 审核驳回 / 待上架 / 在售 / 已下架）。<br><b>删除</b>——<b>在售商品不展示删除按钮</b>（已有销量与 C 端展示，需先下架，下架后删除按钮出现）；<b>草稿 / 审核中 / 审核驳回 / 待上架 / 已下架</b>展示删除，点击弹<b>二次确认弹窗</b>，确认后<b>移入商品回收站</b>、列表与计数同步更新（回收站规则见「商品回收站」注释）。<br><b>上架 / 下架</b>——「在售」展示「下架」，「已下架」与「待上架」展示「上架」；草稿 / 审核中 / 审核驳回无上架入口（未过审不可对外）。'},
+    {t:'销量口径',g:'数据',p:'「销量」列展示<b>总销量</b>（上架以来线上渠道售出件数）与<b>近30天销量</b>两行；<b>开启门店选品的商品</b>额外以分隔线展示两行门店数据——<b>门店总销量</b>（所有选品门店售出合计）与<b>门店近30天销量</b>（<b>门店渠道单独统计、不计入线上总销量</b>，各门店明细在门店库存 / 报表查看）；未上架商品（草稿 / 审核中 / 审核驳回）展示「-」，已下架商品保留历史销量。'},
     {t:'发布商品表单',g:'表单',biz:'phy',p:'「＋ 发布商品」进入<b>完整发布表单（右侧抽屉）</b>，类型由入口决定、页内不切换：类目为<b>级联弹窗</b>（逐级浏览 + 搜索直达叶子路径 + 底部已选路径展示）；<b>只展示商家已添加的店铺经营类目</b>，未添加的不展示、不做提示，<b>弹窗内不提供「没有类目？前往添加」入口</b>；<b>已添加未缴保证金</b>的类目可正常逐级浏览，<b>勾选到叶子类目时置灰标「未缴保证金」不可选</b>，点击提示到「店铺管理 - 保证金」缴纳。'},
     {t:'商品品牌',g:'表单',biz:'phy',p:'位于<b>基本信息下方</b>的独立区块，<b>非必填</b>（区块标题右侧标注「选填」）。<b>品牌库由平台维护</b>，商家<b>只能从库内选择、不支持手动输入</b>：点击「品牌」行打开<b>居中弹窗</b>，顶部搜索框按品牌名称<b>模糊匹配</b>，首行<b>「不设置品牌」</b>用于清除已选品牌（选填字段可随时取消选择）。库内未收录的品牌<b>不提供自助新增</b>，字段右侧提示联系平台补充品牌库。选中后回填品牌名称；新建商品默认未选择，编辑商品回显已选品牌（原型以行内 <b>data-brand</b> 暂存，列表不单独展示品牌列）。<b>品牌属展示合规字段，编辑保存后需复审</b>；<b>本地生活商品无品牌区块</b>（服务类商品不适用品牌）。'},
     {t:'规格与 SKU',g:'表单',biz:'phy',p:'规格与 SKU 在发布表单内<b>直接配置（页内区块，不弹窗）</b>：规格名 / 规格值逐行添加（规格项支持删除），系统<b>自动按笛卡尔积生成 SKU 表</b>（上限 100 个），逐行填写市场价 / 销售价 / 库存 / 重量，已填数据按组合自动保留；表单顺序为<b>添加规格 → 批量设置 → SKU 组合表</b>；批量设置<b>按应用后结果预演，有一个 SKU 不合规则整体不应用</b>（toast 提示）；<b>市场价仅用于划线价展示，销售价为实际成交价</b>；<b>同一 SKU 市场价不得低于销售价</b>（相等合法且不展示划线价），违规在区块内标红并拦截提交。'},
@@ -2109,6 +2150,11 @@ var NOTES={
     {t:'本地生活商品表单',g:'表单',biz:'local',p:'首个区块为<b>服务类目选择</b>（本地生活独立服务类目树，2 级，弹窗交互与商品类目一致）；字段：<b>售价（必填）、原价（划线价，不得低于售价）、限售数量、使用有效期（购买后 N 天内可用，默认 30）、每人限购（默认 1 份）、套餐内容</b>（明细行增删，名称 ≤20 字）；<b>无属性 / 规格 SKU / 物流区块</b>（到店核销、无物流与收货地址）。'},
     {t:'本地生活退款规则（固定）',g:'规则',biz:'local',p:'<b>未核销随时退</b>（买家自助取消，无需商家同意）、<b>券码过期自动原路退款</b>——两条固定规则不随商家配置变化；名称 / 图集 / 详情 / 套餐内容<b>改后复审</b>，售价 / 原价 / 限售 / 有效期 / 限购<b>即时生效</b>。'},
     {t:'保存与状态',g:'交互',p:'底部「<b>存草稿</b>」保存为草稿，「<b>提交审核</b>」进入审核中（首次发布带标记）；保存后返回列表并新增行。<b>「存草稿」按钮仅两种场景展示：新增商品，或编辑草稿状态的商品</b>——编辑其他状态的商品时底部只有「提交审核」，不提供存草稿（在售 / 审核中 / 驳回 / 待上架 / 已下架的编辑都是直接提交，避免误存草稿覆盖线上信息）；编辑模式按钮统一为「提交审核」，保存即按变更字段风险流转状态（见复审规则）；<b>驳回商品不单设「重新提交」入口</b>，编辑后点「提交审核」即为重新提交。'},
+  ],
+  storestock:[
+    {t:'页面入口',g:'交互',p:'商品列表中<b>开启门店选品的商品</b>在操作列展示<b>「门店库存」按钮</b>，点击进入本二级页（顶部「返回商品列表」回到原列表）；未开启门店选品的商品不展示该入口。'},
+    {t:'页面结构',g:'结构',p:'自上而下为<b>商品信息卡（缩略图 / 商品信息 / 售价 / 销量——仅展示总销量与近30天两行，与列表「销量」列的线上部分一致、不含门店销量行）→ 筛选条（门店名称 / ID 关键词、库存状态、上下架状态 + 查询 / 重置）→ 按门店分组的规格库存明细 → 分页</b>。门店分组行展示门店名称 + 门店ID，组内每行为该门店的一个规格：最近上架时间 / 规格 / 当前库存 / 近7日销量 / 近14日销量 / 近30日销量 / 预计可售天数 / 库存状态 / 规格状态；筛选只影响规格行，整组无匹配行时该门店分组整体隐藏。'},
+    {t:'统计口径',g:'数据',p:'<b>预计可售天数</b> = 当前库存 ÷（近30日销量 ÷ 30）向下取整，近30日销量为 0 时展示「——」；<b>库存状态</b>由库存自动判定（正常 / 预警 / 缺货），<b>规格状态</b>为该规格在门店的上下架状态。本页<b>仅查看不可编辑</b>，门店库存与商品总库存由系统保持一致。'},
   ],
   rcb:[
     {t:'回收站操作规则',g:'交互',p:'操作列仅<b>「恢复」「彻底删除」</b>，<b>不提供编辑与上下架</b>（暂存态需先恢复）。<b>恢复</b>——点击先弹<b>二次确认弹窗</b>（防误点）：非审核状态<b>回落删除前状态</b>（草稿 / 审核驳回 / 待上架 / 已下架），资料（类目 / 属性 / SKU / 图集 / 详情）原样保留。<b>审核中删除按审核类型分两种</b>：<b>首次提交审核</b>（来自草稿 / 审核驳回，从未上线）删除 → 恢复回<b>「草稿」</b>；<b>复审中</b>的商品（待上架 / 已下架，在售复审中不可删除）删除 → 恢复回<b>删除前状态</b>并清除复审标记；两种情况<b>审核单均已随删除关闭、需重新提交审核</b>。<b>复审驳回</b>的商品恢复后<b>保留「复审驳回」标签与「复审驳回原因」入口</b>（审核结论已出、不随删除关闭，被拒草稿一并保留，可继续重新编辑或放弃修改）。<b>彻底删除</b>——二次确认「彻底删除后商品数据不可恢复，也无法再从回收站找回」，确认后从系统移除，<b>不可撤销</b>。'}
@@ -2141,9 +2187,9 @@ var NOTES={
     {t:'业务聚合结构',g:'规则',p:'售后页<b>无业务切换 tab</b>：按<b>当前门店经营业务</b>展示对应售后单——实物商品门店展示商品售后（物流类售后），本地生活门店展示本地生活售后（券退款）。两类售后单据<b>不混排</b>，与订单管理同一套按门店业务展示的模式。'},
     {t:'侧边导航（一级菜单）',g:'导航',p:'侧边导航为<b>四个可收起一级菜单 + 数据大屏</b>：<b>经营</b>（商品管理 / 订单管理 / 运费模板 / 导出管理 / 导入管理）、<b>售后</b>（售后管理 / 退货地址）、<b>营销</b>（优惠券 / 助力砍价 / 广告活动 / 营销账户）、<b>店铺</b>（店铺信息 / 店铺装修 / 子账号管理）。<b>售后相关页面（售后管理、退货地址）独立为「售后」一级菜单</b>，不再挂在经营分组下——售后处理与退货配置是独立工作流，与商品 / 订单 / 物流模板的经营配置区分；菜单权限（RBAC）按页面粒度配置，与分组归属无关。'},
     {t:'售后列表（分组式）',g:'结构',biz:'phy',p:'列表为<b>分组式布局（一笔售后单一组，参照平台售后列表样式）</b>：<b>组头行（浅蓝底、通栏）</b>左侧展示<b>售后类型标签（黑色 / 灰色标签，不区分颜色）+ 当前状态（彩色标签区分状态）</b>、<b>售后单号</b>，<b>售后单号后直接紧跟关联订单号（蓝色链接，点击跳订单管理按单号查看）与申请时间</b>（顺序排布、不做右侧独立定位）；<b>内容行</b>列：<b>商品信息</b>（缩略图 + 名称 + 规格 × 数量 + 单价）、<b>用户信息</b>（申请人 + ID + 手机号）、<b>售后金额</b>（仅展示退款金额；换货 / 补发无退款展示「-」）、<b>物流</b>（<b>退回</b>：买家寄回物流 / <b>寄出</b>：商家寄出物流，未发生展示「-」）、<b>售后备注</b>（<b>展示最新一条</b>追加的商家备注，完整记录见详情「商家备注」区块；无备注展示「-」）；筛选区：<b>申请时间起止 + 售后单号 / 订单号 + 商品名称 + 售后类型</b>，配「查询（主按钮）/ 重置 / 导出数据」。'},
-    {t:'状态 tab 与筛选口径',g:'结构',biz:'phy',p:'状态 tab 按售后<b>状态细粒度</b>拆分并展示<b>数量徽章</b>：<b>全部(16) / 待处理(6) / 处理中(1) / 待寄回(1) / 已寄回(2) / 已完结(3) / 已拒绝(1) / 用户取消(1)</b>；<b>无「待审核」tab、无「已寄出」tab（换货 / 补发商家寄出即完结，不存在该停留态）</b>，<b>无「已关闭」状态</b>（系统不提供超时未寄回自动关单能力）。<b>分组口径</b>：「处理中」tab 合并换货中 + 补发中；<b>「已完结」= 售后流程正向完成</b>（退款到账 / 换货补发完成）；<b>「已拒绝」= 商家审核拒绝、「用户取消」= 买家申请后主动取消——两者均为独立终态 tab，不并入已完结</b>；<b>支持按售后单号 / 订单号实时搜索</b>。'},
+    {t:'状态 tab 与筛选口径',g:'结构',biz:'phy',p:'状态 tab 按售后<b>状态细粒度</b>拆分并展示<b>数量徽章</b>：<b>全部(16) / 待处理(6) / 补发中(1) / 待寄回(1) / 已寄回(3) / 已完结(3) / 已拒绝(1) / 用户取消(1)</b>；<b>无「待审核」tab、无「已寄出」tab（换货 / 补发商家寄出即完结，不存在该停留态）</b>，<b>无「已关闭」状态</b>（系统不提供超时未寄回自动关单能力）。<b>分组口径</b>：「补发中」tab 仅展示补发中的售后单（换货确认收货与寄出一步完成、无中间停留态，不设独立 tab）；<b>「已完结」= 售后流程正向完成</b>（退款到账 / 换货补发完成）；<b>「已拒绝」= 商家审核拒绝、「用户取消」= 买家申请后主动取消——两者均为独立终态 tab，不并入已完结</b>；<b>支持按售后单号 / 订单号实时搜索</b>。'},
     {t:'商品售后类型',g:'规则',biz:'phy',p:'商品售后支持四类：<b>仅退款</b>（<b>无需寄回商品</b>：未发货或已发货在途均可申请，同意后平台直接原路退款，无退货环节；已发货场景口径见「已发货订单的仅退款」）、<b>退货退款</b>（买家寄回、商家确认收货后退款）、<b>换货</b>（买家寄回后商家寄出新商品，不涉及退款）、<b>补发</b>（少件 / 漏发配件，商家补寄、买家无需寄回）。'},
-    {t:'商品售后状态机',g:'流程',biz:'phy',p:'<b>仅退款</b>：待处理 →（同意）已完成 /（拒绝）已拒绝。<b>退货退款</b>：待处理 →（同意，推送退货地址）待寄回 →（买家寄出）已寄回 →（确认收货并退款）已完成。<b>换货</b>：待处理 → 待寄回 → 已寄回 →（<b>确认收货并寄出：点击后直接弹出物流输入弹窗，确认收货 + 录入物流一步完成，寄出即转「已完结」终态</b>）；「换货中」为确认收货与寄出分离时的过渡态，标准流程可一步跳过。<b>补发</b>：待处理 →（<b>同意补发：二次确认弹窗提示寄往原订单收货地址</b>）补发中 →（寄出商品，弹物流输入弹窗，<b>寄出即转「已完结」终态</b>）。<b>换货 / 补发均为商家寄出即完结</b>——系统<b>未接入物流跟踪、监听不到签收状态</b>，寄出动作直接触发终态，不设「已寄出」中间停留态；寄出运单留存售后单供回看。<b>买家主动撤回申请 → 用户取消（终态）</b>，售后单关闭、订单继续正常履约。<b>系统不提供「超时未寄回自动关单」能力</b>：买家长时间未寄回由商家线下跟进（催寄 / 沟通后买家取消）或商家手动拒绝申请，系统不做自动关闭动作。'},
+    {t:'商品售后状态机',g:'流程',biz:'phy',p:'<b>仅退款</b>：待处理 →（同意）已完成 /（拒绝）已拒绝。<b>退货退款</b>：待处理 →（同意，推送退货地址）待寄回 →（买家寄出）已寄回 →（确认收货并退款）已完成。<b>换货</b>：待处理 → 待寄回 → 已寄回 →（<b>确认收货并寄出：点击后直接弹出物流输入弹窗，确认收货 + 录入物流一步完成，寄出即转「已完结」终态</b>，<b>不设中间停留态</b>）。<b>补发</b>：待处理 →（<b>同意补发：二次确认弹窗提示寄往原订单收货地址</b>）补发中 →（寄出商品，弹物流输入弹窗，<b>寄出即转「已完结」终态</b>）。<b>换货 / 补发均为商家寄出即完结</b>——系统<b>未接入物流跟踪、监听不到签收状态</b>，寄出动作直接触发终态，不设「已寄出」中间停留态；寄出运单留存售后单供回看。<b>买家主动撤回申请 → 用户取消（终态）</b>，售后单关闭、订单继续正常履约。<b>系统不提供「超时未寄回自动关单」能力</b>：买家长时间未寄回由商家线下跟进（催寄 / 沟通后买家取消）或商家手动拒绝申请，系统不做自动关闭动作。'},
     {t:'列表操作按钮（类型 × 状态）',g:'交互',biz:'phy',p:'<b>终态（已完结 / 已拒绝 / 用户取消）无操作入口，仅「详情」</b>。<br><b>仅退款</b>——待处理：<b>同意售后 / 拒绝售后 / 详情</b>。<br><b>退货退款</b>——待处理：<b>同意售后 / 拒绝售后 / 详情</b>；待寄回：<b>重推退货地址 / 详情</b>；已寄回：<b>确认收货并退款 / 详情</b>。<br><b>换货</b>——待处理：<b>同意售后 / 拒绝售后 / 详情</b>；待寄回：<b>同退货退款</b>；已寄回：<b>确认收货并寄出 / 详情</b>。<br><b>补发</b>——待处理：<b>同意售后 / 拒绝售后 / 详情</b>；补发中：<b>寄出商品 / 详情</b>。'},
     {t:'退货寄回规则',g:'规则',biz:'phy',p:'<b>退货退款 / 换货</b>商家同意时<b>弹出退货地址选择弹窗</b>（默认地址默认选中，支持改选），确认后将所选地址<b>以快照形式推送给买家</b>；<b>待寄回状态下可「重推退货地址」</b>再次改选重推（不改变售后状态）；买家寄出后填写物流进入「已寄回」，商家端展示买家寄回物流；<b>买家寄回后商家先验收</b>：验收通过确认收货并退款，<b>验收不通过（影响二次销售）时商家可拒绝退款并填写拒绝原因（同拒绝售后口径）</b>，买家可申请平台介入。地址选项展示<b>名称 + 完整联系电话（不脱敏）+ 所在地区 + 详细地址</b>两行结构。'},
     {t:'换货补发的库存与运费',g:'规则',p:'换货 / 补发<b>寄出商品正常扣减商品库存</b>（与销售发货同口径）；<b>寄出运费由商家承担</b>（平台规则，系统不做运费结算与展示）。'},
@@ -2160,16 +2206,16 @@ var NOTES={
     {t:'优惠分摊与售后退款口径',g:'规则',p:'<b>公式</b>：商品分摊优惠 = 优惠总额 × 商品小计 ÷ <b>分摊基数</b>（尾差计入最后一个商品）；<b>分摊基数按券类型区分</b>——全店通用券（满减券 / 关注券）为<b>订单商品总额</b>；<b>指定商品券（立减券）只在其适用范围内分摊</b>：基数 = 适用范围内商品小计合计，<b>范围外商品分摊优惠为 0、实付 = 总计（不参与分摊）</b>——否则未享受优惠的商品会被扣减实付、退款时多退；订单内无适用商品时该券下单端不可用。售后行「优惠」= 分摊优惠 × 售后数量 ÷ 购买数量；「实付」= 总计 − 优惠；<b>退款金额 = 商品实付</b>（优惠已折入实付，不重复扣减）。<br><b>例 1 · 全店通用券</b>：订单买 ¥299 耳机 + ¥29 收纳套 = ¥328，用 −¥5 关注券 → 基数 ¥328，耳机分摊 5 × 299 ÷ 328 = <b>¥4.56</b>、实付 ¥294.44，仅退款退 <b>¥294.44</b>；收纳套分摊 5 × 29 ÷ 328 = ¥0.44、实付 ¥28.56（售后不涉及它就不退）。<br><b>例 2 · 指定商品券</b>：同样订单（¥299 耳机 + ¥29 收纳套）改用<b>绑定耳机的 −¥5 立减券</b> → 分摊基数只算适用商品 ¥299，<b>耳机分摊 ¥5.00、实付 ¥294.00</b>；收纳套<b>不在券适用范围，优惠 ¥0.00、实付 ¥29.00</b>（不参与分摊；退收纳套时按实付全额退 ¥29.00，不折券款）。一笔订单 2 个商品、仅 1 个在券适用范围内即此场景；若 2 个商品都在范围内，则按各自小计占适用范围合计的比例分摊。<br><b>例 3 · 砍价</b>：砍价属订单级「其他优惠」，与券<b>同口径分摊</b>；<b>砍价活动仅支持 1 个数量、下单固定 1 件</b>——T 恤 ¥89，砍减 ¥12 → 分摊 ¥12.00、实付 ¥77.00、退款 ¥77.00（单件商品「优惠」即砍减金额，无按件均摊；按件折算仅适用于优惠券多件购买场景）。<br>换货 / 补发不退款，商品行展示同样的分摊快照；订单详情「费用明细」仍为订单级展示（优惠券 / 其他优惠 / 总计），两处口径一致。'}
   ],
   coupon:[
-    {t:'券类型',g:'规则',p:'V1 支持 3 类：<b>商品立减券</b>（绑定指定商品、下单无门槛直减）、<b>店铺满减券</b>（满 X 减 Y 全店通用）、<b>店铺关注券</b>（买家在店铺页领取的关注专享券）。<b>三类均为买家主动领取</b>，关注券的领取入口独立（见「关注券领取与限领口径」）。<b>优惠券不区分门店业务形态</b>：券的适用商品随门店业务展示。<b>券类型仅在新建时选定，编辑不可修改</b>（类型决定门槛、适用范围与领取方式，改类型本质是换一张券）——编辑态三个类型按钮置灰锁定并提示，需更换类型请新建并停用当前券。'},
+    {t:'券类型',g:'规则',p:'V1 支持 3 类：<b>商品立减券</b>（绑定指定商品、下单无门槛直减）、<b>店铺满减券</b>（满 X 减 Y 全店通用）、<b>店铺关注券</b>（买家在店铺页领取的关注专享券）。三类均为<b>买家主动领取</b>；<b>优惠券不区分门店业务形态</b>：券的适用商品随门店业务展示。<b>券类型仅在新建时选定，编辑不可修改</b>（类型决定门槛、适用范围与领取方式，改类型本质是换一张券）——编辑态三个类型按钮置灰锁定（点击不响应、不弹提示），需更换类型请新建并停用当前券。'},
     {t:'券类型差异化',g:'规则',p:'创建页切换券类型时<b>字段联动锁定</b>：<b>商品立减券</b>——「立减」即<b>无门槛直减，使用门槛锁定「无门槛」</b>（不提供满 X 选项，否则语义变成商品满减券）、适用范围锁定「指定商品」（未选商品不可保存）；<b>店铺关注券</b>——使用门槛锁定「无门槛」、适用范围锁定「全店商品」、时间文案变为「活动开始 / 活动结束」，<b>每人限领锁定 1 张（每活动每人限领 1 张，不开放配置）</b>；三类券有效期口径统一为「<b>领取后 N 天可用</b>」。'},
-    {t:'关注券领取与限领口径',g:'规则',p:'<b>主动领取型</b>（对齐淘宝 / 抖音粉丝券 / 拼多多主流做法）：买家在<b>店铺页「关注券」入口</b>领取——<b>未关注用户</b>点领先引导关注、关注成功后券自动到账；<b>已关注用户（存量粉丝）直接领取到账</b>，无需取关重关。<b>限领按「用户 × 活动」去重：每个活动每人限领 1 张</b>，同一活动不可重复领取；<b>跨活动可再领</b>——商家 10 月开过关注券、11 月又开新活动，10 月领过的老粉在新活动期间进入店铺可直接领取新券（无需取关重关，取关重关也不影响领取资格）；<b>已领取的券不因取关回收</b>，按券自身「领取后 N 天」有效期到期自动失效。限量券<b>领完即止</b>，买家端入口同步收口。'},
+    {t:'关注券领取与限领口径',g:'规则',p:'买家在<b>店铺页「关注券」入口</b>领取。<b>限领按「用户 × 活动」去重：每个活动每人限领 1 张</b>，同一活动不可重复领取；<b>跨活动可再领</b>（老粉在新活动期间可直接领取新券）；<b>已领取的券不因取关回收</b>，按券自身「领取后 N 天」有效期到期自动失效；限量券<b>领完即止</b>。'},
     {t:'表单形态（后台适配）',g:'交互',p:'新建 / 编辑优惠券与商品、砍价、广告、运费模板<b>统一为右侧半屏抽屉</b>（非居中弹窗），底部统一<b>「取消 / 保存」</b>操作栏；编辑时标题携带对象名称（如「编辑优惠券：年末满减大促」）；抽屉内的二级选择（选商品 / 类目 / SKU）仍为弹窗，不离开当前编辑上下文。'},
-    {t:'新建表单字段',g:'表单',p:'券名称 ≤20 字；券面额必填且大于 0，<b>满减券面额不得大于门槛金额</b>（满 50 减 60 拦截保存）；使用门槛<b>配置式二选一</b>（无门槛默认 / 满 X 元可用）；<b>领取开始 / 领取结束</b>两个独立时间字段必填（开始分钟固定 :00、结束分钟固定 :59，结束不得早于开始）；<b>有效期行</b>：label「领取后」+ 天数输入框 +「天可用，到期自动失效」（三类券口径统一），N 必填正整数；每人限领默认 1 张（<b>关注券锁定 1 张</b>）；<b>发放总量二选一：不限量（默认）/ 限量 N 张</b>——限量须填发放张数，<b>领完自动结束、买家端不可再领</b>（关注券面向全店粉丝发放，尤其需要总量闸口防超发）。<b>保存后提交平台审核，列表状态为「待审核」</b>，通过后按领取开始时间生效。'},
+    {t:'新建表单字段',g:'表单',p:'券名称 ≤20 字；券面额必填且大于 0，<b>满减券面额不得大于门槛金额</b>（满 50 减 60 拦截保存）；使用门槛<b>配置式二选一</b>（无门槛默认 / 满 X 元可用）；<b>领取开始 / 领取结束</b>两个独立时间字段必填（开始分钟固定 :00、结束分钟固定 :59，结束不得早于开始）；<b>有效期行</b>：label「领取后」+ 天数输入框 +「天可用，到期自动失效」（三类券口径统一），N 必填正整数；每人限领默认 1 张（<b>关注券锁定 1 张</b>）；<b>发放总量二选一：不限量（默认）/ 限量 N 张</b>——限量须填发放张数，<b>领完自动结束</b>。'},
     {t:'适用范围选品',g:'规则',p:'「指定商品」进入<b>商品选择弹窗</b>（列表按<b>当前门店经营业务</b>展示在售商品、支持多选、按名称模糊搜索），已选商品可逐个移除；<b>未选择任何商品时不可保存</b>。'},
-    {t:'平台审核',g:'规则',p:'优惠券复审字段：<b>仅「券名称」改动需重新提交平台审核</b>（名称是买家看到的优惠表述，审核对象为违禁词、绝对化用语、「X 折券」与实际面额不符等）；<b>券面额、使用门槛、适用范围、领取时间、每人限领、发放总量改动保存即生效</b>，不重审、不打回待审核，避免已经发出去的券因改个面额就整体下线。通用机制（新建必审、「改后复审」红标、驳回「查看原因」、改版审核中、无审核入口）见数据大屏「平台审核通用机制」；<b>进行中券改名提交审核期间照常发放、线上仍用原名称</b>，通过后替换为新名称。'},
+    {t:'平台审核',g:'规则',p:'<b>审核通过后进入「待发布」，由商家发布后按领取开始时间流转</b>。<b>待审核 / 审核驳回状态下全部字段可改</b>（未过审，可修复驳回问题后重新提交，保存即回「待审核」）。审核通过后可改字段（待发布、未开始、进行中）：领取结束时间、领取后 N 天有效、每人限领、适用范围、限量张数。'},
     {t:'列表与删除规则',g:'交互',p:'列表列序：券名称 → <b>券类型</b> → <b>状态</b>（紧跟券类型，便于一眼扫出可用性）→ 优惠面额 → 适用范围（全店商品 / 指定商品 N 个）→ 领取时间与「领取后 N 天内可用」→ 创建时间 → 每人限领张数 → 已领取 / 已使用张数 → <b>场景设计（置于最后一列，说明该券的投放位置与获取方式：商品详情页 / 店铺页领券中心 / 店铺页关注券入口）</b>。创建时间记录优惠券创建成功的时刻，格式为 YYYY-MM-DD HH:mm。<b>状态 7 种：待审核（橙）/ 审核驳回（红，状态下方「查看原因」入口）/ 待发布（橙，审核通过后待商家手动发布）/ 未开始（蓝）/ 进行中（绿）/ 已结束（灰）/ 已失效（灰）</b>。<b>删除规则——已有人领取的券不展示「删除」</b>（等使用期结束自动失效）；无人领取的券点击「删除」弹二次确认弹窗，确认后删除（待审核 / 审核驳回 / 待发布的券无人领取，同样可删除）。'},
-    {t:'列表状态与发布 / 失效',g:'交互',p:'状态 tab：<b>全部 / 待审核 / 审核驳回 / 待发布 / 未开始 / 进行中 / 已结束 / 已失效</b>。保存后提交平台审核，<b>审核通过后进入「待发布」，由商家手动发布</b>：待发布行点「发布」弹出发布确认弹窗，完整回显券类型、券名称、券面额、使用门槛、活动时间、有效期、限领数量、发放总数与适用商品供二次核对，确认后按<b>领取开始时间</b>判定状态：已到为「进行中」、未到为「未开始」；<b>领取结束时间过后自动流转「已结束」</b>（<b>限量券领完同样自动流转「已结束」</b>；已领取未使用的券在「领取后 N 天内可用」有效期内仍可使用，到期自动失效）；<b>未开始 / 进行中的券可手动「失效」</b>（<b>待发布尚未发放，不提供失效</b>——未发放的券直接删除即可，避免终态堆积）：失效弹窗二选一——<b>失效优惠券活动</b>（用户不能再领取该券）或<b>失效优惠券活动和所有券</b>（用户领取但未使用的券也会失效），失效后状态置「已失效」、为终态不可恢复。'},
-    {t:'操作按钮规则',g:'交互',p:'操作列按状态渲染行内按钮，<b>只渲染该状态允许的操作，不允许的直接不出现（不做置灰）</b>：<br>· <b>待审核</b>——「编辑」「删除」；<br>· <b>审核驳回</b>——「编辑」「删除」（按「查看原因」修改券名称或优惠表述后重新提交）；<br>· <b>待发布</b>——「发布」「编辑」「删除」；<br>· <b>未开始</b>——「编辑」「删除」「失效」；<br>· <b>进行中</b>——「领取记录」「编辑」「失效」（<b>不提供「删除」</b>：券已对外发放，删除会让买家手上的券失效引发纠纷，收口只能走「失效」）；<br>· <b>已结束</b>——「领取记录」；<br>· <b>已失效</b>——「领取记录」（已领未用的券仍在有效期内，记录可查）。<br><b>各按钮闸口</b>：<b>「发布」仅待发布出现</b>（审核通过后的唯一上线入口，弹窗二次核对券信息）；<b>「失效」仅未开始 / 进行中出现</b>；<b>「删除」除状态外还需「已领取 0 张」</b>，有任何领取记录即隐藏（已有人领取的券等使用期结束自动失效，不提供删除），点击弹二次确认弹窗；<b>「领取记录」仅在已有领取数据后出现</b>（待审核 / 审核驳回 / 待发布 / 未开始无人可领，不提供入口）。<b>已结束 / 已失效为终态</b>：不可撤销、不可恢复发放，不提供编辑、删除、发布、失效；<b>进行中可「编辑」</b>——改券名重走审核期间照常发放、线上仍用原名称（见「平台审核」），改面额 / 门槛 / 领取时间等经营参数保存即生效。'}
+    {t:'列表状态与发布 / 失效',g:'交互',p:'状态 tab：<b>全部 / 待审核 / 审核驳回 / 待发布 / 未开始 / 进行中 / 已结束 / 已失效</b>（过审 → 待发布 → 商家发布的流转见「平台审核」）。<b>待发布行点「发布」弹出发布确认弹窗，完整回显券类型、券名称、券面额、使用门槛、活动时间、有效期、限领数量、发放总数与适用商品供二次核对，确认后按<b>领取开始时间</b>判定状态：已到为「进行中」、未到为「未开始」；<b>领取结束时间过后自动流转「已结束」</b>（<b>限量券领完同样自动流转「已结束」</b>；已领取未使用的券在「领取后 N 天内可用」有效期内仍可使用，到期自动失效）；<b>未开始 / 进行中的券可手动「失效」</b>（<b>待发布尚未发放，不提供失效</b>——未发放的券直接删除即可，避免终态堆积）：失效弹窗二选一——<b>失效优惠券活动</b>（用户不能再领取该券）或<b>失效优惠券活动和所有券</b>（用户领取但未使用的券也会失效），失效后状态置「已失效」、为终态不可恢复。'},
+    {t:'操作按钮规则',g:'交互',p:'操作列按状态渲染行内按钮，<b>只渲染该状态允许的操作，不允许的直接不出现（不做置灰）</b>：<br>· <b>待审核</b>——「编辑」「删除」；<br>· <b>审核驳回</b>——「编辑」「删除」（按「查看原因」调整面额或门槛后重新提交，保存即回「待审核」）；<br>· <b>待发布</b>——「发布」「编辑」「删除」；<br>· <b>未开始</b>——「编辑」「删除」「失效」；<br>· <b>进行中</b>——「领取记录」「编辑」「失效」（<b>不提供「删除」</b>：券已对外发放，删除会让买家手上的券失效引发纠纷，收口只能走「失效」）；<br>· <b>已结束</b>——「领取记录」；<br>· <b>已失效</b>——「领取记录」（已领未用的券仍在有效期内，记录可查）。<br><b>各按钮闸口</b>：<b>「发布」仅待发布出现</b>（审核通过后的唯一上线入口，弹窗二次核对券信息）；<b>「失效」仅未开始 / 进行中出现</b>；<b>「删除」除状态外还需「已领取 0 张」</b>（规则见「列表与删除规则」）；<b>「领取记录」仅在已有领取数据后出现</b>（待审核 / 审核驳回 / 待发布 / 未开始无人可领，不提供入口）。<b>已结束 / 已失效为终态</b>：不可撤销、不可恢复发放，不提供编辑、删除、发布、失效；<b>进行中可「编辑」</b>，编辑生效口径见「平台审核」。'}
   ],
   claim:[
     {t:'领取记录（二级页面）',g:'结构',p:'优惠券列表行内「领取记录」进入<b>独立二级页面</b>（左侧导航仍归属「优惠券」，页面顶部提供「‹ 返回优惠券列表」）：展示<b>顾客级领取与使用明细</b>，由管理后台记录与查询，商家APP端仅展示汇总统计；支持按<b>买家昵称 / 手机号、订单编号</b>搜索，并可按<b>状态（已使用 / 未使用 / 已过期）</b>筛选，可一键重置筛选条件。'},
@@ -2178,11 +2224,10 @@ var NOTES={
   bargain:[
     {t:'列表列序',g:'结构',p:'活动列序：活动名称 → <b>状态（紧跟活动名称，扫活动列表时先看状态判断能否操作）</b> → 活动商品 → 底价 → 活动时间 → 活动库存 → 参与中 · 已成交 → <b>创建时间（置于操作前最后一列，用于追溯活动建立时间，格式 YYYY-MM-DD HH:mm）</b> → 操作。'},
     {t:'砍价状态集合',g:'交互',p:'活动状态 7 种：<b>待审核（橙，仅商家可见、买家不可参与） / 审核驳回（红，状态下方「查看原因」入口） / 待发布（审核通过未发布，仅商家可见） / 未开始（已发布、开始时间未到） / 进行中 / 已结束（超过结束时间自动流转） / 已终止（商家手动终止）</b>；进行中活动<b>库存砍完</b>时展示橙色<b>「已砍完」小标</b>（新买家暂不可发起，已参与任务不受影响）。'},
-    {t:'平台审核',g:'规则',p:'助力砍价复审字段：<b>仅「活动名称」「分享文案」「素材图」「活动说明」改动需重新提交平台审核</b>（均为买家端可见的传播与展示内容，审核对象为违禁词、绝对化用语如「全网最低价」、与实际优惠不符的表述、素材含水印或未授权品牌标识）；<b>开始 / 结束时间、助力底价、任务有效期、活动库存、助力活动规则与活动规则改动保存即生效</b>，不重审。<b>审核通过后进入「待发布」</b>，由商家发布后按开始时间流转。通用机制（新建必审、「改后复审」红标、驳回「查看原因」、改版审核中、无审核入口）见数据大屏「平台审核通用机制」。'},
-    {t:'操作按钮规则',g:'交互',p:'操作列按状态渲染行内按钮，<b>只渲染该状态允许的操作，不允许的直接不出现（不做置灰）</b>：<br>· <b>待审核</b>——「编辑」「删除」；<br>· <b>审核驳回</b>——「编辑」「删除」（按「查看原因」修改活动名称或配置后重新提交）；<br>· <b>待发布</b>——「发布」「编辑」「删除」；<br>· <b>未开始</b>——「编辑」「删除」；<br>· <b>进行中</b>——「数据」「编辑」「终止」（<b>不提供「删除」</b>：已有用户参与，删除会让 C 端活动页失效引发纠纷，要停只能「终止」）；<br>· <b>已结束</b>——「数据」；<br>· <b>已终止</b>——「数据」。<br><b>各按钮口径</b>：<b>「发布」仅待发布出现</b>——审核通过后由商家开启，发布后买家端可见可参与，按开始时间自动流转未开始 / 进行中；<b>「删除」仅待审核 / 审核驳回 / 待发布 / 未开始出现</b>（四态均未开启、无交易、无砍价任务，删除无资金损失），<b>二次确认后删除、不可恢复</b>；<b>「终止」仅进行中出现</b>——二次确认后活动立即下线、未完成的砍价任务（助力中 / 助力成功）同步置为已失效，已下单的任务与订单正常履约，<b>终止后操作列只保留「数据」</b>（不可恢复）；<b>「数据」仅进行中 / 已结束 / 已终止出现</b>——待审核 / 审核驳回 / 待发布 / 未开始无砍价任务，不提供数据入口。<b>已结束 / 已终止仅可查数</b>（砍价记录与下单记录永久保留，用于对账），不提供编辑、删除、发布、终止；<b>进行中可「编辑」</b>，可编辑范围见「编辑锁定规则」，改复审字段提交审核期间活动不下架、继续运行。'},
-    {t:'编辑锁定规则',g:'规则',p:'<b>待审核、审核驳回、待发布与未开始</b>——全部字段可编辑；保存时<b>按字段判定是否重审</b>（复审字段见「平台审核」），只改其他字段保留原状态、保存即生效；<b>进行中</b>——可修改活动名称、结束时间、分享文案、素材图、助力底价、任务有效期、<b>活动库存（可改为 0 收口：已砍完后新买家暂不可发起砍价、已参与任务不受影响，改大即追加配额）</b>、助力减额区间、活动说明；<b>开始时间、活动商品、参与规则锁定</b>，页顶展示锁定提示条，<b>活动不下架继续运行</b>，改复审字段的「改版审核中」处理见「平台审核」；底价与任务有效期修改后，<b>修改前已参与的任务按参与时配置执行</b>。'},
+    {t:'平台审核',g:'规则',p:'<b>审核通过后进入「待发布」</b>，由商家发布后按开始时间流转。<br><b>待审核、审核驳回支持全字段编辑</b>：待审核保存后状态不变；审核驳回修改后保存即回「待审核」并清除「查看原因」入口。<b>审核通过后可改字段（待发布、未开始、进行中）：结束时间、助力底价、任务有效期、活动库存、助力减额区间</b>；保存即生效、状态保持不变、活动照常运行，<b>底价与任务有效期修改后，修改前已参与的任务按参与时配置执行</b>。'},
+    {t:'操作按钮规则',g:'交互',p:'操作列按状态渲染行内按钮，<b>只渲染该状态允许的操作，不允许的直接不出现（不做置灰）</b>：<br>· <b>待审核</b>——「编辑」「删除」；<br>· <b>审核驳回</b>——「编辑」「删除」（按「查看原因」修改活动名称或配置后重新提交）；<br>· <b>待发布</b>——「发布」「编辑」「删除」；<br>· <b>未开始</b>——「编辑」「删除」；<br>· <b>进行中</b>——「数据」「编辑」「终止」（<b>不提供「删除」</b>：已有用户参与，删除会让 C 端活动页失效引发纠纷，要停只能「终止」）；<br>· <b>已结束</b>——「数据」；<br>· <b>已终止</b>——「数据」。<br><b>各按钮口径</b>：<b>「发布」仅待发布出现</b>——审核通过后由商家开启，发布后买家端可见可参与，按开始时间自动流转未开始 / 进行中；<b>「删除」仅待审核 / 审核驳回 / 待发布 / 未开始出现</b>（四态均未开启、无交易、无砍价任务，删除无资金损失），<b>二次确认后删除、不可恢复</b>；<b>「终止」仅进行中出现</b>——二次确认后活动立即下线、未完成的砍价任务（助力中 / 助力成功）同步置为已失效，已下单的任务与订单正常履约，<b>终止后操作列只保留「数据」</b>（不可恢复）；<b>「数据」仅进行中 / 已结束 / 已终止出现</b>——待审核 / 审核驳回 / 待发布 / 未开始无砍价任务，不提供数据入口。<b>已结束 / 已终止仅可查数</b>（砍价记录与下单记录永久保留，用于对账），不提供编辑、删除、发布、终止；<b>进行中可「编辑」</b>，编辑规则见「平台审核」。'},
     {t:'活动规则（自动生成）',g:'表单',p:'<b>只读文本，按上方活动配置自动生成</b>（编辑已有活动时按该活动已保存的时间、商品、底价与好友类型配置回填并重新生成），位于「活动说明」上方，展示在买家端活动页供顾客查看，<b>商家不可编辑</b>：包含活动时间、活动商品与助力底价、参与方式（各好友类型的助力减额区间）、可助力好友、下单时限（任务有效期）、活动库存与售后退款说明；<b>「未助力到底价可下单」选「是」时</b>补充未减至底价可按当前砍至价格下单的说明；<b>参与门槛开启时</b>补充门槛商品与累计实付金额。<b>配置修改后规则实时刷新</b>；活动时间、活动商品、助力底价与可助力好友类型未配置齐时，区块内展示配置引导提示。'},
-    {t:'创建表单要点',g:'表单',p:'活动名称 ≤20 字；起止时间<b>精确到分钟</b>（开始时刻取该分钟第 0 秒、结束时刻取该分钟第 59 秒）；分享文案必填 ≤30 字；<b>素材图 4 张</b>：邀请海报 251*160 / 活动背景 375*239 / 详情背景 375*239 / 活动分享图 500*400，<b>每张小于 500KB</b>，内置裁剪，点击缩略图上传或替换（素材变更属展示内容改动，编辑保存后需复审）；<b>每张图标题带「?」悬浮提示展示位置</b>——邀请海报=活动弹窗展示、活动背景=活动详情页与参与者活动详情页、详情背景=助力详情页与好友助力页、活动分享图=微信链接分享页；<b>一个活动仅一个商品</b>（<b>实物商品选定后在弹窗内继续选择砍价规格</b>：弹窗下方按规格组单选 chips，<b>选规格过程中实时展示「当前规格价格：¥XX.XX」（随每次点选刷新，与回显卡片同一张 SKU 价格表）</b>，确认后回填「商品名（颜色：X / 尺码：Y）」；<b>本地生活无规格概念，选定直接回填</b>）——<b>选品弹窗为「筛选栏 + 表格」样式，<b>营销模块全统一</b>（优惠券指定商品 / 广告链接商品 / 砍价活动商品 / 参与门槛与助力好友指定商品均为同一样式）</b>：筛选栏（状态 / 商品名称与 ID 搜索 / 查询 / 重置），表格列＝商品信息（缩略图 + 名称 + ID）/ <b>类目（完整路径）</b> / <b>价格（区间＝该商品最低规格价-最高规格价，单规格展示单值）</b> / 状态，<b>下架商品灰显不可选</b>，选中后点「确认」回填（多选场景勾选多个）；弹窗<b>无业务 tab、不展示业务说明文案</b>，列表按当前门店经营业务展示对应在售商品（口径仅承载于本注释）；<b>选择后表单内以商品卡片回显</b>（商品图片 / 名称 / 类目 / ID / 价格），<b>价格紧随商品名称同行展示、与名称同字号</b>（次行为类目与 ID，不再重复价格）。<b>价格展示口径：砍价活动商品在弹窗内已选定具体规格，卡片直接展示该规格售价（如「¥79.00」）而非价格区间；优惠券指定商品、广告链接商品、参与门槛与助力好友指定商品为多选场景、未落到具体规格，展示价格区间（单规格为单值）</b>——<b>单选场景点击卡片可重新选择，多选场景卡片可单个移除、「＋ 选择商品」可追加或重新选择</b>；<b>活动库存与商品实际库存不挂钩</b>（商家自定义配额，新建须 ≥1；<b>进行中编辑可改为 0 收口</b>——已砍完后新买家暂不可发起、已参与任务不受影响，改大即追加配额）；助力底价须低于规格售价；<b>参与门槛选「购买过指定商品」时须多选指定商品并填写「指定商品消费满 X 元」（必填且 >0）——门槛由购买 + 金额双条件解锁：仅统计活动时间内购买指定商品的累计实付金额，活动开始前与结束后的购买不计入</b>；可助力好友类型在<b>表单内直接配置（不再使用独立设置弹窗，字段口径与 APP 端一致）</b>：新用户 / 有消费的老用户 / 购买过指定商品的老用户<b>至少启用一种</b>，每种设助力减额区间（区间内随机减）。<b>新用户须二选一口径</b>：「从未进入过小程序的用户」（默认，展示「单份商品最多邀请 N 个新用户助力，填 0 则不限」配置）或「未助力过的用户」（<b>选择后邀请上限配置隐藏</b>——无小程序进入记录才需要限新客份数，未助力过的人可以是老客，不限份数）；<b>有消费的老用户须填消费门槛</b>「用户总计有效消费满 X 元，判定为有消费的老用户」（必填且 >0）；「购买过指定商品的老用户」须选择指定商品；<b>活动说明为富文本编辑器</b>（与商品详情同款工具栏：加粗 / 斜体 / 下划线 / 删除线 / 标题 / 列表 / 居中 / 插图 / 清除格式），支持图文混排、图片宽度自适应 750px、内容禁止第三方链接与联系方式；非必填。'},
+    {t:'创建表单要点',g:'表单',p:'活动名称 ≤20 字且不与现有活动重复；起止时间<b>精确到分钟</b>（开始时刻取该分钟第 0 秒、结束时刻取该分钟第 59 秒）；分享文案必填 ≤30 字；<b>素材图 4 张</b>：邀请海报 251*160 / 活动背景 375*239 / 详情背景 375*239 / 活动分享图 500*400，<b>每张小于 500KB</b>，内置裁剪，点击缩略图上传或替换；<b>每张图标题带「?」悬浮提示展示位置</b>——邀请海报=活动弹窗展示、活动背景=活动详情页与参与者活动详情页、详情背景=助力详情页与好友助力页、活动分享图=微信链接分享页；<b>一个活动仅一个商品</b>（<b>实物商品选定后在弹窗内继续选择砍价规格</b>：弹窗下方按规格组单选 chips，<b>选规格过程中实时展示「当前规格价格：¥XX.XX」（随每次点选刷新，与回显卡片同一张 SKU 价格表）</b>，确认后回填「商品名（颜色：X / 尺码：Y）」；<b>本地生活无规格概念，选定直接回填</b>）——<b>选品弹窗为「筛选栏 + 表格」样式，<b>营销模块全统一</b>（优惠券指定商品 / 广告链接商品 / 砍价活动商品 / 参与门槛与助力好友指定商品均为同一样式）</b>：筛选栏（状态 / 商品名称与 ID 搜索 / 查询 / 重置），表格列＝商品信息（缩略图 + 名称 + ID）/ <b>类目（完整路径）</b> / <b>价格（区间＝该商品最低规格价-最高规格价，单规格展示单值）</b> / 状态，<b>下架商品灰显不可选</b>，选中后点「确认」回填（多选场景勾选多个）；弹窗<b>无业务 tab、不展示业务说明文案</b>，列表按当前门店经营业务展示对应在售商品（口径仅承载于本注释）；<b>选择后表单内以商品卡片回显</b>（商品图片 / 名称 / 类目 / ID / 价格），<b>价格紧随商品名称同行展示、与名称同字号</b>（次行为类目与 ID，不再重复价格）。<b>价格展示口径：砍价活动商品在弹窗内已选定具体规格，卡片直接展示该规格售价（如「¥79.00」）而非价格区间；优惠券指定商品、广告链接商品、参与门槛与助力好友指定商品为多选场景、未落到具体规格，展示价格区间（单规格为单值）</b>——<b>单选场景点击卡片可重新选择，多选场景卡片可单个移除、「＋ 选择商品」可追加或重新选择</b>；<b>活动库存与商品实际库存不挂钩</b>（商家自定义配额，新建须 ≥1；<b>进行中编辑可改为 0 收口</b>——已砍完后新买家暂不可发起、已参与任务不受影响，改大即追加配额）；助力底价须低于规格售价；<b>参与门槛选「购买过指定商品」时须多选指定商品并填写「指定商品消费满 X 元」（必填且 >0）——门槛由购买 + 金额双条件解锁：仅统计活动时间内购买指定商品的累计实付金额，活动开始前与结束后的购买不计入</b>；可助力好友类型在<b>表单内直接配置（不再使用独立设置弹窗，字段口径与 APP 端一致）</b>：新用户 / 有消费的老用户 / 购买过指定商品的老用户<b>至少启用一种</b>，每种设助力减额区间（区间内随机减）。<b>新用户须二选一口径</b>：「从未进入过小程序的用户」（默认，展示「单份商品最多邀请 N 个新用户助力，填 0 则不限」配置）或「未助力过的用户」（<b>选择后邀请上限配置隐藏</b>——无小程序进入记录才需要限新客份数，未助力过的人可以是老客，不限份数）；<b>有消费的老用户须填消费门槛</b>「用户总计有效消费满 X 元，判定为有消费的老用户」（必填且 >0）；「购买过指定商品的老用户」须选择指定商品；<b>活动说明为富文本编辑器</b>（与商品详情同款工具栏：加粗 / 斜体 / 下划线 / 删除线 / 标题 / 列表 / 居中 / 插图 / 清除格式），支持图文混排、图片宽度自适应 750px、内容禁止第三方链接与联系方式；非必填。'},
     {t:'砍价数量限制',g:'规则',p:'一个砍价活动绑定一个商品规格，<b>每次砍价仅支持 1 个数量、下单固定 1 件</b>（不支持多件合并砍）；订单金额 = 规格售价 − 累计砍减金额，售后优惠分摊即砍减金额本身、无按件均摊。'}
   ],
   bgdata:[
@@ -2194,13 +2239,13 @@ var NOTES={
   ad:[
     {t:'列表列序',g:'结构',p:'活动列序：活动名称 → <b>状态（紧跟活动名称）</b> → 投放位置 → 链接目标 → 投放日期 → 观看奖励 → 消耗 → <b>创建时间（置于操作前最后一列，格式 YYYY-MM-DD HH:mm）</b> → 操作。'},
     {t:'广告状态集合',g:'交互',p:'活动状态 6 种：<b>待审核（橙，仅商家可见、买家不可见） / 审核驳回（红，状态下方「查看原因」入口） / 待投放（审核通过未投放） / 投放中（买家可观看与参与） / 已结束 / 已终止（商家手动终止）</b>。<b>已结束含两种来源</b>：投放日期最后一天结束自动流转；或买家观看满时长后因<b>营销账户余额不足导致领奖失败</b>，系统强制结束。'},
-    {t:'平台审核',g:'规则',p:'广告活动复审字段：<b>仅「活动名称」「活动图片」「广告视频」改动需重新提交平台审核</b>（三者是买家直接看到的展示物，审核对象为违禁词、绝对化用语、素材含水印或未授权品牌标识等）；<b>链接目标、投放位置、投放日期、观看时长与奖励金额改动保存即生效</b>，不重审、不打断正在跑的投放。<b>审核通过后进入「待投放」</b>，投放走列表「投放」操作。通用机制（新建必审、「改后复审」红标、驳回「查看原因」、改版审核中、无审核入口）见数据大屏「平台审核通用机制」。'},
+    {t:'平台审核',g:'规则',p:'<b>审核通过后进入「待投放」</b>，投放走列表「投放」操作。审核通过后可改字段（待投放、投放中）：<b>投放日期（已开始的日期不可取消、置灰锁定，未开始的日期可取消或新增，仍受最多 7 天约束）、观看奖励（是否获得奖励 / 观看时长 / 奖励金额）、关联助力砍价</b>，保存即生效、不打断正在跑的投放。<b>待审核 / 审核驳回状态下全部字段可改</b>，驳回修改后保存即回「待审核」。'},
     {t:'操作按钮规则',g:'交互',p:'操作列按状态渲染行内按钮，<b>只渲染该状态允许的操作，不允许的直接不出现（不做置灰）</b>：<br>· <b>待审核</b>——「编辑」「删除」；<br>· <b>审核驳回</b>——「编辑」「删除」（按「查看原因」更换素材或改名称后重新提交）；<br>· <b>待投放</b>——「投放」「编辑」「删除」；<br>· <b>投放中</b>——「编辑」「终止」，另有只读入口（<b>链接商品 →「数据」</b>、<b>链接店铺主页 →「查看」</b>）；<br>· <b>已结束</b>——只读入口（链接商品「数据」、店铺主页「查看」）；<br>· <b>已终止</b>——只读入口（链接商品「数据」、店铺主页「查看」）。<br><b>各按钮口径</b>：<b>「投放」仅待投放出现</b>——投放后买家端可见可观看，投放日期截止（最后一天 23:59:59 后）自动流转已结束；<b>「删除」仅待审核 / 审核驳回 / 待投放出现</b>（三态均未投放、无曝光无消耗，二次确认后删除、不可恢复）；<b>「终止」仅投放中出现</b>——二次确认后立即下线并置为已终止，剩余投放日期不再展示、已投放日期的展示记录保留，<b>终止后操作列切换为只读入口</b>（不提供删除，需保留展示与消耗记录用于对账）；<b>「数据」仅链接商品且已上线（投放中 / 已结束 / 已终止）的广告出现</b>——进入「广告数据」二级页查看逐笔归因订单，<b>链接店铺主页的广告与未上线的广告不提供</b>（准入口径见「广告数据」页注释）；<b>「查看」仅已上线（投放中 / 已结束 / 已终止）的广告提供</b>，打开数据概览抽屉（活动信息 + 观看数据 + 归因规则提示），<b>只读、不修改配置</b>。<b>已结束 / 已终止为终态</b>：不提供编辑、删除、投放、终止，仅可查看与查数。'},
     {t:'创建表单要点',g:'表单',p:'活动名称 ≤20 字且不重复；活动图片上传后<b>内置裁剪适配 552×352</b>（单张）；<b>链接类型二选一</b>：店铺主页 / 商品——链接商品需选<b>由谁发货</b>（物流发货 / 门店发货，选项随入驻勾选的发货方式展示；门店发货时所选商品必须已开启门店选品，商品弹窗仅展示已开启门店选品的商品）；<b>切换由谁发货联动</b>：物流发货切为门店发货时可选集合收缩——已选商品未开启门店选品自动清空、已选门店清空待重选（切换时提示）；门店发货切回物流发货时可选集合放宽，已选门店与商品均保留（仍为合法子集，无需重选）；<b>关联助力砍价（非必选）</b>——独立表单行、无论链接类型是店铺主页还是商品都始终展示，不与商品关联：点击弹窗单选「不关联」或店铺进行中的助力砍价活动，关联后买家点击广告直达该砍价活动页，未关联则按链接类型跳转。'},
     {t:'投放位置与名额',g:'规则',p:'<b>首页 / 店铺主页 / 门店页</b>三项<b>多选、至少一项</b>；<b>店铺主页为商家自有页面不限广告位</b>；首页与门店页为平台广告位<b>每日各 2 个</b>，任一所选受限位置当日投满则该日期不可选；<b>投放日期为月历形式逐日勾选</b>（已满日期置灰虚线标「已满」），<b>最多投放 7 天</b>，过去日期不可选，已选日期可移除并实时统计；切换受限位置后，已选日期中变为已满的自动移除并提示。<b>勾选「门店页」须多选线下门店（至少一家）</b>：<b>「线下门店」为下拉多选控件</b>（触发框展示「已选 N 家：门店名」摘要，下拉面板内复选勾选，点击面板外自动收起）——广告展示在所选门店的门店页，列表投放位置列标注「门店页（N 家线下门店）」；<b>链接商品时各门店展示「已选品 / 未选品」标签，门店发货仅已开启门店选品的门店可选</b>（未选品门店复选框禁用置灰、勾选会被清空，提示「门店发货仅已开启门店选品的门店可选」）；<b>「由谁发货」选「门店发货」时投放位置联动</b>：仅「门店页（平台广告位）」可选且<b>默认勾选、不可取消</b>，「首页 / 店铺主页」<b>置灰不可点</b>（点击提示原因，不隐藏选项）；切回「物流发货」解除置灰，已勾选项保留（与商家 APP 同逻辑）。'},
     {t:'广告视频与观看奖励',g:'表单',p:'视频<b>仅 MP4、最大 50MB、时长 ≤60 秒、仅 1 个</b>（重传覆盖）；<b>观看是否获得奖励</b>二选一：选「是」需填<b>用户观看时长（1-60 秒）</b>与<b>可获得奖励（0.01-5.00 元）</b>，观看满时长即得奖励（余额不足强制结束等异常流转见「广告状态集合」）。'},
     {t:'广告数据与商品归因下单',g:'数据',p:'两级数据入口：<b>①「查看」= 数据概览抽屉</b>：活动信息（投放位置 / 链接类型 / 日期 / 观看奖励 / 奖励支出）+ 观看数据（曝光次数 / 观看满时长 / 奖励支出）+ 归因规则提示（<b>不再展示归因下单汇总 KPI</b>，归因数据统一到「数据」页）；<b>②「数据」= 广告数据二级页</b>：链接商品的活动信息卡 + <b>下单订单 / 成交订单 / 成交金额</b>三项 + <b>逐笔归因订单列表</b>（可搜索、可查看单个订单）。<b>链接店铺主页时仅统计观看与主页访问提升，无归因下单</b>（「数据」入口准入口径见「广告数据」页注释）。'},
-    {t:'保存与状态',g:'交互',p:'保存校验：活动名称 / 图片 / 投放位置 / 投放日期 / 视频必填，<b>勾选「门店页」时线下门店至少选一家</b>，开启奖励时数值须在范围；保存后返回列表；<b>编辑按字段判定是否重审</b>（复审字段见「平台审核」），只改其他字段保留原状态、保存即生效；审核通过后进入「待投放」，投放走列表「投放」操作。'},
+    {t:'保存与状态',g:'交互',p:'保存校验：活动名称（不与现有广告重复）/ 图片 / 投放位置 / 投放日期 / 视频必填，<b>勾选「门店页」时线下门店至少选一家</b>，开启奖励时数值须在范围；保存后返回列表。<b>可改字段与状态流转统一见「平台审核」</b>。'},
     {t:'创建门槛（营销账户余额）',g:'规则',p:'<b>广告投放门槛由平台「商家配置 - 广告投放」下发</b>（原型取 ¥1,000.00），判定对象为<b>当前门店营销账户余额</b>：<b>余额 ≥ 门槛</b>才能新建广告活动；<b>余额低于门槛时「＋ 新建广告活动」按钮置灰不可点</b>，点击提示「广告投放需营销账户余额≥1000元，您未达到该门店投放门槛，请充值后再试。」，列表上方同时展示橙色门槛提示条（含当前余额与「去充值」入口，直达营销账户页）。<b>作用范围仅「创建」</b>：已有广告的编辑、提交审核、投放、终止不受影响；<b>充值后余额达标，按钮实时恢复可用、提示条消失</b>（页面按当前门店实时校验，切换门店后随之刷新）。'},
     {t:'门店同时投放数量上限',g:'规则',p:'<b>同一经销商在同一个门店最多同时投放广告数量</b>由平台「商家配置 - 广告投放」下发（原型 4 个），口径为<b>该门店当前「投放中」的广告数</b>（待审核 / 审核驳回 / 待投放均未上线，不计数）。勾选「门店页」后的<b>线下门店下拉中，每个门店展示「投放中 N/4」标签</b>：<b>未达上限</b>为蓝色标签、可正常勾选；<b>已达上限</b>为红色「已达上限 4/4」，该行置灰不可勾选，点击提示「该门店已有 4 个广告在投放，已达上限，请先结束该门店已有广告或改选其他门店」。<b>该限制与「已选品」限制相互独立</b>——任一命中即锁定该门店；保存时再次校验，已选门店若在此期间达到上限同样拦截。'}
   ],
@@ -2269,7 +2314,7 @@ var NOTES={
     {t:'导入回执与错误明细',g:'交互',p:'订单管理「批量导入发货」上传后在此生成记录。<b>操作列口径</b>：全部成功 / 无失败行 → 仅「下载记录」（成功行明细）；<b>存在失败行 → 「导出错误信息」+「下载记录」两个入口</b>：错误明细<b>逐行展示行号 / 订单号 / 结果 / 原因与建议</b>（物流公司不在字典、运单号为空、订单已关闭、<b>售后处理中已跳过</b>、<b>已发货勿重复导入</b>等），修改后可重新导入。<b>导出-导入时间差口径</b>：导入时<b>逐单按订单当前状态实时校验、不信任导出快照</b>——状态异常的行自动跳过、不发货、不扣库存；跳过的售后单在售后完结（拒绝 / 买家撤回）后订单自动回到待发货，可重新导出补发；幂等键 = <b>订单号 + 运单号</b>，重复导入自动去重；收货地址在时间差内变更时在回执中黄色提醒核对面单。'},
   ]
 };
-var PAGE_NAMES_BASE={dash:'数据大屏',product:'商品列表',order:'订单列表',aftersale:'售后列表',coupon:'优惠券',claim:'领取记录',bargain:'助力砍价',bgdata:'助力砍价数据',ad:'广告活动',addata:'广告数据',mkt:'营销账户',freight:'运费模板',storeinfo:'店铺信息',deco:'店铺装修',sacc:'子账号管理',addr:'退货地址',export:'导出记录',import:'导入记录',login:'登录页'};
+var PAGE_NAMES_BASE={dash:'数据大屏',product:'商品列表',storestock:'门店库存',order:'订单列表',aftersale:'售后列表',coupon:'优惠券',claim:'领取记录',bargain:'助力砍价',bgdata:'助力砍价数据',ad:'广告活动',addata:'广告数据',mkt:'营销账户',freight:'运费模板',storeinfo:'店铺信息',deco:'店铺装修',sacc:'子账号管理',addr:'退货地址',export:'导出记录',import:'导入记录',login:'登录页'};
 var CUR='dash';
 
 /* ===== 门店与业务 ===== */
@@ -2640,7 +2685,7 @@ function afsDetail(a){
   var EXP_NAME={'顺丰':'顺丰速运','中通':'中通快递','圆通':'圆通速递','申通':'申通快递','韵达':'韵达快递','京东':'京东物流','极兔':'极兔速递','德邦':'德邦快递','EMS':'EMS'};
   var shipTxt=function(v){var i=v.indexOf(' ');return i>0?(EXP_NAME[v.slice(0,i)]||v.slice(0,i))+'：'+v.slice(i+1):v;};
   var reason={'仅退款':'七天无理由退换货','退货退款':'发的商品式样和材质和描述的不一致','换货':'商品尺寸 / 型号选错，需更换','补发':'包裹少件 / 漏发配件','已核销退款':'到店后无法核销，券未使用'}[type]||'七天无理由退换货';
-  var prog={待处理:'买家已提交申请，待商家处理',待寄回:'商家已同意，等待买家寄回商品',已寄回:'买家已寄回商品，待商家确认收货',换货中:'商家已确认收货，待寄出新商品',补发中:'商家已同意补发，待寄出补发商品',已完结:'售后已完结',已拒绝:'商家已拒绝售后申请',用户取消:'买家已取消售后申请，售后单关闭',已关闭:'售后已关闭'}[st]||'待商家处理';
+  var prog={待处理:'买家已提交申请，待商家处理',待寄回:'商家已同意，等待买家寄回商品',已寄回:'买家已寄回商品，待商家确认收货',补发中:'商家已同意补发，待寄出补发商品',已完结:'售后已完结',已拒绝:'商家已拒绝售后申请',用户取消:'买家已取消售后申请，售后单关闭',已关闭:'售后已关闭'}[st]||'待商家处理';
   var db=ORD_DB[oid];
   var addr=AFS_ADDR[oid]||(db?db.recv.split('　')[2]:'-');
   var ordLogi=(db&&db.pkg&&db.pkg.length)?db.pkg.map(function(p){return p.com+' '+p.no;}).join('；'):(AFS_LOGI[oid]||'-');
@@ -2698,8 +2743,7 @@ function afsDetail(a){
   var raTxt=raDef.name+' · '+raDef.region+' '+raDef.det+'（到付拒收）';
   var logs=[[tm,userName,'用户申请售后「'+type+'」<br>原因：'+reason]];
   if(st==='待寄回')logs.push([afsAddH(tm,2),'子账号·王小明','商家同意售后<br>退货地址：'+raTxt]);
-  if(st==='已寄回'||st==='换货中')logs.push([afsAddH(tm,2),'子账号·王小明','商家同意售后<br>退货地址：'+raTxt],[afsAddH(tm,20),userName,'用户已寄回<br>'+shipTxt(back)]);
-  if(st==='换货中')logs.push([afsAddH(tm,26),'子账号·王小明','商家确认收到退回商品，换货处理中']);
+  if(st==='已寄回')logs.push([afsAddH(tm,2),'子账号·王小明','商家同意售后<br>退货地址：'+raTxt],[afsAddH(tm,20),userName,'用户已寄回<br>'+shipTxt(back)]);
   if(st==='补发中')logs.push([afsAddH(tm,2),'子账号·王小明','商家同意补发<br>补发商品将寄往原订单收货地址']);
   if(st==='已完结'){
     /* 末条动作自带完结语义（售后已完结体现在最后一个操作内容上），不再追加系统回执记录 */
@@ -3303,8 +3347,8 @@ function applyTable(key,page){
     for(var g2=0;g2<groups.length;g2++){
       var gtxt='',gst=groups[g2].rows[0].getAttribute('data-st');
       for(var g3=0;g3<groups[g2].rows.length;g3++)gtxt+=groups[g2].rows[g3].textContent;
-      /* 售后：处理中 = 换货中 + 补发中；已完结 = 流程正向完成（已拒绝 / 用户取消为独立终态 tab，不并入） */
-      var gok=(f.st==='all'||(f.st==='mid'?(gst==='exchanging'||gst==='reissuing'):gst===f.st));
+      /* 售后：「补发中」tab 仅展示补发中售后单（换货无中间停留态，不设 tab）；已完结 = 流程正向完成（已拒绝 / 用户取消为独立终态 tab，不并入） */
+      var gok=(f.st==='all'||(f.st==='mid'?gst==='reissuing':gst===f.st));
       if(gok&&f.kw)gok=gtxt.indexOf(f.kw)>=0;
       if(gok){var gsels=f.sels||[];for(var g4=0;g4<gsels.length;g4++){if(gsels[g4]&&gok)gok=gtxt.indexOf(gsels[g4])>=0;}}
       for(var g5=0;g5<groups[g2].rows.length;g5++)groups[g2].rows[g5].style.display='none';
@@ -3334,7 +3378,7 @@ function applyTable(key,page){
     if(ok&&key==='prod'){
       if(f.sel!==undefined&&f.sel!=='')ok=(r.getAttribute('data-sel')==='1')===(f.sel==='1');
       if(ok&&(f.d1||f.d2)){
-        var dv=(r.cells[6].textContent||'').trim().substring(0,10).replace(/-/g,'');
+        var dv=(r.cells[7].textContent||'').trim().substring(0,10).replace(/-/g,'');   /* 创建时间列（销量列插入后为第 8 列） */
         if(f.d1&&ok)ok=dv>=f.d1.replace(/-/g,'');
         if(f.d2&&ok)ok=dv<=f.d2.replace(/-/g,'');
       }
@@ -3398,9 +3442,54 @@ function prodSelIn(el,key){
   FT[key].sel=el.value;
   applyTable(key);
 }
-/* 门店库存按钮：仅开启门店选品的商品展示，门店库存由系统与商品总库存保持一致 */
-function storeStockTip(){
-  toast('与线上环境的门店库存功能一致，查看所有门店选品库存情况');
+/* 门店库存二级页：商品列表「门店库存」进入（仅开启门店选品的商品展示按钮），按门店分组查看各规格库存与销量，仅查看不可编辑 */
+var SS_DATA=[
+  {n:'云岭优选 · 文一西路店',id:'2111010764573683456',rows:[
+    ['2026-12-10 16:23:45','标准装',10,0,0,0,'正常','上架'],
+    ['2026-12-10 16:23:45','礼盒装',10,0,0,0,'正常','上架']]},
+  {n:'云岭优选 · 古翠路店',id:'2111010765392847104',rows:[
+    ['2026-12-11 09:14:01','标准装',3,1,4,12,'正常','上架'],
+    ['2026-12-11 09:14:01','礼盒装',0,0,0,0,'缺货','下架']]}
+];
+function storeStockTip(el){
+  var tr=el.closest('tr'),c=tr.cells;
+  document.getElementById('ssIcon').textContent=tr.querySelector('.pthumb').textContent;
+  document.getElementById('ssName').textContent=tr.querySelector('.pcell b').textContent;
+  document.getElementById('ssPrice').textContent=c[3].textContent.trim();
+  /* 销量格仅展示线上渠道的总销量与近30天（门店销量行不进本页，门店维度销量看下方分组明细的近7 / 14 / 30日销量） */
+  var stxt=(c[5].textContent||'');
+  var zy=(stxt.match(/总销量：([\d,]+)/)||[])[1],d30=(stxt.match(/近30天：([\d,]+)/)||[])[1];
+  document.getElementById('ssSales').innerHTML=zy?'<div>总销量：'+zy+'</div><div>近30天：'+(d30||'0')+'</div>':'<span style="color:var(--t3)">-</span>';
+  ssReset();
+  showPage('storestock',navEl('product'));
+}
+function ssBack(){showPage('product',navEl('product'));}
+function ssReset(){
+  document.getElementById('ssKw').value='';
+  document.getElementById('ssStockSt').value='';
+  document.getElementById('ssShelfSt').value='';
+  ssRender();
+}
+function ssRender(){
+  var kw=document.getElementById('ssKw').value.trim(),stk=document.getElementById('ssStockSt').value,shf=document.getElementById('ssShelfSt').value;
+  var html='',n=0;
+  SS_DATA.forEach(function(s){
+    if(kw&&(s.n+s.id).indexOf(kw)<0)return;
+    var rh='',cnt=0;
+    s.rows.forEach(function(r){
+      if(stk&&r[6]!==stk)return;
+      if(shf&&r[7]!==shf)return;
+      cnt++;n++;
+      var day=r[5]>0?Math.floor(r[2]/(r[5]/30))+' 天':'——';
+      rh+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td>'+day+'</td>'
+        +'<td><span class="pill '+(r[6]==='正常'?'green':(r[6]==='预警'?'orange':'red'))+'">'+r[6]+'</span></td>'
+        +'<td><span class="pill '+(r[7]==='上架'?'green':'gray')+'">'+r[7]+'</span></td></tr>';
+    });
+    if(cnt)html+='<tr><td colspan="9" style="background:#f7f9fb;font-weight:600">'+s.n+'（ID: '+s.id+'）</td></tr>'+rh;
+  });
+  document.getElementById('ssRows').innerHTML=html;
+  document.getElementById('ssEmpty').style.display=n?'none':'';
+  pgSet('ssPg',n,'ss');
 }
 function ordTimeSel(sel){
   toast('已按「'+sel.value+'」维度筛选（支付时间维度自动排除待支付订单）');
@@ -3560,10 +3649,10 @@ function shelf(a){
 /* ===== 商品回收站：仅实物商品；删除后长期保留、不设保留期，可恢复或彻底删除（彻底删除不可恢复） ===== */
 /* 回收站演示数据：2 件已删除商品（html=删除前的整行快照，恢复时原样插回商品列表） */
 function rcbDemoRow(o){
-  return '<tr data-st="'+o.st+'"><td>'+o.id+'</td><td><div class="pcell"><span class="pthumb">'+o.ic+'</span><div><b>'+o.name+'</b></div></div></td><td>'+o.cat+'</td><td class="money" style="white-space:nowrap">'+o.price+'</td><td>'+o.stock+'</td><td><span class="pill '+o.pc+' js-status">'+o.pt+'</span>'+(o.first?' <span class="pill blue">首次发布</span>':'')+'</td><td>'+o.ct+'</td><td>'+o.ut+'</td><td class="op"><a onclick="openProdForm(\'phy\',\'edit\',this)">编辑</a>'+(o.shelf?'<a onclick="shelf(this)">上架</a>':'')+'<a class="gray danger" onclick="delRow(this,\'prod\',true)">删除</a></td></tr>';
+  return '<tr data-st="'+o.st+'"><td>'+o.id+'</td><td><div class="pcell"><span class="pthumb">'+o.ic+'</span><div><b>'+o.name+'</b></div></div></td><td>'+o.cat+'</td><td class="money" style="white-space:nowrap">'+o.price+'</td><td>'+o.stock+'</td><td style="white-space:nowrap">'+(o.sales||'<span style="color:var(--t3)">-</span>')+'</td><td><span class="pill '+o.pc+' js-status">'+o.pt+'</span>'+(o.first?' <span class="pill blue">首次发布</span>':'')+'</td><td>'+o.ct+'</td><td>'+o.ut+'</td><td class="op"><a onclick="openProdForm(\'phy\',\'edit\',this)">编辑</a>'+(o.shelf?'<a onclick="shelf(this)">上架</a>':'')+'<a class="gray danger" onclick="delRow(this,\'prod\',true)">删除</a></td></tr>';
 }
 var RCB=[
-  {id:'100000298',name:'经典款帆布鞋（旧款）',cat:'服饰鞋包 › 鞋靴',price:'¥169.00 ~ ¥199.00',time:'2026-12-12 10:05',html:rcbDemoRow({id:'100000298',ic:'👟',name:'经典款帆布鞋（旧款）',cat:'服饰鞋包 › 鞋靴',price:'¥169.00 ~ ¥199.00',stock:'0',st:'off_sale',pc:'gray',pt:'已下架',ct:'2026-10-12 09:30',ut:'2026-12-10 14:22',shelf:true})},
+  {id:'100000298',name:'经典款帆布鞋（旧款）',cat:'服饰鞋包 › 鞋靴',price:'¥169.00 ~ ¥199.00',time:'2026-12-12 10:05',html:rcbDemoRow({id:'100000298',ic:'👟',name:'经典款帆布鞋（旧款）',cat:'服饰鞋包 › 鞋靴',price:'¥169.00 ~ ¥199.00',stock:'0',sales:'<div>总销量：964</div><div>近30天：8</div>',st:'off_sale',pc:'gray',pt:'已下架',ct:'2026-10-12 09:30',ut:'2026-12-10 14:22',shelf:true})},
   {id:'100000327',name:'老款玻璃保温壶',cat:'家居生活 › 水具',price:'¥49.00',time:'2026-12-11 16:40',html:rcbDemoRow({id:'100000327',ic:'🍶',name:'老款玻璃保温壶',cat:'家居生活 › 水具',price:'¥49.00',stock:'0',st:'pending',pc:'orange',pt:'审核中',ct:'2026-11-05 11:08',ut:'2026-12-09 17:30',first:true}),restoreTo:'草稿',restoreCls:'gray',restoreTip:'删除时为首次提交审核的商品（从未上线），审核单已随删除关闭；恢复后回「草稿」，需重新提交审核。确认恢复？'}
 ];
 setRcbBadge();
@@ -3981,7 +4070,7 @@ function afsSendOut(a){
   openShipModal('send',function(pkgs){
     var com=pkgs[0].com,no=pkgs[0].no;
     setAfsState(tr,'已完结','green','done','done','<a class="gray" onclick="afsDetail(this)">详情</a>');
-    toast((tp==='reissue'?'补发物流':'换货物流')+'已录入：'+com+' '+no+'，寄出即完结售后单');
+    toast('补发物流已录入：'+com+' '+no+'，寄出即完结售后单');
   });
 }
 var AFS_NOTES={/* 售后商家备注（追加制，按售后单号存储，仅商家可见）；列表「售后备注」列展示最新一条 */
@@ -4688,7 +4777,7 @@ function prodRowHtml(o){
   var tag=(o.st==='pending'?' <span class="pill blue">首次发布</span>':'');
   var price=o.biz==='local'?('<td class="money">'+o.price+'</td><td>'+o.stock+'</td><td><span class="pill '+stp[o.st][1]+' js-status">'+stp[o.st][0]+'</span>'+tag+'</td>')
     :('<td class="money">'+o.price+'</td><td>'+o.stock+'</td><td><span class="pill '+stp[o.st][1]+' js-status">'+stp[o.st][0]+'</span>'+tag+'</td>');
-  return '<tr data-st="'+o.st+'" data-brand="'+(o.brand||'')+'"><td>'+o.id+'</td><td>'+o.name+'</td><td>'+o.cat+'</td>'+price+'<td>2026-11-26 18:15</td><td class="op">'+ops+'</td></tr>';
+  return '<tr data-st="'+o.st+'" data-brand="'+(o.brand||'')+'"><td>'+o.id+'</td><td>'+o.name+'</td><td>'+o.cat+'</td>'+price+(o.biz==='local'?'':'<td style="color:var(--t3)">-</td>')+'<td>2026-11-26 18:15</td><td class="op">'+ops+'</td></tr>';
 }
 /* 复审中但暂无演示数据时，动态补一个「复审内容」入口（与列表静态入口同款） */
 function addPendLink(tr){
@@ -4807,12 +4896,15 @@ function openCpnForm(mode,tr){
   if(tr&&tr.closest)tr=tr.closest('tr');
   CPN={type:'full',th:'none',scope:'all',picked:[],total:'unl'};
   CPN.editRow=(mode==='edit'&&tr)?tr:null;
+  /* 编辑锁定复位：新建 / 未过审编辑（待审核、审核驳回）不锁任何字段（锁定以置灰呈现，无标签） */
+  ['cpnName','cpnAmt','cpnThAmt','cpnStart'].forEach(function(id){document.getElementById(id).disabled=false;});
+  document.querySelectorAll('#cpnThRow .chip,#cpnTotalGrp .chip').forEach(function(c){c.classList.remove('lock');});
   ovOpen('ov-cpn');
   document.getElementById('cpnTitle').textContent=mode==='edit'?(tr?'编辑优惠券：'+tr.cells[0].textContent:'编辑优惠券'):'新建优惠券';
   document.getElementById('cpnName').value='';document.getElementById('cpnNameCnt').textContent='0/20';
   document.getElementById('cpnAmt').value='';
   cpnResetTypeUI();
-  /* 「改后复审」「编辑不可修改」标签与复审范围提示条仅编辑模式展示（新增时整单走审核，标签无意义） */
+  /* 锁定反馈一律以置灰呈现（.in:disabled / .chip.lock），不用文字标签；券类型创建后锁定同此 */
   var eos=document.querySelectorAll('#ov-cpn .eo');
   for(var i=0;i<eos.length;i++)eos[i].style.display=(mode==='edit')?'':'none';
   /* 券类型创建后锁定：改类型等于换一种券（门槛、范围、发放方式全变），只能新建 */
@@ -4859,6 +4951,17 @@ function openCpnForm(mode,tr){
     }
     /* 时间相关输入的原始组合：保存时若未改动则沿用原时间文案，不把「12-12 ~ 12-20」写成带时刻的长串 */
     CPN.timeSig=document.getElementById('cpnStart').value+'|'+document.getElementById('cpnEnd').value+'|'+document.getElementById('cpnDays').value+'|'+(document.getElementById('cpnTotalAmt').value||'');
+    /* 审核通过后承诺字段固化（须在回填之后挂锁，避免回填调用 cpnTh / cpnTotal 被锁定拦截）：
+       待发布 / 未开始 / 进行中置灰券名称、券面额、使用门槛、发放模式（限量张数仍可调）与领取开始时间（开始时间是过审版本的对外承诺，过审即固化） */
+    var pst=tr.getAttribute('data-st');
+    var postAudit=(pst==='waitpub'||pst==='upcoming'||pst==='ongoing');
+    var started=postAudit;
+    CPN.postLock=postAudit;CPN.startLock=started;
+    document.getElementById('cpnName').disabled=postAudit;
+    document.getElementById('cpnAmt').disabled=postAudit;
+    document.getElementById('cpnThAmt').disabled=postAudit;
+    document.getElementById('cpnStart').disabled=started;
+    document.querySelectorAll('#cpnThRow .chip,#cpnTotalGrp .chip').forEach(function(c){c.classList[postAudit?'add':'remove']('lock');});
   }
 }
 function cpnResetTypeUI(){
@@ -4876,18 +4979,16 @@ function cpnLimitLock(lock){
   document.getElementById('cpnLimitHint').style.display=lock?'':'none';
 }
 function cpnType(el,skip){
-  /* 编辑态券类型锁定：点击不生效，仅提示 */
-  if(CPN.editRow&&!skip){toast('券类型创建后不可修改：需更换类型请新建一张券，并停用当前券');return;}
+  /* 编辑态券类型锁定：点击不响应、不弹提示（规则见右侧「券类型」注释） */
+  if(CPN.editRow&&!skip)return;
   var box=el.parentNode;
   box.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});
   el.classList.add('on');
   CPN.type=el.getAttribute('data-v');
-  var hint=document.getElementById('cpnTypeHint');
   var thRow=document.getElementById('cpnThRow'),scopeBlk=document.getElementById('cpnScopeBlk');
   var sl=document.getElementById('cpnStartLb'),elb=document.getElementById('cpnEndLb');
   var daysRow=document.getElementById('cpnDaysRow'),daysPrefix=document.getElementById('cpnDaysPrefix');
   if(CPN.type==='item'){
-    hint.textContent='商品立减券：绑定指定商品下单立减（无门槛直减），买家在领券中心主动领取';
     thRow.style.display='none';
     scopeBlk.style.display='';
     scopeBlk.querySelectorAll('.chip').forEach(function(c){c.style.display=c.getAttribute('data-v')==='part'?'':'none';});
@@ -4897,7 +4998,6 @@ function cpnType(el,skip){
     CPN.th='none';
     cpnScope(scopeBlk.querySelector('.chip[data-v="part"]'));
   }else if(CPN.type==='follow'){
-    hint.textContent='店铺关注券：买家在店铺页「关注券」入口领取，未关注先引导关注、关注成功后到账，已关注直接领取';
     thRow.style.display='none';
     scopeBlk.style.display='none';
     sl.textContent='活动开始';elb.textContent='活动结束';
@@ -4905,7 +5005,6 @@ function cpnType(el,skip){
     cpnLimitLock(true);
     CPN.th='none';CPN.scope='all';
   }else{
-    hint.textContent='店铺满减券：满 X 减 Y 全店通用，买家在商品详情页领券入口、店铺页领券中心主动领取';
     thRow.style.display='';thRow.querySelectorAll('.chip').forEach(function(c){c.style.display='';});
     scopeBlk.style.display='';
     scopeBlk.querySelectorAll('.chip').forEach(function(c){c.style.display='';});
@@ -4921,6 +5020,8 @@ function cpnType(el,skip){
   }
 }
 function cpnTotal(el){
+  /* 审核通过后发放模式锁定：不限量 ⇄ 限量不可切换，限量张数仍可调整；点击不响应、不弹提示（规则见右侧「平台审核」注释） */
+  if(el.classList.contains('lock'))return;
   el.parentNode.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});
   el.classList.add('on');
   CPN.total=el.getAttribute('data-v');
@@ -4929,6 +5030,8 @@ function cpnTotal(el){
   document.getElementById('cpnTotalUnit').style.display=lim?'':'none';
 }
 function cpnTh(el){
+  /* 审核通过后使用门槛锁定；点击不响应、不弹提示（规则见右侧「平台审核」注释） */
+  if(el.classList.contains('lock'))return;
   el.parentNode.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});
   el.classList.add('on');
   CPN.th=el.getAttribute('data-v');
@@ -5179,17 +5282,31 @@ function cpnSave(){
   if(CPN.total==='lim'&&!parseFloat(document.getElementById('cpnTotalAmt').value||0)){toast('限量发放须填写发放张数');return;}
   var start=document.getElementById('cpnStart').value,end=document.getElementById('cpnEnd').value;
   if(start&&end&&start>end){toast('领取结束不得早于领取开始，保存拦截');return;}
-  /* 复审判定：仅券名称改动需重新提交平台审核；面额、门槛、时间、库存、范围等改动即时生效 */
-  var needRev=!CPN.editRow||CPN.editRow.cells[0].textContent.trim()!==name;
-  var keepLive=!!CPN.editRow&&CPN.editRow.getAttribute('data-st')==='ongoing';
-  var st=needRev?(keepLive?'ongoing':'pending'):(CPN.editRow?CPN.editRow.getAttribute('data-st'):'pending');
+  /* 进行中限量张数只增不减：不得低于已领取张数（避免已领 800 张、总量改 500 的数据穿帮） */
+  if(CPN.editRow&&CPN.editRow.getAttribute('data-st')==='ongoing'&&CPN.total==='lim'){
+    var usedM=/(\d+)\s*\//.exec(CPN.editRow.cells[8].textContent);
+    var nt=parseFloat(document.getElementById('cpnTotalAmt').value||0);
+    if(usedM&&nt<parseInt(usedM[1],10)){toast('限量张数不得低于已领取张数（当前已领取 '+usedM[1]+' 张）');return;}
+  }
+  /* 状态流转：编辑不再触发平台审核（券无复审字段）——审核驳回保存即重新提交回「待审核」，其余编辑沿用原状态 */
+  var st=CPN.editRow?CPN.editRow.getAttribute('data-st'):'pending';
+  var resubmit=!!(CPN.editRow&&st==='rejected');
+  if(resubmit)st='pending';
   var tpName={full:'店铺满减券',item:'商品立减券',follow:'店铺关注券'}[CPN.type];
   var tpCls={full:'red',item:'orange',follow:'green'}[CPN.type];
-  var thTxt=CPN.th==='none'?'无门槛':('满 ¥'+document.getElementById('cpnThAmt').value+' 可用');
+  var thTxt=CPN.th==='none'?'无门槛':'满 '+document.getElementById('cpnThAmt').value+' 可用';
   var scopeTxt=CPN.scope==='all'?'全店商品':('指定商品 '+CPN.picked.length+' 个');
+  /* 商品立减券本身无门槛直减，适用范围列不重复标注；满减券 / 关注券标注门槛（发布弹窗从该列解析门槛） */
+  if(CPN.type!=='item')scopeTxt+=' · '+thTxt;
   var days=document.getElementById('cpnDays').value||7;
   var totalTxt=CPN.total==='lim'?' · 限量 '+document.getElementById('cpnTotalAmt').value+' 张':'';
-  var span=(start?start.slice(5,16).replace('T',' '):'')+' ~ '+(end?end.slice(5,16).replace('T',' '):'');
+  /* 开始 :00 / 结束 :59 的整点组合只展示日期（与列表演示行格式一致），非整点组合才带时刻 */
+  var span='';
+  if(start&&end){
+    span=(/T00:00$/.test(start)&&/T23:59$/.test(end))
+      ?(start.slice(5,10)+' ~ '+end.slice(5,10))
+      :(start.slice(5,16).replace('T',' ')+' ~ '+end.slice(5,16).replace('T',' '));
+  }
   /* 有效期统一按「领取后」计（三类券口径一致） */
   var timeTxt=span+' · 领取后 '+days+' 天内可用'+totalTxt;
   if(CPN.type==='follow')timeTxt='活动 '+timeTxt;
@@ -5198,21 +5315,25 @@ function cpnSave(){
   if(CPN.origTimeTxt&&CPN.timeSig===sigNow)timeTxt=CPN.origTimeTxt;
   var limit='1 张';
   var sceneTxt={full:'商品详情页 · 店铺页领券中心',item:'商品详情页领券入口',follow:'店铺页关注券入口'}[CPN.type];
-  /* 状态列：需复审→待审核（进行中改名走改版审核，原券照常发放）；不需复审→沿用原状态与原驳回原因 */
-  var stCell=needRev?(keepLive?'<span class="pill green js-status">进行中</span><span class="pill orange">改版审核中</span>':'<span class="pill orange js-status">待审核</span>')
+  /* 状态列：审核驳回重新提交→待审核（清驳回原因入口）；其余编辑沿用原状态列 */
+  var stCell=resubmit?'<span class="pill orange js-status">待审核</span>'
     :(CPN.editRow?CPN.editRow.cells[2].innerHTML:'<span class="pill orange js-status">待审核</span>');
   /* 已领取 / 已使用沿用真实数据，编辑不重置 */
   var usedTxt=(CPN.editRow&&CPN.editRow.cells[8])?CPN.editRow.cells[8].textContent:'0 / 0';
-  var ops=(st==='ongoing')?'<a onclick="claimRecords(this)">领取记录</a><a class="danger" onclick="cpnInvalidate(this)">失效</a>'
+  /* 编辑沿用原操作列（保留待发布行的「发布」等按钮）；仅新建与驳回重提时按状态渲染 */
+  var ops=(CPN.editRow&&!resubmit)?CPN.editRow.cells[10].innerHTML
+    :(st==='ongoing')?'<a onclick="claimRecords(this)">领取记录</a><a class="danger" onclick="cpnInvalidate(this)">失效</a>'
     :(st==='ended'||st==='stopped')?'<a onclick="claimRecords(this)">领取记录</a>'
     :'<a onclick="openCpnForm(\'edit\',this.closest(\'tr\'))">编辑</a><a class="gray danger" onclick="delRow(this,\'cpn\')">删除</a>';
-  var trHtml='<tr data-st="'+st+'"><td>'+name+'</td><td><span class="pill '+tpCls+'">'+tpName+'</span></td><td>'+stCell+'</td><td>减 ¥'+amt+'</td><td>'+scopeTxt+((CPN.type!=='item'&&CPN.th==='none')?' · 无门槛':'')+'</td><td>'+timeTxt+'</td><td>'+(CPN.editRow?CPN.editRow.cells[6].textContent:new Date().toLocaleString('sv-SE').slice(0,16))+'</td><td>'+limit+'</td><td>'+usedTxt+'</td><td>'+sceneTxt+'</td><td class="op">'+ops+'</td></tr>';
+  /* 发放总量按表单实时重算（限量张数可改，不能沿用行上旧 data-total，否则发布弹窗回显旧张数） */
+  var totalAttr=CPN.total==='lim'?' data-total="限量 '+document.getElementById('cpnTotalAmt').value+' 张"':'';
+  var trHtml='<tr data-st="'+st+'"'+totalAttr+'><td>'+name+'</td><td><span class="pill '+tpCls+'">'+tpName+'</span></td><td>'+stCell+'</td><td>减 ¥'+amt+'</td><td>'+scopeTxt+((CPN.type!=='item'&&CPN.th==='none')?' · 无门槛':'')+'</td><td>'+timeTxt+'</td><td>'+(CPN.editRow?CPN.editRow.cells[6].textContent:new Date().toLocaleString('sv-SE').slice(0,16))+'</td><td>'+limit+'</td><td>'+usedTxt+'</td><td>'+sceneTxt+'</td><td class="op">'+ops+'</td></tr>';
   if(CPN.editRow&&CPN.editRow.parentNode)CPN.editRow.outerHTML=trHtml;
   else document.getElementById('cpnRows').insertAdjacentHTML('afterbegin',trHtml);
   applyTable('cpn');
   closeOv('ov-cpn');
-  if(!needRev)toast('优惠券已保存：券名称以外的字段改动即时生效，状态不变');
-  else if(keepLive)toast('券名称已修改，提交平台审核：审核期间原券照常发放，通过后替换为新名称');
+  if(resubmit)toast('优惠券已重新提交平台审核：审核通过前仅商家可见、买家不可领取，审核通过后进入待发布，由商家手动发布');
+  else if(CPN.editRow)toast('优惠券已保存：运营字段改动即时生效，状态不变');
   else toast('优惠券已提交平台审核：审核通过前仅商家可见、买家不可领取，审核通过后进入待发布，由商家手动发布');
 }
 var CPN_INV_TR=null;
@@ -5242,7 +5363,8 @@ function cpnPublish(a){
   var time=tr.cells[5].textContent;
   var eff=(time.match(/领取后\s*\d+\s*天内可用/)||['领取后 7 天内可用'])[0];
   var scope=tr.cells[4].textContent;
-  var thresh=scope.indexOf('无门槛')>=0?'无门槛':((scope.match(/满\s*[\d.]+\s*可用/)||['按券配置'])[0].replace('可用','元可用'));
+  var isItem=tr.cells[1].textContent.indexOf('立减')>=0;
+  var thresh=scope.indexOf('无门槛')>=0?'无门槛':((scope.match(/满\s*[\d.]+\s*可用/)||[isItem?'无门槛（下单立减）':'按券配置'])[0].replace('可用','元可用'));
   openModal('发布优惠券',
     '<div style="font-size:12px;color:var(--t3);text-align:center;margin-bottom:10px">请核对券信息，确认无误后发布</div>'
     +'<div style="text-align:center;background:#fff7e6;border-radius:10px;padding:12px 0;margin-bottom:12px"><div style="font-size:30px;font-weight:700;color:var(--red)">'+tr.cells[3].textContent+'</div><div style="margin-top:4px">'+tr.cells[1].innerHTML+'</div></div>'
@@ -5259,10 +5381,25 @@ function cpnPublish(a){
 function doCpPub(){
   var tr=CPN_PUB_TR;closeModal();CPN_PUB_TR=null;
   if(!tr)return;
+  /* 发布后按领取开始时间判定状态（口径见右侧「列表状态与发布 / 失效」注释）：未到为「未开始」、已到为「进行中」 */
+  var time=tr.cells[5].textContent;
+  var m=/(\d{2})-(\d{2})/.exec(time.split(' · ')[0]||'');
+  var notYet=false;
+  if(m){
+    var now=new Date();
+    notYet=new Date('2026-'+m[1]+'-'+m[2])>new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  }
   var p=tr.querySelector('.js-status');
-  p.textContent='进行中';p.className='pill green js-status';tr.setAttribute('data-st','ongoing');
-  var op=tr.querySelector('.op');if(op)op.innerHTML='<a onclick="claimRecords(this)">领取记录</a><a class="danger" onclick="cpnInvalidate(this)">失效</a>';
-  toast('优惠券已发布，开始发放');
+  p.textContent=notYet?'未开始':'进行中';p.className='pill '+(notYet?'blue':'green')+' js-status';
+  tr.setAttribute('data-st',notYet?'upcoming':'ongoing');
+  /* 操作列按规则重渲：未开始=编辑/删除/失效；进行中不提供「删除」，有人领取才出现「领取记录」 */
+  var usedM=/(\d+)\s*\//.exec(tr.cells[8].textContent);
+  var claimed=!!(usedM&&parseInt(usedM[1],10)>0);
+  var op=tr.querySelector('.op');
+  if(op)op.innerHTML=notYet
+    ?'<a onclick="openCpnForm(\'edit\',this.closest(\'tr\'))">编辑</a><a class="gray danger" onclick="delRow(this,\'cpn\')">删除</a><a class="danger" onclick="cpnInvalidate(this)">失效</a>'
+    :((claimed?'<a onclick="claimRecords(this)">领取记录</a>':'')+'<a onclick="openCpnForm(\'edit\',this.closest(\'tr\'))">编辑</a><a class="danger" onclick="cpnInvalidate(this)">失效</a>');
+  toast(notYet?'优惠券已发布：未到领取开始时间，到期自动开始发放':'优惠券已发布，开始发放');
   applyTable('cpn');
 }
 function claimRecords(a){
@@ -5301,22 +5438,10 @@ function crFilter(el){
 /* ===== 助力砍价 ===== */
 var BGF={gateProd:[],allowLow:false,set:{on:{new:false,spent:false,bought:false},min:{},max:{},prods:[],newKind:'never',newLimit:'3',spentAmt:'100'}};
 var BG_EDIT=null; /* 编辑中的活动行：保存后原地更新，不新增行 */
-var BG_ORIG=null; /* 编辑打开时的快照（名称 / 分享文案 / 活动说明）：这几项改动需重新提交审核 */
-var BG_CHG={cover:false}; /* 编辑过程中素材图是否被重传 */
-/* 素材图：点击模拟上传（原型无真实文件），上传后素材图内容变更、保存需复审 */
+/* 素材图：点击模拟上传（原型无真实文件），上传后缩略图置为已上传态 */
 function bgCoverUp(el){
   el.innerHTML='已上传 ✓';
   el.classList.add('done');
-  BG_CHG.cover=true;
-  toast('素材图已更新：素材图属展示内容，保存后重新提交平台审核');
-}
-/* 活动说明内容快照：正文文本 + 插图数量，用于判定编辑是否改过 */
-function bgDescTxt(){
-  var e=document.getElementById('bgDescEditor');
-  if(!e)return '';
-  var t=(e.innerText||e.textContent||'').replace(/\s+/g,' ').trim();
-  var n=e.querySelectorAll('img').length;
-  return n?(t+'#img'+n):t;
 }
 function bgChipNo(el){
   el.parentNode.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});
@@ -5467,8 +5592,7 @@ function openBgForm(mode,tr){
   BGF.gateProd=[];document.getElementById('bgGateAmt').value='';
   renderGatePick();
   document.getElementById('bgDescEditor').innerHTML='';
-  /* 素材图占位复位：新建为空位；编辑回显为已上传，重传即视为素材变更 */
-  BG_CHG.cover=false;
+  /* 素材图占位复位：新建为空位；编辑回显为已上传 */
   var cvs=document.querySelectorAll('#ov-bg .bg-cover');
   for(var ci=0;ci<cvs.length;ci++){cvs[ci].innerHTML='＋';cvs[ci].classList.remove('done');}
   document.getElementById('bgGatePickRow').style.display='none';
@@ -5477,13 +5601,11 @@ function openBgForm(mode,tr){
   document.querySelector('#ov-bg .chip[data-v="none"]').classList.add('on');
   BGF.set.on={new:false,spent:false,bought:false};BGF.set.newKind='never';BGF.set.newLimit='3';BGF.set.spentAmt='100';
   fgRenderInline();
-  /* 「改后复审」标签与复审范围提示条仅编辑模式展示 */
-  var eos=document.querySelectorAll('#ov-bg .eo');
-  for(var i=0;i<eos.length;i++)eos[i].style.display=(mode==='edit')?'':'none';
-  BG_ORIG=null;
   var lock=false;
   if(mode==='edit'&&tr){
-    lock=(tr.getAttribute('data-st')==='ongoing');
+    /* 审核通过后（待发布 / 未开始 / 进行中）承诺字段锁定；待审核 / 审核驳回全字段可改 */
+    var pst=tr.getAttribute('data-st');
+    lock=(pst==='upcoming'||pst==='scheduled'||pst==='ongoing');
     document.getElementById('bgName').value=tr.cells[0].textContent;
     cntIn(document.getElementById('bgName'),'bgNameCnt');
     var pname=tr.cells[2].textContent;
@@ -5491,13 +5613,12 @@ function openBgForm(mode,tr){
     document.getElementById('bgProdBox').setAttribute('data-full',pname);
     renderBgProd();
     document.getElementById('bgFloor').value=tr.cells[3].textContent.replace(/[^0-9.]/g,'');
-    /* 分享文案列表不展示：优先取行上留存的原文，缺省给演示文案；快照用于判定是否改动 */
+    /* 分享文案列表不展示：优先取行上留存的原文，缺省给演示文案 */
     var oShare=tr.getAttribute('data-share')||'好友帮砍，一起拿下！';
     document.getElementById('bgShare').value=oShare;
     cntIn(document.getElementById('bgShare'),'bgShareCnt');
     /* 素材图回显为已上传（列表无素材图字段，内容仅作回显演示） */
     for(var cj=0;cj<cvs.length;cj++){cvs[cj].innerHTML='已上传 ✓';cvs[cj].classList.add('done');}
-    BG_ORIG={name:tr.cells[0].textContent.trim(),share:oShare,desc:bgDescTxt()};
     /* 活动时间回填：优先取行上留存的完整值；静态示例行按第 5 列「MM-DD HH:mm ~ MM-DD HH:mm」补当前年份 */
     var stv=tr.getAttribute('data-start')||'',etv=tr.getAttribute('data-end')||'';
     var tmTxt=(tr.cells[4]?tr.cells[4].textContent:'').split('~');
@@ -5518,10 +5639,25 @@ function openBgForm(mode,tr){
     BGF.set.prods=fr.prods||[];
     fgRenderInline();renderFgPick();
   }
-  document.getElementById('bgLockTip').style.display=lock?'':'none';
-  /* 进行中已有锁定提示条（内含复审口径），不再叠第二条复审范围提示，避免顶部两条黄条语义重复 */
-  if(lock)document.getElementById('bgRevTip').style.display='none';
-  ['bgStart','bgProdBox','bgFloor'].forEach(function(id){document.getElementById(id).style.pointerEvents=lock?'none':'';document.getElementById(id).style.opacity=lock?'.6':'1';});
+  /* 审核通过后承诺字段锁定：置灰呈现（输入框禁用、区块整体降透明度禁点），点击不响应、不弹提示。
+     锁定清单：活动名称、开始时间、分享文案、素材图 4 张、未助力到底价可下单、参与门槛（含指定商品与消费门槛）、
+     可助力好友类型（启停 / 新用户口径 / 邀请上限 / 消费门槛 / 指定商品锁定，仅助力减额区间可改）、活动说明。
+     可改字段：结束时间、助力底价、任务有效期、活动库存、助力减额区间 */
+  document.getElementById('bgName').disabled=lock;
+  document.getElementById('bgShare').disabled=lock;
+  var lk=function(el){if(!el)return;el.style.pointerEvents=lock?'none':'';el.style.opacity=lock?'.6':'1';};
+  lk(document.getElementById('bgStart'));
+  lk(document.getElementById('bgProdBox'));
+  for(var cl=0;cl<cvs.length;cl++){cvs[cl].style.pointerEvents=lock?'none':'';cvs[cl].style.opacity=lock?'.6':'1';}
+  ['no','yes','none','spec'].forEach(function(v){lk(document.querySelector('#ov-bg .chip[data-v="'+v+'"]'));});
+  lk(document.getElementById('bgGatePickRow'));
+  lk(document.getElementById('bgGateAmtRow'));
+  document.getElementById('bgGateAmt').disabled=lock;
+  var fgs=document.querySelectorAll('#fgInline input');
+  for(var fq=0;fq<fgs.length;fq++){if(/^fg(Min|Max)-/.test(fgs[fq].id||''))continue;fgs[fq].disabled=lock;}
+  lk(document.getElementById('fgPickBox'));
+  lk(document.querySelector('#ov-bg .rt-bar'));
+  document.getElementById('bgDescEditor').contentEditable=lock?'false':'true';
   BGF.set.allowLow=false;
   document.querySelector('#ov-bg .chip[data-v="no"]').classList.add('on');
   document.querySelector('#ov-bg .chip[data-v="yes"]').classList.remove('on');
@@ -5533,10 +5669,22 @@ function bgSave(){
   var prodBox=document.getElementById('bgProdBox');
   var prodName=prodBox.getAttribute('data-full')||'';
   var floor=document.getElementById('bgFloor').value;
-  if(!name){toast('活动名称必填（≤20 字）');return;}
+  if(!name){toast('活动名称必填（≤20 字，不与现有活动重复）');return;}
+  var dupRows=document.getElementById('bgRows').querySelectorAll('tr');
+  for(var dqi=0;dqi<dupRows.length;dqi++){
+    if(dupRows[dqi]!==BG_EDIT&&dupRows[dqi].cells[0]&&dupRows[dqi].cells[0].textContent.trim()===name){toast('活动名称与现有活动重复，请调整');return;}
+  }
   if(!share){toast('分享文案必填（≤30 字）');return;}
   if(!prodName){toast('活动商品必填：一个活动仅可添加一个商品');return;}
   if(floor===''||isNaN(parseFloat(floor))||parseFloat(floor)<0){toast('助力底价必填（0 元即免费拿），且须低于规格售价');return;}
+  /* 底价须低于所选规格售价（无规格的本地生活商品取商品售价），与 APP 端同口径 */
+  var bpInfo=bgpInfo(prodName);
+  if(bpInfo){
+    var bpSpec=(prodName.indexOf('（')>=0)?prodName.slice(prodName.indexOf('（')+1,prodName.lastIndexOf('）')):'';
+    var bpPrice=skuPrice(bpInfo[0],bpSpec);
+    if(bpPrice===null)bpPrice=parseFloat(bpInfo[2]);
+    if(!isNaN(bpPrice)&&parseFloat(floor)>=bpPrice){toast('助力底价须低于商品售价 ¥'+bpPrice.toFixed(2));return;}
+  }
   var stock=parseInt(document.getElementById('bgStock').value,10);
   if(isNaN(stock)||stock<0){toast('活动库存须为 ≥0 的整数（商家自定义配额，与商品实际库存不挂钩）');return;}
   var ongoingEdit=BG_EDIT&&BG_EDIT.getAttribute('data-st')==='ongoing';
@@ -5565,9 +5713,11 @@ function bgSave(){
     }
     fn++;
   }
-  /* 复审判定：活动名称、分享文案、素材图、活动说明改动需重新提交平台审核，其余字段保存即生效 */
-  var needRev=!BG_ORIG||BG_ORIG.name!==name||BG_ORIG.share!==share||BG_CHG.cover||BG_ORIG.desc!==bgDescTxt();
-  var locked=document.getElementById('bgLockTip').style.display!=='none';
+  /* 状态流转：仅审核驳回重新提交回「待审核」；审核通过后（待发布 / 未开始 / 进行中）承诺字段已锁定、
+     可改字段（结束时间 / 底价 / 任务有效期 / 库存 / 助力减额区间）保存即生效、状态保持不变 */
+  var st0=BG_EDIT?BG_EDIT.getAttribute('data-st'):null;
+  var needRev=!BG_EDIT||st0==='rejected';
+  var postAudit=st0==='upcoming'||st0==='scheduled'||st0==='ongoing';
   /* 好友类型随活动配置回填，全部未勾选即配置不完整，新建与编辑均拦截 */
   if(fn===0){toast('至少启用一种可助力好友类型');return;}
   if(BGF.set.on.bought&&!BGF.set.prods.length){toast('「购买过指定商品的老用户」须选择指定商品');return;}
@@ -5575,35 +5725,31 @@ function bgSave(){
   if(!bgS||!bgE){toast('活动开始时间与结束时间必填');return;}
   if(bgE<=bgS){toast('结束时间须晚于开始时间，保存拦截');return;}
   if(bgE<='2026-11-26T18:15'){toast('结束时间须晚于当前时间，保存拦截');return;}
-  if(locked){
-    /* 进行中可改字段（底价 / 结束时间 / 库存）就地更新到列表，避免保存后列表毫无变化 */
+  if(BG_EDIT&&!needRev&&postAudit){
+    /* 审核通过后编辑：承诺字段锁定未变，就地更新可改字段（底价 / 结束时间 / 库存 / 助力减额区间），活动照常运行 */
     var dml=function(v){return v?(v.slice(5,10)+' '+v.slice(11,16)):'';};
     if(BG_EDIT){
-      BG_EDIT.cells[0].textContent=name;
-      BG_EDIT.setAttribute('data-share',share);
       BG_EDIT.cells[3].textContent='¥'+parseFloat(floor).toFixed(2);
       var mo=/(\d{2}-\d{2} \d{2}:\d{2}) ~ (\d{2}-\d{2} \d{2}:\d{2})/.exec(BG_EDIT.cells[4].textContent);
       var eVal=document.getElementById('bgEnd').value;
       if(mo&&eVal)BG_EDIT.cells[4].textContent=mo[1]+' ~ '+dml(eVal);
+      BG_EDIT.setAttribute('data-end',eVal);
       var ms=/(\d+)\s*\/\s*(剩\s*)?(\d+)/.exec(BG_EDIT.cells[5].textContent);
       if(ms){
         var oldTotal=parseInt(ms[1]),oldLeft=parseInt(ms[3]);
         var nLeft=Math.max(0,oldLeft+(stock-oldTotal));
         BG_EDIT.cells[5].textContent=ms[2]?(stock+' / 剩 '+nLeft):(stock+' / '+stock);
       }
+      var fgv=function(p){var o={};['new','spent','bought'].forEach(function(k){var a=document.getElementById(p+k);if(a&&a.value!=='')o[k]=a.value});return o;};
+      var frData=JSON.stringify({on:BGF.set.on,min:fgv('fgMin-'),max:fgv('fgMax-'),newKind:BGF.set.newKind,newLimit:(document.getElementById('fgNewLimit')||{}).value||BGF.set.newLimit,spentAmt:(document.getElementById('fgSpentAmt')||{}).value||BGF.set.spentAmt,prods:(BGF.set.prods||[]).slice()});
+      BG_EDIT.setAttribute('data-fr',frData);
     }
     closeOv('ov-bg');
-    if(!needRev){toast('活动已保存：活动名称 / 分享文案 / 素材图 / 活动说明以外的改动即时生效，活动照常运行');return;}
-    if(BG_EDIT&&!BG_EDIT.querySelector('.rv-tag')){
-      var lp=BG_EDIT.querySelector('.js-status');
-      var lt=document.createElement('span');lt.className='pill orange rv-tag';lt.textContent='改版审核中';
-      lp.parentNode.appendChild(lt);
-    }
-    toast('活动名称 / 分享文案 / 素材图 / 活动说明已修改，提交平台审核：活动照常运行、线上仍按原版本执行，通过后自动替换');
+    toast('活动已保存：改动即时生效，活动照常运行');
     return;
   }
   var dm=function(v){return v?(v.slice(5,10)+' '+v.slice(11,16)):'';};
-  /* 不需复审的编辑：沿用原状态与操作列，避免待发布 / 未开始 / 驳回被打回待审核 */
+  /* 不需重审的编辑（待审核改配置）：沿用原状态与操作列，避免被打回待审核 */
   var st=(BG_EDIT&&!needRev)?BG_EDIT.getAttribute('data-st'):'pending';
   var stCell=(BG_EDIT&&!needRev)?BG_EDIT.cells[1].innerHTML:'<span class="pill orange js-status">待审核</span>';
   var opCell=(BG_EDIT&&!needRev)?BG_EDIT.cells[8].innerHTML:'<a onclick="openBgForm(\'edit\',this.closest(\'tr\'))">编辑</a><a class="gray danger" onclick="delRow(this,\'bg\')">删除</a>';
@@ -5615,13 +5761,22 @@ function bgSave(){
   else document.getElementById('bgRows').insertAdjacentHTML('afterbegin',trHtml);
   applyTable('bg');
   closeOv('ov-bg');
-  toast(needRev?'活动已提交平台审核：审核通过后进入「待发布」，发布后按开始时间自动流转（待审核仅商家可见，买家不可参与）':'活动已保存：活动名称 / 分享文案 / 素材图 / 活动说明以外的改动即时生效，状态不变');
+  toast(needRev?'活动已提交平台审核：审核通过后进入「待发布」，发布后按开始时间自动流转（待审核仅商家可见，买家不可参与）':'活动已保存，状态不变');
 }
 function bgPub(a){
-  var tr=a.closest('tr'),p=tr.querySelector('.js-status');
-  p.textContent='进行中';p.className='pill green js-status';tr.setAttribute('data-st','ongoing');
-  a.remove();
-  toast('活动已发布：买家端可见、可参与，按开始时间自动流转');
+  var tr=a.closest('tr');
+  /* 发布后按活动开始时间判定状态（口径与优惠券一致）：已到为「进行中」、未到为「未开始」，到期自动开始 */
+  var stv=tr.getAttribute('data-start')||'';
+  var notYet=false;
+  if(stv)notYet=stv>new Date().toLocaleString('sv-SE').slice(0,16).replace(' ','T');
+  var p=tr.querySelector('.js-status');
+  p.textContent=notYet?'未开始':'进行中';p.className='pill '+(notYet?'blue':'green')+' js-status';
+  tr.setAttribute('data-st',notYet?'scheduled':'ongoing');
+  /* 操作列按状态重渲：未开始=编辑/删除；进行中=数据/编辑/终止（不提供删除） */
+  tr.querySelector('.op').innerHTML=notYet
+    ?'<a onclick="openBgForm(\'edit\',this)">编辑</a><a class="gray danger" onclick="delRow(this,\'bg\')">删除</a>'
+    :'<a onclick="bgData(this)">数据</a><a onclick="openBgForm(\'edit\',this)">编辑</a><a class="danger" onclick="bgStop(this)">终止</a>';
+  toast(notYet?'活动已发布：未到开始时间，买家端不可见，到期自动开始':'活动已发布：买家端可见、可参与');
   applyTable('bg');
 }
 function bgStop(a){
@@ -5857,12 +6012,9 @@ document.addEventListener('click',adStoreDdClose);
 function adImgUp(el,fill){
   el.style.background='#eaf2ff';el.style.borderStyle='solid';
   el.innerHTML='已上传 ✓<br>552×352';
-  /* fill=回填已存图片（编辑打开时调用），不算作更换素材 */
-  if(fill!=='fill'&&AD_EDIT)AD_CHG.img=true;
 }
 function adVidUp(){
   document.getElementById('adVideo').textContent='promo_2026.mp4（12.3MB · 45 秒）✓';
-  if(AD_EDIT)AD_CHG.vid=true;
   toast('视频已上传：仅 MP4、最大 50MB、时长 ≤60 秒，重传即覆盖');
 }
 function adReward(el){
@@ -5873,18 +6025,21 @@ function adReward(el){
 var ADFULL={'12-01':1,'12-03':1,'12-05':1};
 var ADSEL=[];
 var AD_EDIT=null; /* 编辑中的广告行：保存后原地更新，不新增行 */
-var AD_CHG={img:false,vid:false}; /* 编辑中是否更换了广告图 / 广告视频：与名称共同决定是否重新送审 */
-var AD_ORIG=null; /* 编辑打开时的名称快照 */
+var AD_DATE_LOCK=false; /* 编辑打开时是否处于「审核通过后承诺字段锁定」态（待投放 / 投放中）；锁定时已开始的投放日期不可取消 */
 function buildAdDates(){
   var hd=['一','二','三','四','五','六','日'],h='';
   for(var w=0;w<7;w++)h+='<div class="cal-h">'+hd[w]+'</div>';
   var first=new Date(2026,11,1).getDay();
   var start=(first===0)?6:first-1;
   for(var e=0;e<start;e++)h+='<div class="cal-d empty"></div>';
+  var tk=new Date();
+  var todayKey=('0'+(tk.getMonth()+1)).slice(-2)+'-'+('0'+tk.getDate()).slice(-2);
   for(var d=1;d<=31;d++){
     var key='12-'+(d<10?'0'+d:d);
     var isFull=ADFULL[key];
-    h+='<div class="cal-d'+(isFull?' full':'')+(ADSEL.indexOf(key)>=0?' sel':'')+'" data-d="'+key+'"'+(isFull?' data-full="1"':'')+' onclick="adDatePick(this)">'+(d<10?'0'+d:d)+(isFull?'<em>已满</em>':'')+'</div>';
+    /* 审核通过后编辑：已开始的日期（今日及之前）不可取消，置灰锁定；未开始的日期可增删 */
+    var isStarted=AD_DATE_LOCK&&key<=todayKey;
+    h+='<div class="cal-d'+(isFull?' full':'')+(ADSEL.indexOf(key)>=0?' sel':'')+(isStarted?' lock':'')+'" data-d="'+key+'"'+(isFull?' data-full="1"':'')+' onclick="adDatePick(this)">'+(d<10?'0'+d:d)+(isFull?'<em>已满</em>':'')+'</div>';
   }
   document.getElementById('adCal').innerHTML=h;
   updateAdDateCnt();
@@ -5896,6 +6051,7 @@ function adDatePick(el){
     toast('该日期广告位已满：投放覆盖全部所选位置，任一所选受限位置当日投满则该日期不可选');
     return;
   }
+  if(AD_DATE_LOCK&&el.classList.contains('lock'))return;   /* 已开始的日期不可取消，点击不响应 */
   if(ADSEL.indexOf(d)>=0){
     ADSEL.splice(ADSEL.indexOf(d),1);
     el.classList.remove('sel');
@@ -5948,16 +6104,15 @@ function openAdForm(mode,tr){
   adb.removeAttribute('data-name');
   renderAdProd();
   document.getElementById('adRewardBlk').style.display='none';
-  /* 「改后复审」标签与复审范围提示条仅编辑模式展示 */
-  var eos=document.querySelectorAll('#ov-ad .eo');
-  for(var i=0;i<eos.length;i++)eos[i].style.display=(mode==='edit')?'':'none';
-  AD_CHG={img:false,vid:false};AD_ORIG=null;
+  var lock=false;
   if(mode==='edit'&&tr){
+    /* 审核通过后（待投放 / 投放中）承诺字段锁定；待审核 / 审核驳回全字段可改 */
+    var pst=tr.getAttribute('data-st');
+    lock=(pst==='upcoming'||pst==='ongoing');
     document.getElementById('adName').value=tr.cells[0].textContent;
     cntIn(document.getElementById('adName'),'adNameCnt');
     adImgUp(document.getElementById('adImg'),'fill');
     document.getElementById('adVideo').textContent='promo_2026.mp4（12.3MB · 45 秒）✓';
-    AD_ORIG={name:tr.cells[0].textContent.trim()};
     /* 投放位置 / 链接目标 / 投放日期回填：编辑只改名称时不把其余配置重置成默认值 */
     var posTxt=tr.cells[2].textContent;
     [['首页','home'],['店铺主页','shop'],['门店页','store']].forEach(function(pm){
@@ -5984,12 +6139,30 @@ function openAdForm(mode,tr){
       buildAdDates();
     }
   }
+  AD_DATE_LOCK=lock;
+  buildAdDates();
+  /* 审核通过后承诺字段锁定：置灰呈现，点击不响应、不弹提示。
+     锁定清单：活动名称、活动图片、链接类型（商品时含由谁发货与链接商品）、投放位置（含线下门店）、广告视频素材。
+     可改字段：投放日期（已开始的日期不可取消，未开始的日期可增删）、观看奖励（是否奖励 / 时长 / 金额）、关联助力砍价 */
+  document.getElementById('adName').disabled=lock;
+  var lk=function(el){if(!el)return;el.style.pointerEvents=lock?'none':'';el.style.opacity=lock?'.6':'1';};
+  lk(document.getElementById('adImg'));
+  lk(document.getElementById('adVideo'));
+  lk(document.getElementById('adLinkGrp'));
+  lk(document.querySelector('#adShipRow .fctl'));
+  lk(document.getElementById('adProdBox'));
+  lk(document.getElementById('adPosGrp'));
+  lk(document.getElementById('adStoreDd'));
   adPosSync();
   updateAdStores();
 }
 function adSave(){
   var name=document.getElementById('adName').value.trim();
   if(!name){toast('活动名称必填（≤20 字，不与现有广告重复）');return;}
+  var dupRows=document.getElementById('adRows').querySelectorAll('tr');
+  for(var dqi=0;dqi<dupRows.length;dqi++){
+    if(dupRows[dqi]!==AD_EDIT&&dupRows[dqi].cells[0]&&dupRows[dqi].cells[0].textContent.trim()===name){toast('活动名称与现有广告重复，请调整');return;}
+  }
   var img=document.getElementById('adImg').textContent.indexOf('已上传')<0;
   if(img){toast('活动图片必填：上传后进入内置裁剪工具自动适配 552×352');return;}
   var pos=document.querySelectorAll('#ov-ad .chip[data-v].on');
@@ -6026,25 +6199,22 @@ function adSave(){
   }
   var reward=document.getElementById('adRewardBlk').style.display!=='none'
     ?('观看 '+document.getElementById('adWatch').value+' 秒得 ¥'+parseFloat(document.getElementById('adRewardAmt').value).toFixed(2)):'无奖励';
-  /* 复审判定：仅活动名称、活动图片、广告视频改动需重新提交审核；链接 / 位置 / 日期 / 奖励改动即时生效 */
-  var needRev=!AD_ORIG||AD_ORIG.name!==name||AD_CHG.img||AD_CHG.vid;
-  /* 投放中的广告修改后保持投放中、线上继续按原素材投放，审核通过后自动替换；未投放的需复审时回到待审核 */
-  var keepLive=!!AD_EDIT&&AD_EDIT.getAttribute('data-st')==='ongoing';
-  var st=needRev?(keepLive?'ongoing':'pending'):(AD_EDIT?AD_EDIT.getAttribute('data-st'):'pending');
-  var stCell=(AD_EDIT&&!needRev)?AD_EDIT.cells[1].innerHTML
-    :(keepLive?'<span class="pill green js-status">投放中</span><span class="pill orange">改版审核中</span>'
-    :'<span class="pill orange js-status">待审核</span>');
+  /* 状态流转：仅审核驳回重新提交回「待审核」；审核通过后（待投放 / 投放中）承诺字段已锁定、
+     可改字段（投放日期 / 观看奖励 / 关联砍价）保存即生效、状态保持不变 */
+  var st0=AD_EDIT?AD_EDIT.getAttribute('data-st'):null;
+  var needRev=!AD_EDIT||st0==='rejected';
+  var st=needRev?'pending':st0;
+  var stCell=(AD_EDIT&&!needRev)?AD_EDIT.cells[1].innerHTML:'<span class="pill orange js-status">待审核</span>';
   var ops=(AD_EDIT&&!needRev)?AD_EDIT.cells[8].innerHTML
-    :(keepLive?((linkProd?'<a onclick="adDataOpen(this)">数据</a>':'')+'<a onclick="openAdForm(\'edit\',this.closest(\'tr\'))">编辑</a><a class="danger" onclick="adStop(this)">终止</a><a class="gray" onclick="detailDemo()">查看</a>')
-    :'<a onclick="openAdForm(\'edit\',this.closest(\'tr\'))">编辑</a><a class="gray danger" onclick="delRow(this,\'ad\')">删除</a>');
+    :'<a onclick="openAdForm(\'edit\',this.closest(\'tr\'))">编辑</a><a class="gray danger" onclick="delRow(this,\'ad\')">删除</a>';
   var consumeTxt=AD_EDIT?AD_EDIT.cells[6].textContent:'¥0.00';
   var trHtml='<tr data-st="'+st+'" data-link="'+(linkProd?'prod':'home')+'" data-bg="'+AD_BG+'"><td>'+name+'</td><td>'+stCell+'</td><td>'+posArr.join(' · ')+'</td><td>'+(linkProd?adProdName:'店铺主页')+'</td><td>'+ADSEL[0]+' ~ '+ADSEL[ADSEL.length-1]+'（'+ADSEL.length+' 天）</td><td>'+reward+'</td><td>'+consumeTxt+'</td><td>'+(AD_EDIT?AD_EDIT.cells[7].textContent:new Date().toLocaleString('sv-SE').slice(0,16))+'</td><td class="op">'+ops+'</td></tr>';
   if(AD_EDIT&&AD_EDIT.parentNode)AD_EDIT.outerHTML=trHtml;
   else document.getElementById('adRows').insertAdjacentHTML('afterbegin',trHtml);
   applyTable('ad');
   closeOv('ov-ad');
-  if(!needRev)toast('广告已保存：活动名称 / 活动图片 / 广告视频以外的改动即时生效，状态不变');
-  else toast(keepLive?'素材或名称已修改，提交平台审核：广告不下线、继续按原素材投放，审核通过后自动替换':'广告已提交平台审核：审核通过后进入「待投放」，投放走列表「投放」操作（待审核仅商家可见）');
+  if(needRev)toast('广告已提交平台审核：审核通过后进入「待投放」，投放走列表「投放」操作（待审核仅商家可见）');
+  else toast(st0==='ongoing'?'广告已保存：改动即时生效，广告照常投放':'广告已保存，状态不变');
 }
 function adIsProd(tr){return tr.getAttribute('data-link')==='prod'||(tr.cells[3]&&tr.cells[3].textContent.trim()!=='店铺主页');}
 function adLaunch(a){

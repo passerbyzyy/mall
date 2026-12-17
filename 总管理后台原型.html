@@ -979,7 +979,7 @@ textarea.in{width:100%;height:64px;resize:none}
                   </div>
                   <div class="tool-row">
                     <div class="tabs" style="margin-bottom:0">
-                      <span class="on" data-st="all" onclick="tabClick(this,'maf')">全部(10)</span><span data-st="pending" onclick="tabClick(this,'maf')">待处理(4)</span><span data-st="mid" onclick="tabClick(this,'maf')">处理中(0)</span><span data-st="wait_return" onclick="tabClick(this,'maf')">待寄回(1)</span><span data-st="returned" onclick="tabClick(this,'maf')">已寄回(1)</span><span data-st="done" onclick="tabClick(this,'maf')">已完结(1)</span><span data-st="rejected" onclick="tabClick(this,'maf')">已拒绝(1)</span><span data-st="user_cancel" onclick="tabClick(this,'maf')">用户取消(1)</span>
+                      <span class="on" data-st="all" onclick="tabClick(this,'maf')">全部(10)</span><span data-st="pending" onclick="tabClick(this,'maf')">待处理(4)</span><span data-st="mid" onclick="tabClick(this,'maf')">补发中(0)</span><span data-st="wait_return" onclick="tabClick(this,'maf')">待寄回(1)</span><span data-st="returned" onclick="tabClick(this,'maf')">已寄回(1)</span><span data-st="done" onclick="tabClick(this,'maf')">已完结(1)</span><span data-st="rejected" onclick="tabClick(this,'maf')">已拒绝(1)</span><span data-st="user_cancel" onclick="tabClick(this,'maf')">用户取消(1)</span>
                     </div>
                   </div>
                   <div class="tbl-wrap">
@@ -1202,11 +1202,50 @@ textarea.in{width:100%;height:64px;resize:none}
                 <div class="bat-bar" id="batBar-product" style="display:none"><span class="hint" style="margin:0">在下方列表勾选待审核单（表头复选框 = 本页全选）</span><b style="font-size:12px;color:var(--t1)" id="batSel-product">已选 0 条</b><span style="flex:1"></span><button class="btn btn-ghost" onclick="audBatToggle('product')">退出批量</button><button class="btn btn-ghost" style="color:var(--red);border-color:#f3c4c0" onclick="audBatDo('product','reject')">批量驳回</button><button class="btn btn-primary" onclick="audBatDo('product','pass')">批量通过</button></div>
                 <div class="tbl-wrap">
                   <table class="tbl" id="audTbl-product">
-                    <tr><th>店铺信息</th><th>商品ID</th><th>商品名称</th><th>类目</th><th>价格</th><th>库存</th><th>状态</th><th>创建时间</th><th>提交时间</th><th>操作</th></tr>
+                    <tr><th>店铺信息</th><th>商品ID</th><th>商品名称</th><th>类目</th><th>价格</th><th>库存</th><th>销量</th><th>状态</th><th>创建时间</th><th>提交时间</th><th>操作</th></tr>
                     <tbody id="audRows-product"></tbody>
                   </table>
                 </div>
                 <div style="font-size:12px;color:var(--t3);margin-top:10px" id="audCount-product"></div>
+              </div>
+            </section>
+
+            <!-- ===== 门店库存（二级页：商品审核列表「门店库存」进入，平台侧仅查看） ===== -->
+            <section class="page" id="pg-storestock">
+              <div class="card">
+                <div class="tool-row" style="margin-bottom:2px">
+                  <a class="back-link" onclick="ssBack()">‹ 返回商品审核列表</a>
+                </div>
+                <div class="tbl-wrap" style="margin-top:10px">
+                  <table class="tbl fit">
+                    <tr><th style="width:90px">缩略图</th><th>商品信息</th><th style="width:190px">店铺信息</th><th style="width:170px">售价</th><th style="width:110px">销量</th></tr>
+                    <tbody><tr>
+                      <td><span class="pthumb" id="ssIcon" style="font-size:26px">🧥</span></td>
+                      <td><b id="ssName">—</b></td>
+                      <td id="ssShop">—</td>
+                      <td class="money" id="ssPrice">—</td>
+                      <td id="ssSales">—</td>
+                    </tr></tbody>
+                  </table>
+                </div>
+                <div class="search-row" style="margin-top:14px">
+                  <span class="lb">门店名称</span>
+                  <input class="mini-in" id="ssKw" placeholder="输入门店名称/ID" style="width:190px">
+                  <span class="lb">库存状态</span>
+                  <select class="mini-sel" id="ssStockSt"><option value="">全部状态</option><option>正常</option><option>预警</option><option>缺货</option></select>
+                  <span class="lb">上下架状态</span>
+                  <select class="mini-sel" id="ssShelfSt"><option value="">全部状态</option><option>上架</option><option>下架</option></select>
+                  <button class="btn btn-primary" onclick="ssRender()">查询</button>
+                  <button class="btn btn-ghost" onclick="ssReset()">重置</button>
+                </div>
+                <div class="tbl-wrap" style="margin-top:10px">
+                  <table class="tbl fit">
+                    <tr><th>最近上架时间</th><th>规格</th><th>当前库存</th><th>近7日销量</th><th>近14日销量</th><th>近30日销量</th><th>预计可售天数</th><th>库存状态</th><th>规格状态</th></tr>
+                    <tbody id="ssRows"></tbody>
+                    <tbody><tr id="ssEmpty" style="display:none"><td colspan="9" style="text-align:center;color:var(--t3);padding:24px">暂无符合条件的门店库存记录</td></tr></tbody>
+                  </table>
+                </div>
+                <div id="ssPg" style="display:flex;justify-content:flex-end;margin-top:10px"></div>
               </div>
             </section>
 
@@ -1569,17 +1608,17 @@ textarea.in{width:100%;height:64px;resize:none}
    ================================================================== */
 var AUD={
   product:[
-    {id:'AP001',ttl:'轻薄羽绒服 冬季款',pid:'100000351',icon:'🧥',shop:'优品生活旗舰店',sid:'S10001',cat:'服饰鞋包 › 男装 › 羽绒',type:'改后复审',created:'2026-09-28 11:02',time:'2026-12-03 10:12',st:'auto',type:'免审核直接生效',price:'¥379.00 ~ ¥429.00',stock:'210',shelf:'on_sale',biz:'实物电商',extra:'平台自营门店商品：编辑保存免审核直接生效，本行仅作「已自动生效」记录展示，不产生待审核待办。',
+    {id:'AP001',ttl:'轻薄羽绒服 冬季款',pid:'100000351',icon:'🧥',shop:'优品生活旗舰店',sid:'S10001',cat:'服饰鞋包 › 男装 › 羽绒',type:'改后复审',created:'2026-09-28 11:02',time:'2026-12-03 10:12',st:'auto',type:'免审核直接生效',price:'¥379.00 ~ ¥429.00',stock:'210',sl:'<div>总销量：1286</div><div>近30天：96</div><div style="color:var(--t3);border-top:1px solid var(--line);margin-top:3px;padding-top:3px">门店总销量：512<br>门店近30天：41</div>',shelf:'on_sale',biz:'实物电商',extra:'平台自营门店商品：编辑保存免审核直接生效，本行仅作「已自动生效」记录展示，不产生待审核待办。',
       full:{slogan:'90% 白鸭绒 · 轻暖通勤',brand:'鸭鸭（YAYA）',attrs:[['填充物','90% 白鸭绒'],['适用季节','冬季'],['款式','连帽短款'],['适用人群','女']],skus:[['黑色 / M','¥429.00','¥379.00','120','0.86','🧥'],['黑色 / L','¥429.00','¥429.00','90','0.92','']],gallery:['🧥','🧥','🧥','🧥'],video:'未上传',ship:'自行发货',storePick:'开启（2 家门店）',freight:'普通运费模板（满 99 包邮）',origin:'浙江省 · 杭州市 · 余杭区',detailMode:'rich',detail:'【90% 白鸭绒 · 轻暖通勤】高蓬松度白鸭绒填充，抗寒 -15℃；三防面料，防泼水防污；加厚罗纹袖口锁温不进风。'}},
-    {id:'AP002',ttl:'便携保温咖啡杯',pid:'100000362',icon:'☕',shop:'优品生活旗舰店',sid:'S10001',cat:'家居生活 › 杯具',type:'首次发布',created:'2026-11-02 09:18',time:'2026-12-03 09:41',st:'auto',type:'免审核直接生效',price:'¥59.00',stock:'76',shelf:'pending_sale',biz:'实物电商',extra:'',
+    {id:'AP002',ttl:'便携保温咖啡杯',pid:'100000362',icon:'☕',shop:'优品生活旗舰店',sid:'S10001',cat:'家居生活 › 杯具',type:'首次发布',created:'2026-11-02 09:18',time:'2026-12-03 09:41',st:'auto',type:'免审核直接生效',price:'¥59.00',stock:'76',sl:'-',shelf:'pending_sale',biz:'实物电商',extra:'',
       full:{slogan:'316 不锈钢 · 12 小时长效保温',brand:'富光',attrs:[['容量','380ml'],['材质','316 不锈钢'],['保温时长','12 小时'],['颜色分类','奶白 / 雾灰']],skus:[['奶白','¥69.00','¥59.00','46','0.38','☕'],['雾灰','¥69.00','¥59.00','30','0.38','☕']],gallery:['☕','☕','☕'],video:'未上传',ship:'平台发货',storePick:'关闭',whIn:'待入库（审核通过后入库平台仓）',whName:'平台仓 · 华北一仓（北京顺义）',detailMode:'img',detailImgN:3,detail:'316 食品级不锈钢内胆，12 小时长效保温；一键直饮杯盖，单手可开；杯口圆润不挂嘴，随行无负担。'}},
-    {id:'AP003',ttl:'加厚珊瑚绒睡袍',pid:'100000377',icon:'🧥',shop:'优品生活旗舰店',sid:'S10001',cat:'服饰鞋包 › 家居服 › 睡袍',type:'首次发布',created:'2026-12-01 09:40',time:'2026-12-02 18:22',st:'pending',price:'¥89.00 ~ ¥109.00',stock:'160',biz:'实物电商',extra:'首次发布，需核对类目资质、图文规范与规格价格区间。',
+    {id:'AP003',ttl:'加厚珊瑚绒睡袍',pid:'100000377',icon:'🧥',shop:'优品生活旗舰店',sid:'S10001',cat:'服饰鞋包 › 家居服 › 睡袍',type:'首次发布',created:'2026-12-01 09:40',time:'2026-12-02 18:22',st:'pending',price:'¥89.00 ~ ¥109.00',stock:'160',sl:'-',biz:'实物电商',extra:'首次发布，需核对类目资质、图文规范与规格价格区间。',
       full:{slogan:'加厚珊瑚绒 · 亲肤不掉毛',brand:'芬腾',attrs:[['材质','珊瑚绒'],['适用季节','秋冬'],['款式','连帽套装'],['适用人群','女']],skus:[['豆沙粉 / M','¥109.00','¥89.00','60','0.62','🧥'],['豆沙粉 / L','¥109.00','¥99.00','52','0.68',''],['雾霾蓝 / L','¥109.00','¥109.00','48','0.68','']],gallery:['🧥','🧥','🧥'],video:'未上传',vidExplain:'商品讲解视频.mp4（01:48 · 96.2MB）',ship:'自行发货',storePick:'关闭',freight:'普通运费模板（满 99 包邮）',origin:'江苏省 · 苏州市 · 吴中区',detailMode:'img',detailImgN:4,detail:'加厚珊瑚绒面料，双面绒毛亲肤不掉毛；连帽套装版型，袖口脚口罗纹收口锁温；可机洗，建议装洗衣袋冷水轻柔洗。'}},
-    {id:'AP004',ttl:'便携折叠电煮锅',pid:'100000381',icon:'🍲',shop:'优品小站（回龙观店）',sid:'S10003',cat:'家居生活 › 厨房电器 › 电煮锅',type:'改后复审',created:'2026-11-20 16:10',time:'2026-12-02 16:08',st:'pending',price:'¥159.00',stock:'45',biz:'实物电商',extra:'改后复审：本次修改了商品主图与详情文案，需复核图文规范与参数一致性。',
+    {id:'AP004',ttl:'便携折叠电煮锅',pid:'100000381',icon:'🍲',shop:'优品小站（回龙观店）',sid:'S10003',cat:'家居生活 › 厨房电器 › 电煮锅',type:'改后复审',created:'2026-11-20 16:10',time:'2026-12-02 16:08',st:'pending',price:'¥159.00',stock:'45',sl:'<div>总销量：208</div><div>近30天：15</div><div style="color:var(--t3);border-top:1px solid var(--line);margin-top:3px;padding-top:3px">门店总销量：64<br>门店近30天：5</div>',biz:'实物电商',extra:'改后复审：本次修改了商品主图与详情文案，需复核图文规范与参数一致性。',
       full:{slogan:'304 不锈钢内胆 · 折叠收纳',brand:'厨匠',attrs:[['容量','1.5L'],['材质','304 不锈钢'],['额定功率','600W'],['颜色分类','奶油白']],skus:[['奶油白','¥199.00','¥159.00','45','1.80','']],gallery:['🍲','🍲','🍲','🍲'],video:'商品视频.mp4（00:32 · 12.4MB）',vidExplain:'未上传',vidDetail:'商品详情视频1.mp4（00:51 · 58.7MB）',ship:'自行发货',storePick:'开启（1 家门店）',freight:'普通运费模板（满 99 包邮）',origin:'广东省 · 佛山市 · 顺德区',detailMode:'rich',detail:'304 不锈钢内胆，1.5L 容量适合 1–2 人；手柄折叠后可当锅盖提手，收纳不占地；600W 小功率，宿舍与办公室可用；干烧自动断电保护。'}},
-    {id:'AP005',ttl:'无线蓝牙耳机 Pro',pid:'100000238',icon:'🎧',shop:'优品生活旗舰店',sid:'S10001',cat:'数码配件 › 耳机',type:'改后复审',created:'2026-10-08 14:20',time:'2026-11-30 14:35',st:'pass',price:'¥299.00',stock:'128',shelf:'on_sale',biz:'实物电商',extra:'2026-11-30 由审核员「李莉」通过。',
+    {id:'AP005',ttl:'无线蓝牙耳机 Pro',pid:'100000238',icon:'🎧',shop:'优品生活旗舰店',sid:'S10001',cat:'数码配件 › 耳机',type:'改后复审',created:'2026-10-08 14:20',time:'2026-11-30 14:35',st:'pass',price:'¥299.00',stock:'128',sl:'<div>总销量：1286</div><div>近30天：96</div>',shelf:'on_sale',biz:'实物电商',extra:'2026-11-30 由审核员「李莉」通过。',
       full:{slogan:'主动降噪 · 42 小时续航',brand:'优品自营 · 系联',attrs:[['佩戴方式','入耳式'],['降噪深度','-42dB'],['续航','42 小时（含充电仓）'],['蓝牙版本','5.3']],skus:[['曜石黑','¥329.00','¥299.00','80','0.06','🎧'],['皓月白','¥329.00','¥299.00','48','0.06','🎧']],gallery:['🎧','🎧','🎧','🎧'],video:'商品视频.mp4（00:15 · 8.6MB）',vidExplain:'商品讲解视频.mp4（02:40 · 168.3MB）',vidDetail:'商品详情视频1.mp4（00:48 · 62.1MB）、商品详情视频2.mp4（01:05 · 88.4MB）',ship:'自行发货',storePick:'关闭',freight:'普通运费模板（满 99 包邮）',origin:'广东省 · 深圳市 · 宝安区',detailMode:'rich',detail:'主动降噪深度 -42dB，通透模式一键切换；单次 8 小时、配合充电仓总续航 42 小时；蓝牙 5.3，低延迟游戏模式。'}},
-    {id:'AP006',ttl:'羊毛混纺围巾',pid:'100000330',icon:'🧣',shop:'优品生活旗舰店',sid:'S10001',cat:'服饰鞋包 › 配饰',type:'首次发布',created:'2026-10-30 15:27',time:'2026-11-29 11:20',st:'reject',price:'¥129.00',stock:'88',biz:'实物电商',rej:'主图含第三方店铺二维码，违反商品图集规范',extra:'2026-11-29 由审核员「李莉」驳回。',
+    {id:'AP006',ttl:'羊毛混纺围巾',pid:'100000330',icon:'🧣',shop:'优品生活旗舰店',sid:'S10001',cat:'服饰鞋包 › 配饰',type:'首次发布',created:'2026-10-30 15:27',time:'2026-11-29 11:20',st:'reject',price:'¥129.00',stock:'88',sl:'-',biz:'实物电商',rej:'主图含第三方店铺二维码，违反商品图集规范',extra:'2026-11-29 由审核员「李莉」驳回。',
       full:{slogan:'70% 羊毛混纺 · 双面针织',brand:'上海故事',attrs:[['材质','70% 羊毛 / 30% 腈纶'],['规格','180×35cm'],['风格','通勤简约'],['适用人群','女']],skus:[['燕麦色','¥149.00','¥129.00','50','0.24',''],['雾蓝色','¥149.00','¥129.00','38','0.24','']],gallery:['🧣','🧣','🧣','🧣'],video:'未上传',ship:'自行发货',storePick:'关闭',freight:'普通运费模板（满 99 包邮）',origin:'浙江省 · 嘉兴市 · 南湖区',detailMode:'img',detailImgN:3,detail:'70% 羊毛混纺，双面针织不起球；180×35cm 加长款，多种系法；通勤简约风格，百搭大衣。'}}
   ],
   shop:[
@@ -1664,8 +1703,56 @@ function audFilter(key){
   });
 }
 function audShopSel(el,key){AUD_SHOPV[key]=el.value||'';audRender(key);}
-/* 门店库存提示（与商家后台同文案）：查看所有门店选品库存情况，平台侧仅查看不设置 */
-function storeStockTip(){toast('与线上环境的门店库存功能一致，查看所有门店选品库存情况');}
+/* 门店库存二级页（与商家后台同结构）：商品审核列表「门店库存」进入，按门店分组查看各规格库存与销量，平台侧仅查看不设置 */
+var SS_DATA=[
+  {n:'优品生活 · 文一西路店',id:'2111010764573683456',rows:[
+    ['2026-12-10 16:23:45','标准装',10,0,0,0,'正常','上架'],
+    ['2026-12-10 16:23:45','礼盒装',10,0,0,0,'正常','上架']]},
+  {n:'优品生活 · 古翠路店',id:'2111010765392847104',rows:[
+    ['2026-12-11 09:14:01','标准装',3,1,4,12,'正常','上架'],
+    ['2026-12-11 09:14:01','礼盒装',0,0,0,0,'缺货','下架']]}
+];
+function storeStockTip(pid){
+  var it=AUD.product.filter(function(x){return x.id===pid;})[0];
+  if(!it)return;
+  document.getElementById('ssIcon').textContent=it.icon||'📦';
+  document.getElementById('ssName').textContent=it.ttl;
+  document.getElementById('ssShop').innerHTML=it.shop+'<br><span class="pmut">'+(it.sid||'')+'</span>';
+  document.getElementById('ssPrice').textContent=it.price;
+  /* 销量格仅展示线上渠道的总销量与近30天（截去门店销量行，门店维度销量看下方分组明细的近7 / 14 / 30日销量） */
+  var sv=(it.sl&&it.sl!=='-'?it.sl:'').split('<div style="color:var(--t3);border-top')[0];
+  document.getElementById('ssSales').innerHTML=sv||'<span style="color:var(--t3)">-</span>';
+  ssReset();
+  showPage('storestock',navEl('auditProduct'));
+}
+function ssBack(){showPage('auditProduct',navEl('auditProduct'));}
+function ssReset(){
+  document.getElementById('ssKw').value='';
+  document.getElementById('ssStockSt').value='';
+  document.getElementById('ssShelfSt').value='';
+  ssRender();
+}
+function ssRender(){
+  var kw=document.getElementById('ssKw').value.trim(),stk=document.getElementById('ssStockSt').value,shf=document.getElementById('ssShelfSt').value;
+  var html='',n=0;
+  SS_DATA.forEach(function(s){
+    if(kw&&(s.n+s.id).indexOf(kw)<0)return;
+    var rh='',cnt=0;
+    s.rows.forEach(function(r){
+      if(stk&&r[6]!==stk)return;
+      if(shf&&r[7]!==shf)return;
+      cnt++;n++;
+      var day=r[5]>0?Math.floor(r[2]/(r[5]/30))+' 天':'——';
+      rh+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td>'+day+'</td>'
+        +'<td><span class="pill '+(r[6]==='正常'?'green':(r[6]==='预警'?'orange':'red'))+'">'+r[6]+'</span></td>'
+        +'<td><span class="pill '+(r[7]==='上架'?'green':'gray')+'">'+r[7]+'</span></td></tr>';
+    });
+    if(cnt)html+='<tr><td colspan="9" style="background:#f7f9fb;font-weight:600">'+s.n+'（ID: '+s.id+'）</td></tr>'+rh;
+  });
+  document.getElementById('ssRows').innerHTML=html;
+  document.getElementById('ssEmpty').style.display=n?'none':'';
+  pgSet('ssPg',n);
+}
 function audStPill(st){var m=AUD_ST[st];return '<span class="pill '+m.c+'">'+m.t+'</span>';}
 /* 店铺头像占位图：生成 data-URI SVG 图片（字母 + 底色） */
 function avImg(t,bg,px){
@@ -1684,7 +1771,7 @@ function audRow(key,it){
   /* 商品审核列表操作栏固定三入口：查看 / 审核 / 审核记录（记录弹窗见 audLogOpen） */
   if(key==='product')op+='<a onclick="audLogOpen(\''+key+'\',\''+it.id+'\')">审核记录</a>';
   /* 门店库存（与商家后台同逻辑）：仅开启门店选品的商品显示，点击提示库存同步机制 */
-  if(key==='product'&&it.full&&it.full.storePick&&it.full.storePick.indexOf('开启')===0)op='<a onclick="storeStockTip()">门店库存</a>'+op;
+  if(key==='product'&&it.full&&it.full.storePick&&it.full.storePick.indexOf('开启')===0)op='<a onclick="storeStockTip(\''+it.id+'\')">门店库存</a>'+op;
   var opr='<td class="op"><div class="om-op">'+op+'</div></td>';
   /* 批量模式：行首复选框（仅待审核行可勾选） */
   var tr0='<tr>';
@@ -1717,6 +1804,7 @@ function audRow(key,it){
       +'<td>'+it.cat+'</td>'
       +'<td class="money">'+pr+'</td>'
       +'<td>'+it.stock+'</td>'
+      +'<td style="white-space:nowrap">'+(it.sl&&it.sl!=='-'?it.sl:'<span style="color:var(--t3)">-</span>')+'</td>'
       +'<td>'+stp+(tp?' <span class="pill '+tp+'">'+it.type+'</span>':'')+sp+'</td>'
       +'<td>'+(it.created||'')+'</td>'
       +'<td>'+it.time+'</td>'+opr+'</tr>';
@@ -2340,11 +2428,16 @@ var NOTES={
     {t:'演示触发',g:'体验',p:'任意 ≥6 位密码即登录成功（<b>wrong</b> 模拟密码错误）；验证码 <b>123456</b> 成功、<b>000000</b> 过期、其他错误；<b>13000000000</b> 演示未注册手机号（找回密码拦截）；合规新密码示例 <b>Aa1!1234</b>。'}
   ],
   auditProduct:[
-    {t:'审核对象与来源',g:'结构',p:'本页为平台<b>商品审核队列</b>，数据来源是商家后台 / 商家 APP 提交审核的商品（对应商家端「草稿 → 审核中」的流转节点）。列包含<b>店铺信息（首列，店铺名称 + 店铺ID，平台视角专属列）/ 商品ID / 商品名称（内嵌商品主图缩略图，开启门店选品的商品名称下方带绿色「门店选品 · N 家」小标，仅展示不可操作）/ 类目 / 价格（<b>规格区间</b>：取各规格售价最低 ~ 最高，单一价格只显示一个值）/ 库存（商品总件数）/ 状态（审核状态 + 审核类型 + <b>上架状态</b>并列；上架状态仅审核通过 / 自动生效的商品展示；<b>自营免审核商品合并为单标「免审通过」</b>，不再并列「已自动生效」与「免审核直接生效」两个重复标签）/ 创建时间（商品首次创建成功的时刻）/ 提交时间 / 操作</b>；顶部可按商品名称、商家店铺（下拉统一交互）、审核类型、<b>创建时间区间</b>筛选，Tab 切换<b>全部 / 待审核（实时数量）/ 已通过 / 已驳回 / 待上架 / 在售 / 售罄 / 已下架</b>（后四项为上架状态筛选，与商家后台商品列表口径一致），默认展示全部；操作栏含<b>「门店库存」按钮（仅开启门店选品的商品显示，点击提示「与线上环境的门店库存功能一致，查看所有门店选品库存情况」）</b>；审核详情内不内嵌结论区，点「驳回」弹窗填写原因（必填）。<b>平台自营门店内容不走审核</b>：商品创建 / 编辑保存直接生效（免审核、固定自行发货且无发货方式选择），列表中的自营记录状态标<b>「免审通过」</b>（计入「已通过」口径、不计待审核待办），审核待办均为商家提交内容。'},
+    {t:'审核对象与来源',g:'结构',p:'本页为平台<b>商品审核队列</b>，数据来源是商家后台 / 商家 APP 提交审核的商品（对应商家端「草稿 → 审核中」的流转节点）。列包含<b>店铺信息（首列，店铺名称 + 店铺ID，平台视角专属列）/ 商品ID / 商品名称（内嵌商品主图缩略图，开启门店选品的商品名称下方带绿色「门店选品 · N 家」小标，仅展示不可操作）/ 类目 / 价格（<b>规格区间</b>：取各规格售价最低 ~ 最高，单一价格只显示一个值）/ 库存（商品总件数）/ <b>销量</b>（总销量与近30天销量两行，开启门店选品的商品额外以分隔线展示门店总销量与门店近30天——门店渠道单独统计、不计入线上总销量；未上架过的商品展示「-」，与商家后台商品列表口径一致）/ 状态（审核状态 + 审核类型 + <b>上架状态</b>并列；上架状态仅审核通过 / 自动生效的商品展示；<b>自营免审核商品合并为单标「免审通过」</b>，不再并列「已自动生效」与「免审核直接生效」两个重复标签）/ 创建时间（商品首次创建成功的时刻）/ 提交时间 / 操作</b>；顶部可按商品名称、商家店铺（下拉统一交互）、审核类型、<b>创建时间区间</b>筛选，Tab 切换<b>全部 / 待审核（实时数量）/ 已通过 / 已驳回 / 待上架 / 在售 / 售罄 / 已下架</b>（后四项为上架状态筛选，与商家后台商品列表口径一致），默认展示全部；操作栏含<b>「门店库存」按钮（仅开启门店选品的商品显示，点击进入「门店库存」二级页，见该页注释）</b>；审核详情内不内嵌结论区，点「驳回」弹窗填写原因（必填）。<b>平台自营门店内容不走审核</b>：商品创建 / 编辑保存直接生效（免审核、固定自行发货且无发货方式选择），列表中的自营记录状态标<b>「免审通过」</b>（计入「已通过」口径、不计待审核待办），审核待办均为商家提交内容。'},
     {t:'两种审核类型',g:'规则',p:'<b>首次发布</b>：商品全部字段走审核，通过后进入商家端「待上架」，<b>上架动作仍由商家手动发起</b>，平台不代上架。<b>改后复审</b>：商家编辑了类目、品牌、名称、标语、属性、规格名值、图集、详情等展示合规字段后触发；审核期间<b>在售商品保持销售，商家端与 C 端均继续展示旧版本</b>（商家端列表仅标橙色「复审中」，不做字段级对照），过审后新版整条替换、无缝生效；非在售商品回到「审核中」，过审后按来源状态回落。'},
     {t:'审核动作与联动',g:'交互',p:'点「审核」打开右侧详情抽屉：商品审核<b>按「发布商品」表单的分区布局展示商品全部信息（类目 / 基本信息 / 品牌 / 属性 / 规格库存 / 图集 / 视频 / 物流 / 详情，本期仅实物电商），全字段只读不可编辑；商品视频支持<b>在线查看与下载</b></b>，顶部仅保留审核单号 / 商家 / 类型 / 状态等审核元信息；抽屉内<b>不内嵌结论区</b>。结论二选一：<b>审核通过</b>（状态转已通过并通知商家）、<b>驳回</b>（点底部「驳回」弹出弹窗，<b>手动填写驳回原因、必填</b>）。填写的原因<b>即商家端「查看原因」展示的文案</b>，两端同源。操作栏固定<b>查看 / 审核 / 审核记录</b>三个入口（查看打开只读详情抽屉、审核仅待审核单展示）；<b>「审核记录」弹窗展示审核人 / 审核时间 / 审核结果 / 备注</b>（待审核单暂无记录）。四类列表（商品 / 优惠券 / 助力砍价 / 广告）支持<b>批量审核</b>：点「批量审核」进入批量模式，<b>列表行首出现复选框、表头复选框为本页全选</b>，手动勾选后执行<b>批量通过 / 批量驳回</b>（驳回弹窗填写原因、必填、统一应用到勾选单）；店铺资料审核不提供批量。'},
     {t:'SKU 图片',g:'字段',p:'SKU 明细中<b>规格前展示图片位</b>：商家为单个 SKU 从<b>本地上传</b> 1 张展示图（选填，上传后进入<b>内置裁剪</b>，固定 <b>1:1</b> 裁剪框，确认后裁剪为展示图），审核详情与自营发布同步展示；<b>未设置的 SKU 显示「默认」占位，C 端按商品主图展示该规格</b>。SKU 图片属展示信息，商家修改后与商品图集同口径触发重新审核。'},
     {t:'商品详情形态展示（图文 / 图片）',g:'规则',p:'商品审核 / 查看详情的「商品详情」区块<b>按商家端保存 / 申请的形态展示</b>：<b>图文模式</b>（富文本图文混排，标题旁标注「图文模式 · 与商家端一致」）或<b>图片模式</b>（纯图片流按上传顺序纵向展示、点击可放大预览，标注「图片模式 · 与商家端一致」）。商家端 APP 保存后详情统一为图片形态（字段级同步：APP 保存只覆盖其本次实际编辑的字段，未被 APP 编辑的后台图文商品保持图文形态），平台侧<b>只读展示、不提供形态切换</b>；形态切换属展示信息变更，已在商家端触发复审。'}
+  ],
+  storestock:[
+    {t:'页面入口与权限',g:'交互',p:'商品审核列表中<b>开启门店选品的商品</b>展示「门店库存」按钮，点击进入本二级页；顶部「返回商品审核列表」回原列表。<b>平台侧仅查看、不可编辑</b>（门店库存由商家侧维护，平台不做设置）。'},
+    {t:'页面结构',g:'结构',p:'自上而下为<b>商品信息卡（缩略图 / 商品信息 / 店铺信息——所属店铺名称 + 店铺ID，平台视角识别归属 / 售价 / 销量——仅展示总销量与近30天两行，与商品审核列表「销量」列的线上部分一致、不含门店销量行）→ 筛选条（门店名称 / ID 关键词、库存状态、上下架状态 + 查询 / 重置）→ 按门店分组的规格库存明细 → 分页</b>。门店分组行展示门店名称 + 门店ID，组内每行为该门店的一个规格：最近上架时间 / 规格 / 当前库存 / 近7日销量 / 近14日销量 / 近30日销量 / 预计可售天数 / 库存状态 / 规格状态；筛选只影响规格行，整组无匹配行时该门店分组整体隐藏。'},
+    {t:'统计口径',g:'数据',p:'<b>预计可售天数</b> = 当前库存 ÷（近30日销量 ÷ 30）向下取整，近30日销量为 0 时展示「——」；<b>库存状态</b>由库存自动判定（正常 / 预警 / 缺货），<b>规格状态</b>为该规格在门店的上下架状态。'},
   ],
   auditShop:[
     {t:'审核对象与来源',g:'结构',p:'本页仅承载<b>店铺头像</b>与<b>店铺名称</b>两类商家资料变更（对应商家后台「店铺信息」页提交、状态显示「头像审核中 / 名称审核中」）。列包含<b>商家 / 审核类型 / 当前值 / 提交值 / 提交时间 / 状态 / 操作</b>，<b>当前值与提交值并排展示</b>，便于对比判断。'},
@@ -2411,7 +2504,7 @@ var NOTES={
     {t:'校验与拦截',g:'规则',p:'逐单按<b>导入时刻订单状态</b>实时校验：已取消 / 售后中 / 已发货的订单跳过、不发货；「发货方式 = 商家自行发货」的订单拦截，由商家自行履约；同一订单重复导入按「订单号 + 运单号」去重。跳过与拦截原因见错误明细。'}
   ]
 };
-var PAGE_NAMES_BASE={dash:'数据大屏',brand:'品牌管理',mord:'商家订单',mafs:'商家售后',sysconf:'系统配置',merchant:'商家配置',agreement:'协议配置',help:'帮助中心',logi:'物流公司',exp:'导出记录',imp:'导入记录',login:'登录页',auditProduct:'商品审核',auditShop:'店铺资料审核',auditCoupon:'优惠券审核',auditBargain:'助力砍价审核',auditAd:'广告活动审核',afsReason:'售后原因配置',mallDeco:'商城装修'}
+var PAGE_NAMES_BASE={dash:'数据大屏',brand:'品牌管理',mord:'商家订单',mafs:'商家售后',sysconf:'系统配置',merchant:'商家配置',agreement:'协议配置',help:'帮助中心',logi:'物流公司',exp:'导出记录',imp:'导入记录',login:'登录页',auditProduct:'商品审核',storestock:'门店库存',auditShop:'店铺资料审核',auditCoupon:'优惠券审核',auditBargain:'助力砍价审核',auditAd:'广告活动审核',afsReason:'售后原因配置',mallDeco:'商城装修'}
 var CUR='dash';
 
 /* ===== 门店与业务 ===== */
@@ -2952,7 +3045,7 @@ function afsDetail(a){
   var EXP_NAME={'顺丰':'顺丰速运','中通':'中通快递','圆通':'圆通速递','申通':'申通快递','韵达':'韵达快递','京东':'京东物流','极兔':'极兔速递','德邦':'德邦快递','EMS':'EMS'};
   var shipTxt=function(v){var i=v.indexOf(' ');return i>0?(EXP_NAME[v.slice(0,i)]||v.slice(0,i))+'：'+v.slice(i+1):v;};
   var reason={'仅退款':'七天无理由退换货','退货退款':'发的商品式样和材质和描述的不一致','换货':'商品尺寸 / 型号选错，需更换','补发':'包裹少件 / 漏发配件','已核销退款':'到店后无法核销，券未使用'}[type]||'七天无理由退换货';
-  var prog={待处理:'买家已提交申请，待商家处理',待寄回:'商家已同意，等待买家寄回商品',已寄回:'买家已寄回商品，待商家确认收货',换货中:'商家已确认收货，待寄出新商品',补发中:'商家已同意补发，待寄出补发商品',已完结:'售后已完结',已拒绝:'商家已拒绝售后申请',用户取消:'买家已取消售后申请，售后单关闭'}[st]||'待商家处理';
+  var prog={待处理:'买家已提交申请，待商家处理',待寄回:'商家已同意，等待买家寄回商品',已寄回:'买家已寄回商品，待商家确认收货',补发中:'商家已同意补发，待寄出补发商品',已完结:'售后已完结',已拒绝:'商家已拒绝售后申请',用户取消:'买家已取消售后申请，售后单关闭'}[st]||'待商家处理';
   var db=ORD_DB[oid];
   var addr=AFS_ADDR[oid]||(db?db.recv.split('　')[2]:'-');
   var ordLogi=(db&&db.pkg&&db.pkg.length)?db.pkg.map(function(p){return p.com+' '+p.no;}).join('；'):(AFS_LOGI[oid]||'-');
@@ -3010,8 +3103,7 @@ function afsDetail(a){
   var raTxt=raDef.name+' · '+raDef.region+' '+raDef.det+'（到付拒收）';
   var logs=[[tm,userName,'用户申请售后「'+type+'」<br>原因：'+reason]];
   if(st==='待寄回')logs.push([afsAddH(tm,2),'子账号·王小明','商家同意售后<br>退货地址：'+raTxt]);
-  if(st==='已寄回'||st==='换货中')logs.push([afsAddH(tm,2),'子账号·王小明','商家同意售后<br>退货地址：'+raTxt],[afsAddH(tm,20),userName,'用户已寄回<br>'+shipTxt(back)]);
-  if(st==='换货中')logs.push([afsAddH(tm,26),'子账号·王小明','商家确认收到退回商品，换货处理中']);
+  if(st==='已寄回')logs.push([afsAddH(tm,2),'子账号·王小明','商家同意售后<br>退货地址：'+raTxt],[afsAddH(tm,20),userName,'用户已寄回<br>'+shipTxt(back)]);
   if(st==='补发中')logs.push([afsAddH(tm,2),'子账号·王小明','商家同意补发<br>补发商品将寄往原订单收货地址']);
   if(st==='已完结'){
     /* 末条动作自带完结语义（售后已完结体现在最后一个操作内容上），不再追加系统回执记录 */
@@ -3271,8 +3363,8 @@ function applyTable(key){
     for(var g2=0;g2<groups.length;g2++){
       var gtxt='',gst=groups[g2].rows[0].getAttribute('data-st');
       for(var g3=0;g3<groups[g2].rows.length;g3++)gtxt+=groups[g2].rows[g3].textContent;
-      /* 售后（自营 / 商家 / 本地生活视图同口径）：处理中 = 换货中 + 补发中；已完结 / 已拒绝 / 用户取消为互斥终态、各自独立 tab 不合并 */
-      var gok=(f.st==='all'||(f.st==='mid'?(gst==='exchanging'||gst==='reissuing'):gst===f.st));
+      /* 售后（自营 / 商家 / 本地生活视图同口径）：「补发中」tab 仅展示补发中售后单（换货无中间停留态，不设 tab）；已完结 / 已拒绝 / 用户取消为互斥终态、各自独立 tab 不合并 */
+      var gok=(f.st==='all'||(f.st==='mid'?gst==='reissuing':gst===f.st));
       if(gok&&f.kw)gok=gtxt.indexOf(f.kw)>=0;
       var gshop=groups[g2].rows[0].getAttribute('data-shop')||'';
       if(gok&&f.shop)gok=(gshop===f.shop);
@@ -3719,7 +3811,7 @@ function afsSendOut(a){
   openShipModal('send',function(pkgs){
     var com=pkgs[0].com,no=pkgs[0].no;
     setAfsState(tr,'已完结','green','done','done','<a class="gray" onclick="afsDetail(this)">详情</a>');
-    toast((tp==='reissue'?'补发物流':'换货物流')+'已录入：'+com+' '+no+'，寄出即完结售后单');
+    toast('补发物流已录入：'+com+' '+no+'，寄出即完结售后单');
   });
 }
 var AFS_NOTES={/* 售后商家备注（追加制，按售后单号存储，仅商家可见）；列表「售后备注」列展示最新一条 */
