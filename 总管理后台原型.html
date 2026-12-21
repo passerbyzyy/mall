@@ -419,6 +419,11 @@ textarea.in{width:100%;height:64px;resize:none}
 #pg-help .tool-row{flex-wrap:wrap;row-gap:8px}
 #pg-help .tool-row .tabs{flex:1 1 100%}
 #pg-help .tool-row .tabs span{padding:6px 10px}
+/* 帮助中心：顶部受众切换（分段控件）与下方分类筛选（胶囊）做样式区分 */
+#helpAudTabs{display:inline-flex;gap:2px;background:#eef1f5;border-radius:9px;padding:3px}
+#helpAudTabs span{font-size:13px;color:var(--t2);padding:6px 18px;border-radius:7px;background:transparent;border:0;font-weight:500;transition:.15s}
+#helpAudTabs span:hover{color:var(--pri)}
+#helpAudTabs span.on{background:#fff;color:var(--pri);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.10)}
 #pg-help .tool-row .mini-in{margin-left:auto}
 .rt-bar{display:flex;gap:5px;padding:6px;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;background:#f8f9fb;flex-wrap:wrap}
 .rt-bar button{min-width:30px;height:26px;padding:0 9px;border:1px solid var(--line);background:#fff;border-radius:6px;font-size:12px;cursor:pointer;color:var(--t1);line-height:1}
@@ -1135,6 +1140,10 @@ textarea.in{width:100%;height:64px;resize:none}
 
             <section class="page" id="pg-help">
               <div class="card">
+                <div class="tabs" id="helpAudTabs">
+                  <span class="on" data-aud="m" onclick="helpAud(this,'m')">商家常见问题</span>
+                  <span data-aud="c" onclick="helpAud(this,'c')">顾客常见问题</span>
+                </div>
                 <div class="tool-row" style="margin-bottom:10px">
                   <div class="tabs" style="margin-bottom:0" id="helpTabs">
                     <span class="on" data-g="all" onclick="helpTab(this)">全部</span>
@@ -2470,7 +2479,7 @@ var NOTES={
   help:[
     {t:'页面结构',g:'结构',p:'位于<b>系统设置-帮助中心</b>，维护<b>商家APP「帮助中心」</b>的 FAQ 内容：APP 端按关键词搜索 + 按业务域手风琴展示，数据全部来自本页（内容后台维护、APP 端仅展示与搜索）。本页支持按分类 Tab 过滤与关键词搜索，新增 / 编辑 / 停用 / 删除保存后 APP 端即时同步。'},
     {t:'FAQ 内容口径',g:'规则',p:'FAQ 按<b>入驻与账号 / 商品管理 / 订单与发货 / 售后与资金 / 本地生活核销</b>五大业务域分组维护，答案口径与平台规则、商家端各页注释一致；问题 ≤50 字、答案 ≤200 字；<b>排序数字越大越靠前</b>（APP 端分组内按此顺序展示）；停用后 APP 端不再展示，历史已浏览会话不受影响。'},
-    {t:'联系客服（APP 端固定入口）',g:'规则',p:'APP 帮助中心底部「联系平台客服」为固定入口（工作时间 9:00-18:00），实际承接为平台客服会话（IM）/ 客服电话，不在本页维护。'}
+    {t:'顾客常见问题',g:'规则',p:'顾客常见问题用于小程序端的客服页面展示。'}
   ],
   mallDeco:[
     {t:'页面定位',g:'结构',p:'位于<b>系统设置-商城装修</b>，配置<b>用户端首页</b>的全部运营模块。左侧模块<b>顺序固定</b>，开关控制是否展示；右侧为当前模块配置，<b>操作即时生效</b>。'},
@@ -6049,8 +6058,13 @@ function mcReset(){
   toast('已恢复默认配置（未保存）');
 }
 
-/* ===== 帮助中心：FAQ 列表维护（内容同步商家APP「帮助中心」） ===== */
-var HELP_G=['入驻与账号','商品管理','订单与发货','售后与资金','本地生活核销'];
+/* ===== 帮助中心：FAQ 列表维护（商家常见问题 → 商家APP「帮助中心」；顾客常见问题 → 用户端小程序「客服」） ===== */
+var HELP_AUD='m';
+var HELP_G_M=['入驻与账号','商品管理','订单与发货','售后与资金','本地生活核销'];
+var HELP_G_C=['售后与退款','投诉与平台规则','优惠券与活动'];
+function helpCats(){return HELP_AUD==='c'?HELP_G_C:HELP_G_M;}
+function helpAudName(){return HELP_AUD==='c'?'用户端小程序「客服」':'商家APP「帮助中心」';}
+var HELP_G=HELP_G_M;
 var HELP=[
   {g:'入驻与账号',q:'入驻需要准备哪些资质？',a:'需准备营业执照、法人身份证及行业许可资质（如食品经营许可证）；提交后平台 1~2 个工作日完成审核，结果通过短信通知。',sort:100,on:1},
   {g:'入驻与账号',q:'为什么登录不上？',a:'请确认账号已入驻且状态正常（未入驻 / 审核中 / 已停用均无法登录）；密码或短信验证码连续输错 3 次会锁定账号 30 分钟，锁定期间两种方式均不可登录，可通过「忘记密码」验证手机号重置密码，<b>重置成功即解除锁定</b>。',sort:90,on:1},
@@ -6062,9 +6076,23 @@ var HELP=[
   {g:'售后与资金',q:'订单显示「已关闭」是什么意思？',a:'已关闭为终态，来源包括：超时未付自动关闭、待支付阶段买家取消、全额退款关闭、本地生活券过期退款关闭；点开订单详情可查看具体原因。',sort:90,on:1},
   {g:'本地生活核销',q:'券过期未核销，钱去哪了？',a:'有效期结束未核销由系统自动原路退款给买家并关闭订单、券码失效，不产生售后单，无需商家处理。',sort:100,on:1},
   {g:'本地生活核销',q:'已核销的券买家想退怎么办？',a:'核销即履约完成，买家不可自助退款；可申请「已核销退款」售后，由商家审核同意或拒绝。',sort:90,on:1},
-  {g:'本地生活核销',q:'核销方式有哪些？',a:'买家到店出示券码用「扫码核销」（金刚区或订单视图相机按钮进入）；或在本地生活订单卡点「核销」二次确认后直接核销。',sort:80,on:1}
+  {g:'本地生活核销',q:'核销方式有哪些？',a:'买家到店出示券码用「扫码核销」（金刚区或订单视图相机按钮进入）；或在本地生活订单卡点「核销」二次确认后直接核销。',sort:80,on:1},
+  {aud:'c',g:'售后与退款',q:'商家拒绝了我的售后申请怎么办？',a:'可在售后详情查看商家填写的拒绝原因；仍有疑问可与商家协商后重新申请，协商不成可联系在线客服协助沟通。',sort:100,on:1},
+  {aud:'c',g:'售后与退款',q:'退款多久到账？',a:'退款审核通过后按原支付渠道退回，到账时效以支付渠道为准（一般 1~3 个工作日），可在售后详情查看退款进度。',sort:90,on:1},
+  {aud:'c',g:'售后与退款',q:'售后申请可以撤回吗？',a:'商家处理前可在售后详情撤回申请；商家已同意或已进入退货/退款流程的，需联系商家协商处理。',sort:80,on:1},
+  {aud:'c',g:'投诉与平台规则',q:'如何投诉商家？',a:'在订单详情或店铺页进入投诉入口，选择投诉类型、填写问题说明并上传凭证，平台受理后会在 1~3 个工作日内反馈处理结果。',sort:100,on:1},
+  {aud:'c',g:'投诉与平台规则',q:'平台客服受理哪些问题？',a:'受理订单与售后争议协助、优惠券与活动规则咨询、支付与账号异常、商家服务投诉及建议；商家自主经营的售后审核仍由商家负责。',sort:90,on:1},
+  {aud:'c',g:'优惠券与活动',q:'优惠券 / 活动规则怎么查？',a:'在券列表或活动页查看使用门槛、有效期、适用商品及门店范围；下单时系统会自动校验并匹配可用优惠。',sort:100,on:1}
 ];
 var HELP_VIEW='all',HELP_KW='',HELP_EDIT=-1;
+function helpAud(el,aud){
+  var ps=document.getElementById('helpAudTabs').children;
+  for(var i=0;i<ps.length;i++)ps[i].classList.remove('on');
+  el.classList.add('on');
+  HELP_AUD=aud;HELP_VIEW='all';HELP_KW='';
+  var kw=document.querySelector('#pg-help .mini-in');if(kw)kw.value='';
+  helpTabsRender();helpRender();
+}
 function helpTab(el){
   var ps=document.getElementById('helpTabs').children;
   for(var i=0;i<ps.length;i++)ps[i].classList.remove('on');
@@ -6072,9 +6100,11 @@ function helpTab(el){
 }
 function helpKw(el){HELP_KW=(el.value||'').trim().toLowerCase();helpRender();}
 function helpRender(){
-  var idx=[];
+  var idx=[],audTotal=0;
   for(var i=0;i<HELP.length;i++){
     var r=HELP[i];
+    if((r.aud||'m')!==HELP_AUD)continue;
+    audTotal++;
     if(HELP_VIEW!=='all'&&r.g!==HELP_VIEW)continue;
     if(HELP_KW&&r.q.toLowerCase().indexOf(HELP_KW)<0&&r.a.toLowerCase().indexOf(HELP_KW)<0)continue;
     idx.push(i);
@@ -6099,16 +6129,17 @@ function helpRender(){
   if(!h.length)h='<tr><td colspan="6" style="text-align:center;color:var(--t3);padding:28px">暂无匹配的常见问题</td></tr>';
   document.getElementById('helpRows').innerHTML=h;
   var on=0;for(var k=0;k<HELP.length;k++)if(HELP[k].on)on++;
-  pgSet('helpCount',HELP.length);
+  pgSet('helpCount',audTotal);
 }
 function helpForm(idx){
   HELP_EDIT=idx;
-  var isNew=idx<0,r=isNew?{g:HELP_G[0],q:'',a:'',sort:100,on:1}:HELP[idx];
+  var cats=helpCats();
+  var isNew=idx<0,r=isNew?{g:cats[0],q:'',a:'',sort:100,on:1}:HELP[idx];
   var opts='';
-  for(var i=0;i<HELP_G.length;i++)opts+='<option'+(r.g===HELP_G[i]?' selected':'')+'>'+HELP_G[i]+'</option>';
+  for(var i=0;i<cats.length;i++)opts+='<option'+(r.g===cats[i]?' selected':'')+'>'+cats[i]+'</option>';
   var h='<div class="frm">'
-    +'<div class="frow"><label class="req">所属分类</label><div class="fctl"><select class="in" id="hpG" style="width:200px">'+opts+'</select><span class="hint">决定 APP 端帮助中心的分组</span></div></div>'
-    +'<div class="frow"><label class="req">问题</label><div class="fctl"><input class="in" id="hpQ" maxlength="50" style="width:320px" value="'+r.q+'" placeholder="如：入驻需要准备哪些资质？" oninput="cntIn(this,\'hpQCnt\')"><span class="cnt" id="hpQCnt">'+r.q.length+'/50</span></div></div>'
+    +'<div class="frow"><label class="req">所属分类</label><div class="fctl"><select class="in" id="hpG" style="width:200px">'+opts+'</select><span class="hint">展示在 '+helpAudName()+' 的对应分组下</span></div></div>'
+    +'<div class="frow"><label class="req">问题</label><div class="fctl"><input class="in" id="hpQ" maxlength="50" style="width:320px" value="'+r.q+'" placeholder="'+(HELP_AUD==='c'?'如：退款多久到账？':'如：入驻需要准备哪些资质？')+'" oninput="cntIn(this,\'hpQCnt\')"><span class="cnt" id="hpQCnt">'+r.q.length+'/50</span></div></div>'
     +'<div class="frow"><label class="req">答案</label><div class="fctl"><textarea class="in" id="hpA" rows="4" maxlength="200" placeholder="答案口径与平台规则一致" style="width:320px;resize:vertical" oninput="cntIn(this,\'hpACnt\')">'+r.a+'</textarea><span class="cnt" id="hpACnt">'+r.a.length+'/200</span></div></div>'
     +'<div class="frow"><label>排序</label><div class="fctl"><input class="in" id="hpSort" type="number" value="'+r.sort+'" style="width:100px"><span class="hint">数字越大越靠前，APP 端按此顺序展示</span></div></div>'
     +'<div class="frow"><label>状态</label><div class="fctl"><span class="sw'+(r.on?' on':'')+'" id="hpOn" onclick="this.classList.toggle(\'on\')"></span><span class="hint">停用后 APP 端不再展示该问题，已浏览会话不受影响</span></div></div>'
@@ -6123,18 +6154,18 @@ function helpSave(){
   if(!a){err.style.display='';err.textContent='请填写答案';return;}
   var g=document.getElementById('hpG');
   var gTxt=g.options[g.selectedIndex].text;
-  var item={g:gTxt,q:q,a:a,sort:parseInt(document.getElementById('hpSort').value||100)||100,on:document.getElementById('hpOn').classList.contains('on')?1:0};
-  if(HELP_EDIT<0){HELP.push(item);toast('已新增：商家APP「帮助中心」即时同步展示');}
-  else{HELP[HELP_EDIT]=item;toast('已保存：商家APP「帮助中心」即时同步');}
+  var item={aud:HELP_AUD,g:gTxt,q:q,a:a,sort:parseInt(document.getElementById('hpSort').value||100)||100,on:document.getElementById('hpOn').classList.contains('on')?1:0};
+  if(HELP_EDIT<0){HELP.push(item);toast('已新增：'+helpAudName()+'即时同步展示');}
+  else{HELP[HELP_EDIT]=item;toast('已保存：'+helpAudName()+'即时同步');}
   closeModal();helpRender();
 }
 function helpToggle(idx){
   var r=HELP[idx];r.on=r.on?0:1;
-  helpRender();toast(r.on?'已启用':'已停用，APP 端不再展示该问题');
+  helpRender();toast(r.on?'已启用':('已停用，'+helpAudName()+'不再展示该问题'));
 }
 function helpDel(idx){
   var r=HELP[idx];
-  if(!confirm('确认删除问题「'+r.q+'」？商家APP 端同步不再展示。'))return;
+  if(!confirm('确认删除问题「'+r.q+'」？'+helpAudName()+'同步不再展示。'))return;
   HELP.splice(idx,1);helpRender();toast('已删除');
 }
 
@@ -6231,7 +6262,7 @@ function agreeDel(i){
 /* ===== 帮助中心：问题分类管理 ===== */
 var HELP_CAT_TMP=[];
 function helpCatOpen(){
-  HELP_CAT_TMP=HELP_G.map(function(g){return {old:g,name:g};});
+  HELP_CAT_TMP=helpCats().map(function(g){return {old:g,name:g};});
   openModal('问题分类管理','<div id="helpCatBox"></div>',
     '<button class="btn btn-ghost" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="helpCatSave()">保存</button>');
   helpCatRender();
@@ -6254,7 +6285,7 @@ function helpCatAdd(){
 }
 function helpCatDel(i){
   var g=HELP_CAT_TMP[i];
-  if(g.old){var used=0;for(var k=0;k<HELP.length;k++)if(HELP[k].g===g.old)used++;
+  if(g.old){var used=0;for(var k=0;k<HELP.length;k++)if((HELP[k].aud||'m')===HELP_AUD&&HELP[k].g===g.old)used++;
     if(used>0){toast('该分类下有 '+used+' 个问题，请先移动或删除后再删除分类');return;}}
   if(HELP_CAT_TMP.length<=1){toast('至少保留一个分类');return;}
   HELP_CAT_TMP.splice(i,1);helpCatRender();
@@ -6269,18 +6300,20 @@ function helpCatSave(){
   }
   for(var a=0;a<HELP_CAT_TMP.length;a++){
     var o=HELP_CAT_TMP[a].old,n=HELP_CAT_TMP[a].name;
-    if(o&&o!==n)for(var b=0;b<HELP.length;b++)if(HELP[b].g===o)HELP[b].g=n;
+    if(o&&o!==n)for(var b=0;b<HELP.length;b++)if((HELP[b].aud||'m')===HELP_AUD&&HELP[b].g===o)HELP[b].g=n;
   }
-  HELP_G.length=0;
-  for(var c=0;c<names.length;c++)HELP_G.push(names[c]);
-  if(HELP_VIEW!=='all'&&HELP_G.indexOf(HELP_VIEW)<0)HELP_VIEW='all';
+  var arr=HELP_AUD==='c'?HELP_G_C:HELP_G_M;
+  arr.length=0;
+  for(var c=0;c<names.length;c++)arr.push(names[c]);
+  HELP_G=HELP_G_M;
+  if(HELP_VIEW!=='all'&&arr.indexOf(HELP_VIEW)<0)HELP_VIEW='all';
   helpTabsRender();helpRender();closeModal();
-  toast('分类已保存，商家APP「帮助中心」即时同步');
+  toast('分类已保存，'+helpAudName()+'即时同步');
 }
 function helpTabsRender(){
   var box=document.getElementById('helpTabs');
-  var h='<span data-g="all" onclick="helpTab(this)">全部</span>';
-  for(var i=0;i<HELP_G.length;i++)h+='<span data-g="'+HELP_G[i]+'" onclick="helpTab(this)">'+HELP_G[i]+'</span>';
+  var h='<span data-g="all" onclick="helpTab(this)">全部</span>',cats=helpCats();
+  for(var i=0;i<cats.length;i++)h+='<span data-g="'+cats[i]+'" onclick="helpTab(this)">'+cats[i]+'</span>';
   box.innerHTML=h;
   var sp=box.children,on=false;
   for(var j=0;j<sp.length;j++)if(sp[j].getAttribute('data-g')===HELP_VIEW){sp[j].classList.add('on');on=true;}
