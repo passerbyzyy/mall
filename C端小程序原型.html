@@ -424,6 +424,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .hm-loc span{font-size:10px;opacity:.85;margin-left:2px}
 .hm-search{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 12px;font-size:12px;color:var(--t3);position:relative;cursor:pointer}
 .hm-search-btn{position:absolute;right:4px;top:4px;bottom:4px;background:var(--red);color:#fff;border-radius:999px;padding:0 14px;display:flex;align-items:center;font-size:12px}
+/* 首页顶部：定位行右侧客服入口（点击进入客服二级页） */
+.hm-toprow{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.hm-toprow .hm-loc{margin-bottom:0}
+.hm-cs{display:flex;align-items:center;gap:3px;color:#fff;font-size:11px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 9px;cursor:pointer}
+.hm-cs i{font-size:13px}
 /* 金刚区 1：业务入口单行横向滚动（一屏约 5 个，超出可左右滑动查看更多，隐藏滚动条） */
 .hm-e1{display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:#fff;border-radius:12px;padding:14px 4px;margin:10px 0 0}
 .hm-e1::-webkit-scrollbar{display:none}
@@ -867,6 +872,37 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .bj-bn-flame{background:linear-gradient(135deg,#ff9a3c,#ff5722);color:#fff;font-size:10px;font-weight:700;padding:4px 8px;border-radius:8px 8px 8px 2px;white-space:nowrap}
 .bj-bn-txt{font-size:11px;color:#7a4a12;flex:1;min-width:0;cursor:pointer;white-space:nowrap}
 .bj-bn-price{border:1px solid #ff7a1f;color:#ff5722;font-size:11px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap;cursor:pointer;background:#fff}
+/* 我的页：模块一 用户信息（头像/昵称/ID/会员码）+ 模块二 资产（余额/积分/优惠券）+ 模块三 服务（客服/地址管理/个人资料/问题反馈） */
+.mine-head{display:flex;align-items:center;gap:12px;background:linear-gradient(150deg,#e1251b,#ff6f3c);border-radius:var(--r);padding:16px 14px;margin-bottom:12px;color:#fff}
+.mine-av{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.mine-info{flex:1;min-width:0}
+.mine-info h4{font-size:15px;font-weight:600}
+.mine-info p{font-size:11px;opacity:.85;margin-top:4px}
+.mine-mcode{flex:none;text-align:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:5px 9px}
+.mine-mcode span{display:block;font-size:9px;opacity:.85}
+.mine-mcode b{display:block;font-size:12px;font-weight:600;letter-spacing:.5px;margin-top:2px}
+.mine-assets{display:flex;padding:14px 4px;margin-bottom:12px}
+.mine-as{flex:1;text-align:center;cursor:pointer}
+.mine-as+.mine-as{border-left:1px solid var(--line)}
+.mine-as b{display:block;font-size:16px;font-weight:700;color:var(--t1)}
+.mine-as span{display:block;font-size:11px;color:var(--t3);margin-top:3px}
+.mine-grid{display:flex;padding:14px 4px}
+.mine-gi{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font-size:12px;color:var(--t2)}
+.mine-gi i{font-size:22px;color:var(--red)}
+/* 客服二级页：顶部搜索常见问题 + 手风琴列表 + 底部固定「联系在线客服」按钮 */
+.cs-search{flex:none;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:9px 12px;margin:10px 12px 4px;font-size:13px;color:var(--t3)}
+.cs-search i{font-size:15px;color:var(--t3)}
+.cs-search input{flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:13px;font-family:inherit;color:var(--t1)}
+.cs-bar{flex:none;background:#fff;border-top:1px solid var(--line);padding:9px 12px}
+/* 常见问题（参考商家APP帮助中心）：按业务域分组标签 + 白卡手风琴，可多开，箭头展开旋转 90° */
+.cs-grp{font-size:12px;color:var(--t3);margin:14px 4px 6px}
+.cs-qa{background:#fff;border-radius:12px;margin-bottom:8px;overflow:hidden}
+.cs-qa-q{display:flex;align-items:center;gap:8px;padding:13px 12px;cursor:pointer;font-size:13px;color:var(--t1)}
+.cs-qa-q span{flex:1}
+.cs-qa-q em{font-style:normal;color:var(--t3);font-size:14px;transition:transform .15s;display:inline-block}
+.cs-qa-q em.on{transform:rotate(90deg)}
+.cs-qa-a{padding:0 12px 12px;font-size:12px;color:var(--t2);line-height:1.7}
+.cs-empty{text-align:center;font-size:12px;color:var(--t3);padding:30px 0}
 
 </style>
 </head>
@@ -918,6 +954,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
         <div class="nav-item" data-act="rf6" data-sec="refund-detail"><span class="dot"></span>补发 · 商家已寄出</div>
         <div class="nav-item" data-act="rf7" data-sec="refund-detail"><span class="dot"></span>售后已关闭 · 买家撤回</div>
       </div>
+      <div class="nav-item lv1" data-go="mine"><span class="dot"></span>我的</div>
+      <div class="nav-item lv1" data-go="cs"><span class="dot"></span>客服</div>
     </div>
   </aside>
 
@@ -932,7 +970,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
           <!-- 00a C端首页 -->
           <section class="screen tbs" id="home">
             <div class="hm-top">
-              <div class="hm-loc" onclick="toast('定位：支持切换城市 / 门店（演示）')"><i data-ic="pin"></i><b>北京 · 望京</b><span>切换 ›</span></div>
+              <div class="hm-toprow">
+                <div class="hm-loc" onclick="toast('定位：支持切换城市 / 门店（演示）')"><i data-ic="pin"></i><b>北京 · 望京</b><span>切换 ›</span></div>
+                <div class="hm-cs" onclick="openCs('home')"><i data-ic="headphone"></i>客户服务</div>
+              </div>
               <div class="hm-search" onclick="openHomeSearch()"><i data-ic="search"></i>搜索 商品 / 店铺<span class="hm-search-btn">搜索</span></div>
             </div>
             <div class="tbs-scr"><div class="hm-hotbar">
@@ -963,7 +1004,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
               <span class="tb" onclick="toast('下单：逻辑与小程序现在保持一致')"><i data-ic="edit"></i>下单</span>
               <span class="tb" onclick="go('cart')"><i data-ic="cart"></i>购物车<span class="tb-badge tb-badge-home">2</span></span>
               <span class="tb" onclick="go('orders')"><i data-ic="doc"></i>订单</span>
-              <span class="tb" onclick="toast('「我的」页不在本期原型范围')"><i data-ic="user"></i>我的</span>
+              <span class="tb" onclick="go('mine')"><i data-ic="user"></i>我的</span>
             </div>
           </section>
 
@@ -993,7 +1034,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
               <span class="tb" onclick="toast('下单：逻辑与小程序现在保持一致')"><i data-ic="edit"></i>下单</span>
               <span class="tb on" onclick="go('cart')"><i data-ic="cart"></i>购物车<span class="tb-badge tb-badge-cart">2</span></span>
               <span class="tb" onclick="go('orders')"><i data-ic="doc"></i>订单</span>
-              <span class="tb" onclick="toast('「我的」页不在本期原型范围')"><i data-ic="user"></i>我的</span>
+              <span class="tb" onclick="go('mine')"><i data-ic="user"></i>我的</span>
             </div>
           </section>
 
@@ -1130,8 +1171,50 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
               <span class="tb" onclick="toast('下单：逻辑与小程序现在保持一致')"><i data-ic="edit"></i>下单</span>
               <span class="tb" onclick="go('cart')"><i data-ic="cart"></i>购物车<span class="tb-badge tb-badge-orders">2</span></span>
               <span class="tb on" onclick="go('orders')"><i data-ic="doc"></i>订单</span>
-              <span class="tb" onclick="toast('「我的」页不在本期原型范围')"><i data-ic="user"></i>我的</span>
+              <span class="tb" onclick="go('mine')"><i data-ic="user"></i>我的</span>
             </div>
+          </section>
+
+          <!-- 00m 我的（模块一 用户信息 / 模块二 资产 / 模块三 服务） -->
+          <section class="screen tbs" id="mine">
+            <div class="hd">我的</div>
+            <div class="tbs-scr"><div class="pad" style="padding-top:12px">
+              <!-- 模块一：用户头像、昵称、ID、会员码 -->
+              <div class="mine-head">
+                <div class="mine-av"><i data-ic="user"></i></div>
+                <div class="mine-info"><h4>微信用户</h4><p>ID：10086001</p></div>
+                <div class="mine-mcode"><span>会员码</span><b>8820 3106</b></div>
+              </div>
+              <!-- 模块二：余额、积分、优惠券 -->
+              <div class="card mine-assets">
+                <div class="mine-as" onclick="toast('与之前功能一致')"><b>¥128.50</b><span>余额</span></div>
+                <div class="mine-as" onclick="toast('与之前功能一致')"><b>1,280</b><span>积分</span></div>
+                <div class="mine-as" onclick="go('coupons')"><b>3</b><span>优惠券</span></div>
+              </div>
+              <!-- 模块三：客服、地址管理、个人资料、问题反馈、设置 -->
+              <div class="card mine-grid">
+                <div class="mine-gi" onclick="openCs('mine')"><i data-ic="headphone"></i><span>客户服务</span></div>
+                <div class="mine-gi" onclick="toast('与之前功能一致')"><i data-ic="pin"></i><span>地址管理</span></div>
+                <div class="mine-gi" onclick="toast('与之前功能一致')"><i data-ic="user"></i><span>个人资料</span></div>
+                <div class="mine-gi" onclick="toast('与之前功能一致')"><i data-ic="chat"></i><span>问题反馈</span></div>
+                <div class="mine-gi" onclick="toast('与之前功能一致')"><i data-ic="gear"></i><span>设置</span></div>
+              </div>
+            </div></div>
+            <div class="tabbar">
+              <span class="tb" onclick="go('home')"><i data-ic="home"></i>首页</span>
+              <span class="tb" onclick="toast('下单：逻辑与小程序现在保持一致')"><i data-ic="edit"></i>下单</span>
+              <span class="tb" onclick="go('cart')"><i data-ic="cart"></i>购物车<span class="tb-badge tb-badge-mine">2</span></span>
+              <span class="tb" onclick="go('orders')"><i data-ic="doc"></i>订单</span>
+              <span class="tb on" onclick="go('mine')"><i data-ic="user"></i>我的</span>
+            </div>
+          </section>
+
+          <!-- 00n 客服（平台客服二级页：顶部搜索常见问题 + 按业务域分组的 FAQ 卡片 + 底部在线客服按钮） -->
+          <section class="screen tbs" id="cs">
+            <div class="hd"><span class="back" onclick="goBack('home')">‹</span>客服</div>
+            <div class="cs-search"><i data-ic="search"></i><input id="csSearchInput" placeholder="搜索常见问题" oninput="renderCsFaq()"></div>
+            <div class="tbs-scr"><div class="pad" style="padding-top:2px"><div id="csFaqList"></div></div></div>
+            <div class="cs-bar"><button class="btn btn-primary" onclick="csStart()"><i data-ic="chat"></i>联系在线客服</button></div>
           </section>
 
           <!-- 03 订单详情 -->
@@ -1380,6 +1463,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 <script>
 /* ---------- 统一单色线性图标集（与商家APP原型同一套，24×24 线性 SVG，currentColor） ---------- */
 var ICONS={
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5"/>',
   user:'<circle cx="12" cy="8" r="3.6"/><path d="M5.5 19.5c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/>',
   lock:'<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
   phone:'<rect x="7" y="3.5" width="10" height="17" rx="2.5"/><path d="M10.5 17.5h3"/>',
@@ -1928,7 +2012,7 @@ var SHOP={
 };
 
 /* ---------- 页面标题与便签注释（注释只出现在手机区域外，按页面归属展示） ---------- */
-var TITLES={home:'C端首页',coupons:'优惠券',shop:'店铺主页','coupon-goods':'券可用商品',cart:'购物车',checkout:'确认订单',goods:'商品详情',orders:'订单列表','order-detail':'订单详情','refund-apply':'选择售后类型','refund-apply2':'申请售后','refund-detail':'售后详情','video-ad':'视频播放','act-rule':'活动说明','hm-list':'首页分类 / 专区页',redpack:'全场红包福利'};
+var TITLES={home:'C端首页',coupons:'优惠券',shop:'店铺主页','coupon-goods':'券可用商品',cart:'购物车',checkout:'确认订单',goods:'商品详情',orders:'订单列表','order-detail':'订单详情','refund-apply':'选择售后类型','refund-apply2':'申请售后','refund-detail':'售后详情','video-ad':'视频播放','act-rule':'活动说明','hm-list':'首页分类 / 专区页',redpack:'全场红包福利',mine:'我的',cs:'客服'};
 /* 注释正文按句读换行，便于阅读定位 */
 function fmtNote(p){
   return p.replace(/([；。])<br>/g,'$1@@K@@')
@@ -1946,6 +2030,7 @@ function renderNotes(id){
 var NOTES={
   home:[
     {t:'顶部定位 + 搜索',g:'交互',p:'顶部展示<b>当前定位城市 / 商圈</b>，点击可切换；搜索框点击进<b>搜索页</b>。<b>搜索框下方热门搜索条横向滚动</b>（与搜索页热门词同一份配置），点击直接带入搜索；<b>下滑时搜索框固定顶部，热门搜索条随内容滚走</b>；<b>搜索历史只展示最近 10 个</b>；<b>热门搜索由总管理后台配置</b>。'},
+    {t:'平台客服入口',g:'交互',p:'定位行右侧为「<b>客户服务</b>」入口（不占金刚区运营位、不挤搜索框），点击进入<b>客服二级页</b>；<b>平台客服</b>只处理交易纠纷、投诉商家、平台规则咨询。'},
     {t:'金刚区 1 / 金刚区 2',g:'规则',p:'<b>仅展示后台配置的入口</b>。<b>金刚区 1 单行横向滚动</b>（一屏约 5 个，左右滑动查看更多，隐藏滚动条）；<b>金刚区 2 双排展示</b>（5 列 × 2 行），入口超过两排（10 个）后<b>横向滚动翻页</b>（整页吸附 + 底部圆点指示当前页）。'},
     {t:'爆款好物 / 热卖专区',g:'规则',p:'<b>总管理后台配置</b>。'},
     {t:'全场红包福利',g:'规则',p:'<b>只含店铺满减券与商品立减券，不含店铺关注券</b>；首页为横幅，点击进二级页<b>按门店分组领取</b>。'},
@@ -2059,6 +2144,7 @@ var NOTES={
     {t:'页面结构（两步流程 · 第一步）',g:'导航',p:'由订单详情 / 订单列表「申请售后」进入，顶部返回箭头回来源页，<b>页面标题「选择售后类型」</b>。<b>申请售后为两步流程</b>：第一步<b>选择商品（多商品订单）+ 选择售后类型（四卡单选）→ 底部「下一步」</b>；第二步填写申请原因 / 售后数量 / 退款金额 / 问题描述 / 上传凭证，点<b>「提交申请」</b>提交。'},
     {t:'选择商品（按商品行申请）',g:'规则',p:'多商品订单先<b>勾选要申请售后的商品行</b>（单选，每次提交针对一个商品行）；<b>一笔订单支持同时存在多笔售后单</b>：不同商品可各自申请，<b>同一商品同一时间仅允许一笔进行中售后</b>，重复申请拦截；各售后单独立编号、独立状态机，在订单详情「售后信息」区块分别展示。'},
     {t:'售后类型',g:'规则',p:'四类：<b>仅退款</b>（未收到货 / 未发货商品，商家同意后平台原路退款，无退货环节）、<b>退货退款</b>（需寄回商品，商家确认收货后退款）、<b>换货</b>（尺码不合 / 商品破损等，寄回后商家换新）、<b>补发</b>（少件 / 漏发等，需商家补寄）。<b>商品已下架时不提供换货与补发</b>（二者均需商家寄出商品，下架后链接失效、库存不可信），类型区仅展示退款类两卡，无额外提示文案。'},
+    {t:'库存扣减与退回',g:'规则',p:'<b>换货和补发都是在用户提交申请时就扣除对应库存</b>（换货扣新规格库存，补发扣原订单商品规格库存），<b>撤回申请 / 商家拒绝售后再退回库存</b>。<br><b>仅退款不回库存</b>（货未退回）；<b>退货退款在商家「确认收货并退款」时按售后数量回库存</b>；<b>换货旧规格在商家「确认收货并寄出」时按售后数量回旧规格库存</b>（与寄出新规格同一步完成，货回仓才回库存）。'},
     {t:'下一步（拦截）',g:'交互',p:'<b>未选择售后类型点击「下一步」拦截提示</b>；选中后进入第二步（返回箭头固定回第一步，可重新选择商品 / 类型；<b>不更换商品 / 类型时已填内容保留</b>，更换后清空重置）。第一步的返回按进入路径回上一页（导航历史栈）。'}
   ],
   'refund-apply2':[
@@ -2081,6 +2167,17 @@ var NOTES={
     {t:'撤回申请',g:'交互',p:'<b>「待商家审核」「待寄回」两个状态展示撤回按钮</b>（商家同意后、顾客寄出商品前仍可撤回），点击弹二次确认；确认后售后关闭（可再次发起），订单状态不受影响；关闭后不再展示退货地址。'},
     {t:'已拒绝与已关闭',g:'规则',p:'<b>已拒绝</b>展示商家填写的拒绝说明，可再次申请；<b>已关闭</b>（顾客撤回）不展示额外说明，可再次申请。<b>商家一旦同意，后续环节不再拒绝</b>（寄回后不会出现商家拒收分支）。'},
     {t:'演示样例',g:'说明',p:'左侧导航 8 个代表性样例覆盖四类型与各状态：仅退款（待商家审核 / 已退款）、退货退款（待寄回 / 商家拒绝）、换货（待商家审核 / 已完成＝商家寄出即完结）、补发（已补发＝商家寄出即完结）、售后已关闭（买家撤回）；<b>全部 18 笔样例（含退货退款·待商家审核 / 已寄回 / 已退款、仅退款·商家拒绝、换货·待寄回 / 已寄回、补发·待商家审核 / 商家同意）在订单列表「售后 / 退款」tab 逐一可见</b>（进行中按「类型 · 环节」展示，完成态展示结果文案），可从此处点击进入对应售后详情。'}
+  ],
+  mine:[
+    {t:'模块一：用户信息',g:'展示',p:'展示<b>用户头像、昵称、ID、会员码</b>（会员码用于门店出示核销）。'},
+    {t:'模块二：资产',g:'交互',p:'展示<b>余额、积分、优惠券</b>；优惠券点击进入优惠券页；<b>余额、积分点击 toast「与之前功能一致」</b>（不在本期原型范围）。'},
+    {t:'模块三：服务',g:'交互',p:'展示<b>客户服务、地址管理、个人资料、问题反馈、设置</b>；<b>客户服务</b>点击进入<b>客服二级页</b>（再点「联系在线客服」拉起微信原生客服会话）；<b>地址管理、个人资料、问题反馈、设置点击 toast「与之前功能一致」</b>（不在本期原型范围）。'}
+  ],
+  cs:[
+    {t:'页面定位',g:'说明',p:'客服二级页（首页定位行「客户服务」、我的页服务「客户服务」共用入口）：<b>平台客服</b>定位，只受理交易纠纷、投诉商家、平台规则咨询。'},
+    {t:'在线客服入口',g:'交互',p:'页面底部固定「<b>联系在线客服</b>」主按钮（不随常见问题列表滚动）；点击拉起<b>微信原生客服会话</b>（button open-type="contact"），session-from 透传来源（home / mine）+ 访客昵称 + 头像 + 自定义 JSON（userId），Useasy 云客服坐席端右侧可见来源与扩展信息；原型用 toast 模拟拉起。'},
+    {t:'搜索常见问题',g:'交互',p:'页面顶部搜索框<b>实时过滤常见问题</b>（按问题与答案关键词匹配，参考商家APP帮助中心口径）；无结果显示空态提示；<b>展开状态跨搜索保留</b>；离开页面再进入时清空搜索词并恢复全量。'},
+    {t:'常见问题',g:'交互',p:'参考商家APP帮助中心：FAQ <b>按业务域分组</b>（售后与退款 / 投诉与平台规则 / 优惠券与活动），组名小字置顶，每条问题为独立白卡手风琴（点击展开答案、箭头旋转 90°，<b>可多开</b>）；文案为平台规则口径。'}
   ]
 };
 
@@ -2118,6 +2215,7 @@ function go(id,navEl,noHist){
   else if(id==='checkout')renderCo();
   else if(id==='hm-list')renderHmList();
   else if(id==='redpack')renderRedpack();
+  else if(id==='cs'){var csi=$('csSearchInput');if(csi)csi.value='';renderCsFaq()}
   if(id==='goods')applyGoodsState();
   else if(id!=='shop'){goodsOff=false;shopClosed=false}
   if(id!=='checkout')coCtx=null; /* 离开结算页重置结算数据源（购物车勾选 / 立即购买 / 演示） */
@@ -2152,6 +2250,46 @@ function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');c
 function closeMask(id){$(id).classList.remove('show')}
 function openConfirm(title,body,okText,fn){$('cfTitle').textContent=title;$('cfBody').innerHTML=body;var b=$('cfOk');b.textContent=okText||'确认';b.onclick=function(){closeMask('cfMask');fn()};$('cfMask').classList.add('show')}
 function copyTxt(t){toast('已复制'+(t.length>18?'':'：'+t))}
+/* 客服入口（首页 / 我的页共用）：进入客服二级页；真实小程序为微信原生客服组件 button open-type="contact"，
+   session-from="来源|访客昵称|头像url|自定义JSON"，原型在二级页用 toast 模拟拉起微信客服会话 */
+function openCs(src){window.csSrc=src||'home';go('cs')}
+function csStart(){toast('正在打开微信客服会话（原生客服组件）')}
+/* 客服常见问题（参考商家APP帮助中心：按业务域分组 + 搜索过滤 + 手风琴可多开，展开状态跨搜索保留） */
+var CS_FAQS=[
+  {g:'售后与退款',qs:[
+    ['商家拒绝了我的售后申请怎么办？','可在售后详情查看商家的拒绝原因，先与商家协商；协商不一致或商家未按约定处理的，联系在线客服说明订单号与争议情况，由平台客服介入调解。'],
+    ['退款多久到账？','退款按原支付路径退回：微信支付一般 1–3 个工作日到账，银行卡以发卡行处理时间为准；退款进度可在售后详情查看。'],
+    ['售后申请可以撤回吗？','待商家审核、待寄回两个状态下可在售后详情撤回申请，确认后售后单关闭，订单不受影响，之后仍可再次发起售后。']
+  ]},
+  {g:'投诉与平台规则',qs:[
+    ['如何投诉商家？','联系在线客服，提供订单号、问题描述与相关凭证（聊天记录 / 商品照片）。平台将在 1–3 个工作日内核实并反馈处理结果。'],
+    ['平台客服受理哪些问题？','平台客服受理交易纠纷、投诉商家、平台规则咨询。']
+  ]},
+  {g:'优惠券与活动',qs:[
+    ['优惠券 / 活动规则怎么查？','优惠券使用规则见「我的 - 优惠券」卡券详情；活动规则见活动页说明入口；仍有疑问可联系在线客服。']
+  ]}
+];
+var csFaqOpen={};   /* 展开状态：key=组索引-题索引，跨搜索保留 */
+function renderCsFaq(){
+  var box=$('csFaqList');if(!box)return;
+  var inp=$('csSearchInput');
+  var kw=(inp&&inp.value||'').trim().toLowerCase();
+  var html='';
+  CS_FAQS.forEach(function(grp,gi){
+    var items=grp.qs.map(function(q,qi){return {q:q[0],a:q[1],k:gi+'-'+qi}}).filter(function(it){
+      return !kw||it.q.toLowerCase().indexOf(kw)>=0||it.a.toLowerCase().indexOf(kw)>=0;
+    });
+    if(!items.length)return;
+    html+='<div class="cs-grp">'+grp.g+'</div>';
+    html+=items.map(function(it){
+      var on=!!csFaqOpen[it.k];
+      return '<div class="cs-qa"><div class="cs-qa-q" onclick="toggleCsFaq(\''+it.k+'\')"><span>'+it.q+'</span><em'+(on?' class="on"':'')+'>›</em></div>'
+        +(on?'<div class="cs-qa-a">'+it.a+'</div>':'')+'</div>';
+    }).join('');
+  });
+  box.innerHTML=html||'<div class="cs-empty">未找到相关问题，试试其他关键词，或点击下方「联系在线客服」咨询</div>';
+}
+function toggleCsFaq(k){csFaqOpen[k]=!csFaqOpen[k];renderCsFaq()}
 function oidTime(id){return id.slice(0,4)+'-'+id.slice(4,6)+'-'+id.slice(6,8)+' 21:36'}
 function money(v){return '¥'+(Math.round(v*100)/100).toFixed(2)}
 
