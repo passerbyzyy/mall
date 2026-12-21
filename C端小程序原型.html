@@ -904,6 +904,25 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .cs-qa-a{padding:0 12px 12px;font-size:12px;color:var(--t2);line-height:1.7}
 .cs-empty{text-align:center;font-size:12px;color:var(--t3);padding:30px 0}
 
+/* 售后凭证查看器（售后详情缩略图点击：图片放大查看 / 视频播放） */
+.evi-view{position:absolute;inset:0;background:#0e0f12;z-index:50;display:none;flex-direction:column}
+.evi-view.show{display:flex}
+.evi-top{flex:none;margin-top:38px;height:44px;display:flex;align-items:center;justify-content:center;position:relative}
+.evi-count{font-size:13px;color:rgba(255,255,255,.85);letter-spacing:.5px}
+.evi-x{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.evi-stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:0 22px 18px}
+.evi-pic{width:76%;max-width:240px;aspect-ratio:3/4;border-radius:14px;background:linear-gradient(160deg,#2b303b,#191d25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.evi-pic i{font-size:56px;color:#8f98a8}
+.evi-pic span{font-size:12px;color:rgba(255,255,255,.55)}
+.evi-video{width:100%;max-width:290px;aspect-ratio:16/9;border-radius:12px;background:linear-gradient(160deg,#2b303b,#14171d);position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
+.evi-play{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;letter-spacing:-1px}
+.evi-bar{position:absolute;left:12px;right:12px;bottom:26px;height:3px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
+.evi-bar i{display:block;height:100%;width:0;background:#fff}
+.evi-time{position:absolute;left:12px;bottom:8px;font-size:10px;color:rgba(255,255,255,.7)}
+.evi-arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.evi-arrow.prev{left:6px}
+.evi-arrow.next{right:6px}
+
 </style>
 </head>
 <body>
@@ -1449,6 +1468,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
             </div>
           </div>
 
+          <!-- 售后凭证查看器：图片放大查看 / 视频播放（售后详情凭证缩略图点击进入；点击空白或 ✕ 关闭，多凭证左右切换） -->
+          <div class="evi-view" id="eviView" onclick="eviViewClick(event)">
+            <div class="evi-top"><span class="evi-count" id="eviCount"></span><span class="evi-x" onclick="closeEvi()">✕</span></div>
+            <div class="evi-stage" id="eviStage"></div>
+          </div>
+
         </div>
         <div class="toast" id="toast"></div>
       </div>
@@ -1680,29 +1705,29 @@ var RF_STEPS={
    全部在订单列表「售后 / 退款」tab 按「售后类型 · 流程环节」逐一可见，供研发对照状态机） */
 var REFUNDS={
   rf1:{id:'SH202611190001',type:'仅退款',st:'待商家审核',
-    goods:{ic:'headphone',n:'无线蓝牙耳机 Pro',spec:'釉白 · 白 x1'},amt:'129.00',
+    goods:{ic:'headphone',n:'无线蓝牙耳机 Pro',spec:'釉白 · 白 x1'},imgs:1,amt:'129.00',
     reason:'不想要了',msg:'收到还没拆，帮我看下能退吗',time:'2026-11-19 10:21',oid:'2026101400021'},
   rf2:{id:'SH202611170009',type:'仅退款',st:'已退款',
     goods:{ic:'tshirt',n:'纯棉圆领 T 恤',spec:'白色 · L x2'},amt:'178.00',
     reason:'拍错尺码',msg:'还没发货，帮我把订单整单退了吧',time:'2026-11-19 20:10',oid:'2026111700002',
     times:{'商家审核':'2026-11-19 20:35','平台退款':'2026-11-19 21:40'}},
   rf3:{id:'SH202611180003',type:'退货退款',st:'待寄回',
-    goods:{ic:'cup',n:'智能保温杯 500ml',spec:'白色 x1'},amt:'89.00',
+    goods:{ic:'cup',n:'智能保温杯 500ml',spec:'白色 x1'},imgs:2,amt:'89.00',
     reason:'收到商品有瑕疵',msg:'地址发我，今天寄出',time:'2026-11-18 15:40',oid:'2026111600038',
     times:{'商家审核':'2026-11-18 16:20'},
     pushAddr:{name:'优品生活退货部',tel:'010-8888 6666',addr:'北京市 北京市 朝阳区 望京街道广顺北大街 88 号院 3 号仓'}},
   rf4:{id:'SH202611140006',type:'退货退款',st:'商家拒绝',
-    goods:{ic:'user',n:'智能体温计',spec:'白色 x1'},amt:'129.00',
+    goods:{ic:'user',n:'智能体温计',spec:'白色 x1'},imgs:2,amt:'129.00',
     reason:'不想要了',msg:'没用过，退了吧',time:'2026-11-14 13:20',oid:'2026111400025',
     times:{'商家拒绝':'2026-11-14 16:05'},
     rejNote:'商品已拆封使用且影响二次销售，不符合退货条件，无法办理退货退款'},
   rf5:{id:'SH202611160009',type:'换货',st:'已完成',
-    goods:{ic:'box',n:'儿童积木桌套装',spec:'原木色 x1'},ex:'黑色',amt:null,
+    goods:{ic:'box',n:'儿童积木桌套装',spec:'原木色 x1'},imgs:3,ex:'黑色',amt:null,
     reason:'缺件较多，申请整件换新',msg:'等新件中',time:'2026-11-16 14:30',oid:'2026111600088',
     out:{title:'换货物流',co:'京东物流',no:'JD6688776655001'},
     times:{'商家审核':'2026-11-16 15:10','寄回商品':'2026-11-16 18:20','商家寄出':'2026-11-17 10:20'}},
   rf6:{id:'SH202611220018',type:'补发',st:'已补发',
-    goods:{ic:'cup',n:'便携咖啡杯',spec:'米白 x1 · 配件'},amt:null,
+    goods:{ic:'cup',n:'便携咖啡杯',spec:'米白 x1 · 配件'},imgs:2,amt:null,
     reason:'少件漏发',msg:'杯盖漏发了，麻烦补发一个',time:'2026-11-22 09:30',oid:'2026111500091',
     out:{title:'补发物流',co:'中通快递',no:'ZT8899776655441'},
     times:{'商家审核':'2026-11-22 10:05','商家寄出':'2026-11-22 15:40'}},
@@ -1719,46 +1744,46 @@ var REFUNDS={
     times:{'商家拒绝':'2026-11-11 15:20'},
     rejNote:'商品已拆封使用且香味属个人主观感受，不符合仅退款条件，建议协商换货'},
   rf10:{id:'SH202611230004',type:'退货退款',st:'待商家审核',
-    goods:{ic:'image',n:'亚克力相框 6 寸',spec:'横版 x1'},amt:'29.00',
+    goods:{ic:'image',n:'亚克力相框 6 寸',spec:'横版 x1'},imgs:2,amt:'29.00',
     reason:'不想要了',msg:'边角有磕碰，申请退货',time:'2026-11-23 10:02',oid:'2026112300044'},
   rf11:{id:'SH202611200007',type:'退货退款',st:'已寄回',
-    goods:{ic:'box',n:'304 不锈钢保鲜盒三件套',spec:'银色 x1'},amt:'59.00',
+    goods:{ic:'box',n:'304 不锈钢保鲜盒三件套',spec:'银色 x1'},imgs:1,amt:'59.00',
     reason:'尺寸不合适',msg:'比想象的小，已寄回',time:'2026-11-20 14:22',oid:'2026112000077',
     times:{'商家审核':'2026-11-20 15:05','寄回商品':'2026-11-21 09:40'},
     pushAddr:{name:'优品生活退货部',tel:'010-8888 6666',addr:'北京市 北京市 朝阳区 望京街道广顺北大街 88 号院 3 号仓'},
     express:{co:'顺丰速运',no:'SF5544332211009'}},
   rf12:{id:'SH202611120002',type:'退货退款',st:'已退款',
-    goods:{ic:'cake',n:'大豆蜡香薰蜡烛',spec:'白茶味 x1'},amt:'49.00',
+    goods:{ic:'cake',n:'大豆蜡香薰蜡烛',spec:'白茶味 x1'},imgs:1,amt:'49.00',
     reason:'商品与描述不符',msg:'味道很淡，退货',time:'2026-11-12 16:30',oid:'2026111200029',
     times:{'商家审核':'2026-11-12 17:15','寄回商品':'2026-11-13 10:20','确认退款':'2026-11-17 10:05'},
     express:{co:'中通快递',no:'ZT6677889900112'}},
   rf13:{id:'SH202611210005',type:'换货',st:'待寄回',
-    goods:{ic:'hotpot',n:'儿童保温饭盒 不锈钢',spec:'粉色 x1'},ex:'白色',amt:null,
+    goods:{ic:'hotpot',n:'儿童保温饭盒 不锈钢',spec:'粉色 x1'},imgs:2,ex:'白色',amt:null,
     reason:'外观瑕疵',msg:'杯身划痕，申请换新',time:'2026-11-21 09:15',oid:'2026112100055',
     times:{'商家审核':'2026-11-21 10:00'},
     pushAddr:{name:'优品生活退货部',tel:'010-8888 6666',addr:'北京市 北京市 朝阳区 望京街道广顺北大街 88 号院 3 号仓'}},
   rf14:{id:'SH202611200003',type:'换货',st:'已寄回',
-    goods:{ic:'cup',n:'玻璃冷水壶 1.2L',spec:'透明 x1'},ex:'白色',amt:null,
+    goods:{ic:'cup',n:'玻璃冷水壶 1.2L',spec:'透明 x1'},imgs:2,ex:'白色',amt:null,
     reason:'外观瑕疵',msg:'壶嘴有裂纹，已按地址寄回',time:'2026-11-20 11:40',oid:'2026112000031',
     times:{'商家审核':'2026-11-20 13:05','寄回商品':'2026-11-21 09:30'},
     pushAddr:{name:'优品生活退货部',tel:'010-8888 6666',addr:'北京市 北京市 朝阳区 望京街道广顺北大街 88 号院 3 号仓'},
     express:{co:'圆通速运',no:'YT1122334455667'}},
   rf15:{id:'SH202611230006',type:'补发',st:'待商家审核',
-    goods:{ic:'noodle',n:'304 不锈钢餐具四件套',spec:'银色 x1'},amt:null,
+    goods:{ic:'noodle',n:'304 不锈钢餐具四件套',spec:'银色 x1'},imgs:1,amt:null,
     reason:'少件漏发',msg:'少了一把勺子，麻烦补发',time:'2026-11-23 17:20',oid:'2026112300066'},
   /* 演示：一笔订单多商品、仅部分商品有售后（陶瓷马克杯礼盒有换货售后，白瓷茶碟六件套无） */
   rf16:{id:'SH202612140001',type:'换货',st:'待商家审核',
-    goods:{ic:'cup',n:'陶瓷马克杯礼盒',spec:'白色礼盒装 x1'},ex:'黑色',amt:null,
+    goods:{ic:'cup',n:'陶瓷马克杯礼盒',spec:'白色礼盒装 x1'},imgs:1,ex:'黑色',amt:null,
     reason:'杯身有裂纹',msg:'麻烦换个新的',time:'2026-12-14 09:15',oid:'2026111700045'},
   /* rf17 / rf18：换货终态「已完成」与补发中间态「商家同意」（完成态标签：换货展示「换货完成」，补发展示「已补发」） */
   rf17:{id:'SH202611070003',type:'换货',st:'已完成',
-    goods:{ic:'box',n:'全棉四件套 1.8m 床品',spec:'浅灰 x1'},ex:'白色',amt:null,
+    goods:{ic:'box',n:'全棉四件套 1.8m 床品',spec:'浅灰 x1'},imgs:2,ex:'白色',amt:null,
     reason:'有色差',msg:'换一套颜色正的',time:'2026-11-07 21:00',oid:'2026110800077',
     times:{'商家审核':'2026-11-08 10:15','寄回商品':'2026-11-08 16:40','商家寄出':'2026-11-09 11:05'},
     express:{co:'顺丰速运',no:'SF1022334455667'},
     out:{title:'换货物流',co:'顺丰速运',no:'SF7788990011223'}},
   rf18:{id:'SH202611060001',type:'补发',st:'商家同意',
-    goods:{ic:'cup',n:'玻璃水壶杯盖配件',spec:'通用款 x1'},amt:null,
+    goods:{ic:'cup',n:'玻璃水壶杯盖配件',spec:'通用款 x1'},imgs:1,amt:null,
     reason:'少件漏发',msg:'只有壶没有盖，麻烦补发',time:'2026-11-05 20:30',oid:'2026110600018',
     times:{'商家审核':'2026-11-06 09:10'}}
 };
@@ -2154,7 +2179,7 @@ var NOTES={
     {t:'售后数量',g:'规则',p:'数量步进选择本次申请售后的件数，<b>上限 = 该商品购买数量，行内标注「最多可售后 N 件」</b>（线上口径为购买数量减去已售出 / 已售后数量）；步进超上限时「+」置灰。售后单在售后详情展示「售后数量」。'},
     {t:'退款金额',g:'规则',p:'仅退款 / 退货退款展示退款金额，<b>只读不可编辑</b>，<b>= 单价 × 售后数量，并按订单实付款封顶</b>（订单用券等优惠分摊后，实付低于商品原价合计时取实付可退金额）；换数量自动重算。一笔订单多笔退款类售后<b>累计退款金额不超过订单实付款</b>。换货 / 补发为商品流转，<b>不展示金额区块</b>。'},
     {t:'说明与凭证（按原因配置）',g:'规则',p:'选中原因后展示「问题描述」与「上传凭证」：<b>两项的必填 / 选填由后台按原因配置</b>（如「不想要了」均为选填，「商品与描述不符」必填说明 + 必传凭证）；凭证<b>支持图片 / 视频，最多 9 个</b>（视频凭证缩略图带 ▶ 角标），点击缩略图可删除；<b>格式与大小限制</b>：图片支持 JPG / PNG / WebP、单张 ≤ 10MB，视频支持 MP4、单个 ≤ 50MB 且时长 ≤ 60 秒——选择超限文件时前端即时拦截并 toast 提示（如「视频超过 50MB，请压缩后上传」），数量超出 9 个时「上传」入口隐藏；提交时<b>必填说明为空 / 必传凭证为空均拦截提示</b>。'},
-    {t:'提交规则',g:'规则',p:'提交后进入售后详情，状态「待商家审核」，售后信息区展示<b>申请原因 / 售后数量 / 换货规格（仅换货）/ 问题描述 / 售后凭证张数</b>；被拒绝 / 已关闭后可点「再次申请」，<b>回到原售后单所属订单并预选原商品</b>。'},
+    {t:'提交规则',g:'规则',p:'提交后进入售后详情，状态「待商家审核」，售后信息区展示<b>申请原因 / 售后数量 / 换货规格（仅换货）/ 问题描述</b>，<b>售后凭证单独卡片展示图片 / 视频缩略图（不展示数量汇总），点击图片放大查看、点击视频播放，多凭证支持左右切换</b>；被拒绝 / 已关闭后可点「再次申请」，<b>回到原售后单所属订单并预选原商品</b>。'},
     {t:'演示数据',g:'说明',p:'演示入口携带「新款羊毛混纺大衣」订单（可退全额 ¥899.00）；#ra-need / #ra-need2 直达第二步「申请退货退款」必填联动态；<b>换货规格可换性演示</b>用大衣 / 卫衣 / T 恤的配置规格（含缺货 / 价差置灰项）；<b>下架商品演示</b>用订单 2026111100022「车载香薰摆件」（已下架标），申请售后仅展示退款类。'}
   ],
   'refund-detail':[
@@ -2909,6 +2934,57 @@ function rfProgress(r){
   }
   return d;
 }
+/* ---------- 售后凭证查看器：图片放大查看 / 视频播放（售后详情凭证缩略图点击进入） ---------- */
+var EVI_DUR=15;   /* 演示视频时长（秒） */
+var eviState={n:0,i:0,sec:0,playing:false,timer:null};
+function eviKind(i){return i%3===2?'video':'img'}   /* 与凭证缩略图类型一致：每第 3 个为视频 */
+function eviTime(s){s=Math.floor(s);var m=Math.floor(s/60);return m+':'+(s%60<10?'0':'')+(s%60)}
+function openEvi(n,i){
+  eviState.n=n;eviState.i=i||0;eviState.sec=0;eviState.playing=false;
+  renderEvi();
+  $('eviView').classList.add('show');
+}
+function closeEvi(){eviStop();$('eviView').classList.remove('show')}
+function eviStop(){if(eviState.timer){clearInterval(eviState.timer);eviState.timer=null}eviState.playing=false}
+function eviStep(d){
+  if(eviState.n<2)return;
+  eviStop();eviState.sec=0;
+  eviState.i=(eviState.i+d+eviState.n)%eviState.n;
+  renderEvi();
+}
+function eviViewClick(e){var t=e.target;if(t&&t.closest&&t.closest('.evi-video,.evi-arrow,.evi-x'))return;closeEvi()}
+function renderEvi(){
+  var kind=eviKind(eviState.i),n=eviState.n;
+  $('eviCount').textContent=n>1?(eviState.i+1)+' / '+n:(kind==='video'?'视频':'图片');
+  var nav=n>1?'<span class="evi-arrow prev" onclick="eviStep(-1)">‹</span><span class="evi-arrow next" onclick="eviStep(1)">›</span>':'';
+  eviState.sec=0;eviState.playing=false;
+  if(kind==='video'){
+    $('eviStage').innerHTML='<div class="evi-video" onclick="eviTogglePlay()"><div class="evi-play" id="eviPlay">▶</div><div class="evi-bar"><i id="eviProg"></i></div><span class="evi-time" id="eviTime">0:00 / '+eviTime(EVI_DUR)+'</span></div>'+nav;
+  }else{
+    $('eviStage').innerHTML='<div class="evi-pic"><i data-ic="image"></i><span>凭证图片 '+(eviState.i+1)+'</span></div>'+nav;
+    hydrateIcons();
+  }
+}
+function eviTogglePlay(){
+  if(eviKind(eviState.i)!=='video'||!$('eviPlay'))return;
+  if(eviState.playing){eviStop();$('eviPlay').textContent='▶';return}
+  if(eviState.sec>=EVI_DUR)eviState.sec=0;
+  eviState.playing=true;
+  $('eviPlay').textContent='❚❚';
+  eviSyncPlay();
+  clearInterval(eviState.timer);
+  eviState.timer=setInterval(function(){
+    eviState.sec+=0.1;
+    if(eviState.sec>=EVI_DUR){eviState.sec=EVI_DUR;eviStop()}
+    eviSyncPlay();
+  },100);
+}
+function eviSyncPlay(){
+  var pg=$('eviProg'),tm=$('eviTime'),pb=$('eviPlay');
+  if(pg)pg.style.width=Math.min(100,eviState.sec/EVI_DUR*100)+'%';
+  if(tm)tm.textContent=eviTime(eviState.sec)+' / '+eviTime(EVI_DUR);
+  if(pb&&!eviState.playing)pb.textContent='▶';
+}
 function renderRf(){
   var r=REFUNDS[curRfKey];if(!r){$('rfBody').innerHTML='<div class="empty"><div class="em">📄</div>请从左侧导航选择售后样例</div>';return}
   var prog=rfProgress(r);
@@ -2948,11 +3024,19 @@ function renderRf(){
     +'<div class="od-kv"><span class="k">关联订单</span><span class="v">'+r.oid+'</span></div>'
     +'<div class="od-kv"><span class="k">申请原因</span><span class="v">'+r.reason+'</span></div>'
     +(r.msg?'<div class="od-kv"><span class="k">申请说明</span><span class="v">'+r.msg+'</span></div>':'')
-    +(r.imgs?'<div class="od-kv"><span class="k">售后凭证</span><span class="v">'+r.imgs+' 个（图片 / 视频）</span></div>':'')
     +'<div class="od-kv"><span class="k">申请时间</span><span class="v">'+r.time+'</span></div>'
     +(r.amt?'<div class="od-kv"><span class="k">退款金额</span><span class="v red">¥'+r.amt+'</span></div>':'')
     +(r.ex?'<div class="od-kv"><span class="k">换货规格</span><span class="v">'+r.ex+'</span></div>':'')
     +'</div>';
+  /* 售后凭证：图片 / 视频缩略图（演示数据按数量生成，视频带 ▶ 角标）；点击缩略图放大查看图片 / 播放视频 */
+  if(r.imgs){
+    var vt='';
+    for(var vi=0;vi<r.imgs;vi++){
+      var isV=(vi%3===2);
+      vt+='<div class="tile" onclick="openEvi('+r.imgs+','+vi+')"><i data-ic="'+(isV?'video':'image')+'"></i><span>'+(isV?'视频':'图片')+' '+(vi+1)+'</span>'+(isV?'<b class="vtag">▶</b>':'')+'</div>';
+    }
+    h+='<div class="card"><div class="sec-title">售后凭证</div><div class="ra-evi">'+vt+'</div></div>';
+  }
   /* 已拒绝：拒绝说明 */
   if(r.rejNote)h+='<div class="card"><div class="sec-title">商家拒绝说明</div><div style="background:var(--red-l);border-radius:9px;padding:10px 12px;font-size:12px;color:var(--red);line-height:1.7">'+r.rejNote+'</div></div>';
   /* 退货地址卡：待寄回 / 已寄回展示；撤回关闭后不再展示 */

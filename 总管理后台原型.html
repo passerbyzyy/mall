@@ -3022,7 +3022,25 @@ function ordImportRun(){
   openModal('批量导入发货 · 结果回执',h,'<button class="btn btn-primary" onclick="closeModal();toast(\'批量发货完成：成功 1 单、跳过 3 单（含商家自行发货拦截 1 单，原因见回执）；可在 商家管理-导入记录 查看记录并下载错误明细\')">完成</button>');
 }
 /* ===== 售后详情（分区版式：进度卡 / 售后信息 / 售后商品信息 / 同订单售后数据 / 订单信息 + 操作记录弹窗） ===== */
-var AFS_ADDR={'2026111700001':'北京市 朝阳区 望京 SOHO T1 座 1802','2026111500006':'上海市 浦东新区 张江高科技园区 博云路 2 号 301','2026111600007':'广州市 天河区 体育西路 103 号 天盛大厦 1508','2026111400007':'杭州市 西湖区 文三路 138 号 绿城大厦 A 座 902','2026111300008':'深圳市 南山区 科技园南区 深南大道 9988 号 603','2026111200011':'成都市 高新区 天府大道北段 1480 号 德商国际 A 座 1104','2026111200012':'南京市 建邺区 江东中路 313 号 中泰国际 506','2026111100013':'武汉市 洪山区 光谷步行街 D 座 2208','2026111000014':'西安市 雁塔区 高新路 25 号 糜家桥小区 3 号楼 1801','2026110900015':'重庆市 渝北区 龙湖水晶郦城四街区 12 栋 703','2026110800016':'苏州市 工业园区 星湖街 328 号 智慧广场 906'};
+/* 售后收货地址快照：{n:收货人, t:联系电话（明文，不加密）, a:收货地址}；本地生活到店单 a 为到店门店 */
+var AFS_ADDR={
+  '2026111700001':{n:'张伟',t:'13855625623',a:'北京市 朝阳区 望京 SOHO T1 座 1802'},
+  '2026111700002':{n:'李娜',t:'15933668841',a:'-'},
+  '2026111500006':{n:'陈静',t:'15038416677',a:'上海市 浦东新区 张江高科技园区 博云路 2 号 301'},
+  '2026111600007':{n:'王磊',t:'13755202096',a:'广州市 天河区 体育西路 103 号 天盛大厦 1508'},
+  '2026111400007':{n:'刘洋',t:'18644777752',a:'杭州市 西湖区 文三路 138 号 绿城大厦 A 座 902'},
+  '2026111300008':{n:'赵敏',t:'13362859012',a:'深圳市 南山区 科技园南区 深南大道 9988 号 603'},
+  '2026111200011':{n:'孙丽',t:'15166778012',a:'成都市 高新区 天府大道北段 1480 号 德商国际 A 座 1104'},
+  '2026111200012':{n:'周涛',t:'13877883322',a:'南京市 建邺区 江东中路 313 号 中泰国际 506'},
+  '2026111100013':{n:'吴强',t:'13590126688',a:'武汉市 洪山区 光谷步行街 D 座 2208'},
+  '2026111000014':{n:'郑爽',t:'13622335544',a:'西安市 雁塔区 高新路 25 号 糜家桥小区 3 号楼 1801'},
+  '2026110900015':{n:'冯军',t:'13945001102',a:'重庆市 渝北区 龙湖水晶郦城四街区 12 栋 703'},
+  '2026110800016':{n:'陈芳',t:'15038416677',a:'苏州市 工业园区 星湖街 328 号 智慧广场 906'},
+  '2026111400012':{n:'吴倩',t:'13590126688',a:'江苏省 南京市 鼓楼区 中山北路 1 号 绿地中心 1208'},
+  '2026110600018':{n:'何平',t:'18866123357',a:'广东省 深圳市 福田区 福华三路 88 号 财富大厦 1206'},
+  '2026110500019':{n:'吴磊',t:'18655229911',a:'北京市 通州区 九棵树东路 386 号院 1 号楼 502'},
+  '2026112400013':{n:'郑爽',t:'13622335544',a:'优品轻食（望京店）'}
+};
 var AFS_LOGI={'2026111500006':'顺丰速运 SF1522604461','2026111600007':'中通速递 ZT6621765532','2026111400007':'圆通速递 YT7688991181','2026111300008':'顺丰速运 SF1234567809','2026111200011':'顺丰速运 SF1234567815','2026111200012':'圆通速递 YT7688991178','2026111100013':'京东物流 JD2611013322','2026111000014':'申通快递 ST2656331188','2026110900015':'中通速递 ZT6621881199','2026110800016':'圆通速递 YT7688991166'};
 var AFS_LOG='';/* 当前售后单操作记录 HTML（操作记录弹窗复用） */
 var AFS_EXTRA={};/* 状态内动态操作（如重新推送退货地址）：aid → 记录数组，afsDetail 生成时间线时追加 */
@@ -3055,7 +3073,10 @@ function afsDetail(a){
   var reason={'仅退款':'七天无理由退换货','退货退款':'发的商品式样和材质和描述的不一致','换货':'商品尺寸 / 型号选错，需更换','补发':'包裹少件 / 漏发配件','已核销退款':'到店后无法核销，券未使用'}[type]||'七天无理由退换货';
   var prog={待处理:'买家已提交申请，待商家处理',待寄回:'商家已同意，等待买家寄回商品',已寄回:'买家已寄回商品，待商家确认收货',补发中:'商家已同意补发，待寄出补发商品',已完结:'售后已完结',已拒绝:'商家已拒绝售后申请',用户取消:'买家已取消售后申请，售后单关闭'}[st]||'待商家处理';
   var db=ORD_DB[oid];
-  var addr=AFS_ADDR[oid]||(db?db.recv.split('　')[2]:'-');
+  /* 收货地址快照：收货人 / 联系电话（明文展示，不加密）/ 收货地址；优先取售后地址快照，缺省从订单收货信息拆（姓名　电话　地址） */
+  var snap=AFS_ADDR[oid],rcName='',rcTel='',addr='-';
+  if(snap){rcName=snap.n;rcTel=snap.t;addr=snap.a}
+  else if(db&&db.recv){var rp=db.recv.split('　');rcName=rp[0]||'';rcTel=rp[1]||'';addr=rp[2]||'-'}
   var ordLogi=(db&&db.pkg&&db.pkg.length)?db.pkg.map(function(p){return p.com+' '+p.no;}).join('；'):(AFS_LOGI[oid]||'-');
   /* ── 顶部：售后类型 / 处理进度 / 寄回寄出物流 ── */
   /* 顶部物流按业务场景展示：仅退款/已核销退款不展示；退货退款仅寄回；换货寄回+寄出；补发仅寄出 */
@@ -3070,10 +3091,16 @@ function afsDetail(a){
   /* ── 售后信息 ── */
   h+=psec('售后信息');
   h+='<div style="background:#f7f9fb;border-radius:8px;padding:10px 14px;font-size:12px"><b>退款金额：</b><b>'+(amt||'-')+'</b>'+(amt?'':'<span class="pmut">（换货 / 补发不退款）</span>')+'</div>';
-  if(type==='补发'&&st==='补发中'){
-    h+='<div style="background:#f7f9fb;border-radius:8px;padding:10px 14px;font-size:12px;margin-top:8px"><div style="display:flex;justify-content:space-between"><b>寄出收货地址</b><span class="pmut">原订单收货地址快照，不提供改址</span></div><div class="pmut" style="margin-top:3px">'+addr+'</div></div>';
-  }else if((type==='退货退款'||type==='换货')&&st!=='已拒绝'&&st!=='已完结'){
-    h+='<div style="background:#f7f9fb;border-radius:8px;padding:10px 14px;font-size:12px;margin-top:8px"><div style="display:flex;justify-content:space-between"><b>商品寄回地址</b><a onclick="afsPush(this)">重新推送地址 &gt;</a></div><div class="pmut" style="margin-top:3px">北京市 顺义区 空港物流园 A 区 8 号仓（商家退货仓）</div></div>';
+  if(type==='补发'||type==='换货'){
+    h+='<div style="background:#f7f9fb;border-radius:8px;padding:10px 14px;font-size:12px;margin-top:8px"><div style="display:flex;justify-content:space-between"><b>'+(type==='换货'?'换货收货地址':'补发收货地址')+'</b><span class="pmut">原订单收货地址快照，不提供改址</span></div>'
+      +'<div style="margin-top:4px">收货人：'+(rcName||'-')+'　联系电话：'+(rcTel||'-')+'</div>'
+      +'<div class="pmut" style="margin-top:2px">收货地址：'+addr+'</div></div>';
+  }
+  if((type==='退货退款'||type==='换货')&&st!=='已拒绝'&&st!=='已完结'){
+    var raDefCard=(ADDR.filter(function(x){return x.def})[0]||ADDR[0]);
+    h+='<div style="background:#f7f9fb;border-radius:8px;padding:10px 14px;font-size:12px;margin-top:8px"><div style="display:flex;justify-content:space-between"><b>商品寄回地址</b><a onclick="afsPush(this)">重新推送地址 &gt;</a></div>'
+      +'<div style="margin-top:4px">收货人：'+raDefCard.name+'　联系电话：'+raDefCard.tel+'</div>'
+      +'<div class="pmut" style="margin-top:2px">退货地址：'+raDefCard.region+' '+raDefCard.det+'</div></div>';
   }
   h+='<div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px 12px;font-size:12px;margin-top:10px">'+
     '<div><span class="pmut">售后单号：</span><b>'+aid+'</b></div>'+
@@ -3102,7 +3129,7 @@ function afsDetail(a){
   h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:12px">'+
     '<div style="grid-column:1/3"><span class="pmut">订单编号：</span><b>'+oid+'</b></div>'+
     (!isLocal?'<div style="grid-column:1/3"><span class="pmut">发货物流：</span>'+ordLogi+'</div>':'')+
-    '<div style="grid-column:1/3"><span class="pmut">收件人：</span>'+userName+'　'+tel+'</div>'+
+    '<div style="grid-column:1/3"><span class="pmut">收件人：</span>'+(rcName||userName)+'　'+(rcTel||tel)+'</div>'+
     '<div style="grid-column:1/3"><span class="pmut">'+(isLocal?'到店门店：':'收货地址：')+'</span>'+addr+'</div></div>';
   /* ── 订单信息（不展示订单商品数据：售后商品已在上方明细，整单对照在订单详情查看） ── */
   /* ── 操作记录（时间线日志，按当前状态生成） ── */

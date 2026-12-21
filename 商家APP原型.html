@@ -663,6 +663,28 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .agree-box.warn{border-color:var(--red);box-shadow:0 0 0 3px rgba(232,52,12,.15)}
 
 
+/* 售后凭证缩略图（售后详情） */
+.ra-evi{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ra-evi .evi-tile{aspect-ratio:1;border-radius:8px;background:#f4f5f7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;color:var(--t2);cursor:pointer;position:relative}
+.ra-evi .evi-tile .vtag{position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:8px;display:flex;align-items:center;justify-content:center;font-style:normal}
+/* 售后凭证查看器（售后详情缩略图点击：图片放大查看 / 视频播放） */
+.evi-view{position:absolute;inset:0;background:#0e0f12;z-index:55;display:none;flex-direction:column}
+.evi-view.show{display:flex}
+.evi-top{flex:none;margin-top:38px;height:44px;display:flex;align-items:center;justify-content:center;position:relative}
+.evi-count{font-size:13px;color:rgba(255,255,255,.85);letter-spacing:.5px}
+.evi-x{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.evi-stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:0 22px 18px}
+.evi-pic{width:76%;max-width:240px;aspect-ratio:3/4;border-radius:14px;background:linear-gradient(160deg,#2b303b,#191d25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#8f98a8}
+.evi-pic span{font-size:12px;color:rgba(255,255,255,.55)}
+.evi-video{width:100%;max-width:290px;aspect-ratio:16/9;border-radius:12px;background:linear-gradient(160deg,#2b303b,#14171d);position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
+.evi-play{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;letter-spacing:-1px}
+.evi-bar{position:absolute;left:12px;right:12px;bottom:26px;height:3px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
+.evi-bar i{display:block;height:100%;width:0;background:#fff}
+.evi-time{position:absolute;left:12px;bottom:8px;font-size:10px;color:rgba(255,255,255,.7)}
+.evi-arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.evi-arrow.prev{left:6px}
+.evi-arrow.next{right:6px}
+
 </style>
 </head>
 <body>
@@ -1944,6 +1966,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
           <div class="ft-home"><i></i></div>
         </div></div></div>
 
+        <!-- 售后凭证查看器：图片放大查看 / 视频播放（售后详情凭证缩略图点击进入；点击空白或 ✕ 关闭，多凭证左右切换） -->
+        <div class="evi-view" id="eviView" onclick="eviViewClick(event)">
+          <div class="evi-top"><span class="evi-count" id="eviCount"></span><span class="evi-x" onclick="closeEvi()">✕</span></div>
+          <div class="evi-stage" id="eviStage"></div>
+        </div>
         <div class="toast" id="toast">该账号 / 手机号尚未入驻，请先完成入驻</div>
       </div>
     </div>
@@ -2159,7 +2186,7 @@ var NOTES={
   'aftersale-detail':[
     {t:'资金动作二次确认',g:'规则',p:'<b>仅退款 / 已核销退款的「同意售后」、退货退款已寄回的「确认收货并退款」</b>——直接触发退款原路退回、不可撤销，点击后弹出二次确认弹窗（展示退款金额与不可撤销提示，「确认」后执行）；<b>同意售后 / 寄出商品 / 拒绝售后</b>不做二次确认——各有中间弹窗（地址选择 / 寄出物流 / 拒绝说明）作为缓冲，避免确认疲劳。'},
     {t:'退货地址选择弹窗',g:'交互',biz:'phy',p:'同意退货退款 / 换货时弹出（半屏弹层）：标题「选择退货地址」，说明文案「确认后将所选地址推送给买家」；列表展示<b>「我的-退货地址」中维护的全部地址</b>（收件人 / 电话 / 地址，默认地址带「默认」标签并<b>默认选中</b>），点击卡片单选切换；列表下方有<b>「＋ 新增退货地址」虚线按钮</b>，空地址列表时提示「暂无退货地址，可点击下方按钮快捷创建」且确认拦截。<br><b>弹窗内快捷创建</b>——点击新增进入「新增退货地址」表单（返回键回到售后详情并重弹本弹窗，不经过地址列表页），必填项校验与地址管理页一致；保存成功后<b>自动回到售后详情并重新弹出本弹窗，新地址自动选中</b>，直接确认即可推送。<br>底部「确认并推送给买家」——首次（待处理状态打开）确认后进入待寄回；<b>待寄回状态下打开则为重新推送</b>，确认后更新地址快照并重推、状态不变；所选地址均<b>以快照形式存入售后单</b>，后续修改默认地址不影响已推送售后单。'},
-    {t:'售后详情',g:'交互',p:'按状态展示：<b>状态卡</b>、<b>商品信息</b>（「商品图 + 名称 + 规格」逐行排版，<b>单商品同样展示商品图</b>，关联订单号独立一行、可复制）、售后信息（单号 / 类型 / <b>换货规格</b>（仅换货展示，为顾客自选的要换成的规格）/ 原因 / 买家留言 / 申请时间；<b>仅退款 / 退货退款展示退款金额，换货 / 补发为商品流转、不产生退款，不展示金额</b>）、<b>处理进度时间线</b>、<b>售后备注</b>（记录制，仅商家可见，买家不可见，见「售后备注」注释）。<br><b>处理进度时间线</b>——<b>与 C 端小程序同口径</b>（同步骤 / 同时间展示 / 同节点文案规则）：仅退款与已核销退款 3 步「提交申请 → 商家审核 → 平台退款」、退货退款 4 步「提交申请 → 商家审核 → 寄回商品 → 确认退款」、换货 4 步「提交申请 → 商家审核 → 寄回商品 → 商家寄出」（寄出即完结，系统未接入物流跟踪、无签收回传）、补发 3 步「提交申请 → 商家审核 → 商家寄出」；完成节点带时间，当前节点红色高亮并展示<b>商家视角操作提示</b>（待处理按类型提示审核动作 / 待寄回「等待买家寄回商品，可重新推送退货地址」/ 已寄回按类型提示「确认收货后原路退款」或「确认收货并寄出新商品」/ 补发中提示寄出即完结）；节点文案随状态：完成后「商家已同意 / 已寄回商品 / 商家已寄出 / 已退款」，审核进行中「待商家审核」。<br>各状态操作按钮见下方「操作按钮」。'},
+    {t:'售后详情',g:'交互',p:'按状态展示：<b>状态卡</b>、<b>商品信息</b>（「商品图 + 名称 + 规格」逐行排版，<b>单商品同样展示商品图</b>，关联订单号独立一行、可复制）、售后信息（单号 / 类型 / <b>换货规格</b>（仅换货展示，为顾客自选的要换成的规格）/ 原因 / 买家留言 / 申请时间；<b>仅退款 / 退货退款展示退款金额，换货 / 补发为商品流转、不产生退款，不展示金额</b>）、<b>售后凭证</b>（买家提交的图片 / 视频凭证缩略图，视频带 ▶ 角标；<b>点击可放大查看图片 / 播放视频</b>，多凭证支持左右切换）、<b>处理进度时间线</b>、<b>售后备注</b>（记录制，仅商家可见，买家不可见，见「售后备注」注释）。<br><b>处理进度时间线</b>——<b>与 C 端小程序同口径</b>（同步骤 / 同时间展示 / 同节点文案规则）：仅退款与已核销退款 3 步「提交申请 → 商家审核 → 平台退款」、退货退款 4 步「提交申请 → 商家审核 → 寄回商品 → 确认退款」、换货 4 步「提交申请 → 商家审核 → 寄回商品 → 商家寄出」（寄出即完结，系统未接入物流跟踪、无签收回传）、补发 3 步「提交申请 → 商家审核 → 商家寄出」；完成节点带时间，当前节点红色高亮并展示<b>商家视角操作提示</b>（待处理按类型提示审核动作 / 待寄回「等待买家寄回商品，可重新推送退货地址」/ 已寄回按类型提示「确认收货后原路退款」或「确认收货并寄出新商品」/ 补发中提示寄出即完结）；节点文案随状态：完成后「商家已同意 / 已寄回商品 / 商家已寄出 / 已退款」，审核进行中「待商家审核」。<b>换货 / 补发</b>（所有售后状态）均展示<b>换货收货地址 / 补发收货地址</b>（原订单收货地址快照，展示收货人 / 联系电话（明文，不加密）/ 地址，只读）。<br>各状态操作按钮见下方「操作按钮」。'},
     {t:'操作按钮',g:'交互',p:'<b>仅退款</b>——待处理：同意售后 / 拒绝售后。<br><b>退货退款</b>——待处理：同意售后 / 拒绝售后；待寄回：重推退货地址；已寄回：确认收货并退款。<br><b>换货</b>——待处理：同意售后 / 拒绝售后；待寄回：同退货退款；已寄回：确认收货并寄出。<br><b>补发</b>——待处理：同意售后 / 拒绝售后；补发中：寄出商品。<br><b>通用</b>——各状态详情页底部均配「新增备注」按钮（追加制记录，仅商家可见）；<b>终态（已完成 / 已拒绝 / 已关闭，即用户取消）不分售后类型，均只展示「新增备注」按钮，无其他操作按钮</b>。'},
     {t:'售后备注',g:'交互',p:'「售后备注」为<b>记录制</b>，机制与订单详情「商家备注」完全一致（记录追加、备注人展示、列表联动等细则见订单详情「商家备注」注释）：<b>仅商家可见，买家不可见</b>；点击备注卡右上角「＋ 新增备注」弹出输入弹窗（≤50 字、实时字数），保存后按时间顺序追加为一条记录。<br><b>列表联动</b>——售后列表卡片同步展示<b>最新一条备注</b>（「📝 最新备注：…」琥珀色条），处理时一眼核对。备注即时生效，无审核、无资金影响。'},
     {t:'寄出商品弹窗',g:'交互',biz:'phy',p:'<b>换货已寄回的「确认收货并寄出」</b>与<b>补发中「寄出商品」</b>均弹出寄出商品弹窗（半屏弹层），<b>样式与操作习惯与订单发货弹窗一致</b>：标题「寄出商品」，标题下展示<b>商品与换货规格</b>（寄出前核对要寄出的规格；补发为商品原规格），内容为<b>物流公司</b>（「请选择 ›」行，点击打开物流公司选择弹窗——与订单发货共用，<b>同为平台维护的标准字典，商家只选择、不可自建 / 新增</b>，支持按名称搜索，点选后回填）与<b>运单号</b>（必填，为空时保存拦截，右侧扫码图标点击模拟扫码自动填入单号）。<br>物流公司未选择时确认默认京东物流；确认后售后<b>直接转「已完成」终态（换货 / 补发一致，商家寄出即完结——系统未接入物流跟踪、监听不到签收，不再有「已寄出」中间停留态）</b>；寄出物流以「换货物流 / 补发物流」展示在详情，买家可见寄出运单信息。'},
@@ -2299,7 +2326,7 @@ var NOTES={
     {t:'与商品的关系',g:'规则',p:'两套商品<b>互不混排</b>：商品在「商品管理」页管理、本地生活商品在本页管理；创建入口独立（金刚区「发布商品」= 商品、本页「＋ 发布」= 本地生活），编辑各自商品回各自列表。'}
   ],
   'prod-recycle':[
-    {t:'恢复规则',g:'交互',p:'点<b>「恢复」</b>先弹<b>二次确认弹窗</b>（恢复本身可再删，弹窗用于防误点）：非审核状态<b>回落删除前状态</b>（草稿 / 审核驳回 / 待上架 / 已下架），恢复后按常规状态规则继续操作。<b>审核中删除按审核类型分两种</b>：<b>首次提交审核</b>（来自草稿 / 审核驳回，从未上线）删除 → 恢复回<b>「草稿」</b>；<b>复审中</b>的商品（待上架 / 已下架，在售复审中不可删除）删除 → 恢复回<b>删除前状态</b>并清除复审标记。两种情况<b>审核单均已随删除关闭、需重新提交审核</b>。<b>复审驳回</b>的商品恢复后<b>保留「复审驳回」标签与「复审驳回原因」入口</b>（审核结论已出、不随删除关闭，被拒草稿一并保留，可继续重新编辑或放弃修改）。恢复后商品资料（类目 / 属性 / SKU / 图集 / 详情）原样保留，库存与价格需商家自行核对。'},
+    {t:'恢复规则',g:'交互',p:'点<b>「恢复」</b>先弹<b>二次确认弹窗</b>（恢复本身可再删，弹窗用于防误点）：确认弹窗统一提示<b>「恢复后商品回到商品列表，状态回落删除前状态，确认恢复？」</b>；非审核状态<b>回落删除前状态</b>（草稿 / 审核驳回 / 待上架 / 已下架），恢复后按常规状态规则继续操作。<b>审核中删除按审核类型分两种</b>：<b>首次提交审核</b>（来自草稿 / 审核驳回，从未上线）删除 → 恢复回<b>「草稿」</b>；<b>复审中</b>的商品（待上架 / 已下架，在售复审中不可删除）删除 → 恢复回<b>「已下架」</b>并清除复审标记。两种情况<b>审核单均已随删除关闭、需重新提交审核</b>。<b>复审驳回</b>的商品恢复后<b>保留「复审驳回」标签与「复审驳回原因」入口</b>（审核结论已出、不随删除关闭，被拒草稿一并保留，可继续重新编辑或放弃修改）。恢复后商品资料（类目 / 属性 / SKU / 图集 / 详情）原样保留，库存与价格需商家自行核对。'},
     {t:'操作按钮规则',g:'交互',p:'卡片底部只展示<b>「恢复」「彻底删除」</b>两个操作，<b>不提供编辑与上下架</b>（回收站为暂存态，需先恢复再操作）。<b>彻底删除</b>点击弹二次确认弹窗<b>「彻底删除后商品数据不可恢复，也无法再从回收站找回」</b>，确认后从系统移除，该操作<b>不可撤销</b>。列表底部展示「共 N 件已删除商品」。'}
   ],
   data:[
@@ -3041,10 +3068,7 @@ var rcbRestoreName='';
 function rcbRestore(n){
   var p=products.filter(function(x){return x.n===n})[0];if(!p)return;
   rcbRestoreName=n;
-  var kind=rcbAuditKind(p),tip='恢复后商品回到商品列表，状态回落删除前状态，确认恢复？';
-  if(kind==='first')tip='删除时为首次提交审核的商品（从未上线），审核单已随删除关闭；恢复后回「草稿」，需重新提交审核。确认恢复？';
-  else if(kind==='re')tip='删除时为复审中的商品，审核单已随删除关闭；恢复后回「'+ST[p.st].t+'」并清除复审标记，需重新提交审核。确认恢复？';
-  document.getElementById('rcbRestoreTip').textContent=tip;
+  document.getElementById('rcbRestoreTip').textContent='恢复后商品回到商品列表，状态回落删除前状态，确认恢复？';
   document.getElementById('rcbRestoreMask').classList.add('show');
 }
 function rcbRestoreOk(){
@@ -3056,7 +3080,7 @@ function rcbRestoreOk(){
   var back='';
   if(kind){/* 审核单已随删除关闭，需重新提交审核：首次审核回草稿；复审回删除前状态（待上架 / 已下架，在售复审中不可删除）并清除复审标记 */
     if(kind==='first')p.st='draft';
-    else if(p.auditFrom!=='pending_sale'&&p.auditFrom!=='off_sale')p.st='off_sale';
+    else p.st='off_sale';   /* 复审删除：统一回「已下架」（含原状态待上架），需重新提交审核 */
     p.audit=false;p.pend=null;p.auditFrom='';p.rej='';
     back='，状态已回落「'+ST[p.st].t+'」，需重新提交审核';
   }
@@ -6132,25 +6156,25 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
 /* 商品售后 4 类：仅退款 / 退货退款 / 换货 / 补发；本地生活仅「已核销退款」（核销前买家自助取消、随时退，不产生售后单） */
 /* 退货地址取自「我的-退货地址」中维护的默认地址（returnAddr()，见 15-addr.js），同意退货时推送给买家 */
 var aftersales=[
-  {id:'SH202611230021',biz:'phy',type:'仅退款',st:'待处理',cls:'red',goods:'无线蓝牙耳机 Pro',spec:'釉白 x1',amt:'129.00',reason:'不想要了，申请仅退款',msg:'收到还没拆，帮我看下能退吗',time:'2026-11-23 21:40',oid:'2026101400021',notes:[{by:'主账号',time:'2026-11-23 21:55:14',txt:'物流显示已签收，买家称未拆封，符合仅退款条件，待审核'},{by:'子账号·王小明',time:'2026-11-23 22:08:31',txt:'已与买家电话确认商品未使用，建议同意退款'}]},
-  {id:'SH202611190001',biz:'phy',type:'仅退款',st:'待处理',cls:'red',goods:'无线蓝牙耳机 Pro',spec:'曜石黑 x1',amt:'299.00',reason:'商品性能故障，申请退款',msg:'',time:'2026-11-19 10:21',oid:'2026111700001',items:[{e:'headphone',n:'无线蓝牙耳机 Pro',spec:'曜石黑 x1'}]},
-  {id:'SH202611200003',biz:'phy',type:'退货退款',st:'待处理',cls:'red',goods:'多功能破壁机',spec:'米白 x1',amt:'399.00',reason:'商品性能故障，申请退货退款',msg:'用了两天就有异响，退货退款吧',time:'2026-11-20 21:15',oid:'2026111900077'},
-  {id:'SH202611180003',biz:'phy',type:'退货退款',st:'待寄回',cls:'orange',goods:'智能保温杯 500ml',spec:'白色 x1',amt:'89.00',reason:'收到商品有瑕疵，申请退货退款',msg:'地址发我，今天寄出',time:'2026-11-18 15:40',times:{商家审核:'2026-11-18 16:30'},oid:'2026111600038',pushAddr:{name:'优品生活退货部',tel:'010-8888 6666',addr:'北京市 北京市 朝阳区 望京街道广顺北大街 88 号院 3 号仓'}},
-  {id:'SH202611180011',biz:'phy',type:'退货退款',st:'已寄回',cls:'orange',goods:'智能保温杯 500ml',spec:'白色 x1',amt:'89.00',reason:'收到的杯子漏水，申请退货退款',msg:'已寄回，运单号 SF1234567890123',time:'2026-11-18 09:12',times:{商家审核:'2026-11-18 09:40',寄回商品:'2026-11-18 15:05'},oid:'2026111700052',express:'顺丰速运',waybill:'SF1234567890123',notes:[{by:'主账号',time:'2026-11-18 09:40:05',txt:'漏水问题照片已留存，符合退货条件，同意退货退款'},{by:'子账号·王小明',time:'2026-11-18 14:22:36',txt:'已推送退货地址并电话告知买家，寄回运费买家承担'}]},
-  {id:'SH202611150002',biz:'phy',type:'退货退款',st:'已完成',cls:'green',goods:'便携咖啡杯',spec:'米白 x1',amt:'45.00',reason:'与商品描述不符',msg:'',time:'2026-11-15 09:12',times:{商家审核:'2026-11-15 10:05',寄回商品:'2026-11-16 11:20',确认退款:'2026-11-17 14:05'},oid:'2026111500091',done:'2026-11-17 14:05 · 退款原路退回'},
-  {id:'SH202611140006',biz:'phy',type:'退货退款',st:'已拒绝',cls:'gray',goods:'智能体温计',spec:'白色 x1',amt:'129.00',reason:'不想要了，申请退货退款',msg:'没用过，退了吧',time:'2026-11-14 13:20',times:{商家拒绝:'2026-11-14 16:40'},oid:'2026111400025',rejNote:'商品已拆封使用且影响二次销售，不符合七天无理由退货条件，无法办理退货退款'},
-  {id:'SH202611180005',biz:'phy',type:'换货',st:'待处理',cls:'red',goods:'冬季加绒卫衣',spec:'灰色 L x1',ex:'灰色 XL',amt:'159.00',reason:'尺码偏小，申请换大一号',msg:'换个码就行，不用退款',time:'2026-11-19 08:45',oid:'2026111800056',notes:[{by:'主账号',time:'2026-11-19 09:10:25',txt:'客户要求换大一号，灰色 L 码库存充足，建议同意换货'},{by:'子账号·王小明',time:'2026-11-19 09:32:47',txt:'已与买家电话确认，仅换码不退款，换货后同步更新物流'}]},
-  {id:'SH202611170006',biz:'phy',type:'换货',st:'已寄回',cls:'orange',goods:'陶瓷马克杯礼盒',spec:'白色礼盒装 x1',ex:'黑色礼盒装',amt:'79.00',reason:'运输破损，申请换新',msg:'已寄回，麻烦尽快发新的',time:'2026-11-17 21:02',times:{商家审核:'2026-11-17 22:05',寄回商品:'2026-11-18 10:30'},oid:'2026111700045',express:'中通快递',waybill:'ZT7788123456789',notes:[{by:'主账号',time:'2026-11-17 22:05:30',txt:'破损照片已留存，同意换新；寄回商品签收后立即寄出新商品'}]},
-  {id:'SH202611160009',biz:'phy',type:'换货',st:'已完成',cls:'green',goods:'儿童积木桌套装',spec:'原木色 x1',ex:'白色',amt:'269.00',reason:'缺件较多，申请整件换新',msg:'等新件中',time:'2026-11-16 14:30',times:{商家审核:'2026-11-16 15:10',寄回商品:'2026-11-17 08:50',商家寄出:'2026-11-17 10:20'},oid:'2026111600088',express:'圆通速运',waybill:'YT5566778899001',outExpress:'京东物流',outWaybill:'JD6688776655001',done:'2026-11-17 10:20 · 商家寄出新商品，换货完成'},
-  {id:'SH202611160002',biz:'phy',type:'补发',st:'待处理',cls:'red',goods:'儿童保温水杯 吸管款',spec:'蓝色 x1',amt:'69.00',reason:'收到的商品缺少杯盖，申请补发',msg:'少了个杯盖',time:'2026-11-16 11:30',oid:'2026111600022'},
-  {id:'SH202611150008',biz:'phy',type:'补发',st:'补发中',cls:'orange',goods:'便携保温咖啡杯 杯盖配件',spec:'奶油白杯盖 x1',amt:'177.00',reason:'漏发杯盖配件，申请补发',msg:'烤盘没寄',time:'2026-11-15 16:20',times:{商家审核:'2026-11-15 17:02'},oid:'2026111500091',notes:[{by:'子账号·王小明',time:'2026-11-15 17:02:11',txt:'漏发确认，仓库已找到杯盖，当日安排补发'}]},
-  {id:'SH202611140010',biz:'phy',type:'补发',st:'已完成',cls:'green',goods:'智能运动手表 S2 表带',spec:'星空灰表带 x1',amt:'899.00',reason:'表带开胶，申请补发新表带',msg:'',time:'2026-11-14 10:05',times:{商家审核:'2026-11-14 10:40',商家寄出:'2026-11-14 16:30'},oid:'2026111600038',buExpress:'顺丰速运',buWaybill:'SF7788990011223',done:'2026-11-14 16:30 · 商家补寄商品，补发完成'},
-  {id:'SH202611130004',biz:'phy',type:'补发',st:'已完成',cls:'green',goods:'儿童保温水杯 吸管款 杯盖配件',spec:'杯盖 x1',amt:'69.00',reason:'漏发杯盖，申请补发',msg:'',time:'2026-11-13 09:20',times:{商家审核:'2026-11-13 10:05',商家寄出:'2026-11-13 15:40'},oid:'2026111600022',buExpress:'京东物流',buWaybill:'JD9988776655443',done:'2026-11-13 15:40 · 商家补寄商品，补发完成'},
-  {id:'SH202611200001',biz:'local',type:'已核销退款',st:'待处理',cls:'red',goods:'双人火锅套餐',spec:'2 人使用 · 11-20 12:18 已核销',amt:'198.00',reason:'到店体验不符（部分菜品缺货），申请退款',msg:'吃得不太满意，帮忙退一下吧',time:'2026-11-20 18:40',oid:'2026111900007'},
-  {id:'SH202611190007',biz:'local',type:'已核销退款',st:'已完成',cls:'green',goods:'四季通用健身月卡',spec:'1 张 · 11-19 09:02 已核销',amt:'399.00',reason:'到店设备故障，体验不完整，申请退款',msg:'',time:'2026-11-19 10:15',times:{商家审核:'2026-11-19 10:50',平台退款:'2026-11-19 11:20'},oid:'2026111900095',done:'2026-11-19 11:20 · 退款原路退回'},
-  {id:'SH202611180007',biz:'local',type:'已核销退款',st:'已拒绝',cls:'gray',goods:'洗车体验券',spec:'单次 · 11-20 10:05 已核销',amt:'39.90',reason:'清洗效果不佳，申请退款',msg:'洗完还是有点脏',time:'2026-11-20 16:40',times:{商家拒绝:'2026-11-20 17:30'},oid:'2026111800009',rejNote:'券已核销、服务已按标准流程完整提供（有验收记录），不支持退款，请您理解'},
+  {id:'SH202611230021',biz:'phy',type:'仅退款',st:'待处理',cls:'red',goods:'无线蓝牙耳机 Pro',spec:'釉白 x1',amt:'129.00',reason:'不想要了，申请仅退款',msg:'收到还没拆，帮我看下能退吗',time:'2026-11-23 21:40',oid:'2026101400021',notes:[{by:'主账号',time:'2026-11-23 21:55:14',txt:'物流显示已签收，买家称未拆封，符合仅退款条件，待审核'},{by:'子账号·王小明',time:'2026-11-23 22:08:31',txt:'已与买家电话确认商品未使用，建议同意退款'}],imgs:2},
+  {id:'SH202611190001',biz:'phy',type:'仅退款',st:'待处理',cls:'red',goods:'无线蓝牙耳机 Pro',spec:'曜石黑 x1',amt:'299.00',reason:'商品性能故障，申请退款',msg:'',time:'2026-11-19 10:21',oid:'2026111700001',items:[{e:'headphone',n:'无线蓝牙耳机 Pro',spec:'曜石黑 x1'}],imgs:3},
+  {id:'SH202611200003',biz:'phy',type:'退货退款',st:'待处理',cls:'red',goods:'多功能破壁机',spec:'米白 x1',amt:'399.00',reason:'商品性能故障，申请退货退款',msg:'用了两天就有异响，退货退款吧',time:'2026-11-20 21:15',oid:'2026111900077',imgs:2},
+  {id:'SH202611180003',biz:'phy',type:'退货退款',st:'待寄回',cls:'orange',goods:'智能保温杯 500ml',spec:'白色 x1',amt:'89.00',reason:'收到商品有瑕疵，申请退货退款',msg:'地址发我，今天寄出',time:'2026-11-18 15:40',times:{商家审核:'2026-11-18 16:30'},oid:'2026111600038',pushAddr:{name:'优品生活退货部',tel:'010-8888 6666',addr:'北京市 北京市 朝阳区 望京街道广顺北大街 88 号院 3 号仓'},imgs:1},
+  {id:'SH202611180011',biz:'phy',type:'退货退款',st:'已寄回',cls:'orange',goods:'智能保温杯 500ml',spec:'白色 x1',amt:'89.00',reason:'收到的杯子漏水，申请退货退款',msg:'已寄回，运单号 SF1234567890123',time:'2026-11-18 09:12',times:{商家审核:'2026-11-18 09:40',寄回商品:'2026-11-18 15:05'},oid:'2026111700052',express:'顺丰速运',waybill:'SF1234567890123',notes:[{by:'主账号',time:'2026-11-18 09:40:05',txt:'漏水问题照片已留存，符合退货条件，同意退货退款'},{by:'子账号·王小明',time:'2026-11-18 14:22:36',txt:'已推送退货地址并电话告知买家，寄回运费买家承担'}],imgs:3},
+  {id:'SH202611150002',biz:'phy',type:'退货退款',st:'已完成',cls:'green',goods:'便携咖啡杯',spec:'米白 x1',amt:'45.00',reason:'与商品描述不符',msg:'',time:'2026-11-15 09:12',times:{商家审核:'2026-11-15 10:05',寄回商品:'2026-11-16 11:20',确认退款:'2026-11-17 14:05'},oid:'2026111500091',done:'2026-11-17 14:05 · 退款原路退回',imgs:2},
+  {id:'SH202611140006',biz:'phy',type:'退货退款',st:'已拒绝',cls:'gray',goods:'智能体温计',spec:'白色 x1',amt:'129.00',reason:'不想要了，申请退货退款',msg:'没用过，退了吧',time:'2026-11-14 13:20',times:{商家拒绝:'2026-11-14 16:40'},oid:'2026111400025',rejNote:'商品已拆封使用且影响二次销售，不符合七天无理由退货条件，无法办理退货退款',imgs:1},
+  {id:'SH202611180005',biz:'phy',type:'换货',st:'待处理',cls:'red',goods:'冬季加绒卫衣',spec:'灰色 L x1',ex:'灰色 XL',amt:'159.00',reason:'尺码偏小，申请换大一号',msg:'换个码就行，不用退款',time:'2026-11-19 08:45',oid:'2026111800056',recv:{name:'林女士',tel:'138****6621',addr:'上海市 浦东新区 世纪大道 100 号 环球金融中心 28 层'},notes:[{by:'主账号',time:'2026-11-19 09:10:25',txt:'客户要求换大一号，灰色 L 码库存充足，建议同意换货'},{by:'子账号·王小明',time:'2026-11-19 09:32:47',txt:'已与买家电话确认，仅换码不退款，换货后同步更新物流'}],imgs:2},
+  {id:'SH202611170006',biz:'phy',type:'换货',st:'已寄回',cls:'orange',goods:'陶瓷马克杯礼盒',spec:'白色礼盒装 x1',ex:'黑色礼盒装',amt:'79.00',reason:'运输破损，申请换新',msg:'已寄回，麻烦尽快发新的',time:'2026-11-17 21:02',times:{商家审核:'2026-11-17 22:05',寄回商品:'2026-11-18 10:30'},oid:'2026111700045',recv:{name:'赵先生',tel:'136****5520',addr:'江苏省 南京市 鼓楼区 中山北路 1 号 绿地中心 1208'},express:'中通快递',waybill:'ZT7788123456789',notes:[{by:'主账号',time:'2026-11-17 22:05:30',txt:'破损照片已留存，同意换新；寄回商品签收后立即寄出新商品'}],imgs:3},
+  {id:'SH202611160009',biz:'phy',type:'换货',st:'已完成',cls:'green',goods:'儿童积木桌套装',spec:'原木色 x1',ex:'白色',amt:'269.00',reason:'缺件较多，申请整件换新',msg:'等新件中',time:'2026-11-16 14:30',times:{商家审核:'2026-11-16 15:10',寄回商品:'2026-11-17 08:50',商家寄出:'2026-11-17 10:20'},oid:'2026111600088',recv:{name:'孙女士',tel:'139****7731',addr:'四川省 成都市 武侯区 人民南路四段 3 号 来福士广场 T2 1606'},express:'圆通速运',waybill:'YT5566778899001',outExpress:'京东物流',outWaybill:'JD6688776655001',done:'2026-11-17 10:20 · 商家寄出新商品，换货完成',imgs:2},
+  {id:'SH202611160002',biz:'phy',type:'补发',st:'待处理',cls:'red',goods:'儿童保温水杯 吸管款',spec:'蓝色 x1',amt:'69.00',reason:'收到的商品缺少杯盖，申请补发',msg:'少了个杯盖',time:'2026-11-16 11:30',oid:'2026111600022',recv:{name:'周先生',tel:'137****4482',addr:'广东省 广州市 天河区 珠江新城华夏路 16 号 富力盈凯 2205'},imgs:2},
+  {id:'SH202611150008',biz:'phy',type:'补发',st:'补发中',cls:'orange',goods:'便携保温咖啡杯 杯盖配件',spec:'奶油白杯盖 x1',amt:'177.00',reason:'漏发杯盖配件，申请补发',msg:'烤盘没寄',time:'2026-11-15 16:20',times:{商家审核:'2026-11-15 17:02'},oid:'2026111500091',notes:[{by:'子账号·王小明',time:'2026-11-15 17:02:11',txt:'漏发确认，仓库已找到杯盖，当日安排补发'}],imgs:1},
+  {id:'SH202611140010',biz:'phy',type:'补发',st:'已完成',cls:'green',goods:'智能运动手表 S2 表带',spec:'星空灰表带 x1',amt:'899.00',reason:'表带开胶，申请补发新表带',msg:'',time:'2026-11-14 10:05',times:{商家审核:'2026-11-14 10:40',商家寄出:'2026-11-14 16:30'},oid:'2026111600038',buExpress:'顺丰速运',buWaybill:'SF7788990011223',done:'2026-11-14 16:30 · 商家补寄商品，补发完成',imgs:1},
+  {id:'SH202611130004',biz:'phy',type:'补发',st:'已完成',cls:'green',goods:'儿童保温水杯 吸管款 杯盖配件',spec:'杯盖 x1',amt:'69.00',reason:'漏发杯盖，申请补发',msg:'',time:'2026-11-13 09:20',times:{商家审核:'2026-11-13 10:05',商家寄出:'2026-11-13 15:40'},oid:'2026111600022',recv:{name:'周先生',tel:'137****4482',addr:'广东省 广州市 天河区 珠江新城华夏路 16 号 富力盈凯 2205'},buExpress:'京东物流',buWaybill:'JD9988776655443',done:'2026-11-13 15:40 · 商家补寄商品，补发完成',imgs:1},
+  {id:'SH202611200001',biz:'local',type:'已核销退款',st:'待处理',cls:'red',goods:'双人火锅套餐',spec:'2 人使用 · 11-20 12:18 已核销',amt:'198.00',reason:'到店体验不符（部分菜品缺货），申请退款',msg:'吃得不太满意，帮忙退一下吧',time:'2026-11-20 18:40',oid:'2026111900007',imgs:2},
+  {id:'SH202611190007',biz:'local',type:'已核销退款',st:'已完成',cls:'green',goods:'四季通用健身月卡',spec:'1 张 · 11-19 09:02 已核销',amt:'399.00',reason:'到店设备故障，体验不完整，申请退款',msg:'',time:'2026-11-19 10:15',times:{商家审核:'2026-11-19 10:50',平台退款:'2026-11-19 11:20'},oid:'2026111900095',done:'2026-11-19 11:20 · 退款原路退回',imgs:1},
+  {id:'SH202611180007',biz:'local',type:'已核销退款',st:'已拒绝',cls:'gray',goods:'洗车体验券',spec:'单次 · 11-20 10:05 已核销',amt:'39.90',reason:'清洗效果不佳，申请退款',msg:'洗完还是有点脏',time:'2026-11-20 16:40',times:{商家拒绝:'2026-11-20 17:30'},oid:'2026111800009',rejNote:'券已核销、服务已按标准流程完整提供（有验收记录），不支持退款，请您理解',imgs:2},
   {id:'SH202611170009',biz:'phy',type:'仅退款',st:'已完成',cls:'green',goods:'纯棉圆领 T 恤',spec:'白色 L x2',amt:'178.00',reason:'拍错尺码，申请全额退款',msg:'还没发货，帮我把订单整单退了吧',time:'2026-11-19 20:10',times:{商家审核:'2026-11-19 20:35',平台退款:'2026-11-19 21:40'},oid:'2026111700002',done:'2026-11-19 21:40 · 全额退款 178.00 元原路退回，订单已自动关闭'},
-  {id:'SH202611190012',biz:'phy',type:'退货退款',st:'已关闭',cls:'gray',goods:'桌面加湿器',spec:'白色 x1',amt:'89.00',reason:'误操作，申请退货退款',msg:'',time:'2026-11-19 14:05',times:{已撤回申请:'2026-11-19 15:10'},oid:'2026111900041',closeType:'撤回',closeInfo:'买家主动撤回售后申请，售后关闭'}
+  {id:'SH202611190012',biz:'phy',type:'退货退款',st:'已关闭',cls:'gray',goods:'桌面加湿器',spec:'白色 x1',amt:'89.00',reason:'误操作，申请退货退款',msg:'',time:'2026-11-19 14:05',times:{已撤回申请:'2026-11-19 15:10'},oid:'2026111900041',closeType:'撤回',closeInfo:'买家主动撤回售后申请，售后关闭',imgs:1}
 ];
 var asFilterSt='待处理',curAsId=null;
 var asFilterLSt='待处理',asView=SHOP_BIZ;   /* 视图由当前门店经营业务决定 */
@@ -6240,6 +6264,15 @@ function setAsView(v){
 }
 var asBackTo='aftersale';   /* 售后详情返回目标：售后列表进入默认 'aftersale'，订单详情跳入为 'order' */
 function asBack(){go(asBackTo)}
+/* 收货地址卡联系电话按要求不加密展示：演示数据中的脱敏号码还原为完整号码（仅售后详情地址卡使用，订单等页面保持原展示） */
+var AS_TEL_PLAIN={'138****6621':'13856236621','136****5520':'13645125520','139****7731':'13968207731','137****4482':'13731564482','136****4455':'13677884455','137****8899':'13766998899'};
+function asTelPlain(t){return AS_TEL_PLAIN[t]||t}
+/* 换货 / 补发收货地址：取原订单收货信息快照；演示数据中无对应订单的售后单用单据自带 recv 兜底 */
+function asRecvAddr(a){
+  var o=orders.filter(function(x){return x.id===a.oid})[0];
+  if(o)return {name:o.buyer,tel:asTelPlain(o.tel),addr:o.addr};
+  return a.recv?{name:a.recv.name,tel:asTelPlain(a.recv.tel),addr:a.recv.addr}:null;
+}
 function openAsDetail(id,from){
   if(from)asBackTo=from;
   var a=aftersales.filter(function(x){return x.id===id})[0];if(!a)return;
@@ -6269,6 +6302,15 @@ function openAsDetail(id,from){
     +'<div class="od-time-row"><span style="color:var(--t3)">申请原因</span><span>'+escAttr(a.reason)+'</span></div>'
     +'<div class="od-time-row"><span style="color:var(--t3)">买家留言</span><span>'+(a.msg?escAttr(a.msg):'—')+'</span></div>'
     +'<div class="od-time-row"><span style="color:var(--t3)">申请时间</span><span>'+a.time+'</span></div></div>';
+  /* 售后凭证：买家提交的图片 / 视频凭证缩略图（视频带 ▶ 角标），点击放大查看图片 / 播放视频；无凭证不展示本区块 */
+  if(a.imgs){
+    var asEvt='';
+    for(var vi=0;vi<a.imgs;vi++){
+      var isV=vi%3===2;
+      asEvt+='<div class="evi-tile" onclick="openEvi('+a.imgs+','+vi+')">'+ic(isV?'video':'image',20)+'<span>'+(isV?'视频':'图片')+' '+(vi+1)+'</span>'+(isV?'<b class="vtag">▶</b>':'')+'</div>';
+    }
+    h+='<div class="card" style="margin-bottom:12px;background:#fff"><div class="sec-title">售后凭证</div><div class="ra-evi">'+asEvt+'</div></div>';
+  }
   /* 处理进度：与 C 端小程序同口径时间线（同步骤 / 同时间展示 / 同节点文案规则），当前环节提示为商家视角操作指引；
      步数按类型：仅退款 / 已核销退款 3 步、退货退款 4 步、换货 4 步（商家寄出即完结，系统未接入物流跟踪、无签收回传）、补发 3 步；
      已拒绝 / 已关闭为终止式时间线，只展示实际经过步骤 + 终止节点（红色「商家已拒绝」/ 灰色「已撤回申请」） */
@@ -6303,13 +6345,13 @@ function openAsDetail(id,from){
       +'<div class="od-time-row"><span style="color:var(--t3)">联系电话</span><span>'+(ra?escAttr(ra.tel):'—')+'</span></div>'
       +'<div class="od-time-row"><span style="color:var(--t3)">退货地址</span><span>'+(ra?escAttr(ra.addr):'—')+'</span></div></div>';
   }
-  /* 补发中：展示补发收货地址（默认取原订单收货地址，只读快照；地址变更在商家备注记录、线下寄出，与后台口径一致） */
-  if(a.st==='补发中'){
-    var rv=(function(){var o=orders.filter(function(x){return x.id===a.oid})[0];return o?{name:o.buyer,tel:o.tel,addr:o.addr}:null})();
-    if(rv)h+='<div class="card" style="margin-bottom:12px;background:#fff"><div class="sec-title">补发收货地址（原订单收货地址快照）</div>'
-      +'<div class="od-time-row"><span style="color:var(--t3)">收件人</span><span>'+escAttr(rv.name)+'</span></div>'
-      +'<div class="od-time-row"><span style="color:var(--t3)">联系电话</span><span>'+escAttr(rv.tel)+'</span></div>'
-      +'<div class="od-time-row"><span style="color:var(--t3)">收货地址</span><span>'+escAttr(rv.addr)+'</span></div></div>';
+  /* 换货 / 补发：所有售后状态均展示收货地址（原订单收货地址快照，只读；地址变更在商家备注记录、线下寄出，与后台口径一致） */
+  if(a.type==='换货'||a.type==='补发'){
+    var rv=asRecvAddr(a);
+    if(rv)h+='<div class="card" style="margin-bottom:12px;background:#fff"><div class="sec-title">'+(a.type==='换货'?'换货收货地址':'补发收货地址')+'（原订单收货地址快照）</div>'
+      +'<div class="od-time-row"><span style="color:var(--t3);white-space:nowrap;flex:none">收件人</span><span>'+escAttr(rv.name)+'</span></div>'
+      +'<div class="od-time-row"><span style="color:var(--t3);white-space:nowrap;flex:none">联系电话</span><span>'+escAttr(rv.tel)+'</span></div>'
+      +'<div class="od-time-row"><span style="color:var(--t3);white-space:nowrap;flex:none">收货地址</span><span>'+escAttr(rv.addr)+'</span></div></div>';
   }
   /* 已完成（换货 / 补发）：寄出物流卡留存展示（商家可回看运单号）——商家寄出即完结，不依赖物流签收 */
   if(a.st==='已完成'&&(a.buWaybill||a.outWaybill)){
@@ -6505,6 +6547,57 @@ function goAsSt(biz){
   setAsView(SHOP_BIZ);
 }
 function asNow(){return '2026-11-20 14:20'}
+/* ---------- 售后凭证查看器：图片放大查看 / 视频播放（售后详情凭证缩略图点击进入） ---------- */
+var EVI_DUR=15;   /* 演示视频时长（秒） */
+var eviState={n:0,i:0,sec:0,playing:false,timer:null};
+function eviKind(i){return i%3===2?'video':'img'}   /* 与凭证缩略图类型一致：每第 3 个为视频 */
+function eviEl(id){return document.getElementById(id)}
+function eviTime(s){s=Math.floor(s);var m=Math.floor(s/60);return m+':'+(s%60<10?'0':'')+(s%60)}
+function openEvi(n,i){
+  eviState.n=n;eviState.i=i||0;eviState.sec=0;eviState.playing=false;
+  renderEvi();
+  eviEl('eviView').classList.add('show');
+}
+function closeEvi(){eviStop();eviEl('eviView').classList.remove('show')}
+function eviStop(){if(eviState.timer){clearInterval(eviState.timer);eviState.timer=null}eviState.playing=false}
+function eviStep(d){
+  if(eviState.n<2)return;
+  eviStop();eviState.sec=0;
+  eviState.i=(eviState.i+d+eviState.n)%eviState.n;
+  renderEvi();
+}
+function eviViewClick(e){var t=e.target;if(t&&t.closest&&t.closest('.evi-video,.evi-arrow,.evi-x'))return;closeEvi()}
+function renderEvi(){
+  var kind=eviKind(eviState.i),n=eviState.n;
+  eviEl('eviCount').textContent=n>1?(eviState.i+1)+' / '+n:(kind==='video'?'视频':'图片');
+  var nav=n>1?'<span class="evi-arrow prev" onclick="eviStep(-1)">‹</span><span class="evi-arrow next" onclick="eviStep(1)">›</span>':'';
+  eviState.sec=0;eviState.playing=false;
+  if(kind==='video'){
+    eviEl('eviStage').innerHTML='<div class="evi-video" onclick="eviTogglePlay()"><div class="evi-play" id="eviPlay">▶</div><div class="evi-bar"><i id="eviProg"></i></div><span class="evi-time" id="eviTime">0:00 / '+eviTime(EVI_DUR)+'</span></div>'+nav;
+  }else{
+    eviEl('eviStage').innerHTML='<div class="evi-pic">'+ic('image',56)+'<span>凭证图片 '+(eviState.i+1)+'</span></div>'+nav;
+  }
+}
+function eviTogglePlay(){
+  if(eviKind(eviState.i)!=='video'||!eviEl('eviPlay'))return;
+  if(eviState.playing){eviStop();eviEl('eviPlay').textContent='▶';return}
+  if(eviState.sec>=EVI_DUR)eviState.sec=0;
+  eviState.playing=true;
+  eviEl('eviPlay').textContent='❚❚';
+  eviSyncPlay();
+  clearInterval(eviState.timer);
+  eviState.timer=setInterval(function(){
+    eviState.sec+=0.1;
+    if(eviState.sec>=EVI_DUR){eviState.sec=EVI_DUR;eviStop()}
+    eviSyncPlay();
+  },100);
+}
+function eviSyncPlay(){
+  var pg=eviEl('eviProg'),tm=eviEl('eviTime'),pb=eviEl('eviPlay');
+  if(pg)pg.style.width=Math.min(100,eviState.sec/EVI_DUR*100)+'%';
+  if(tm)tm.textContent=eviTime(eviState.sec)+' / '+eviTime(EVI_DUR);
+  if(pb&&!eviState.playing)pb.textContent='▶';
+}
 
 /* ---------- 商品图集 ---------- */
 var galleryImgs=3;
