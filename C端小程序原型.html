@@ -2178,7 +2178,7 @@ var NOTES={
     {t:'申请原因（下拉）',g:'交互',p:'申请原因以<b>下拉框选择</b>，选项为<b>该售后类型下的原因集</b>，与<b>总管理后台「售后原因配置」同一套数据</b>：四类原因在后台分开维护，C 端只展示<b>启用状态</b>的原因、按后台排序值倒序排列。'},
     {t:'售后数量',g:'规则',p:'数量步进选择本次申请售后的件数，<b>上限 = 该商品购买数量，行内标注「最多可售后 N 件」</b>（线上口径为购买数量减去已售出 / 已售后数量）；步进超上限时「+」置灰。售后单在售后详情展示「售后数量」。'},
     {t:'退款金额',g:'规则',p:'仅退款 / 退货退款展示退款金额，<b>只读不可编辑</b>，<b>= 单价 × 售后数量，并按订单实付款封顶</b>（订单用券等优惠分摊后，实付低于商品原价合计时取实付可退金额）；换数量自动重算。一笔订单多笔退款类售后<b>累计退款金额不超过订单实付款</b>。换货 / 补发为商品流转，<b>不展示金额区块</b>。'},
-    {t:'说明与凭证（按原因配置）',g:'规则',p:'选中原因后展示「问题描述」与「上传凭证」：<b>两项的必填 / 选填由后台按原因配置</b>（如「不想要了」均为选填，「商品与描述不符」必填说明 + 必传凭证）；凭证<b>支持图片 / 视频，最多 9 个</b>（视频凭证缩略图带 ▶ 角标），点击缩略图可删除；<b>格式与大小限制</b>：图片支持 JPG / PNG / WebP、单张 ≤ 10MB，视频支持 MP4、单个 ≤ 50MB 且时长 ≤ 60 秒——选择超限文件时前端即时拦截并 toast 提示（如「视频超过 50MB，请压缩后上传」），数量超出 9 个时「上传」入口隐藏；提交时<b>必填说明为空 / 必传凭证为空均拦截提示</b>。'},
+    {t:'说明与凭证（按原因配置）',g:'规则',p:'选中原因后展示「问题描述」与「上传凭证」：<b>两项的必填 / 选填由后台按原因配置</b>（如「不想要了」均为选填，「商品与描述不符」必填说明 + 必传凭证）；凭证<b>支持图片 / 视频，最多 9 个</b>（视频凭证缩略图带 ▶ 角标），点击缩略图可删除；<b>格式与大小限制</b>：图片支持 JPG / PNG / WebP、单张 ≤ 10MB，视频支持 MP4、单个 ≤ 20MB 且时长 ≤ 60 秒——选择超限文件时前端即时拦截并 toast 提示（如「视频超过 20MB，请压缩后上传」），数量超出 9 个时「上传」入口隐藏；提交时<b>必填说明为空 / 必传凭证为空均拦截提示</b>。'},
     {t:'提交规则',g:'规则',p:'提交后进入售后详情，状态「待商家审核」，售后信息区展示<b>申请原因 / 售后数量 / 换货规格（仅换货）/ 问题描述</b>，<b>售后凭证单独卡片展示图片 / 视频缩略图（不展示数量汇总），点击图片放大查看、点击视频播放，多凭证支持左右切换</b>；被拒绝 / 已关闭后可点「再次申请」，<b>回到原售后单所属订单并预选原商品</b>。'},
     {t:'演示数据',g:'说明',p:'演示入口携带「新款羊毛混纺大衣」订单（可退全额 ¥899.00）；#ra-need / #ra-need2 直达第二步「申请退货退款」必填联动态；<b>换货规格可换性演示</b>用大衣 / 卫衣 / T 恤的配置规格（含缺货 / 价差置灰项）；<b>下架商品演示</b>用订单 2026111100022「车载香薰摆件」（已下架标），申请售后仅展示退款类。'}
   ],
@@ -2834,7 +2834,7 @@ function renderRa2(){
   if(raReason){
     h+='<div class="card"><div class="sec-title" style="padding-bottom:6px">问题描述<span class="ra-req'+(rc&&rc.d?'':' opt')+'"></span></div>'
       +'<textarea class="ra-ta" id="raMsg" maxlength="200" placeholder="'+(rc&&rc.d?'请填写问题描述（必填），说明商品问题、期望的处理方式等':'补充说明（选填，可描述问题描述、期望的处理方式等）')+'" oninput="$(\'raCnt\').textContent=this.value.length+\'/200 字\'">'+raMsg+'</textarea><div class="ra-counter" id="raCnt">'+raMsg.length+'/200 字</div>'
-      +'<div style="border-top:1px solid var(--line);margin-top:4px;padding:10px 0 2px"><div class="sec-title" style="padding:0 0 8px">上传凭证<span class="ra-req'+(rc&&rc.p?'':' opt')+'"></span><small style="font-size:10px;color:var(--t3);font-weight:400;margin-left:6px">图片≤10MB · 视频≤50MB，最多 9 个</small></div><div class="ra-evi">'
+      +'<div style="border-top:1px solid var(--line);margin-top:4px;padding:10px 0 2px"><div class="sec-title" style="padding:0 0 8px">上传凭证<span class="ra-req'+(rc&&rc.p?'':' opt')+'"></span><small style="font-size:10px;color:var(--t3);font-weight:400;margin-left:6px">图片≤10MB · 视频≤20MB，最多 9 个</small></div><div class="ra-evi">'
       +raImgs.map(function(t,i){return t==='video'
         ?'<div class="tile" onclick="raDelImg('+i+')"><i data-ic="camera"></i><span>凭证'+(i+1)+'</span><b class="vtag">▶</b></div>'
         :'<div class="tile" onclick="raDelImg('+i+')"><i data-ic="camera"></i><span>凭证'+(i+1)+'</span></div>'}).join('')
@@ -3377,7 +3377,7 @@ function toggleShopFollow(){
     SHOP.follow=true;
     renderShop();toast('关注成功，可在店铺页「关注券」入口领取关注券');
   }else{
-    openConfirm('取消关注','取消后将不再接收该店铺动态；已领取的优惠券不收回，仍可正常使用（按券自身有效期到期失效）。','取消关注',function(){
+    openConfirm('取消关注','取消后将不再接收该店铺动态。','取消关注',function(){
       SHOP.follow=false;renderShop();toast('已取消关注');
     });
   }
