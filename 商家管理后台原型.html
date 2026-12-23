@@ -30,7 +30,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .side .logo .mk-logo{width:30px;height:30px;border-radius:9px;background:var(--pri);color:#fff;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
 .side .logo h1{display:inline-block;font-size:14px;color:#fff;font-weight:600;vertical-align:middle;margin-left:9px}
 .side .logo p{font-size:10px;color:#7d8391;margin-top:6px}
-.nav{padding:10px;flex:1}
+.nav{padding:10px;flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
 .nav-item{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:8px;font-size:13px;cursor:pointer;color:#b9bec9;margin-bottom:2px;transition:.15s}
 .nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
 .nav-item.active{background:var(--pri);color:#fff;font-weight:600}
@@ -547,6 +547,19 @@ textarea.in{width:100%;height:64px;resize:none}
 .ostep:not(:last-child)::after{content:'';position:absolute;top:10px;left:calc(50% + 15px);width:calc(100% - 30px);height:2px;background:#e7eaee}
 .ostep.done:not(:last-child)::after{background:var(--pri)}
 @media (max-width:1400px){.layout{flex-wrap:wrap}.notes-area{width:100%;position:static;max-height:none}}
+/* ===== 资金结算（商家侧）：金额结构格 / 关系卡（时间线复用 .osteps） ===== */
+.stl-sum{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}
+.stl-sum .cell{background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:10px 12px;white-space:nowrap}
+.stl-sum .cell .k{font-size:12px;color:var(--t3)}
+.stl-sum .cell b{display:block;font-size:15px;margin-top:3px;white-space:nowrap}
+.stl-total{background:#eef4ff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.stl-total .k{font-size:13px;color:var(--t2);font-weight:600}
+.stl-total b{font-size:20px;color:var(--pri)}
+.stl-rel{display:flex;gap:24px;flex-wrap:wrap;align-items:center;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:12px;font-size:13px}
+.stl-rel .item .k{font-size:12px;color:var(--t3)}
+.stl-rel .item b{font-size:13px}
+.stl-empty{padding:46px 0;text-align:center;color:var(--t3);font-size:13px}
+.stl-empty .ico{font-size:34px;display:block;margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -630,6 +643,20 @@ textarea.in{width:100%;height:64px;resize:none}
                 </div>
               </div>
             </div>
+            <div class="nav-group" id="g-fin">
+              <div class="nav-group-h" onclick="togGroup(this)">资金结算<span class="arr">⌄</span></div>
+              <div class="nav-sub">
+                <div class="nav-item" data-pg="mbill" onclick="showPage('mbill',this)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M3.5 10h17"/><path d="M7 15h4"/></svg>我的账单
+                </div>
+                <div class="nav-item" data-pg="mrab" onclick="showPage('mrab',this)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8" r="3"/><path d="M3.5 19.5c0-3 2.2-5 5-5s5 2 5 5"/><path d="M16 5.5l5 5M21 5.5l-5 5"/></svg>帮入驻返佣
+                </div>
+                <div class="nav-item" data-pg="msacc" onclick="showPage('msacc',this)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M2.5 10.5h19"/><path d="M6 14.5h4"/></svg>结算账户
+                </div>
+              </div>
+            </div>
           </nav>
         </aside>
 
@@ -698,6 +725,8 @@ textarea.in{width:100%;height:64px;resize:none}
                     <div class="todo-row" data-biz="local" onclick="goOrderLocal()"><span class="pill orange">订单</span><span class="tname">待核销订单</span><span class="tval">5</span><span class="tarr">›</span></div>
                     <div class="todo-row" data-biz="local" onclick="showPage('product',navEl('product'))"><span class="pill blue">商品</span><span class="tname">本地生活 - 审核中</span><span class="tval">1</span><span class="tarr">›</span></div>
                     <div class="todo-row" data-biz="local" onclick="showPage('product',navEl('product'))"><span class="pill red">商品</span><span class="tname">本地生活 - 驳回</span><span class="tval">1</span><span class="tarr">›</span></div>
+                    <div class="todo-row" data-biz="phy" data-fin="1" onclick="showPage('mbill',navEl('mbill'))"><span class="pill blue">结算</span><span class="tname">结算账单 - 待平台审核</span><span class="tval">1</span><span class="tarr">›</span></div>
+                    <div class="todo-row" data-biz="phy" data-fin="1" onclick="showPage('mrab',navEl('mrab'))"><span class="pill orange">结算</span><span class="tname">帮入驻返佣 - 收益待打款</span><span class="tval">1</span><span class="tarr">›</span></div>
                   </div>
                 </div>
               </div>
@@ -1511,8 +1540,9 @@ textarea.in{width:100%;height:64px;resize:none}
               <div id="decoView4" style="display:none">
                 <div class="card">
                   <h4>领券中心入口</h4>
-                  <div class="frow"><label class="req">图片</label><div class="fctl"><div class="up-big" id="decoCbUp" onclick="decoCbUp()">＋ 点击上传<br>建议尺寸 750×200，大小不超过 500KB</div></div></div>
+                  <div class="frow"><label class="req">图片</label><div class="fctl"><div class="up-big" id="decoCbUp" onclick="decoCbUp()">＋ 点击上传<br>建议尺寸 466×200，大小不超过 500KB</div></div></div>
                   <div class="err" id="decoCbErr" style="display:none;margin:8px 0"></div>
+                  <button class="btn btn-ghost" id="decoCbDel" style="display:none" onclick="decoCbDel()">删除图片</button>
                   <button class="btn btn-primary" onclick="decoCbSave()">保存</button>
                 </div>
               </div>
@@ -1543,6 +1573,35 @@ textarea.in{width:100%;height:64px;resize:none}
                 </div>
               </div>
             </section>
+
+            <!-- ==================== 资金结算（商家侧）：我的账单 / 帮入驻返佣 / 结算账户
+                 设计依据：《对账账单设计方案》v0.2 + 《PRD_帮入驻返佣与商家收益账单》v1.0（P0-01~06）
+                 口径：帮入驻返佣由商家承担（平台从应结货款中代扣代付）；账单由平台按月生成与审核，
+                 商家端只读（查看 / 下载），审核与打款操作在总管理后台「资金结算」完成 ==================== -->
+            <section class="page" id="pg-mbill">
+              <div class="card">
+                <h4>我的账单</h4>
+                <div class="tbl-wrap">
+                <table class="tbl fit">
+                  <tr><th>账单号</th><th>账期</th><th>订单入账</th><th>平台佣金</th><th>售后冲减</th><th>帮入驻返佣</th><th>应结金额</th><th>状态</th><th>操作</th></tr>
+                  <tbody id="mbillRows"></tbody>
+                </table>
+                </div>
+                <div style="font-size:12px;color:var(--t3);margin-top:10px" id="mbillCount"></div>
+              </div>
+            </section>
+            <section class="page" id="pg-mrab">
+              <div class="tabs">
+                <span class="on" id="mrabT1" onclick="mrabTab(1)">帮我入驻的推荐人</span>
+                <span id="mrabT2" onclick="mrabTab(2)">我推荐入驻的商家</span>
+              </div>
+              <div id="mrabView1"></div>
+              <div id="mrabView2" style="display:none"></div>
+            </section>
+            <section class="page" id="pg-msacc">
+              <div id="msaccWrap"></div>
+            </section>
+
             <section class="page" id="pg-addr">
               <div class="card">
                 <h4>退货地址<button class="btn btn-primary" onclick="addrForm(-1)">＋ 新增地址</button></h4>
@@ -2124,7 +2183,7 @@ var NOTES={
     {t:'账号菜单与退出登录',g:'账号',p:'顶栏头像点击弹出<b>账号菜单</b>：头部展示当前登录账号（主账号 + 脱敏手机号），菜单仅提供<b>退出登录</b>（需<b>二次确认</b>，确认后回到登录页）；<b>不设「账号信息」入口</b>——账号 / 子账号 / 角色权限统一在「店铺 - 子账号管理」内管理，避免同一能力双入口；<b>切换门店不走退出登录</b>，统一用顶栏门店切换器（一个账号多门店）。'},
     {t:'切换门店的加载与跳转',g:'交互',p:'顶栏切换门店后<b>先展示加载态、再进入数据大屏</b>：① 立即关闭已打开的抽屉与弹窗（属于旧门店的操作上下文，避免跨店混编）；② 内容区覆盖<b>半透明加载遮罩 + 转圈 + 文案「正在切换至 XX（门店名）…」</b>，遮罩期间屏蔽页面点击，防止在旧门店数据上误操作；③ <b>加载 2 秒</b>后刷新上下文（指指标卡、趋势图、待办、销量 TOP5、菜单显隐、店铺信息），并<b>强制进入该门店数据大屏</b>（无论切换前停留在哪个页面）；④ 遮罩撤除的同时弹出成功提示「已切换至 XX（门店名）：已进入数据大屏，当前展示该门店最新数据」。<b>不刷新浏览器</b>（丢失页面状态、体验生硬）；切换中重复点击切换器<b>不重复触发</b>；点击当前所在门店仅提示「当前已在 XX」，不出加载态。'},
     {t:'数据一致性',g:'口径',p:'示例数据满足<b>净销售额 = 成交金额 − 退款金额</b>；退款金额含全额与部分退款（本地生活含券过期自动退款）；数据存在延迟，<b>以次日为准</b>。'},
-    {t:'待办提醒',g:'待办',p:'大屏右栏待办卡：按<b>业务与状态拆分展示 8 类待办</b>，仅展示有量的待办——<b>实物商品门店 4 类</b>：待处理售后 / 待发货订单 / 商品审核中 / 商品审核驳回；<b>本地生活门店 4 类</b>：待处理售后 / 待核销订单 / 本地生活审核中 / 本地生活审核驳回。行序：<b>售后待办最前，订单时效类次之，商品审核类沉底</b>；点击待办直达对应列表页（待核销订单直达本地生活订单视图）；<b>待办按当前门店经营业务过滤</b>，非本店业务的待办不展示（原型演示含全部 8 类，切换门店可分别查看）。'},
+    {t:'待办提醒',g:'待办',p:'大屏右栏待办卡：按<b>业务与状态拆分展示 8 类待办</b>，仅展示有量的待办——<b>实物商品门店 4 类</b>：待处理售后 / 待发货订单 / 商品审核中 / 商品审核驳回；<b>本地生活门店 4 类</b>：待处理售后 / 待核销订单 / 本地生活审核中 / 本地生活审核驳回。行序：<b>售后待办最前，订单时效类次之，商品审核类沉底</b>；点击待办直达对应列表页（待核销订单直达本地生活订单视图）；<b>待办按当前门店经营业务过滤</b>，非本店业务的待办不展示（原型演示含全部 8 类，切换门店可分别查看）；<b>资金结算上线后另含 2 类结算待办（仅实物电商门店展示——资金结算一期仅覆盖实物电商，本地生活门店不展示）</b>：结算账单待平台审核 / 帮入驻返佣收益待打款，点击直达资金结算对应页。'},
     {t:'商品销量 TOP5',g:'数据',p:'按<b>当前门店经营业务</b>展示销量前五：实物商品门店为商品（件数 / 销售额），本地生活门店为套餐（份数 / 核销销售额）；统计口径与所选时段一致，切换门店联动刷新。'},
     {t:'抽屉打开与关闭交互（全站通用）',g:'交互',p:'右侧抽屉（<b>订单详情 / 售后详情 / 商品编辑 / 优惠券编辑 / 广告数据等</b>）打开时，<b>后台内容区覆盖半透明遮罩、视觉聚焦抽屉</b>；<b>点击遮罩（抽屉以外区域）自动收起抽屉</b>，与右上角 ×、底部「关闭」按钮等效；抽屉之上打开的<b>二级弹窗（发货 / 物流 / 凭证预览 / 二次确认）层级高于遮罩</b>，弹窗周边点击不会误关底层抽屉；切换门店时抽屉与遮罩一并关闭。'},
     {t:'平台审核通用机制（全站通用）',g:'规则',p:'适用于<b>商品</b>等需平台审核的对象（<b>优惠券 / 助力砍价 / 广告活动无复审字段：审核通过后承诺字段锁定、编辑不触发审核</b>，差异见各模块「平台审核」注释），机制统一为五条：①<b>新建一律提交平台审核</b>，审核通过前不对外展示、买家不可参与 / 不可见；②<b>商品编辑按字段判定是否重审</b>——只改「复审字段」回「待审核 / 复审中」重新走审核，改其他字段<b>保留原状态、保存即生效</b>；③商品表单内复审字段以<b>「改后复审」红标</b>标注，<b>仅编辑模式展示</b>（新增整单走审核，标签无意义）；④<b>审核驳回</b>后在状态下方提供<b>「查看原因」入口</b>，按原因修改后重新提交；⑤商品改复审字段提交审核期间不下架、线上按原版本继续运行（状态标注见商品模块口径）；<b>审核由平台侧完成，商家端只负责提交与查看结果，不提供审核入口</b>。'}
@@ -2278,6 +2337,7 @@ var NOTES={
     {t:'营业状态',g:'交互',p:'营业状态为<b>营业中 / 暂停营业</b>（逻辑按商家 APP）：暂停期间<b>买家不可下单，已支付订单照常履约</b>；切换即时生效，状态标签同步变色（绿 / 橙）。'}
   ],
   sacc:[
+    {t:'后台权限矩阵维护口径',g:'权限',p:'后台权限按<b>「页面列表 + 操作按钮」两级维护</b>：<b>页面行授查看权限，行内按钮 chip 授操作权限，按钮权限依赖所在页面权限</b>。<b>页面含 Tab 时每个 Tab 拆为独立权限行</b>（与页内 Tab 文案一致），按钮归属所属 Tab 行——<b>店铺装修拆 4 行（热卖商品 / 轮播图 / 横图 / 领券中心入口）</b>、<b>子账号管理拆 2 行（子账号 / 角色管理）</b>、<b>帮入驻返佣拆 2 行（帮我入驻的推荐人 / 我推荐入驻的商家）</b>。资金结算三页（我的账单 / 帮入驻返佣 / 结算账户）纳入矩阵；砍价 / 广告列表的<b>「数据」入口列为「查看数据」按钮</b>；<b>帮入驻返佣·帮我入驻的推荐人为纯只读行（无按钮）</b>。本地生活门店不展示实物专属菜单（运费模板 / 导出记录 / 导入记录 / 退货地址）的权限行，避免勾选一个该门店看不到的菜单。<b>资金结算模块暂时隐藏</b>（隐藏开关 FIN_HIDDEN）：隐藏期间导航分组、数据大屏待办与上述资金结算权限行均不展示，页面与权限配置保留，开关置回 false 即整体恢复。'},
     {t:'子账号登录锁定与解锁',g:'安全',p:'子账号连续 3 次密码错误或 3 次验证码错误锁定 30 分钟后，列表<b>状态列增加红色「已锁定」标签</b>，操作栏出现<b>「解锁」</b>；主账号点击并确认后<b>立即解除锁定</b>，该账号可马上用密码登录，不必等 30 分钟。解锁<b>只解除登录锁定（密码与验证码失败计数一并清零），不改变账号启用 / 停用状态</b>（停用账号需先在编辑弹窗启用）。<b>主账号自身被锁定时本列表无法解锁</b>——主账号没有子账号条目，只能等 <b>30 分钟自动解锁</b>，或用<b>「忘记密码」重置成功解除锁定</b>；锁定期间<b>验证码登录与验证码下发同样被拦</b>，不能用验证码绕过。解锁动作记录操作人（主账号）与时间，便于追责。'},
     {t:'子账号与角色权限',g:'权限',p:'页内两个 <b>Tab：子账号 / 角色管理</b>。<b>子账号 Tab</b> 列表操作栏为<b>编辑 / 删除</b>（账号被登录锁定时额外出现<b>「解锁」</b>）：新增填写姓名、<b>11 位手机号（登录账号，唯一）</b>、初始密码、角色与<b>状态（正常 / 停用）</b>；编辑不可改手机号，<b>登录密码在编辑弹窗内直接输入新密码修改</b>（不回显原密码，留空则不修改，8 位以上含字母大小写 / 数字 / 字符）；<b>账号停用 / 启用统一在新增 / 编辑弹窗内通过状态切换</b>（列表不再设停用启用按钮），停用后立即失去后台与 APP 访问能力；子账号<b>通过下拉选择角色</b>获得权限，不在账号表单内直接勾权限。'},
     {t:'角色管理（基本信息与权限分离）',g:'权限',p:'<b>角色管理 Tab</b>：<b>添加 / 编辑角色</b>仅填<b>角色名称（只能中文，≤20 字，唯一）</b>、角色描述（≤100 字，选填）、<b>状态（正常 / 停用）</b>；列表不展示权限范围摘要。<b>权限在操作栏分端配置：点击「后台权限」「APP权限」两个按钮，分别从右侧拉出半屏抽屉独立配置</b>（非弹窗）——<b>管理后台权限 = 页面查看 + 按钮操作两级</b>（勾选页面授页面查看权限，页面下勾选按钮操作权限，按钮权限依赖页面权限）；<b>APP 权限</b>对应商家 APP 菜单独立勾选；各自 ≥1 项方可保存。<b>权限保存后自动同步到所有关联子账号</b>（重新登录生效）；<b>角色状态（正常 / 停用）在添加 / 编辑弹窗内切换</b>，列表不再设停用启用按钮，停用角色后关联子账号失去该角色全部权限；<b>已关联子账号的角色不可删除</b>（须先调整子账号角色）；<b>角色决定可见菜单与可执行操作</b>，主账号拥有全部权限不受角色限制；子账号越权操作须被拒绝，关键操作留日志。'},
@@ -2288,7 +2348,7 @@ var NOTES={
     {t:'热卖商品（商品横向滚动）',g:'规则',p:'仅可选择<b>本店上架售卖（在售）的商品</b>，<b>最多选择 20 个</b>，超出拦截提示；重复添加同一商品自动去重；列表支持<b>上移 / 下移调整顺序、移除</b>，并展示<b>商品状态</b>列（添加时均为在售；后续商品下架的同步展示「已下架」）；<b>C 端只展示在售的商品，已下架的商品不展示</b>（配置仍保留，重新上架后自动恢复展示），页面顶部提供<b>横向滚动预览区</b>（即 C 端实际展示效果）；C 端按此顺序在店铺主页顶部<b>横向滚动展示</b>，变更保存后<b>同步生效</b>。'},
     {t:'轮播图（关联商品）',g:'规则',p:'图片<b>宽度固定 359，最小高度 180、最大高度 460</b>，<b>关联商品非必选</b>（仅上传图片也可保存；关联时须为本店在售商品，买家点击图片直达商品详情；未关联时点击不跳转）；<b>状态：展示 / 隐藏</b>（隐藏的图不进 C 端轮播，但不删除）；<b>排序：数值越大展示越靠前</b>，C 端店铺主页轮播位按排序值自动轮播；列表支持编辑 / 删除，保存后同步生效。'},
     {t:'横图（关联商品）',g:'规则',p:'图片<b>宽度固定 359，最小支持高度 40、最大支持高度 460</b>，<b>关联商品非必选</b>（仅上传图片也可保存；关联时须为本店在售商品，买家点击图片直达商品详情；未关联时点击不跳转）；<b>状态：展示 / 隐藏</b>；<b>排序：数值越大展示越靠前</b>；C 端店铺主页在轮播图下方按排序纵向排列横图（点击图片直达关联商品详情）；列表支持编辑 / 删除，保存后同步生效。'},
-    {t:'领券中心入口（单图位 · 展示自动驱动）',g:'规则',p:'C 端<b>领券中心顶部</b>的入口 banner，单图配置卡形态：<b>仅可上传 1 张</b>（无列表、无排序，重新上传即替换当前图片），建议尺寸 750×200，上传后进入内置裁剪工具自动适配。<b>无手动「状态」开关，展示由门店后台自动驱动</b>：店铺存在<b>进行中的店铺满减券或商品立减券</b>时入口自动展示；<b>两类券均未开启 / 已全部结束则不渲染该入口</b>（券过期、领完自动结束、停用都会实时反映）。买家点击入口直达领券中心；关注券不驱动此入口（关注券走店铺页关注券入口）；后台保存后 C 端同步生效。'}
+    {t:'领券中心入口（单图位 · 展示自动驱动）',g:'规则',p:'C 端<b>领券中心顶部</b>的入口 banner，单图配置卡形态：<b>仅可上传 1 张</b>（无列表、无排序，重新上传即替换当前图片）；<b>已上传后支持删除</b>——「删除图片」按钮二次确认后清空图位（删除后 C 端店铺主页展示默认样式，可重新上传恢复）。<b>无手动「状态」开关，展示由门店后台自动驱动</b>：店铺存在<b>进行中的店铺满减券或商品立减券</b>时入口自动展示；<b>两类券均未开启 / 已全部结束则不渲染该入口</b>（券过期、领完自动结束、停用都会实时反映）。买家点击入口直达领券中心；关注券不驱动此入口（关注券走店铺页关注券入口）；后台保存后 C 端同步生效。'}
   ],
   addr:[
     {t:'退货地址',g:'交互',p:'支持<b>新增 / 编辑 / 删除 / 设为默认</b>：收件人、联系电话、所在地区、详细地址<b>均为必填</b>，为空保存拦截；表单含<b>「设为默认地址」开关</b>。<b>店铺始终存在一个默认地址</b>：首个新增地址自动设为默认；「设为默认」为单选转移（原默认自动取消）；<b>默认地址不可删除</b>（须先将其他地址设为默认），默认地址行仅展示「编辑」。'},
@@ -2312,9 +2372,27 @@ var NOTES={
   import:[
     {t:'导入管理（导入记录）',g:'结构',p:'经营分组下的<b>批量导入任务记录</b>（实物电商门店专属，本地生活门店隐藏本菜单）：列包含<b>文件名 / 导入总行 / 成功总行 / 失败总行 / 进度（进度条）/ 导入类型（发货单导入）/ 状态（导入中 / 已完成 / 失败）/ 导入时间 / 操作</b>；筛选：<b>导入时间范围、文件名称、导入状态</b>，查询 / 重置按钮统一样式。<b>全部失败（0 行可解析）时进度条红色 ✕、状态为空</b>（模板错误 / 空文件）；有失败行但任务完成的，状态仍为「已完成」、失败明细单独下载；<b>导入中</b>显示进行中进度条、行数与操作列为灰字「导入中…」。<b>「下载记录」= 下载商家上传的原文件</b>（非处理结果），便于核对原表内容。'},
     {t:'导入回执与错误明细',g:'交互',p:'订单管理「批量导入发货」上传后在此生成记录。<b>操作列口径</b>：全部成功 / 无失败行 → 仅「下载记录」（成功行明细）；<b>存在失败行 → 「导出错误信息」+「下载记录」两个入口</b>：错误明细<b>逐行展示行号 / 订单号 / 结果 / 原因与建议</b>（物流公司不在字典、运单号为空、订单已关闭、<b>售后处理中已跳过</b>、<b>已发货勿重复导入</b>等），修改后可重新导入。<b>导出-导入时间差口径</b>：导入时<b>逐单按订单当前状态实时校验、不信任导出快照</b>——状态异常的行自动跳过、不发货、不扣库存；跳过的售后单在售后完结（拒绝 / 买家撤回）后订单自动回到待发货，可重新导出补发；幂等键 = <b>订单号 + 运单号</b>，重复导入自动去重；收货地址在时间差内变更时在回执中黄色提醒核对面单。'},
+  ],
+  /* ===== 资金结算（商家侧）注释：依据《对账账单设计方案》v0.2 + 《PRD_帮入驻返佣与商家收益账单》v1.0 ===== */
+  mbill:[
+    {t:'页面定位',g:'结构',p:'资金结算分组下的<b>商家侧结算账单列表（只读）</b>：账单由平台按月自动生成并审核，<b>审核、打款、回执归档均在总管理后台完成，商家端不提供审核或打款入口</b>；列包含<b>账单号（含版本）/ 账期 / 订单入账 / 平台佣金 / 售后冲减 / 帮入驻返佣 / 应结金额 / 状态 / 操作</b>（其他扣项在详情中查看）；数据按当前门店隔离（顶部门店切换器联动）。<b>资金结算一期仅覆盖实物电商商家</b>：本地生活门店暂不参与平台结算，列表展示空态。'},
+    {t:'金额口径',g:'规则',p:'应结金额 = <b>订单入账 − 平台佣金 − 售后冲减 − 帮入驻返佣 − 其他扣项</b>；帮入驻返佣 = 订单入账 × 帮入驻比例（优品生活旗舰店为 8%），由平台从应结货款中<b>代扣代付</b>给推荐人，商家无需另行支付；未开通帮入驻合作的门店该列恒为「-」。'},
+    {t:'账单状态与商家可做什么',g:'交互',p:'状态机与平台侧一致：<b>待平台审核 → 待打款 → 待回执 → 已完成</b>；驳回重审走版本号（如 2026-09 账单 V1 驳回 → V2 重新生成，商家可在详情中看到重审说明）；被冻结的账单平台会线下沟通。<b>商家操作仅「查看明细 / 下载账单」，已完成账单可下载打款回执</b>；对金额有疑问请联系平台运营（一期不设商家端争议入口，由调整单机制兜底）。'},
+    {t:'详情抽屉',g:'交互',p:'「查看明细」打开右侧抽屉：<b>金额结构汇总（含帮入驻返佣扣项与推荐人脱敏标识）→ 审核打款进度时间线 → 订单级明细</b>；订单明细中的佣金 / 返佣按订单入账比例拆分，为演示数据。'}
+  ],
+  mrab:[
+    {t:'页面定位',g:'结构',p:'帮入驻返佣双视图：<b>Tab1「帮我入驻的推荐人」按当前门店展示</b>（被帮方视角——本店货款被代扣的返佣情况）；<b>Tab2「我推荐入驻的商家」为账号级视图</b>（推荐人视角——本账号帮其他商家入驻产生的返佣收益）。两个角色可同时存在：商家既可能被帮入驻、也可能自己帮别人入驻。'},
+    {t:'帮入驻关系（被帮方）',g:'规则',p:'推荐人、比例由平台在入驻时登记，<b>商家端只读、不可修改</b>；比例变更需走平台审核。未开通帮入驻的门店与<b>本地生活门店（一期不参与平台结算）</b>，Tab1 均展示空态。优品生活旗舰店 = 李** 8%（2026-10 起生效），扣项流水与「我的账单」逐笔对应（同一账单号）。'},
+    {t:'返佣收益（推荐人）',g:'规则',p:'被帮商家的账单<b>审核通过后</b>，平台按其货款账单中的代扣金额 1:1 生成推荐人的收益账单；收益计提与货款结算<b>同口径</b>（结算时点 + 售后冻结期），冻结期内退款会同步冲减，机制上避免「货款被追回、返佣已付出」的资损。收益账单由平台审核后线下打款至推荐人收款账户（在「结算账户」维护），<b>商家端只读</b>。'},
+    {t:'防套利说明',g:'规划',p:'帮入驻关系要求推荐人与被帮商家无关联（同一实名 / 同一设备等关联单会被识别）；命中套利行为的返佣会被冻结与追回——风控能力为二期规划（PRD P1），一期演示数据未包含。'}
+  ],
+  msacc:[
+    {t:'页面定位',g:'结构',p:'商家侧结算账户管理，两张卡：<b>货款结算账户</b>（接收平台结算货款）与<b>返佣收款账户</b>（作为帮入驻推荐人接收返佣收益）；账号全程<b>脱敏展示</b>。'},
+    {t:'账户变更（资金安全红线）',g:'规则',p:'「申请变更」提交新开户名 / 开户行 / 银行账号后进入<b>平台审核中</b>：<b>审核期间暂停该账户的打款</b>（防止打款至被篡改账户），审核由平台侧完成，商家端无审核入口；审核通过后新账户生效。原型演示：提交后状态变为「平台审核中」，切换页面重进即可恢复演示数据。'},
+    {t:'与平台侧的关系',g:'规则',p:'平台「结算账户管理」中商家账户变更审核、推荐人账户维护与本页为同一数据的两端视图；账户变更审核记录与操作留痕在平台侧查看。'}
   ]
 };
-var PAGE_NAMES_BASE={dash:'数据大屏',product:'商品列表',storestock:'门店库存',order:'订单列表',aftersale:'售后列表',coupon:'优惠券',claim:'领取记录',bargain:'助力砍价',bgdata:'助力砍价数据',ad:'广告活动',addata:'广告数据',mkt:'营销账户',freight:'运费模板',storeinfo:'店铺信息',deco:'店铺装修',sacc:'子账号管理',addr:'退货地址',export:'导出记录',import:'导入记录',login:'登录页'};
+var PAGE_NAMES_BASE={dash:'数据大屏',product:'商品列表',storestock:'门店库存',order:'订单列表',aftersale:'售后列表',coupon:'优惠券',claim:'领取记录',bargain:'助力砍价',bgdata:'助力砍价数据',ad:'广告活动',addata:'广告数据',mkt:'营销账户',freight:'运费模板',storeinfo:'店铺信息',deco:'店铺装修',sacc:'子账号管理',addr:'退货地址',export:'导出记录',import:'导入记录',login:'登录页',mbill:'我的账单',mrab:'帮入驻返佣',msacc:'结算账户'};
 var CUR='dash';
 
 /* ===== 门店与业务 ===== */
@@ -3570,6 +3648,9 @@ function applyBiz(){
   document.getElementById('mi-export').style.display=isPhy?'':'none';
   document.getElementById('mi-import').style.display=isPhy?'':'none';
   document.getElementById('mi-addr').style.display=isPhy?'':'none';
+  /* 资金结算模块暂时隐藏（FIN_HIDDEN）：隐藏导航分组，停留在其页面时切店回数据大屏 */
+  document.getElementById('g-fin').style.display=FIN_HIDDEN?'none':'';
+  if(FIN_HIDDEN&&(CUR==='mbill'||CUR==='mrab'||CUR==='msacc')){showPage('dash',navEl('dash'));}
   if(!isPhy&&(CUR==='freight'||CUR==='export'||CUR==='import'||CUR==='addr')){showPage('dash',navEl('dash'));}
   document.getElementById('prodPhyWrap').style.display=(biz()==='phy')?'':'none';
   document.getElementById('prodLocalWrap').style.display=(biz()==='local')?'':'none';
@@ -3581,7 +3662,9 @@ function applyBiz(){
   var rows=document.querySelectorAll('#todoList .todo-row');
   for(var i=0;i<rows.length;i++){
     var b=rows[i].getAttribute('data-biz');
-    rows[i].style.display=(b===s.biz)?'':'none';
+    /* 资金结算待办：data-biz="phy" 仅实物电商门店展示（一期仅覆盖实物电商，本地生活门店不参与结算）；FIN_HIDDEN 时一并隐藏 */
+    if(FIN_HIDDEN&&rows[i].getAttribute('data-fin')){rows[i].style.display='none';continue;}
+    rows[i].style.display=(b===s.biz||b==='all')?'':'none';
   }
   var tops=document.querySelectorAll('#topList .top-row');
   for(var t=0;t<tops.length;t++){
@@ -6752,16 +6835,26 @@ function decoImgUp(){
   decoFormRender();
 }
 
-/* 领券中心入口：单图位（仅可上传 1 张，重新上传即替换）；展示由门店券活动自动驱动，无手动状态 */
+/* 领券中心入口：单图位（仅可上传 1 张，重新上传即替换；已上传后可删除）；展示由门店券活动自动驱动，无手动状态 */
 function decoCbRender(){
   var box=document.getElementById('decoCbUp');
   box.classList.toggle('filled',!!DECO.cb.img);
-  box.innerHTML=DECO.cb.img?('已上传 · 领券中心入口 750×200<br>点击重新上传'):'＋ 点击上传<br>建议尺寸 750×200，大小不超过 500KB';
+  box.innerHTML=DECO.cb.img?('已上传 · 领券中心入口 466×200<br>点击重新上传'):'＋ 点击上传<br>建议尺寸 466×200，大小不超过 500KB';
+  var del=document.getElementById('decoCbDel');
+  if(del)del.style.display=DECO.cb.img?'':'none';
 }
 function decoCbUp(){
-  DECO.cb.img=DECO.cb.img?'':'领券中心入口 750×200';
+  DECO.cb.img=DECO.cb.img?'':'领券中心入口 466×200';
   var err=document.getElementById('decoCbErr');err.style.display='none';
   decoCbRender();
+}
+function decoCbDel(){
+  if(!DECO.cb.img)return;
+  confirmBox('确认删除领券中心入口图片？删除后 C 端店铺主页展示默认样式，可重新上传恢复。',function(){
+    DECO.cb.img='';
+    decoCbRender();
+    toast('已删除领券中心入口图片，C 端店铺主页展示默认样式');
+  });
 }
 function decoCbSave(){
   var err=document.getElementById('decoCbErr');
@@ -6786,7 +6879,13 @@ function decoSave(){
 }
 
 /* ===== 子账号管理：角色权限分管理后台权限 / APP 权限 ===== */
-var ADM_MENUS=[['dash','数据大屏'],['product','商品列表'],['order','订单列表'],['aftersale','售后列表'],['freight','运费模板'],['addr','退货地址'],['export','导出记录'],['import','导入记录'],['coupon','优惠券'],['bargain','助力砍价'],['ad','广告活动'],['mkt','营销账户'],['storeinfo','店铺信息'],['deco','店铺装修'],['sacc','子账号管理']];
+/* 后台权限矩阵：按「页面列表 + 操作按钮」两级维护；页面含 Tab 时每个 Tab 拆为独立权限行（与页内 Tab 文案一致），
+   店铺装修 4 Tab / 子账号管理 2 Tab / 帮入驻返佣 2 Tab 均已拆分，按钮归属所属 Tab 行 */
+/* 资金结算模块（我的账单 / 帮入驻返佣 / 结算账户）暂时隐藏：导航分组、数据大屏待办、后台权限矩阵行一并隐藏；
+   恢复时将 FIN_HIDDEN 置 false 即可，页面代码与权限配置全部保留 */
+var FIN_HIDDEN=true;
+var FIN_PAGES=['mbill','mrab_r','mrab_p','msacc'];
+var ADM_MENUS=[['dash','数据大屏'],['product','商品列表'],['order','订单列表'],['aftersale','售后列表'],['freight','运费模板'],['addr','退货地址'],['export','导出记录'],['import','导入记录'],['coupon','优惠券'],['bargain','助力砍价'],['ad','广告活动'],['mkt','营销账户'],['storeinfo','店铺信息'],['deco_hot','店铺装修·热卖商品'],['deco_bn','店铺装修·轮播图'],['deco_hr','店铺装修·横图'],['deco_cb','店铺装修·领券中心入口'],['sacc_sub','子账号管理·子账号'],['sacc_role','子账号管理·角色管理'],['mbill','我的账单'],['mrab_r','帮入驻返佣·帮我入驻的推荐人'],['mrab_p','帮入驻返佣·我推荐入驻的商家'],['msacc','结算账户']];
 var APP_MENUS=[['work','工作台'],['appProduct','商品管理'],['appOrder','订单管理'],['appAfs','售后管理'],['appMkt','营销管理'],['appMine','店铺信息']];
 /* 后台按钮级操作权限：页面 → 可控按钮清单 */
 var ADM_BTNS={
@@ -6799,15 +6898,23 @@ var ADM_BTNS={
   'export':['下载报表'],
   'import':['下载记录','导出错误信息'],
   'coupon':['新建 / 编辑','停用','删除','领取记录'],
-  'bargain':['新建 / 编辑','终止活动'],
-  'ad':['新建 / 编辑','终止活动'],
+  'bargain':['新建 / 编辑','终止活动','查看数据'],
+  'ad':['新建 / 编辑','终止活动','查看数据'],
   'mkt':['账户充值'],
   'storeinfo':['修改名称 / 头像','切换营业状态'],
-  'deco':['维护热卖商品','新建 / 编辑轮播图','新建 / 编辑横图','维护领券中心入口','删除图片位'],
-  'sacc':['新增 / 编辑子账号','删除子账号','维护角色']
+  'deco_hot':['添加商品','调整排序','移除商品'],
+  'deco_bn':['新建 / 编辑轮播图','删除轮播图'],
+  'deco_hr':['新建 / 编辑横图','删除横图'],
+  'deco_cb':['维护领券中心入口图'],
+  'sacc_sub':['新增 / 编辑子账号','删除子账号','解锁子账号'],
+  'sacc_role':['新增 / 编辑角色','删除角色','配置权限'],
+  'mbill':['下载账单','下载回执'],
+  'mrab_r':[],
+  'mrab_p':['下载账单','下载回执'],
+  'msacc':['申请变更账户']
 };
-var ALL_ADMIN_BTNS=(function(){var a=[];for(var p in ADM_BTNS)for(var i=0;i<ADM_BTNS[p].length;i++)a.push(p+'|'+ADM_BTNS[p][i]);return a;})();
-var ALL_ADMIN_PAGES=ADM_MENUS.map(function(m){return m[0];});
+var ALL_ADMIN_BTNS=(function(){var a=[];for(var p in ADM_BTNS){if(FIN_HIDDEN&&FIN_PAGES.indexOf(p)>=0)continue;for(var i=0;i<ADM_BTNS[p].length;i++)a.push(p+'|'+ADM_BTNS[p][i]);}return a;})();
+var ALL_ADMIN_PAGES=ADM_MENUS.filter(function(m){return !(FIN_HIDDEN&&FIN_PAGES.indexOf(m[0])>=0);}).map(function(m){return m[0];});
 var ALL_APP_PAGES=APP_MENUS.map(function(m){return m[0];});
 var SACC_ROLES={
   '订单处理':{desc:'负责订单发货与售后审核处理',st:true,admin:{pages:['order','aftersale'],btns:['order|订单发货','order|导出订单','aftersale|同意售后','aftersale|拒绝售后','aftersale|推送买家']},app:['work','appOrder','appAfs']},
@@ -6955,6 +7062,7 @@ function permForm(r,side){
       var k=ADM_MENUS[i][0],nm=ADM_MENUS[i][1],on=perms.pages.indexOf(k)>=0;
       /* 与左侧导航显隐同源：本地生活门店不出现实物电商专属菜单权限行（运费模板 / 导出记录 / 导入记录 / 退货地址），避免勾选一个该门店看不到的菜单 */
       if((k==='freight'||k==='export'||k==='import'||k==='addr')&&biz()!=='phy')continue;
+      if(FIN_HIDDEN&&FIN_PAGES.indexOf(k)>=0)continue;
       h+='<div class="pt-page"><span class="pck'+(on?' on':'')+'" data-page="'+k+'" onclick="ptToggle(this)"><span class="box"></span>'+nm+'</span>';
       var btns=ADM_BTNS[k]||[];
       if(btns.length){
@@ -7094,6 +7202,194 @@ function addrDefault(i){
   addrRender();
   toast('已设为默认：默认地址为单选转移，原默认自动取消');
 }
+
+/* ==================== 资金结算（商家侧）：我的账单 / 帮入驻返佣 / 结算账户 ====================
+   设计依据：《对账账单设计方案》v0.2 + 《PRD_帮入驻返佣与商家收益账单》v1.0（P0-01~06）
+   口径：帮入驻返佣由商家承担（平台从应结货款中代扣代付给推荐人）；返佣计提与货款结算同口径
+   （结算时点 + 售后冻结期）。资金结算一期仅覆盖实物电商商家：
+   优品生活旗舰店 = 李** 8%（2026-10 起生效，账单含返佣扣项，商家端扩展演示数据）；
+   本地生活门店（望京店 / 回龙观店）暂不参与平台结算，「我的账单」与「帮入驻返佣」Tab1 展示空态；
+   Tab2（本账号作为推荐人帮绿野鲜踪入驻 6%）与总管理后台收益账单 RB-202611-901 / RB-202610-902 同源。 ==================== */
+var MB_MONEY=function(n){return (n<0?'-¥':'¥')+Math.abs(n).toLocaleString('zh-CN');};
+/* 当前账号各门店的帮入驻关系（被帮方视角；null = 未开通 / 不参与结算，Tab1 展示空态） */
+var MB_RABATE={
+  wj:null,
+  hlg:null,
+  flag:{rebater:'李**',phone:'138****2266',rate:8,since:'2026-10-20',st:'生效中'}
+};
+/* 各门店结算账单（in=订单入账 fee=平台佣金 ref=售后冲减 rab=帮入驻返佣 oth=其他扣项） */
+var MB_BILLS={
+  flag:[
+    {id:'STL-202611-021',cycle:'2026-11',in:88600,fee:4430,ref:1980,rab:7088,oth:0,st:'pending'},
+    {id:'STL-202610-022',cycle:'2026-10',in:74200,fee:3710,ref:2450,rab:5936,oth:0,st:'done'}
+  ],
+  wj:[],
+  hlg:[]
+};
+var MB_BST={pending:['待平台审核','orange'],pay:['待打款','blue'],receipt:['待回执','blue'],done:['已完成','green'],frozen:['已冻结','gray'],void:['已作废','gray']};
+function mbPill(st){var m=MB_BST[st]||['未知','gray'];return '<span class="pill '+m[1]+'">'+m[0]+'</span>';}
+
+/* ===== 我的账单：列表（按当前门店过滤） ===== */
+function mbillRender(){
+  var list=MB_BILLS[CURSTORE]||[];
+  var h='';
+  for(var i=0;i<list.length;i++){
+    var b=list[i],due=b.in-b.fee-b.ref-b.rab-b.oth;
+    h+='<tr><td style="white-space:nowrap"><b>'+b.id+'</b>'+(b.ver?'<br><span class="pill blue" style="font-size:11px">'+b.ver+'</span>':'')+'</td><td>'+b.cycle+'</td>'
+      +'<td style="white-space:nowrap">'+MB_MONEY(b.in)+'</td>'
+      +'<td style="white-space:nowrap;color:var(--red)">-¥'+b.fee.toLocaleString('zh-CN')+'</td>'
+      +'<td style="white-space:nowrap;color:var(--red)">-¥'+b.ref.toLocaleString('zh-CN')+'</td>'
+      +'<td style="white-space:nowrap;color:var(--red)">'+(b.rab?'-¥'+b.rab.toLocaleString('zh-CN'):'-')+'</td>'
+      +'<td style="white-space:nowrap"><b style="color:var(--pri)">¥'+due.toLocaleString('zh-CN')+'</b></td>'
+      +'<td>'+mbPill(b.st)+'</td>'
+      +'<td class="op"><a onclick="mbillDetail(\''+b.id+'\')">查看明细</a><a onclick="toast(\'账单 '+b.id+' 已开始下载（演示）\')">下载账单</a>'
+      +(b.st==='done'?'<a onclick="toast(\'打款回执已开始下载（演示）\')">下载回执</a>':'')+'</td></tr>';
+  }
+  document.getElementById('mbillRows').innerHTML=h||'<tr><td colspan="9" style="color:var(--t3);text-align:center;padding:20px">'+(biz()==='phy'?'当前门店暂无结算账单':'本地生活门店暂不参与平台结算（资金结算一期仅覆盖实物电商商家）')+'</td></tr>';
+  document.getElementById('mbillCount').textContent='共 '+list.length+' 张账单';
+}
+
+/* ===== 我的账单：详情抽屉（金额结构 → 进度时间线 → 订单明细） ===== */
+function mbillDetail(id){
+  var list=MB_BILLS[CURSTORE]||[],b=null;
+  for(var i=0;i<list.length;i++)if(list[i].id===id)b=list[i];
+  if(!b)return;
+  var rel=MB_RABATE[CURSTORE],due=b.in-b.fee-b.ref-b.rab-b.oth;
+  /* 金额结构汇总 */
+  var h='<div class="hint" style="margin-bottom:4px">账单号 <b>'+b.id+'</b>'+(b.ver?' · 版本 '+b.ver:'')+' · 账期 '+b.cycle+'</div>';
+  if(b.reborn)h+='<div class="hint" style="background:#fff7e6;border-radius:6px;padding:8px 10px;margin:8px 0">ⓘ 本账单为驳回重审版本：'+b.reborn+'。</div>';
+  h+='<div class="stl-sum">'
+    +'<div class="cell"><div class="k">订单入账</div><b>'+MB_MONEY(b.in)+'</b></div>'
+    +'<div class="cell"><div class="k">平台佣金</div><b style="color:var(--red)">-¥'+b.fee.toLocaleString('zh-CN')+'</b></div>'
+    +'<div class="cell"><div class="k">售后冲减</div><b style="color:var(--red)">-¥'+b.ref.toLocaleString('zh-CN')+'</b></div>'
+    +'<div class="cell"><div class="k">帮入驻返佣</div><b style="color:var(--red)">'+(b.rab?'-¥'+b.rab.toLocaleString('zh-CN'):'-')+'</b></div>'
+    +'<div class="cell"><div class="k">其他扣项</div><b>'+(b.oth?'-¥'+b.oth.toLocaleString('zh-CN'):'-')+'</b></div>'
+    +'</div>';
+  if(b.rab&&rel)h+='<div class="hint" style="margin:-6px 0 10px">帮入驻返佣按「订单入账 × '+rel.rate+'%」计提，推荐人 '+rel.rebater+'（'+rel.phone+'）。</div>';
+  h+='<div class="stl-total"><span class="k">本期应结金额</span><b>'+MB_MONEY(due)+'</b></div>';
+  /* 进度时间线（复用订单详情 .osteps 组件）：按账单状态推进 */
+  var cy=b.cycle,c1=cy+'-12-01',c2=cy+'-12-03',c3=cy+'-12-05',c4=cy+'-12-06';
+  var steps=[{l:'平台生成',t:c1,s:'done'},{l:'平台审核',t:c2},{l:'财务打款',t:c3},{l:'回执归档',t:c4}];
+  if(b.st==='pending')steps[1]={l:'平台审核',t:'—'};
+  if(b.st==='pay'){steps[1].s='done';steps[2]={l:'财务打款',t:'处理中',s:'on'};}
+  if(b.st==='receipt'){steps[1].s='done';steps[2].s='done';steps[3]={l:'回执归档',t:'待上传',s:'on'};}
+  if(b.st==='done'){for(var i=0;i<4;i++)steps[i].s='done';}
+  if(b.st==='frozen'){steps[1]={l:'平台审核',t:'已冻结',s:'on'};}
+  h+='<div class="osteps">';
+  for(var i=0;i<steps.length;i++)h+='<div class="ostep '+(steps[i].s||'')+'"><span class="dot">'+(i+1)+'</span><span class="lbl">'+steps[i].l+'</span><span class="tm">'+steps[i].t+'</span></div>';
+  h+='</div>';
+  /* 订单级明细（演示数据：按订单入账比例拆分佣金 / 返佣） */
+  var n=3+((id.charCodeAt(id.length-1))%2),rows=[],left=b.in;
+  var payNo=['DD'+cy.replace('-','')+'0181','DD'+cy.replace('-','')+'0207','DD'+cy.replace('-','')+'0223','DD'+cy.replace('-','')+'0240'];
+  for(var i=0;i<n;i++){
+    var amt=(i===n-1)?left:Math.round(b.in/n/10)*10;
+    left-=amt;
+    var r=Math.round(amt*b.fee/b.in),rb=b.rab?Math.round(amt*b.rab/b.in):0;
+    rows.push('<tr><td>'+payNo[i]+'</td><td style="white-space:nowrap">¥'+amt.toLocaleString('zh-CN')+'</td><td style="white-space:nowrap;color:var(--red)">-¥'+r.toLocaleString('zh-CN')+'</td><td style="white-space:nowrap">'+(rb?'-¥'+rb.toLocaleString('zh-CN'):'-')+'</td><td style="white-space:nowrap"><b>¥'+(amt-r-rb).toLocaleString('zh-CN')+'</b></td></tr>');
+  }
+  h+='<h4 style="margin:14px 0 0">订单级明细（演示数据）</h4><table class="tbl"><tr><th>订单号</th><th>订单实付</th><th>佣金</th><th>帮入驻返佣</th><th>计入账单</th></tr>'+rows.join('')+'</table>';
+  genShow('结算账单详情',h);
+}
+
+/* ===== 帮入驻返佣：双 Tab（Tab1 被帮方·当前门店 / Tab2 推荐人·账号级） ===== */
+var MRAB_TAB=1;
+function mrabTab(n){
+  MRAB_TAB=n;
+  document.getElementById('mrabT1').classList.toggle('on',n===1);
+  document.getElementById('mrabT2').classList.toggle('on',n===2);
+  document.getElementById('mrabView1').style.display=n===1?'':'none';
+  document.getElementById('mrabView2').style.display=n===2?'':'none';
+  mrabRender();
+}
+function mrabRender(){
+  /* Tab1：当前门店的帮入驻关系与扣项流水（与「我的账单」逐笔对应） */
+  var rel=MB_RABATE[CURSTORE],v1='';
+  if(!rel){
+    v1='<div class="card"><div class="stl-empty"><span class="ico">🤝</span>当前门店未开通帮入驻合作，无推荐人返佣扣项<br><span style="font-size:12px">如需参与帮入驻（推荐人协助入驻并按有效订单返佣），请联系平台招商开通</span></div></div>';
+  }else{
+    v1='<div class="card"><h4>帮入驻关系</h4>'
+      +'<div class="stl-rel">'
+      +'<div class="item"><div class="k">推荐人</div><b>'+rel.rebater+'（'+rel.phone+' · 个人）</b></div>'
+      +'<div class="item"><div class="k">返佣比例</div><b style="color:var(--pri)">'+rel.rate+'%</b></div>'
+      +'<div class="item"><div class="k">生效日期</div><b>'+rel.since+'</b></div>'
+      +'<div class="item"><div class="k">状态</div><b>'+rel.st+'</b></div>'
+      +'</div>'
+      +'<table class="tbl" style="margin-top:10px"><tr><th>账单号</th><th>账期</th><th>订单入账</th><th>返佣扣项（'+rel.rate+'%）</th><th>账单状态</th></tr>';
+    var list=MB_BILLS[CURSTORE]||[];
+    for(var i=0;i<list.length;i++){
+      var b=list[i];
+      v1+='<tr><td><b>'+b.id+'</b>'+(b.ver?' <span class="pill blue" style="font-size:11px">'+b.ver+'</span>':'')+'</td><td>'+b.cycle+'</td><td style="white-space:nowrap">¥'+b.in.toLocaleString('zh-CN')+'</td><td style="white-space:nowrap">'+(b.rab?'<b style="color:var(--red)">-¥'+b.rab.toLocaleString('zh-CN')+'</b>':'-')+'</td><td>'+mbPill(b.st)+'</td></tr>';
+    }
+    v1+='</table></div>';
+  }
+  document.getElementById('mrabView1').innerHTML=v1;
+  /* Tab2：本账号作为推荐人的返佣收益（账号级，与门店切换无关） */
+  var v2='<div class="card"><h4>我推荐入驻的商家</h4>'
+    +'<div class="stl-rel">'
+    +'<div class="item"><div class="k">被帮商家</div><b>绿野鲜踪生鲜（亦庄店）</b></div>'
+    +'<div class="item"><div class="k">返佣比例</div><b style="color:var(--pri)">6%</b></div>'
+    +'<div class="item"><div class="k">生效日期</div><b>2026-10-26</b></div>'
+    +'<div class="item"><div class="k">状态</div><b>生效中</b></div>'
+    +'</div>'
+    +'<h4 style="margin-top:14px">收益账单</h4><table class="tbl"><tr><th>收益账单号</th><th>关联商家账单</th><th>账期</th><th>应返收益（6%）</th><th>状态</th><th>操作</th></tr>'
+    +'<tr><td><b>RB-202611-901</b></td><td>STL-202611-031</td><td>2026-11</td><td style="white-space:nowrap"><b style="color:var(--pri)">¥1,986</b></td><td><span class="pill blue">待打款</span></td><td class="op"><a onclick="toast(\'收益账单 RB-202611-901 已开始下载（演示）\')">下载账单</a></td></tr>'
+    +'<tr><td><b>RB-202610-902</b></td><td>STL-202610-032</td><td>2026-10</td><td style="white-space:nowrap"><b style="color:var(--pri)">¥2,340</b></td><td><span class="pill green">已完成</span></td><td class="op"><a onclick="toast(\'收益账单 RB-202610-902 已开始下载（演示）\')">下载账单</a><a onclick="toast(\'打款回执已开始下载（演示）\')">下载回执</a></td></tr>'
+    +'</table></div>';
+  document.getElementById('mrabView2').innerHTML=v2;
+}
+
+/* ===== 结算账户：货款结算账户 + 返佣收款账户（变更需平台审核，资金安全红线） ===== */
+var MSACC={
+  pay:{title:'货款结算账户',desc:'接收平台按账单结算的货款',name:'优品生活（北京）商贸有限公司',type:'企业对公',bank:'中国建设银行 北京分行',acc:'**** **** **** 6671',st:'ok'},
+  rab:{title:'返佣收款账户',desc:'作为帮入驻推荐人接收返佣收益',name:'优品生活（北京）商贸有限公司',type:'企业对公',bank:'招商银行 北京分行',acc:'**** **** **** 3389',st:'ok'}
+};
+function msaccRender(){
+  var h='';
+  for(var k in MSACC){
+    var a=MSACC[k],aud=a.st==='auditing';
+    h+='<div class="card"><h4>'+a.title+'<span class="hint" style="font-weight:400;font-size:12px;margin-left:10px">'+a.desc+'</span></h4>'
+      +'<div class="stl-rel">'
+      +'<div class="item"><div class="k">开户名</div><b>'+a.name+'</b></div>'
+      +'<div class="item"><div class="k">账户类型</div><b>'+a.type+'</b></div>'
+      +'<div class="item"><div class="k">开户行</div><b>'+a.bank+'</b></div>'
+      +'<div class="item"><div class="k">银行账号</div><b>'+a.acc+'</b></div>'
+      +'<div class="item"><div class="k">状态</div>'+(aud?'<span class="pill orange">平台审核中</span>':'<span class="pill green">正常</span>')+'</div>'
+      +'</div>'
+      +(aud?'<div class="hint" style="background:#fff7e6">ⓘ 账户变更审核中，审核期间暂停该账户打款。</div>':'')
+      +'<div style="margin-top:12px"><button class="btn btn-primary" onclick="msaccChange(\''+k+'\')">'+(aud?'再次申请变更':'申请变更')+'</button></div>'
+      +'</div>';
+  }
+  document.getElementById('msaccWrap').innerHTML=h;
+}
+function msaccChange(k){
+  openModal('申请变更 - '+MSACC[k].title,
+    '<div class="hint" style="margin-bottom:10px">请确认新账户信息准确无误，提交后进入平台审核。</div>'
+    +'<div style="display:grid;gap:10px">'
+    +'<label style="font-size:13px">开户名<br><input class="mini-in" id="msaccName" style="width:100%;margin-top:4px" placeholder="请输入新账户开户名"></label>'
+    +'<label style="font-size:13px">开户行<br><input class="mini-in" id="msaccBank" style="width:100%;margin-top:4px" placeholder="请输入开户行及网点"></label>'
+    +'<label style="font-size:13px">银行账号<br><input class="mini-in" id="msaccNo" style="width:100%;margin-top:4px" placeholder="请输入新银行账号"></label>'
+    +'</div>',
+    '<button class="btn btn-ghost" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="msaccSave(\''+k+'\')">提交审核</button>');
+}
+function msaccSave(k){
+  var name=document.getElementById('msaccName').value.trim();
+  var bank=document.getElementById('msaccBank').value.trim();
+  var no=document.getElementById('msaccNo').value.trim();
+  if(!name||!bank||!no){toast('请完整填写开户名、开户行与银行账号');return;}
+  if(!/^\d{9,25}$/.test(no.replace(/\s/g,''))){toast('银行账号格式不正确（9-25 位数字）');return;}
+  MSACC[k].name=name;MSACC[k].bank=bank;MSACC[k].acc='**** '+no.slice(-4);MSACC[k].st='auditing';
+  closeModal();msaccRender();
+  toast('变更申请已提交：平台审核中，审核期间暂停该账户打款');
+}
+
+/* 页面切换挂钩：进入资金结算页面时按当前门店重渲染（切换门店后数据隔离，切换门店会强制回数据大屏） */
+var _mbShowPage=showPage;
+showPage=function(k,el){
+  _mbShowPage(k,el);
+  if(k==='mbill')mbillRender();
+  else if(k==='mrab')mrabRender();
+  else if(k==='msacc')msaccRender();
+};
 
 /* ===== 初始化 ===== */
 /* 将抽屉/表单浮层/弹窗/提示条挂载进原型浏览器框（.admin）内部：所有交互均发生在原型图区域内，右侧注释区始终可见 */
