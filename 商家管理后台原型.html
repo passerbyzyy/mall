@@ -341,8 +341,23 @@ textarea.in{width:100%;height:64px;resize:none}
 .pck.on{border-color:var(--pri);background:var(--pri-l);color:var(--pri-d)}
 .pck.on .box{background:var(--pri);border-color:var(--pri)}
 .pck.on .box::after{content:'✓';color:#fff;font-size:10px;position:absolute;left:2px;top:-1px}
+.pck.partial .box{background:var(--pri);border-color:var(--pri)}
+.pck.partial .box::after{content:'−';color:#fff;font-size:11px;position:absolute;left:2px;top:-2px}
 .pcap{font-size:12px;font-weight:600;color:var(--t1);margin:10px 0 4px}
+.pt-group{border:1px solid var(--line);border-radius:9px;margin-bottom:8px;background:#f8f9fb;overflow:hidden}
+.pt-group-head{display:flex;align-items:center;gap:6px;padding:9px 10px;background:#f1f4f8;border-bottom:1px solid var(--line)}
+.pt-group-head .pck{flex:1;border:none;background:none;padding:0;color:var(--t1);font-weight:600}
+.pt-group-head .pck.on{background:none;color:var(--pri-d)}
+.pt-group-head .pck.partial{background:none;color:var(--pri)}
+.pt-exp{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;color:var(--t3);cursor:pointer;font-size:13px;transition:transform .15s ease;user-select:none}
+.pt-exp.closed{transform:rotate(-90deg)}
+.pt-group-body{padding:8px 8px 2px}
+.pt-group-body.closed,.pt-page-body.closed{display:none}
 .pt-page{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;background:#fff}
+.pt-page-head{display:flex;align-items:center;gap:4px}
+.pt-page-head .pt-exp{width:16px}
+.pt-page-head .pck{flex:1;border:none;background:none;padding:0}
+.pt-page-head .pck.on{background:none;color:var(--t1)}
 .pt-page>.pck{border:none;background:none;padding:0}
 .pt-page>.pck.on{background:none;color:var(--t1)}
 .pt-hint{font-size:11px;color:var(--t3);margin-left:auto;font-weight:400}
@@ -2337,7 +2352,7 @@ var NOTES={
     {t:'营业状态',g:'交互',p:'营业状态为<b>营业中 / 暂停营业</b>（逻辑按商家 APP）：暂停期间<b>买家不可下单，已支付订单照常履约</b>；切换即时生效，状态标签同步变色（绿 / 橙）。'}
   ],
   sacc:[
-    {t:'后台权限矩阵维护口径',g:'权限',p:'后台权限按<b>「页面列表 + 操作按钮」两级维护</b>：<b>页面行授查看权限，行内按钮 chip 授操作权限，按钮权限依赖所在页面权限</b>。<b>页面含 Tab 时每个 Tab 拆为独立权限行</b>（与页内 Tab 文案一致），按钮归属所属 Tab 行——<b>店铺装修拆 4 行（热卖商品 / 轮播图 / 横图 / 领券中心入口）</b>、<b>子账号管理拆 2 行（子账号 / 角色管理）</b>、<b>帮入驻返佣拆 2 行（帮我入驻的推荐人 / 我推荐入驻的商家）</b>。资金结算三页（我的账单 / 帮入驻返佣 / 结算账户）纳入矩阵；砍价 / 广告列表的<b>「数据」入口列为「查看数据」按钮</b>；<b>帮入驻返佣·帮我入驻的推荐人为纯只读行（无按钮）</b>。本地生活门店不展示实物专属菜单（运费模板 / 导出记录 / 导入记录 / 退货地址）的权限行，避免勾选一个该门店看不到的菜单。<b>资金结算模块暂时隐藏</b>（隐藏开关 FIN_HIDDEN）：隐藏期间导航分组、数据大屏待办与上述资金结算权限行均不展示，页面与权限配置保留，开关置回 false 即整体恢复。'},
+    {t:'后台权限矩阵维护口径',g:'权限',p:'后台权限按<b>「一级菜单 → 页面列表 → 操作按钮」三级维护</b>：一级菜单、页面、按钮均可勾选；支持父子联动（勾选一级菜单自动勾选下属页面与按钮，取消则同步取消；页面勾选状态回传一级菜单，部分勾选显示半选态），每层均支持展开 / 收起；按钮权限依赖所在页面权限。页面含 Tab 时每个 Tab 拆为独立权限行。矩阵按业务分组：<b>经营管理</b>（数据大屏、商品列表、订单列表、运费模板、导出记录、导入记录）；<b>售后管理</b>（售后列表、退货地址）；<b>营销管理</b>（优惠券、助力砍价、广告活动、营销账户）；<b>店铺管理</b>（店铺信息、店铺装修 4 Tab、子账号管理 2 Tab）。页面按钮范围按用户确认清单维护：商品列表含新增 / 编辑 / 详情 / 删除 / 门店库存 / 上下架 / 回收站列表与恢复、彻底删除；订单含批量导入导出 / 详情 / 发货修改运单号 / 备注；售后列表含详情 / 导出数据 / 售后流程操作 / 备注。<b>「售后流程操作」为单一权限</b>，统一覆盖同意 / 拒绝 / 重新推送地址 / 确认收货并退款等按售后状态出现的流程动作；详情、导出、备注独立授权。店铺装修按热门商品 / 轮播图 / 横图 / 领券中心 4 Tab 分行；子账号管理按子账号列表 / 角色管理列表 2 Tab 分行。<b>资金结算模块暂时隐藏</b>（FIN_HIDDEN）：不展示导航、待办与权限行，后续可切换开关恢复。'},
     {t:'子账号登录锁定与解锁',g:'安全',p:'子账号连续 3 次密码错误或 3 次验证码错误锁定 30 分钟后，列表<b>状态列增加红色「已锁定」标签</b>，操作栏出现<b>「解锁」</b>；主账号点击并确认后<b>立即解除锁定</b>，该账号可马上用密码登录，不必等 30 分钟。解锁<b>只解除登录锁定（密码与验证码失败计数一并清零），不改变账号启用 / 停用状态</b>（停用账号需先在编辑弹窗启用）。<b>主账号自身被锁定时本列表无法解锁</b>——主账号没有子账号条目，只能等 <b>30 分钟自动解锁</b>，或用<b>「忘记密码」重置成功解除锁定</b>；锁定期间<b>验证码登录与验证码下发同样被拦</b>，不能用验证码绕过。解锁动作记录操作人（主账号）与时间，便于追责。'},
     {t:'子账号与角色权限',g:'权限',p:'页内两个 <b>Tab：子账号 / 角色管理</b>。<b>子账号 Tab</b> 列表操作栏为<b>编辑 / 删除</b>（账号被登录锁定时额外出现<b>「解锁」</b>）：新增填写姓名、<b>11 位手机号（登录账号，唯一）</b>、初始密码、角色与<b>状态（正常 / 停用）</b>；编辑不可改手机号，<b>登录密码在编辑弹窗内直接输入新密码修改</b>（不回显原密码，留空则不修改，8 位以上含字母大小写 / 数字 / 字符）；<b>账号停用 / 启用统一在新增 / 编辑弹窗内通过状态切换</b>（列表不再设停用启用按钮），停用后立即失去后台与 APP 访问能力；子账号<b>通过下拉选择角色</b>获得权限，不在账号表单内直接勾权限。'},
     {t:'角色管理（基本信息与权限分离）',g:'权限',p:'<b>角色管理 Tab</b>：<b>添加 / 编辑角色</b>仅填<b>角色名称（只能中文，≤20 字，唯一）</b>、角色描述（≤100 字，选填）、<b>状态（正常 / 停用）</b>；列表不展示权限范围摘要。<b>权限在操作栏分端配置：点击「后台权限」「APP权限」两个按钮，分别从右侧拉出半屏抽屉独立配置</b>（非弹窗）——<b>管理后台权限 = 页面查看 + 按钮操作两级</b>（勾选页面授页面查看权限，页面下勾选按钮操作权限，按钮权限依赖页面权限）；<b>APP 权限</b>对应商家 APP 菜单独立勾选；各自 ≥1 项方可保存。<b>权限保存后自动同步到所有关联子账号</b>（重新登录生效）；<b>角色状态（正常 / 停用）在添加 / 编辑弹窗内切换</b>，列表不再设停用启用按钮，停用角色后关联子账号失去该角色全部权限；<b>已关联子账号的角色不可删除</b>（须先调整子账号角色）；<b>角色决定可见菜单与可执行操作</b>，主账号拥有全部权限不受角色限制；子账号越权操作须被拒绝，关键操作留日志。'},
@@ -6885,29 +6900,29 @@ function decoSave(){
    恢复时将 FIN_HIDDEN 置 false 即可，页面代码与权限配置全部保留 */
 var FIN_HIDDEN=true;
 var FIN_PAGES=['mbill','mrab_r','mrab_p','msacc'];
-var ADM_MENUS=[['dash','数据大屏'],['product','商品列表'],['order','订单列表'],['aftersale','售后列表'],['freight','运费模板'],['addr','退货地址'],['export','导出记录'],['import','导入记录'],['coupon','优惠券'],['bargain','助力砍价'],['ad','广告活动'],['mkt','营销账户'],['storeinfo','店铺信息'],['deco_hot','店铺装修·热卖商品'],['deco_bn','店铺装修·轮播图'],['deco_hr','店铺装修·横图'],['deco_cb','店铺装修·领券中心入口'],['sacc_sub','子账号管理·子账号'],['sacc_role','子账号管理·角色管理'],['mbill','我的账单'],['mrab_r','帮入驻返佣·帮我入驻的推荐人'],['mrab_p','帮入驻返佣·我推荐入驻的商家'],['msacc','结算账户']];
+var ADM_MENUS=[['dash','数据大屏'],['product','商品列表'],['order','订单列表'],['freight','运费模板'],['export','导出记录'],['import','导入记录'],['aftersale','售后列表'],['addr','退货地址'],['coupon','优惠券'],['bargain','助力砍价'],['ad','广告活动'],['mkt','营销账户'],['storeinfo','店铺信息'],['deco_hot','店铺装修·热门商品'],['deco_bn','店铺装修·轮播图'],['deco_hr','店铺装修·横图'],['deco_cb','店铺装修·领券中心'],['sacc_sub','子账号管理·子账号列表'],['sacc_role','子账号管理·角色管理列表'],['mbill','我的账单'],['mrab_r','帮入驻返佣·帮我入驻的推荐人'],['mrab_p','帮入驻返佣·我推荐入驻的商家'],['msacc','结算账户']];
 var APP_MENUS=[['work','工作台'],['appProduct','商品管理'],['appOrder','订单管理'],['appAfs','售后管理'],['appMkt','营销管理'],['appMine','店铺信息']];
 /* 后台按钮级操作权限：页面 → 可控按钮清单 */
 var ADM_BTNS={
-  'dash':['导出数据'],
-  'product':['发布 / 编辑商品','提交审核','删除商品'],
-  'order':['订单发货','导出订单'],
-  'aftersale':['同意售后','拒绝售后','推送买家'],
-  'freight':['新建 / 编辑模板','删除模板'],
-  'addr':['新增 / 编辑地址','删除地址','设为默认'],
-  'export':['下载报表'],
+  'dash':['数据大屏'],
+  'product':['新增','编辑','详情','删除','门店库存','上架 / 下架','回收站列表','回收站恢复','回收站彻底删除'],
+  'order':['批量导出','批量导入发货','详情','发货（修改运单号）','备注'],
+  'aftersale':['详情','导出数据','售后流程操作','备注'],
+  'freight':['新增','编辑','删除','复制'],
+  'addr':['新增','编辑','删除'],
+  'export':['下载','重新导出'],
   'import':['下载记录','导出错误信息'],
-  'coupon':['新建 / 编辑','停用','删除','领取记录'],
-  'bargain':['新建 / 编辑','终止活动','查看数据'],
-  'ad':['新建 / 编辑','终止活动','查看数据'],
-  'mkt':['账户充值'],
-  'storeinfo':['修改名称 / 头像','切换营业状态'],
-  'deco_hot':['添加商品','调整排序','移除商品'],
-  'deco_bn':['新建 / 编辑轮播图','删除轮播图'],
-  'deco_hr':['新建 / 编辑横图','删除横图'],
-  'deco_cb':['维护领券中心入口图'],
-  'sacc_sub':['新增 / 编辑子账号','删除子账号','解锁子账号'],
-  'sacc_role':['新增 / 编辑角色','删除角色','配置权限'],
+  'coupon':['新增','编辑','删除','发布','失效','领取记录'],
+  'bargain':['新增','编辑','删除','发布','终止','数据'],
+  'ad':['新增','编辑','删除','投放','终止','数据'],
+  'mkt':['查看充值记录','查看扣除记录','充值'],
+  'storeinfo':['查看','修改店铺头像','修改店铺名称','修改营业状态'],
+  'deco_hot':['查看热门商品','添加热门商品','修改热门商品'],
+  'deco_bn':['查看轮播图','修改轮播图','删除轮播图'],
+  'deco_hr':['查看横图','修改横图','删除横图'],
+  'deco_cb':['查看领券中心','修改领券中心'],
+  'sacc_sub':['子账号列表','新增子账号','编辑子账号','删除子账号','解锁子账号'],
+  'sacc_role':['角色管理列表','新增角色','编辑角色','删除角色','角色权限分配'],
   'mbill':['下载账单','下载回执'],
   'mrab_r':[],
   'mrab_p':['下载账单','下载回执'],
@@ -6917,9 +6932,9 @@ var ALL_ADMIN_BTNS=(function(){var a=[];for(var p in ADM_BTNS){if(FIN_HIDDEN&&FI
 var ALL_ADMIN_PAGES=ADM_MENUS.filter(function(m){return !(FIN_HIDDEN&&FIN_PAGES.indexOf(m[0])>=0);}).map(function(m){return m[0];});
 var ALL_APP_PAGES=APP_MENUS.map(function(m){return m[0];});
 var SACC_ROLES={
-  '订单处理':{desc:'负责订单发货与售后审核处理',st:true,admin:{pages:['order','aftersale'],btns:['order|订单发货','order|导出订单','aftersale|同意售后','aftersale|拒绝售后','aftersale|推送买家']},app:['work','appOrder','appAfs']},
-  '商品运营':{desc:'负责商品发布与运费模板、退货地址维护',st:true,admin:{pages:['product','freight','addr'],btns:['product|发布 / 编辑商品','product|提交审核','freight|新建 / 编辑模板','addr|新增 / 编辑地址','addr|设为默认']},app:['work','appProduct']},
-  '营销运营':{desc:'负责营销活动投放与营销账户充值',st:true,admin:{pages:['coupon','bargain','ad','mkt'],btns:['coupon|新建 / 编辑','coupon|停用','coupon|领取记录','bargain|新建 / 编辑','bargain|终止活动','ad|新建 / 编辑','ad|终止活动','mkt|账户充值']},app:['work','appMkt']},
+  '订单处理':{desc:'负责订单发货与售后审核处理',st:true,admin:{pages:['order','aftersale'],btns:['order|发货（修改运单号）','order|批量导出','order|批量导入发货','order|备注','aftersale|售后流程操作','aftersale|详情','aftersale|备注']},app:['work','appOrder','appAfs']},
+  '商品运营':{desc:'负责商品发布与运费模板、退货地址维护',st:true,admin:{pages:['product','freight','addr'],btns:['product|新增','product|编辑','product|上架 / 下架','freight|新增','freight|编辑','freight|复制','addr|新增','addr|编辑']},app:['work','appProduct']},
+  '营销运营':{desc:'负责营销活动投放与营销账户充值',st:true,admin:{pages:['coupon','bargain','ad','mkt'],btns:['coupon|新增','coupon|编辑','coupon|发布','coupon|失效','coupon|领取记录','bargain|新增','bargain|编辑','bargain|发布','bargain|终止','bargain|数据','ad|新增','ad|编辑','ad|投放','ad|终止','ad|数据','mkt|充值','mkt|查看充值记录','mkt|查看扣除记录']},app:['work','appMkt']},
   '全部权限':{desc:'拥有管理后台与 APP 全部权限',st:true,admin:{pages:ALL_ADMIN_PAGES,btns:ALL_ADMIN_BTNS},app:ALL_APP_PAGES}
 };
 var SACC=[
@@ -7053,27 +7068,42 @@ function roleSave(){
   saccRender();roleRender();
   closeModal();
 }
+var ADM_GROUPS=[
+  ['ops','经营管理',['dash','product','order','freight','export','import']],
+  ['afs','售后管理',['aftersale','addr']],
+  ['mkt','营销管理',['coupon','bargain','ad','mkt']],
+  ['shop','店铺管理',['storeinfo','deco_hot','deco_bn','deco_hr','deco_cb','sacc_sub','sacc_role']]
+];
+function permVisiblePage(k){
+  if((k==='freight'||k==='export'||k==='import'||k==='addr')&&biz()!=='phy')return false;
+  if(FIN_HIDDEN&&FIN_PAGES.indexOf(k)>=0)return false;
+  return true;
+}
 function permForm(r,side){
   PERM_ROLE=r;PERM_SIDE=side||'admin';
   var o=SACC_ROLES[r],perms=o.admin||{pages:[],btns:[]};
   var h='';
   if(PERM_SIDE==='admin'){
-    for(var i=0;i<ADM_MENUS.length;i++){
-      var k=ADM_MENUS[i][0],nm=ADM_MENUS[i][1],on=perms.pages.indexOf(k)>=0;
-      /* 与左侧导航显隐同源：本地生活门店不出现实物电商专属菜单权限行（运费模板 / 导出记录 / 导入记录 / 退货地址），避免勾选一个该门店看不到的菜单 */
-      if((k==='freight'||k==='export'||k==='import'||k==='addr')&&biz()!=='phy')continue;
-      if(FIN_HIDDEN&&FIN_PAGES.indexOf(k)>=0)continue;
-      h+='<div class="pt-page"><span class="pck'+(on?' on':'')+'" data-page="'+k+'" onclick="ptToggle(this)"><span class="box"></span>'+nm+'</span>';
-      var btns=ADM_BTNS[k]||[];
-      if(btns.length){
-        h+='<div class="pt-btns">';
-        for(var b=0;b<btns.length;b++){
-          var bk=k+'|'+btns[b],bon=perms.btns.indexOf(bk)>=0;
-          h+='<span class="chip'+(bon?' on':'')+'" data-bk="'+bk+'" onclick="ptBtn(this)">'+btns[b]+'</span> ';
+    for(var g=0;g<ADM_GROUPS.length;g++){
+      var gd=ADM_GROUPS[g],gid=gd[0],gnm=gd[1],keys=gd[2],visible=[];
+      for(var vi=0;vi<keys.length;vi++)if(permVisiblePage(keys[vi]))visible.push(keys[vi]);
+      if(!visible.length)continue;
+      var gOn=visible.every(function(k){return perms.pages.indexOf(k)>=0;}),gPartial=!gOn&&visible.some(function(k){return perms.pages.indexOf(k)>=0;});
+      h+='<div class="pt-group" data-group="'+gid+'"><div class="pt-group-head"><span class="pt-exp" onclick="ptExpand(this,\'group\')">⌄</span><span class="pck'+(gOn?' on':'')+(gPartial?' partial':'')+'" data-group="'+gid+'" onclick="ptGroupToggle(this,\''+gid+'\')"><span class="box"></span>'+gnm+'</span></div><div class="pt-group-body">';
+      for(var i=0;i<visible.length;i++){
+        var k=visible[i],nm=ADM_MENUS.filter(function(m){return m[0]===k;})[0][1],on=perms.pages.indexOf(k)>=0,btns=ADM_BTNS[k]||[];
+        h+='<div class="pt-page" data-page-wrap="'+k+'"><div class="pt-page-head"><span class="pt-exp" onclick="ptExpand(this,\'page\')">⌄</span><span class="pck'+(on?' on':'')+'" data-page="'+k+'" onclick="ptPageToggle(this,\''+gid+'\')"><span class="box"></span>'+nm+'</span></div>';
+        if(btns.length){
+          h+='<div class="pt-page-body"><div class="pt-btns">';
+          for(var b=0;b<btns.length;b++){
+            var bk=k+'|'+btns[b],bon=perms.btns.indexOf(bk)>=0;
+            h+='<span class="chip'+(bon?' on':'')+'" data-bk="'+bk+'" onclick="ptBtn(this)">'+btns[b]+'</span> ';
+          }
+          h+='</div></div>';
         }
         h+='</div>';
       }
-      h+='</div>';
+      h+='</div></div>';
     }
   }else{
     h='<div class="pgrid" id="pgApp">'+pgridHTML(APP_MENUS,'app',o)+'</div>';
@@ -7083,8 +7113,27 @@ function permForm(r,side){
   document.getElementById('permBody').innerHTML=h;
   ovOpen('ov-perm');
 }
-function ptToggle(el){
-  el.classList.toggle('on');
+function ptExpand(el,type){
+  var body=type==='group'?el.closest('.pt-group').querySelector('.pt-group-body'):el.closest('.pt-page').querySelector('.pt-page-body');
+  if(!body)return;
+  body.classList.toggle('closed');el.classList.toggle('closed');
+}
+function ptGroupToggle(el,gid){
+  var group=el.closest('.pt-group'),items=group.querySelectorAll('.pt-page-head .pck');
+  var turn=!el.classList.contains('on');
+  el.classList.toggle('on',turn);el.classList.remove('partial');
+  for(var i=0;i<items.length;i++){items[i].classList.toggle('on',turn);if(!turn)items[i].classList.remove('partial');}
+  var chips=group.querySelectorAll('.pt-btns .chip');
+  for(var j=0;j<chips.length;j++)chips[j].classList.toggle('on',turn);
+}
+function ptPageToggle(el,gid){
+  var turn=!el.classList.contains('on');
+  el.classList.toggle('on',turn);
+  var page=el.getAttribute('data-page'),wrap=el.closest('.pt-page'),chips=wrap.querySelectorAll('.pt-btns .chip');
+  for(var i=0;i<chips.length;i++)chips[i].classList.toggle('on',turn);
+  var group=el.closest('.pt-group'),items=group.querySelectorAll('.pt-page-head .pck'),g=group.querySelector('.pt-group-head .pck'),all=true,any=false;
+  for(var j=0;j<items.length;j++){if(items[j].classList.contains('on'))any=true;else all=false;}
+  g.classList.toggle('on',all);g.classList.toggle('partial',any&&!all);
 }
 function ptBtn(el){
   el.classList.toggle('on');
