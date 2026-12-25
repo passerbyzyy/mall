@@ -176,6 +176,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .cp-card .cp-info p{font-size:11px;color:var(--t3);margin-top:4px;line-height:1.6}
 .cp-claim{flex:none;font-size:12px;font-weight:600;border:none;border-radius:15px;padding:6px 14px;background:var(--red);color:#fff;cursor:pointer}
 .cp-claim.got{background:#f2f3f5;color:var(--t3);cursor:default}
+.cp-claim.sold{background:#f2f3f5;color:var(--t3);cursor:default}
 /* 店铺卡 / 参数 / 详情 */
 .pv-store{display:flex;align-items:center;gap:10px}
 .pv-store-logo{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#ff7a45,#e8340c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex:none}
@@ -221,6 +222,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .sh-fcp .f p{font-size:10px;color:var(--t3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sh-fcp .fbtn{flex:none;background:var(--red);color:#fff;font-size:12px;font-weight:500;border-radius:15px;padding:6px 14px;cursor:pointer}
 .sh-fcp .fbtn.got{background:#e3e5e8;color:var(--t3);cursor:default}
+.sh-fcp .fbtn.sold{background:#e3e5e8;color:var(--t3);cursor:default}
 .pv-ico{font-size:10px;color:var(--t2);text-align:center;flex:none;width:40px;cursor:pointer;position:relative}
 .pv-ico b{display:block;font-size:18px;margin-bottom:1px;line-height:1}
 .pv-ico .cart-badge{position:absolute;top:-6px;right:2px;min-width:15px;height:15px;border-radius:8px;background:var(--red);color:#fff;font-size:9px;line-height:15px;text-align:center;padding:0 3px;font-weight:600}
@@ -555,6 +557,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .rp-c.got .f,.rp-c.got .in{opacity:.45}
 .rp-btn{flex:none;font-size:11px;color:#fff;background:linear-gradient(90deg,#ff7a45,#e1251b);border-radius:999px;padding:5px 13px;cursor:pointer}
 .rp-btn.got{background:var(--bg2);color:var(--t3);cursor:default}
+.rp-btn.sold{background:var(--bg2);color:var(--t3);cursor:default}
 /* 搜索页 tab + 热门搜索（横向滚动） */
 .hs-tabs{display:flex;gap:16px;background:#fff;padding:0 14px;border-bottom:1px solid var(--line)}
 .hs-tabs span{font-size:13px;color:var(--t2);padding:9px 0;cursor:pointer;position:relative}
@@ -1555,7 +1558,9 @@ var COUPONS=[
   {id:'c2',type:'商品立减券',face:'10',cond:'下单立减（无门槛）',days:'领取后 7 天内可用',limit:'每人限领 1 张',end:'2026-12-25 23:59 截止领取',got:false,short:'立减10',goods:true,mk:'大衣',chan:'店铺页「领券中心」banner · 商品详情页领券入口同步展示',wname:'羊毛大衣专享立减10券'},
   {id:'c3',type:'店铺满减券',face:'15',cond:'下单立减（无门槛）',days:'领取后 7 天内可用',limit:'每人限领 1 张',end:'2026-12-22 23:59 截止领取',got:false,short:'立减15',chan:'商品详情页领券入口 · 店铺页「领券中心」banner',wname:'优品生活立减15券'},
   {id:'c4',type:'店铺满减券',face:'30',cond:'满 500 元可用',days:'领取后 7 天内可用',limit:'每人限领 1 张',end:'2026-12-28 23:59 截止领取',got:false,short:'满500减30',goods:true,mk:'大衣',chan:'商品详情页领券入口 · 店铺页「领券中心」banner',wname:'优品生活满500减30券'},
-  {id:'c5',type:'店铺满减券',face:'20',cond:'下单立减（无门槛）',days:'领取后 7 天内可用',limit:'每人限领 1 张',end:'2026-12-30 23:59 截止领取',got:false,short:'立减20',goods:true,mk:'大衣',chan:'商品详情页领券入口 · 店铺页「领券中心」banner',wname:'优品生活立减20券'}
+  {id:'c5',type:'店铺满减券',face:'20',cond:'下单立减（无门槛）',days:'领取后 7 天内可用',limit:'每人限领 1 张',end:'2026-12-30 23:59 截止领取',got:false,short:'立减20',goods:true,mk:'大衣',chan:'商品详情页领券入口 · 店铺页「领券中心」banner',wname:'优品生活立减20券'},
+  /* 限量券已被领光（sold=true）：活动不结束、仍在领券中心正常展示，按钮置灰「已抢光」不可领取；商家增加发放张数后恢复可领 */
+  {id:'c6',type:'店铺满减券',face:'25',cond:'满 150 元可用',days:'领取后 7 天内可用',limit:'每人限领 1 张',end:'2026-12-31 23:59 截止领取',got:false,sold:true,short:'满150减25',chan:'商品详情页领券入口 · 店铺页「领券中心」banner',wname:'优品生活满150减25券'}
 ];
 var cartCount=2;
 /* 购物车（门店分组演示：优品生活旗舰店 + 优选家居专营店两家门店有效商品，便于演示多门店同时结算；
@@ -1631,7 +1636,7 @@ var ORDERS=[
   {id:'2026111700002',st:'已关闭',shop:'优品生活旗舰店',
    items:[{ic:'tshirt',n:'纯棉圆领 T 恤',spec:'白色 · L x2',p:'89.00',q:2,off:'已下架'}],
    sub:'178.00',freight:'0.00',coupon:null,pay:'178.00',payWay:'微信支付',time:'2026-11-17 14:22',
-   close:'全额退款成功（仅退款），钱款已原路退回，订单自动关闭',
+   close:'全额退款成功，钱款已原路退回，订单已关闭',
    addr:ADDR_BUYER},
   /* —— 售后环节全景样例的关联订单（每笔售后单 oid 对应一笔订单；售后/退款 tab 按「类型 · 环节」逐一展示） —— */
   {id:'2026101400021',st:'已完成',shop:'优品生活旗舰店',
@@ -1668,7 +1673,7 @@ var ORDERS=[
   {id:'2026111200029',st:'已关闭',shop:'优品生活旗舰店',
    items:[{ic:'cake',n:'大豆蜡香薰蜡烛',spec:'白茶味 x1',p:'49.00',q:1}],
    sub:'49.00',freight:'0.00',coupon:null,pay:'49.00',payWay:'微信支付',time:'2026-11-12 15:33',
-   close:'全额退款成功（退货退款），钱款已原路退回，订单自动关闭',
+   close:'全额退款成功，钱款已原路退回，订单已关闭',
    addr:ADDR_BUYER},
   {id:'2026112100055',st:'待收货',shop:'优品生活旗舰店',
    items:[{ic:'hotpot',n:'儿童保温饭盒 不锈钢',spec:'粉色 x1',p:'79.00',q:1}],
@@ -1935,7 +1940,7 @@ var HOME_REDPACK=[
   {id:'hp2',face:'30',cond:'满 299 元可用',shop:'优品数码专营店',type:'店铺满减券',goods:false,ssort:2,sjoin:'2024-08-20'},
   {id:'hp3',face:'20',cond:'',shop:'时光钟表专卖店',type:'商品立减券',goods:true,mk:'手表',ssort:4,sjoin:'2025-01-06'},
   {id:'hp4',face:'15',cond:'满 99 元可用',shop:'优选家居专营店',type:'店铺满减券',goods:false,ssort:3,sjoin:'2024-11-15'},
-  {id:'hp5',face:'10',cond:'',shop:'优品生活旗舰店',type:'商品立减券',goods:true,mk:'保温杯',ssort:1,sjoin:'2024-03-12'}
+  {id:'hp5',face:'10',cond:'',shop:'优品生活旗舰店',type:'商品立减券',goods:true,mk:'保温杯',ssort:1,sjoin:'2024-03-12',sold:true}
 ];
 /* 专区（后台配置）：首页 2 列卡片（第 1 个专区占左列，其余排右列）
    color/bg=卡片主题色（标题 + 头部渐变）；sub=标题旁徽章；show=首页展示商品数；cta=商品下按钮文案（可选）
@@ -2071,7 +2076,7 @@ var NOTES={
   ],
   redpack:[
     {t:'页面定位',g:'规则',p:'<b>首页「全场红包福利」的二级页</b>（首页领券中心）：汇总<b>全站门店可领券</b>，<b>仅店铺满减券与商品立减券，不含店铺关注券</b>；关注券只在店铺主页关注链路发放，避免同一张券出现两个领取入口。'},
-    {t:'分组与领取',g:'交互',p:'<b>按门店分组</b>展示（门店行右侧「进店」直达店铺主页），每张券展示<b>面额 + 券类型标签 + 门槛 + 有效期</b>，指定商品券带「限指定商品」标识；<b>券有数量上限、领完即止</b>（领完的券不再展示），领取后按钮变「已领取」置灰<b>（限领数量大于 1 时，可一直领到上限后再展示「已领取」）</b>，同时写入卡券包并提示；<b>已领完 / 活动结束时整块不展示</b>。<b>门店排序与精选商家排序一致；商家没有上架券则不展示对应商家</b>。'},
+    {t:'分组与领取',g:'交互',p:'<b>按门店分组</b>展示（门店行右侧「进店」直达店铺主页），每张券展示<b>面额 + 券类型标签 + 门槛 + 有效期</b>，指定商品券带「限指定商品」标识；<b>券有数量上限</b>，<b>领完后活动不结束、该券仍正常展示</b>，按钮置灰为「已抢光」不可领取（商家增加发放张数后恢复可领）；领取后按钮变「已领取」置灰<b>（限领数量大于 1 时，可一直领到上限后再展示「已领取」）</b>，同时写入卡券包并提示；<b>活动结束时整块不展示</b>（进行中但已抢光的券仍保留展示）。<b>门店排序与精选商家排序一致；商家没有上架券则不展示对应商家</b>。'},
     {t:'为什么用二级页而不是半屏弹窗',g:'说明',p:'全站券数量多且需按门店分组、展示门槛与适用范围，<b>半屏弹窗承载不下</b>；且弹窗每次进首页强制弹出会打断浏览，<b>首页只用一张横幅展示 4 张券的面额摘要</b>，点击进本页完整领取，浏览与领取解耦。'}
   ],
   /* 首页运营弹窗注释：仅在对应弹窗打开期间展示（navAdPop / navAdPopShop / navBjPop / #home-ad / #home-bj），关闭弹窗恢复 home 注释 */
@@ -2116,7 +2121,7 @@ var NOTES={
   ],
   coupons:[
     {t:'券卡展示与使用（类型 + 面额 + 门槛 + 适用范围 + 状态）',g:'规则',p:'<b>① 券名称不展示</b>：名称为商家后台自拟、仅商家查看，C端一律按<b>「券类型标签 + 面额 + 门槛 + 适用范围」结构化展示</b>，信息区首行为红色券类型标签（店铺满减券 / 商品立减券），<b>指定商品券追加「限指定商品」标识</b>，其下依次为适用门店（可点击进店铺主页）→ 有效期 → 使用说明；<b>② 面额区</b>：展示 ¥面额 + 门槛文案（按券配置），满减券显示「满 N 元可用」，<b>无门槛立减券不展示门槛文案</b>，口径与选券弹窗、订单金额明细统一；<b>③ 状态着色</b>：未使用券红色面额区 +「立即使用」，已使用 / 已过期 / 已失效整卡灰化、面额区变灰并加盖斜置状态水印章，已过期门店券保留「到期未核销自动原路退款」说明；<b>④ 立即使用跳转</b>：全场券直接进店铺主页，<b>指定商品券进「券可用商品」二级页</b>——页顶券信息卡（面额 / 券类型 +「限指定商品」/ 门店 / 有效期 / 使用说明，不展示券名），下方瀑布流仅展示该券可用商品，点击进详情正常下单用券；<b>不在店铺主页做筛选或隐藏装修模块</b>（店铺主页是商家装修门面，独立列表页为主流做法）。'},
-    {t:'领取入口与分流（领券中心 / 关注券）',g:'规则',p:'<b>① 领券中心</b>：可领券统一在「领券中心」弹窗领取，券卡展示面额、门槛 / 适用范围、使用天数、每人限领、<b>领取截止时间（精确到年月日 时:分）</b>，<b>不展示领取渠道</b>；入口共两处——<b>商品详情页领券入口</b>（价格行下方领券条）与<b>店铺页「领券中心」banner</b>，<b>卡券包页不放领券入口</b>（本页只管理已领的券），领取后到账「未使用」列表；<b>② 分流规则</b>：店铺满减券＝商品详情页领券入口 + 店铺页 banner，商品立减券＝店铺页 banner + 商品详情页领券入口同步展示可快捷领取，已结束 / 已停用券不展示；<b>③ 店铺关注券</b>：<b>不在领券中心展示</b>，仅在店铺页「关注券」入口领取——未关注点「关注领取」先引导关注、关注成功后券到账，已关注直接「领取」，已领取按钮置灰；<b>每活动每人限领 1 张（不开放配置）</b>、限量领完即止、限领按「用户 × 活动」去重（跨活动可再领）、<b>已领券不因取关回收</b>，有效期口径「领取后 N 天内可用」，到账后券类型标签为「店铺关注券」。'},
+    {t:'领取入口与分流（领券中心 / 关注券）',g:'规则',p:'<b>① 领券中心</b>：可领券统一在「领券中心」弹窗领取，券卡展示面额、门槛 / 适用范围、使用天数、每人限领、<b>领取截止时间（精确到年月日 时:分）</b>，<b>不展示领取渠道</b>；入口共两处——<b>商品详情页领券入口</b>（价格行下方领券条）与<b>店铺页「领券中心」banner</b>，<b>卡券包页不放领券入口</b>（本页只管理已领的券），领取后到账「未使用」列表；<b>② 分流规则</b>：店铺满减券＝商品详情页领券入口 + 店铺页 banner，商品立减券＝店铺页 banner + 商品详情页领券入口同步展示可快捷领取，已结束 / 已停用券不展示，<b>限量券被领光后仍在领券中心正常展示、按钮置灰为「已抢光」（商家增加发放张数后恢复可领）</b>；<b>③ 店铺关注券</b>：<b>不在领券中心展示</b>，仅在店铺页「关注券」入口领取——未关注点「关注领取」先引导关注、关注成功后券到账，已关注直接「领取」，已领取按钮置灰；<b>每活动每人限领 1 张（不开放配置）</b>、限量领完后活动不结束、按钮置灰展示「已抢光」（商家增加发放张数后可继续领取）、限领按「用户 × 活动」去重（跨活动可再领）、<b>已领券不因取关回收</b>，有效期口径「领取后 N 天内可用」，到账后券类型标签为「店铺关注券」。'},
     {t:'演示数据',g:'说明',p:'10 张券覆盖类型组合：未使用 7 张（店铺满减券：有门槛+全店「满100减20」/ 无门槛+全店「立减15」/ 有门槛+指定商品「满500减30」/ 无门槛+指定商品「立减20」；商品立减券：无门槛+指定商品「立减50」；店铺关注券「立减5」；另有优选家居「满99减5」）、已使用 1 张、已过期 1 张、已失效 1 张，均为实物电商券。#coupon-goods 可直达券可用商品二级页，#ccSheet 直达领券中心（可领券含满减券类型组合）。'}
   ],
   'coupon-goods':[
@@ -2126,7 +2131,7 @@ var NOTES={
   ],
   shop:[
     {t:'店铺头',g:'规则',p:'店铺头像 + 店铺名（暂停营业时店名旁加<b>红色「暂停营业」标签</b>）+ <b>在售商品数 · 粉丝数</b> + <b>关注按钮</b> + 店内搜索按钮；下方瀑布流展示本店全部在售商品。'},
-    {t:'领券入口（关注券 + 领券中心 banner）',g:'交互',p:'<b>① 关注按钮</b>：点击「关注」成为店铺粉丝（粉丝数联动），<b>关注本身不自动发券</b>；<b>② 关注券入口卡</b>（对应后台「场景设计：店铺页关注券入口」）：未关注点「关注领取」先引导关注、关注成功后券到账，已关注直接「领取」到账，已领取按钮置灰「已领取」；规则为领取后 N 天内可用、<b>每活动每人限领 1 张（不开放配置）</b>、限量发放领完即止、限领按「用户 × 活动」去重（跨活动可再领）、<b>已领券不因取关回收</b>；<b>③ 领券中心 banner</b>（关注券卡下方）：由门店后台自动驱动——店铺开启店铺满减券 / 商品立减券活动后 banner 自动展示，副标实时汇总本店可领券（如「满200减30 · 立减10」），两类券均未开启或已全部结束则<b>不渲染该入口</b>，券领完后副标改为「已领取全部可用优惠券，可在卡券包查看」；<b>后台若上传了领券中心 banner 图，则优先直接渲染该 banner 图</b>（未上传时才走上述自动驱动逻辑）；<b>④ 两类券分开领取</b>：关注券仅在上方「关注券」入口领取、<b>不在领券中心展示</b>，领券中心仅展示店铺满减券 / 商品立减券，点击打开领券中心弹窗领取、到账卡券包「未使用」。'},
+    {t:'领券入口（关注券 + 领券中心 banner）',g:'交互',p:'<b>① 关注按钮</b>：点击「关注」成为店铺粉丝（粉丝数联动），<b>关注本身不自动发券</b>；<b>② 关注券入口卡</b>（对应后台「场景设计：店铺页关注券入口」）：未关注点「关注领取」先引导关注、关注成功后券到账，已关注直接「领取」到账，已领取按钮置灰「已领取」；规则为领取后 N 天内可用、<b>每活动每人限领 1 张（不开放配置）</b>、限量发放领完后活动不结束、按钮置灰展示「已抢光」（商家增加发放张数后可继续领取）、限领按「用户 × 活动」去重（跨活动可再领）、<b>已领券不因取关回收</b>；<b>③ 领券中心 banner</b>（关注券卡下方）：由门店后台自动驱动——店铺开启店铺满减券 / 商品立减券活动后 banner 自动展示，副标实时汇总本店可领券（如「满200减30 · 立减10」），两类券均未开启或已全部结束则<b>不渲染该入口</b>，用户已领完时副标改为「已领取全部可用优惠券，可在卡券包查看」、券已抢光未领时副标提示「优惠券已抢光，可在卡券包查看已领券」；<b>后台若上传了领券中心 banner 图，则优先直接渲染该 banner 图</b>（未上传时才走上述自动驱动逻辑）；<b>④ 两类券分开领取</b>：关注券仅在上方「关注券」入口领取、<b>不在领券中心展示</b>，领券中心仅展示店铺满减券 / 商品立减券，点击打开领券中心弹窗领取、到账卡券包「未使用」。'},
     {t:'门店暂停营业态',g:'规则',p:'门店后台将店铺置为「暂停营业」后：店名旁展示<b>红色「暂停营业」标签</b> + 页顶红色提示条<b>「门店暂停营业中，恢复营业前暂无法下单，可继续浏览商品」</b>；商品仍可浏览，点击商品（热卖 / 瀑布流均可）进详情后<b>详情页顶部同步展示暂停营业提示、底部加入购物车 / 立即购买置灰不可点</b>（可看不可买）；返回店铺恢复正常浏览。演示入口：左侧导航<b>「店铺主页 → 暂停营业（演示）」</b>，或 #shop-closed / #goods-closed 直达。'},
     {t:'装修模块',g:'交互',p:'<b>热卖商品</b>＝商家后台勾选的商品横滑卡，<b>仅展示在售（已上架）商品</b>，点击进商品详情；<b>轮播图 / 横图 1 / 横图 2</b>＝全宽图位，点击跳转活动页或商品详情；<b>瀑布流</b>＝本店在售商品两列卡片（价格 / 已售；店内商品不重复展示门店行），<b>商品卡只展示品牌标签与商品级发货地，不展示正品保障 / 极速发货等店铺级服务标签</b>。'},
     {t:'跳转',g:'交互',p:'<b>左上角返回按进入路径回上一页</b>（导航历史栈，无来路时回首页）；热卖 / 瀑布流商品卡 → 商品详情；搜索 → 店内搜索（演示提示）。店铺主页始终按商家装修完整展示，<b>券可用商品不在本页筛选</b>，由「券可用商品」二级页承接（见优惠券页注释）。'}
@@ -2134,7 +2139,7 @@ var NOTES={
   goods:[
     {t:'图集与视频',g:'交互',p:'轮播首位为商品视频，带播放按钮与时长徽标；其余为商品图。支持左右箭头切换与圆点指示，点击视频位播放商品视频。'},
     {t:'价格与划线价',g:'规则',p:'价格行展示<b>销售价 + 划线价</b>：市场价大于销售价时展示划线价，否则不展示；右侧展示「已售」数量。服务标签固定为<b>正品保障 / 极速发货</b>。'},
-    {t:'领券入口（领券中心弹窗）',g:'交互',p:'价格行下方为领券入口条，汇总展示可领券的面额与门槛，点击打开<b>「领券中心」弹窗</b>：券卡展示<b>面额、门槛 / 适用范围、使用天数、每人限领、领取截止时间（精确到年月日 时:分，不展示领取渠道）</b>，点击「领取」即时到账卡券包「未使用」、按钮变「已领取」；<b>本入口承接店铺满减券与商品立减券</b>（商品立减券在此同步展示可快捷领取），已结束与已停用券不展示；<b>关注券不在此领取</b>，在店铺页「关注券」入口领取。'},
+    {t:'领券入口（领券中心弹窗）',g:'交互',p:'价格行下方为领券入口条，汇总展示可领券的面额与门槛，点击打开<b>「领券中心」弹窗</b>：券卡展示<b>面额、门槛 / 适用范围、使用天数、每人限领、领取截止时间（精确到年月日 时:分，不展示领取渠道）</b>，点击「领取」即时到账卡券包「未使用」、按钮变「已领取」；<b>本入口承接店铺满减券与商品立减券</b>（商品立减券在此同步展示可快捷领取），已结束与已停用券不展示；<b>限量券被领光后仍正常展示</b>，按钮置灰为「已抢光」不可点击（商家增加发放张数后恢复可领）；<b>关注券不在此领取</b>，在店铺页「关注券」入口领取。'},
     {t:'品牌行（标题区主展示位）',g:'规则',p:'价格行下方、商品名称上方展示<b>品牌行：中文品牌名（加粗小字）+ 英文名（灰色小字、中英对照一行）</b>——品牌是信任锚点与购买决策因素，放标题区曝光最高（京东 / 天猫同惯例，标题上方品牌小字）。来源为商家创建商品时选择 / 填写的品牌（中文名 + 英文名）；<b>未选品牌不展示该行</b>。不采用标题内嵌「【品牌】」写法（挤占标题字数且杂乱）。'},
     {t:'店铺卡与商品参数',g:'规则',p:'店铺卡展示店铺名与<b>在售商品数 · 粉丝数</b>，点「进店」进店铺主页。商品参数<b>首行展示「发货地」</b>——来源为<b>商家创建商品时填写的发货地字段</b>（省 + 市，随商品信息下发 C端展示，买家据此判断发货省份与到货时效预期）；<b>品牌行展示「中文名 + 英文名」对照值</b>（发布时选择了品牌才展示）与逐行属性，值留空展示「—」。'},
     {t:'SKU 规格选择',g:'交互',p:'点击「加入购物车 / 立即购买」拉起规格弹窗：<b>颜色 / 尺码单选</b>，未选完整点击「确定」拦截提示；数量步进 1 起、上限为库存；金额随规格与数量联动。<b>「立即购买」确认后直接进入确认订单（结算）页</b>（与购物车结算共用下单链路，运费按店铺模板计算）；「加入购物车」确认后角标 +1。<b>库存不足的规格 chip 置灰并带「缺货」小标</b>，点击提示「该规格库存不足，请选择其他规格」，不可选中。'},
@@ -2156,6 +2161,7 @@ var NOTES={
   'order-detail':[
     {t:'修改收货地址（仅待支付）',g:'交互',p:'<b>「修改地址」入口仅在待支付订单的收货地址卡展示</b>（卡片标题行右侧红色文字链），点击提示「<b>收货地址沿用当前的</b>」（与确认订单页地址卡同口径，收货地址管理不在本期原型范围）。支付后（待发货起）<b>不展示该入口</b>——已进入履约流程，如需变更联系商家 / 客服协商。<b>改地址后运费按新地址重新计算，应付金额同步更新；订单此时未支付，按新金额支付即可，不涉及退款或补缴</b>。'},
     {t:'状态卡',g:'规则',p:'红底渐变卡展示当前状态与一句进展说明；<b>待支付状态卡展示秒级支付倒计时</b>（与订单列表「待支付」卡同一进度，30 分钟支付窗口），文案注明超时未支付订单自动关闭；<b>已关闭订单为灰底</b>，并在金额区下以灰色提示条标注关闭原因（超时未支付 / 买家取消 / 全额退款成功等）。'},
+    {t:'订单关闭（关闭原因口径）',g:'规则',p:'已关闭订单金额区下灰色提示条「关闭原因：…」统一为三条文案：<b>① 超时未支付</b>：「订单超时未支付，已自动关闭」；<b>② 买家取消（待支付 / 待发货统一）</b>：「您主动取消了订单，订单已关闭」——不区分未扣款 / 已扣款两个变体，资金状态属后台口径，退款承诺保留在取消订单二次确认弹窗；<b>③ 售后仅退款 / 退货退款（订单全部退款完成）</b>：「全额退款成功，钱款已原路退回，订单已关闭」——不区分仅退款 / 退货退款类型，类型明细回售后详情查看。'},
     {t:'物流信息（按包裹）',g:'交互',p:'已发货订单按包裹逐块展示<b>「包裹 N · 物流公司 · 运单号」</b>，运单号点击复制；单包裹展示「物流公司 / 运单号」两行样式；一笔订单最多 5 个包裹分开发货。'},
     {t:'店铺信息（商品清单卡顶店铺行）',g:'交互',p:'商品清单卡顶部展示<b>店铺行（店铺名 + 「进店 ›」）</b>，点击进店铺主页——与购物车点击门店名同口径；多商品订单共用一个店铺行（按门店拆单后每笔订单仅属一家门店）。'},
     {t:'金额明细',g:'规则',p:'商品小计（<b>带「共 N 件」</b>）/ 运费 / <b>其他优惠行（助力砍价订单展示，位于运费与实付款之间，绿色负数，括注下单时的活动名快照，活动后续改名不影响已下单展示）</b>/ <b>优惠券抵扣（用券订单展示，绿色负数，括注券名快照）</b>/ 实付款（红色加粗）。券名取下单用券快照，券后续改名 / 删除不影响已下单展示。'},
@@ -2329,10 +2335,12 @@ function renderPvAttrs(){
 }
 function cpShort(c){return c.short||((c.type==='店铺满减券'?'满100减':'立减')+c.face)}
 function updateCpBar(){
-  var left=COUPONS.filter(function(c){return !c.got});
+  /* 可领券汇总：已抢光的券不列入可领摘要（仍在领券中心内正常展示、按钮置灰「已抢光」） */
+  var left=COUPONS.filter(function(c){return !c.got&&!c.sold});
+  var soldOnly=!left.length&&COUPONS.some(function(c){return !c.got&&c.sold});
   $('cpBarTxt').innerHTML=left.length
     ? '领券 <b>'+left.map(cpShort).join(' · ')+'</b>'
-    : '已领取全部可用优惠券，可在「卡券包」查看';
+    : (soldOnly?'优惠券已抢光，可在「卡券包」查看已领券':'已领取全部可用优惠券，可在「卡券包」查看');
 }
 function openCpSheet(){renderCpSheet();$('cpMask').classList.add('show')}
 /* 领券中心弹窗（共用：商品详情页领券入口 / 店铺页「领券中心」banner）
@@ -2341,12 +2349,12 @@ function renderCpSheet(){
   $('cpSheetList').innerHTML=COUPONS.map(function(c){
     return '<div class="cp-card"><div class="cp-face"><div class="f"><small>¥</small>'+c.face+'</div><div class="c">'+cpShort(c)+'</div></div>'
       +'<div class="cp-info"><h5>'+c.type+(c.goods?' · 限指定商品':'')+'</h5><p>'+c.cond+'<br>'+c.days+' · '+c.limit+'<br>'+c.end+'</p></div>'
-      +(c.got?'<button class="cp-claim got">已领取</button>':'<button class="cp-claim" onclick="claimCoupon(\''+c.id+'\')">领取</button>')+'</div>';
+      +(c.got?'<button class="cp-claim got">已领取</button>':(c.sold?'<button class="cp-claim sold" disabled>已抢光</button>':'<button class="cp-claim" onclick="claimCoupon(\''+c.id+'\')">领取</button>'))+'</div>';
   }).join('');
 }
 function claimCoupon(id){
   var gotOne=null;
-  COUPONS.forEach(function(c){if(c.id===id&&!c.got){c.got=true;gotOne=c}});
+  COUPONS.forEach(function(c){if(c.id===id&&!c.got&&!c.sold){c.got=true;gotOne=c}});
   if(gotOne){
     var dup=false;
     for(var i=0;i<WALLET_COUPONS.length;i++)if(WALLET_COUPONS[i].id==='cc'+id)dup=true;
@@ -2601,7 +2609,7 @@ function cancelOrder(id){
   var o=findOrder(id);if(!o)return;
   var wasUnpaid=o.st==='待支付';
   openConfirm('取消订单',wasUnpaid?'订单尚未支付，取消后订单将关闭。':'取消后订单将关闭，已支付款项将原路退回，预计 1-3 个工作日内到账，具体以支付渠道为准。','确认取消',function(){
-    o.st='已关闭';o.close=wasUnpaid?'买家取消订单（未扣款），订单自动关闭':'买家取消订单，退款已原路退回，订单自动关闭';
+    o.st='已关闭';o.close='您主动取消了订单，订单已关闭';
     if(curPage==='order-detail'&&curOdId===id)renderOrderDetail();else renderOrders();
     toast('订单已关闭'+(wasUnpaid?'':'，退款已原路退回'));
   });
@@ -3270,7 +3278,7 @@ function renderRedpack(){
       return '<div class="rp-c'+(c.got?' got':'')+'"><div class="f"><small>¥</small>'+c.face+'</div>'
         +'<div class="in"><h5><span class="cp-tag">'+c.type+'</span>'+(c.goods?'<span class="cp-goods">限指定商品</span>':'')+'</h5>'
         +'<p>'+(c.cond||'无门槛')+' · 领取后 7 天内可用</p></div>'
-        +(c.got?'<span class="rp-btn got">已领取</span>':'<span class="rp-btn" onclick="claimHomeCp(\''+c.id+'\')">领取</span>')+'</div>';
+        +(c.got?'<span class="rp-btn got">已领取</span>':(c.sold?'<span class="rp-btn sold">已抢光</span>':'<span class="rp-btn" onclick="claimHomeCp(\''+c.id+'\')">领取</span>'))+'</div>';
     }).join('');
     h+='</div>';
   });
@@ -3280,7 +3288,7 @@ function renderRedpack(){
 function claimHomeCp(id){
   var c=null;
   for(var i=0;i<HOME_REDPACK.length;i++)if(HOME_REDPACK[i].id===id)c=HOME_REDPACK[i];
-  if(!c||c.got)return;
+  if(!c||c.got||c.sold)return;
   c.got=true;
   /* 领取后写入卡券包：C端券卡不展示商家券名，按「类型 + 面额 + 门槛 + 适用范围」结构化展示 */
   WALLET_COUPONS.unshift({id:'h'+c.id,st:'未使用',name:c.shop+c.type,type:c.type,face:c.face,cond:c.cond,goods:!!c.goods,mk:c.mk||'',shop:c.shop,days:'有效期至 2026-12-31 23:59',note:c.goods?'限指定商品使用':'本店全场通用'});
@@ -3337,17 +3345,18 @@ function renderShop(){
   if(f){
     fc.style.display='';
     fc.innerHTML='<div class="f"><b>关注券</b><h5>立减 ¥'+f.face+'（无门槛）</h5><p>'+f.act+' · 领取后 '+f.days+' 天内可用</p></div>'
-      +(f.claimed?'<span class="fbtn got">已领取</span>':'<span class="fbtn" onclick="claimFollowCp()">'+(SHOP.follow?'领取':'关注领取')+'</span>');
+      +(f.claimed?'<span class="fbtn got">已领取</span>':(f.sold?'<span class="fbtn sold">已抢光</span>':'<span class="fbtn" onclick="claimFollowCp()">'+(SHOP.follow?'领取':'关注领取')+'</span>'));
   }else fc.style.display='none';
   /* 领券中心 banner：门店后台开启店铺满减券 / 商品立减券后自动展示；
      副标实时汇总本店可领券，领完后引导回卡券包查看 */
   var cc=$('shCc');
   if(SHOP.cc&&SHOP.cc.on){
     cc.style.display='';
-    var left=COUPONS.filter(function(c){return !c.got});
+    var left=COUPONS.filter(function(c){return !c.got&&!c.sold});
+    var soldOnly=!left.length&&COUPONS.some(function(c){return !c.got&&c.sold});
     $('shCcSub').textContent=left.length
       ? left.map(cpShort).join(' · ')+' · 领取后到账卡券包'
-      : '已领取全部可用优惠券，可在卡券包查看';
+      : (soldOnly?'优惠券已抢光，可在卡券包查看已领券':'已领取全部可用优惠券，可在卡券包查看');
   }else cc.style.display='none';
   $('shHot').innerHTML=SHOP.hot.map(function(g){
     return '<div class="hi" onclick="go(\'goods\')"><div class="th"><i data-ic="'+g.ic+'"></i></div><h5>'+g.n+'</h5><p>¥'+g.p+'</p></div>';
@@ -3357,7 +3366,7 @@ function renderShop(){
 }
 /* 关注券入口领取：未关注先引导关注（关注成功后券到账），已关注直接领取；限领按「用户 × 活动」去重 */
 function claimFollowCp(){
-  var f=SHOP.fCoupon;if(!f||f.claimed)return;
+  var f=SHOP.fCoupon;if(!f||f.claimed||f.sold)return;
   if(!SHOP.follow){
     SHOP.follow=true;
     f.claimed=true;
