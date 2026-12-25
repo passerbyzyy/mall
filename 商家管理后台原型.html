@@ -352,7 +352,13 @@ textarea.in{width:100%;height:64px;resize:none}
 .pt-exp{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;color:var(--t3);cursor:pointer;font-size:13px;transition:transform .15s ease;user-select:none}
 .pt-exp.closed{transform:rotate(-90deg)}
 .pt-group-body{padding:8px 8px 2px}
-.pt-group-body.closed,.pt-page-body.closed{display:none}
+.pt-group-body.closed,.pt-sub-body.closed,.pt-page-body.closed{display:none}
+.pt-sub{border:1px dashed #c9d5e6;border-radius:8px;margin-bottom:6px;background:#fbfcfe;overflow:hidden}
+.pt-sub-head{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#f6f8fc;border-bottom:1px solid var(--line)}
+.pt-sub-head .pck{flex:1;border:none;background:none;padding:0;color:var(--t1);font-weight:600}
+.pt-sub-head .pck.on{background:none;color:var(--pri-d)}
+.pt-sub-head .pck.partial{background:none;color:var(--pri)}
+.pt-sub-body{padding:8px 8px 2px}
 .pt-page{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;background:#fff}
 .pt-page-head{display:flex;align-items:center;gap:4px}
 .pt-page-head .pt-exp{width:16px}
@@ -1108,7 +1114,7 @@ textarea.in{width:100%;height:64px;resize:none}
                     <tr data-st="rejected"><td>冬季新品 8 折券</td><td><span class="pill red">店铺满减券</span></td><td><span class="pill red js-status">审核驳回</span><div class="rej-link" title="该券满 100 减 50，面额接近使用门槛的一半，优惠力度表述涉嫌虚假优惠，请调整面额或门槛后重新提交" onclick="showRej(this)">查看原因</div></td><td>减 ¥50</td><td>全店商品 · 满 100 可用</td><td>12-05 ~ 12-15 · 领取后 7 天内可用</td><td>2026-12-01 09:30</td><td>1 张</td><td>0 / 0</td><td>商品详情页 · 店铺页领券中心</td><td class="op"><a onclick="openCpnForm('edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'cpn')">删除</a></td></tr>
                     <tr data-st="waitpub" data-total="限量 300 张"><td>周一福利满 59 减 10 券</td><td><span class="pill red">店铺满减券</span></td><td><span class="pill orange js-status">待发布</span></td><td>减 ¥10</td><td>全店商品 · 满 59 可用</td><td>12-08 ~ 12-14 · 领取后 7 天内可用 · 限量 300 张</td><td>2026-12-04 15:42</td><td>1 张</td><td>0 / 0</td><td>商品详情页 · 店铺页领券中心</td><td class="op"><a onclick="cpnPublish(this)">发布</a><a onclick="openCpnForm('edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'cpn')">删除</a></td></tr>
                     <tr data-st="upcoming" data-total="限量 500 张"><td>周末专享满 99 减 15 券</td><td><span class="pill red">店铺满减券</span></td><td><span class="pill blue js-status">未开始</span></td><td>减 ¥15</td><td>全店商品 · 满 99 可用</td><td>12-20 ~ 12-28 · 领取后 7 天内可用 · 限量 500 张</td><td>2026-12-06 11:08</td><td>1 张</td><td>0 / 0</td><td>商品详情页 · 店铺页领券中心</td><td class="op"><a onclick="openCpnForm('edit',this)">编辑</a><a class="gray danger" onclick="delRow(this,'cpn')">删除</a><a class="danger" onclick="cpnInvalidate(this)">失效</a></td></tr>
-                    <tr data-st="ongoing"><td>年末满减大促</td><td><span class="pill red">店铺满减券</span></td><td><span class="pill green js-status">进行中</span></td><td>减 ¥30</td><td>全店商品</td><td>11-20 ~ 12-20 · 领取后 7 天内可用</td><td>2026-11-19 16:20</td><td>1 张</td><td>320 / 96</td><td>商品详情页 · 店铺页领券中心</td><td class="op"><a onclick="claimRecords(this)">领取记录</a><a onclick="openCpnForm('edit',this)">编辑</a><a class="danger" onclick="cpnInvalidate(this)">失效</a></td></tr>
+                    <tr data-st="ongoing" data-total="限量 320 张"><td>年末满减大促</td><td><span class="pill red">店铺满减券</span></td><td><span class="pill green js-status">进行中</span> <span class="pill orange">已抢光</span></td><td>减 ¥30</td><td>全店商品</td><td>12-18 ~ 12-31 · 领取后 7 天内可用 · 限量 320 张</td><td>2026-11-19 16:20</td><td>1 张</td><td>320 / 96</td><td>商品详情页 · 店铺页领券中心</td><td class="op"><a onclick="claimRecords(this)">领取记录</a><a onclick="openCpnForm('edit',this)">编辑</a><a class="danger" onclick="cpnInvalidate(this)">失效</a></td></tr>
                     <tr data-st="ended"><td>耳机立减 50</td><td><span class="pill orange">商品立减券</span></td><td><span class="pill gray js-status">已结束</span></td><td>减 ¥50</td><td>指定商品 1 个</td><td>11-01 ~ 11-15 · 领取后 7 天内可用</td><td>2026-10-30 09:42</td><td>1 张</td><td>156 / 88</td><td>商品详情页领券入口</td><td class="op"><a onclick="claimRecords(this)">领取记录</a></td></tr>
                     <tr data-st="ongoing"><td>关注有礼</td><td><span class="pill green">店铺关注券</span></td><td><span class="pill green js-status">进行中</span></td><td>减 ¥5</td><td>全店商品 · 无门槛</td><td>活动 11-10 ~ 12-10 · 领取后 7 天内可用</td><td>2026-11-09 14:08</td><td>1 张</td><td>412 / 205</td><td>店铺页关注券入口</td><td class="op"><a onclick="claimRecords(this)">领取记录</a><a onclick="openCpnForm('edit',this)">编辑</a><a class="danger" onclick="cpnInvalidate(this)">失效</a></td></tr>
                   </tbody>
@@ -1897,7 +1903,7 @@ textarea.in{width:100%;height:64px;resize:none}
         <span class="chip on" data-v="unl" onclick="cpnTotal(this)">不限量</span>
         <span class="chip" data-v="lim" onclick="cpnTotal(this)">限量</span>
         <input class="in" id="cpnTotalAmt" type="number" placeholder="发放张数" style="width:110px;display:none"><span id="cpnTotalUnit" style="display:none"> 张</span>
-        <span class="hint">限量发放时领完自动结束</span>
+        <span class="hint">领完后活动不结束，C 端展示「已抢光」，可编辑调高限量张数继续发放</span>
       </div></div>
     </div>
     <div class="frm" id="cpnScopeBlk">
@@ -2282,14 +2288,14 @@ var NOTES={
   coupon:[
     {t:'券类型',g:'规则',p:'V1 支持 3 类：<b>商品立减券</b>（绑定指定商品、下单无门槛直减）、<b>店铺满减券</b>（满 X 减 Y 全店通用）、<b>店铺关注券</b>（买家在店铺页领取的关注专享券）。三类均为<b>买家主动领取</b>；<b>优惠券不区分门店业务形态</b>：券的适用商品随门店业务展示。<b>券类型仅在新建时选定，编辑不可修改</b>（类型决定门槛、适用范围与领取方式，改类型本质是换一张券）——编辑态三个类型按钮置灰锁定（点击不响应、不弹提示），需更换类型请新建并停用当前券。'},
     {t:'券类型差异化',g:'规则',p:'创建页切换券类型时<b>字段联动锁定</b>：<b>商品立减券</b>——「立减」即<b>无门槛直减，使用门槛锁定「无门槛」</b>（不提供满 X 选项，否则语义变成商品满减券）、适用范围锁定「指定商品」（未选商品不可保存）；<b>店铺关注券</b>——使用门槛锁定「无门槛」、适用范围锁定「全店商品」、时间文案变为「活动开始 / 活动结束」，<b>每人限领锁定 1 张（每活动每人限领 1 张，不开放配置）</b>；三类券有效期口径统一为「<b>领取后 N 天可用</b>」。关注券<b>创建互斥</b>：同一门店同一时间仅允许一个有效关注券活动——存在「待审核 / 审核驳回 / 待发布 / 未开始 / 进行中」的关注券时不可新建，需待其结束后才能创建，<b>保存（提交审核）时拦截</b>，提示「存在未结束的关注券，待其结束后才能创建新的关注券」。'},
-    {t:'关注券领取与限领口径',g:'规则',p:'买家在<b>店铺页「关注券」入口</b>领取。<b>限领按「用户 × 活动」去重：每个活动每人限领 1 张</b>，同一活动不可重复领取；<b>跨活动可再领</b>（老粉在新活动期间可直接领取新券）；<b>已领取的券不因取关回收</b>，按券自身「领取后 N 天」有效期到期自动失效；限量券<b>领完即止</b>。'},
+    {t:'关注券领取与限领口径',g:'规则',p:'买家在<b>店铺页「关注券」入口</b>领取。<b>限领按「用户 × 活动」去重：每个活动每人限领 1 张</b>，同一活动不可重复领取；<b>跨活动可再领</b>（老粉在新活动期间可直接领取新券）；<b>已领取的券不因取关回收</b>，按券自身「领取后 N 天」有效期到期自动失效；限量券<b>领完后活动不结束、入口保留</b>，按钮置灰展示「已抢光」，商家调高限量张数后可继续领取。'},
     {t:'表单形态（后台适配）',g:'交互',p:'新建 / 编辑优惠券与商品、砍价、广告、运费模板<b>统一为右侧半屏抽屉</b>（非居中弹窗），底部统一<b>「取消 / 保存」</b>操作栏；编辑时标题携带对象名称（如「编辑优惠券：年末满减大促」）；抽屉内的二级选择（选商品 / 类目 / SKU）仍为弹窗，不离开当前编辑上下文。'},
-    {t:'新建表单字段',g:'表单',p:'券名称 ≤20 字；券面额必填且大于 0，<b>满减券面额不得大于门槛金额</b>（满 50 减 60 拦截保存）；使用门槛<b>配置式二选一</b>（无门槛默认 / 满 X 元可用）；<b>领取开始 / 领取结束</b>两个独立时间字段必填（开始分钟固定 :00、结束分钟固定 :59，结束不得早于开始）；<b>有效期行</b>：label「领取后」+ 天数输入框 +「天可用，到期自动失效」（三类券口径统一），N 必填正整数；每人限领默认 1 张（<b>关注券锁定 1 张</b>）；<b>发放总量二选一：不限量（默认）/ 限量 N 张</b>——限量须填发放张数，<b>领完自动结束</b>。'},
+    {t:'新建表单字段',g:'表单',p:'券名称 ≤20 字；券面额必填且大于 0，<b>满减券面额不得大于门槛金额</b>（满 50 减 60 拦截保存）；使用门槛<b>配置式二选一</b>（无门槛默认 / 满 X 元可用）；<b>领取开始 / 领取结束</b>两个独立时间字段必填（开始分钟固定 :00、结束分钟固定 :59，结束不得早于开始）；<b>有效期行</b>：label「领取后」+ 天数输入框 +「天可用，到期自动失效」（三类券口径统一），N 必填正整数；每人限领默认 1 张（<b>关注券锁定 1 张</b>）；<b>发放总量二选一：不限量（默认）/ 限量 N 张</b>——限量须填发放张数，<b>领完后活动不结束、C 端展示「已抢光」，商家可编辑调高发放张数增加库存继续发放</b>。'},
     {t:'适用范围选品',g:'规则',p:'「指定商品」进入<b>商品选择弹窗</b>（列表按<b>当前门店经营业务</b>展示在售商品、支持多选、按名称模糊搜索），已选商品可逐个移除；<b>未选择任何商品时不可保存</b>。'},
     {t:'平台审核',g:'规则',p:'<b>审核通过后进入「待发布」，由商家发布后按领取开始时间流转</b>。<b>待审核、审核驳回支持全字段编辑</b>：待审核保存后状态不变；审核驳回修改后保存即回「待审核」并清除「查看原因」入口。审核通过后可改字段（待发布、未开始、进行中）：领取结束时间、领取后 N 天有效、每人限领、适用范围、限量张数。'},
-    {t:'列表与删除规则',g:'交互',p:'列表列序：券名称 → <b>券类型</b> → <b>状态</b>（紧跟券类型，便于一眼扫出可用性）→ 优惠面额 → 适用范围（全店商品 / 指定商品 N 个）→ 领取时间与「领取后 N 天内可用」→ 创建时间 → 每人限领张数 → 已领取 / 已使用张数 → <b>场景设计（置于最后一列，说明该券的投放位置与获取方式：商品详情页 / 店铺页领券中心 / 店铺页关注券入口）</b>。创建时间记录优惠券创建成功的时刻，格式为 YYYY-MM-DD HH:mm。<b>状态 7 种：待审核（橙）/ 审核驳回（红，状态下方「查看原因」入口）/ 待发布（橙，审核通过后待商家手动发布）/ 未开始（蓝）/ 进行中（绿）/ 已结束（灰）/ 已失效（灰）</b>。<b>删除规则——已有人领取的券不展示「删除」</b>（等使用期结束自动失效）；无人领取的券点击「删除」弹二次确认弹窗，确认后删除（待审核 / 审核驳回 / 待发布的券无人领取，同样可删除）。'},
-    {t:'列表状态与发布 / 失效',g:'交互',p:'状态 tab：<b>全部 / 待审核 / 审核驳回 / 待发布 / 未开始 / 进行中 / 已结束 / 已失效</b>（过审 → 待发布 → 商家发布的流转见「平台审核」）。<b>待发布行点「发布」弹出发布确认弹窗，完整回显券类型、券名称、券面额、使用门槛、活动时间、有效期、限领数量、发放总数与适用商品供二次核对，确认后按<b>领取开始时间</b>判定状态：已到为「进行中」、未到为「未开始」；<b>领取结束时间过后自动流转「已结束」</b>（<b>限量券领完同样自动流转「已结束」</b>；已领取未使用的券在「领取后 N 天内可用」有效期内仍可使用，到期自动失效）；<b>未开始 / 进行中的券可手动「失效」</b>（<b>待发布尚未发放，不提供失效</b>——未发放的券直接删除即可，避免终态堆积）：失效弹窗二选一——<b>失效优惠券活动</b>（用户不能再领取该券）或<b>失效优惠券活动和所有券</b>（用户领取但未使用的券也会失效），失效后状态置「已失效」、为终态不可恢复。'},
-    {t:'操作按钮规则',g:'交互',p:'操作列按状态渲染行内按钮，<b>只渲染该状态允许的操作，不允许的直接不出现（不做置灰）</b>：<br>· <b>待审核</b>——「编辑」「删除」；<br>· <b>审核驳回</b>——「编辑」「删除」（按「查看原因」调整面额或门槛后重新提交，保存即回「待审核」）；<br>· <b>待发布</b>——「发布」「编辑」「删除」；<br>· <b>未开始</b>——「编辑」「删除」「失效」；<br>· <b>进行中</b>——「领取记录」「编辑」「失效」（<b>不提供「删除」</b>：券已对外发放，删除会让买家手上的券失效引发纠纷，收口只能走「失效」）；<br>· <b>已结束</b>——「领取记录」；<br>· <b>已失效</b>——「领取记录」（已领未用的券仍在有效期内，记录可查）。<br><b>各按钮闸口</b>：<b>「发布」仅待发布出现</b>（审核通过后的唯一上线入口，弹窗二次核对券信息）；<b>「失效」仅未开始 / 进行中出现</b>；<b>「删除」除状态外还需「已领取 0 张」</b>（规则见「列表与删除规则」）；<b>「领取记录」仅在已有领取数据后出现</b>（待审核 / 审核驳回 / 待发布 / 未开始无人可领，不提供入口）。<b>已结束 / 已失效为终态</b>：不可撤销、不可恢复发放，不提供编辑、删除、发布、失效；<b>进行中可「编辑」</b>，编辑生效口径见「平台审核」。'}
+    {t:'列表与删除规则',g:'交互',p:'列表列序：券名称 → <b>券类型</b> → <b>状态</b>（紧跟券类型，便于一眼扫出可用性）→ 优惠面额 → 适用范围（全店商品 / 指定商品 N 个）→ 领取时间与「领取后 N 天内可用」→ 创建时间 → 每人限领张数 → 已领取 / 已使用张数 → <b>场景设计（置于最后一列，说明该券的投放位置与获取方式：商品详情页 / 店铺页领券中心 / 店铺页关注券入口）</b>。创建时间记录优惠券创建成功的时刻，格式为 YYYY-MM-DD HH:mm。<b>状态 7 种：待审核（橙）/ 审核驳回（红，状态下方「查看原因」入口）/ 待发布（橙，审核通过后待商家手动发布）/ 未开始（蓝）/ 进行中（绿）/ 已结束（灰）/ 已失效（灰）</b>。<b>限量券发放总量全部被领完时活动不结束、状态保持「进行中」</b>，状态列在状态旁展示<b>橙色「已抢光」小标</b>（已领取 ≥ 发放总量），商家可通过「编辑」<b>调高限量张数增加库存</b>继续发放、调高后小标自动消失；C 端领券中心仍正常展示该券、按钮置灰展示「已抢光」。<b>删除规则——已有人领取的券不展示「删除」</b>（等使用期结束自动失效）；无人领取的券点击「删除」弹二次确认弹窗，确认后删除（待审核 / 审核驳回 / 待发布的券无人领取，同样可删除）。'},
+    {t:'列表状态与发布 / 失效',g:'交互',p:'状态 tab：<b>全部 / 待审核 / 审核驳回 / 待发布 / 未开始 / 进行中 / 已结束 / 已失效</b>（过审 → 待发布 → 商家发布的流转见「平台审核」）。<b>待发布行点「发布」弹出发布确认弹窗，完整回显券类型、券名称、券面额、使用门槛、活动时间、有效期、限领数量、发放总数与适用商品供二次核对，确认后按<b>领取开始时间</b>判定状态：已到为「进行中」、未到为「未开始」；<b>领取结束时间过后自动流转「已结束」</b>（<b>限量券发放总量领完不结束、状态保持「进行中」，状态旁展示「已抢光」小标，商家可编辑调高限量张数继续发放</b>；已领取未使用的券在「领取后 N 天内可用」有效期内仍可使用，到期自动失效）；<b>未开始 / 进行中的券可手动「失效」</b>（<b>待发布尚未发放，不提供失效</b>——未发放的券直接删除即可，避免终态堆积）：失效弹窗二选一——<b>失效优惠券活动</b>（用户不能再领取该券）或<b>失效优惠券活动和所有券</b>（用户领取但未使用的券也会失效），失效后状态置「已失效」、为终态不可恢复。'},
+    {t:'操作按钮规则',g:'交互',p:'操作列按状态渲染行内按钮，<b>只渲染该状态允许的操作，不允许的直接不出现（不做置灰）</b>：<br>· <b>待审核</b>——「编辑」「删除」；<br>· <b>审核驳回</b>——「编辑」「删除」（按「查看原因」调整面额或门槛后重新提交，保存即回「待审核」）；<br>· <b>待发布</b>——「发布」「编辑」「删除」；<br>· <b>未开始</b>——「编辑」「删除」「失效」；<br>· <b>进行中</b>——「领取记录」「编辑」「失效」（<b>已抢光的券同按进行中处理</b>，可通过「编辑」调高限量张数继续发放；<b>不提供「删除」</b>：券已对外发放，删除会让买家手上的券失效引发纠纷，收口只能走「失效」）；<br>· <b>已结束</b>——「领取记录」；<br>· <b>已失效</b>——「领取记录」（已领未用的券仍在有效期内，记录可查）。<br><b>各按钮闸口</b>：<b>「发布」仅待发布出现</b>（审核通过后的唯一上线入口，弹窗二次核对券信息）；<b>「失效」仅未开始 / 进行中出现</b>；<b>「删除」除状态外还需「已领取 0 张」</b>（规则见「列表与删除规则」）；<b>「领取记录」仅在已有领取数据后出现</b>（待审核 / 审核驳回 / 待发布 / 未开始无人可领，不提供入口）。<b>已结束 / 已失效为终态</b>：不可撤销、不可恢复发放，不提供编辑、删除、发布、失效；<b>进行中可「编辑」</b>，编辑生效口径见「平台审核」。'}
   ],
   claim:[
     {t:'领取记录（二级页面）',g:'结构',p:'优惠券列表行内「领取记录」进入<b>独立二级页面</b>（左侧导航仍归属「优惠券」，页面顶部提供「‹ 返回优惠券列表」）：展示<b>顾客级领取与使用明细</b>，由管理后台记录与查询，商家APP端仅展示汇总统计；支持按<b>买家昵称 / 手机号、订单编号</b>搜索，并可按<b>状态（已使用 / 未使用 / 已过期）</b>筛选，可一键重置筛选条件。'},
@@ -2352,7 +2358,7 @@ var NOTES={
     {t:'营业状态',g:'交互',p:'营业状态为<b>营业中 / 暂停营业</b>（逻辑按商家 APP）：暂停期间<b>买家不可下单，已支付订单照常履约</b>；切换即时生效，状态标签同步变色（绿 / 橙）。'}
   ],
   sacc:[
-    {t:'后台权限矩阵维护口径',g:'权限',p:'后台权限按<b>「一级菜单 → 页面列表 → 操作按钮」三级维护</b>：一级菜单、页面、按钮均可勾选；支持父子联动（勾选一级菜单自动勾选下属页面与按钮，取消则同步取消；页面勾选状态回传一级菜单，部分勾选显示半选态），每层均支持展开 / 收起；按钮权限依赖所在页面权限。页面含 Tab 时每个 Tab 拆为独立权限行。矩阵按业务分组：<b>经营管理</b>（数据大屏、商品列表、订单列表、运费模板、导出记录、导入记录）；<b>售后管理</b>（售后列表、退货地址）；<b>营销管理</b>（优惠券、助力砍价、广告活动、营销账户）；<b>店铺管理</b>（店铺信息、店铺装修 4 Tab、子账号管理 2 Tab）。页面按钮范围按用户确认清单维护：商品列表含新增 / 编辑 / 详情 / 删除 / 门店库存 / 上下架 / 回收站列表与恢复、彻底删除；订单含批量导入导出 / 详情 / 发货修改运单号 / 备注；售后列表含详情 / 导出数据 / 售后流程操作 / 备注。<b>「售后流程操作」为单一权限</b>，统一覆盖同意 / 拒绝 / 重新推送地址 / 确认收货并退款等按售后状态出现的流程动作；详情、导出、备注独立授权。店铺装修按热门商品 / 轮播图 / 横图 / 领券中心 4 Tab 分行；子账号管理按子账号列表 / 角色管理列表 2 Tab 分行。<b>资金结算模块暂时隐藏</b>（FIN_HIDDEN）：不展示导航、待办与权限行，后续可切换开关恢复。'},
+    {t:'后台权限矩阵维护口径',g:'权限',p:'后台权限按<b>「一级菜单 → 二级菜单 → 三级页面列表 → 操作按钮」四级维护</b>：各层均可勾选，支持父子联动（勾选上层自动勾选全部下级，取消同步取消；下级勾选状态逐级回传，部分勾选显示半选态），每层均支持展开 / 收起；按钮权限依赖所在页面权限。<b>二级菜单</b>：店铺装修（下设热卖商品 / 轮播图 / 横图 / 领券中心三级页面）、子账号管理（下设子账号列表 / 角色管理列表三级页面）；其余页面直接挂一级菜单。矩阵按业务分组：<b>经营管理</b>（数据大屏、商品列表、订单列表、运费模板、导出记录、导入记录）；<b>售后管理</b>（售后列表、退货地址）；<b>营销管理</b>（优惠券、助力砍价、广告活动、营销账户）；<b>店铺管理</b>（店铺信息、店铺装修 4 Tab、子账号管理 2 Tab）。页面按钮范围按用户确认清单维护：商品列表含新增 / 编辑 / 详情 / 删除 / 门店库存 / 上下架 / 回收站列表与恢复、彻底删除；订单含批量导入导出 / 详情 / 发货修改运单号 / 备注；售后列表含详情 / 导出数据 / 售后流程操作 / 备注。每个列表页在按钮区<b>首位单列「列表」子权限</b>（如商品列表下的「商品列表」、订单列表下的「订单列表」、售后列表下的「售后列表」，运费模板 / 退货地址 / 导出记录 / 导入记录 / 优惠券 / 助力砍价 / 广告活动 / 我的账单 / 帮入驻返佣两列表 / 子账号列表 / 角色管理列表同理），列表权限随页面与按钮勾选联动。<b>「售后流程操作」为单一权限</b>，统一覆盖同意 / 拒绝 / 重新推送地址 / 确认收货并退款等按售后状态出现的流程动作；详情、导出、备注独立授权。店铺装修二级菜单下按热卖商品 / 轮播图 / 横图 / 领券中心 4 个三级页面分行；子账号管理二级菜单下按子账号列表 / 角色管理列表 2 个三级页面分行。<b>资金结算模块暂时隐藏</b>（FIN_HIDDEN）：不展示导航、待办与权限行，后续可切换开关恢复。'},
     {t:'子账号登录锁定与解锁',g:'安全',p:'子账号连续 3 次密码错误或 3 次验证码错误锁定 30 分钟后，列表<b>状态列增加红色「已锁定」标签</b>，操作栏出现<b>「解锁」</b>；主账号点击并确认后<b>立即解除锁定</b>，该账号可马上用密码登录，不必等 30 分钟。解锁<b>只解除登录锁定（密码与验证码失败计数一并清零），不改变账号启用 / 停用状态</b>（停用账号需先在编辑弹窗启用）。<b>主账号自身被锁定时本列表无法解锁</b>——主账号没有子账号条目，只能等 <b>30 分钟自动解锁</b>，或用<b>「忘记密码」重置成功解除锁定</b>；锁定期间<b>验证码登录与验证码下发同样被拦</b>，不能用验证码绕过。解锁动作记录操作人（主账号）与时间，便于追责。'},
     {t:'子账号与角色权限',g:'权限',p:'页内两个 <b>Tab：子账号 / 角色管理</b>。<b>子账号 Tab</b> 列表操作栏为<b>编辑 / 删除</b>（账号被登录锁定时额外出现<b>「解锁」</b>）：新增填写姓名、<b>11 位手机号（登录账号，唯一）</b>、初始密码、角色与<b>状态（正常 / 停用）</b>；编辑不可改手机号，<b>登录密码在编辑弹窗内直接输入新密码修改</b>（不回显原密码，留空则不修改，8 位以上含字母大小写 / 数字 / 字符）；<b>账号停用 / 启用统一在新增 / 编辑弹窗内通过状态切换</b>（列表不再设停用启用按钮），停用后立即失去后台与 APP 访问能力；子账号<b>通过下拉选择角色</b>获得权限，不在账号表单内直接勾权限。'},
     {t:'角色管理（基本信息与权限分离）',g:'权限',p:'<b>角色管理 Tab</b>：<b>添加 / 编辑角色</b>仅填<b>角色名称（只能中文，≤20 字，唯一）</b>、角色描述（≤100 字，选填）、<b>状态（正常 / 停用）</b>；列表不展示权限范围摘要。<b>权限在操作栏分端配置：点击「后台权限」「APP权限」两个按钮，分别从右侧拉出半屏抽屉独立配置</b>（非弹窗）——<b>管理后台权限 = 页面查看 + 按钮操作两级</b>（勾选页面授页面查看权限，页面下勾选按钮操作权限，按钮权限依赖页面权限）；<b>APP 权限</b>对应商家 APP 菜单独立勾选；各自 ≥1 项方可保存。<b>权限保存后自动同步到所有关联子账号</b>（重新登录生效）；<b>角色状态（正常 / 停用）在添加 / 编辑弹窗内切换</b>，列表不再设停用启用按钮，停用角色后关联子账号失去该角色全部权限；<b>已关联子账号的角色不可删除</b>（须先调整子账号角色）；<b>角色决定可见菜单与可执行操作</b>，主账号拥有全部权限不受角色限制；子账号越权操作须被拒绝，关键操作留日志。'},
@@ -2363,7 +2369,7 @@ var NOTES={
     {t:'热卖商品（商品横向滚动）',g:'规则',p:'仅可选择<b>本店上架售卖（在售）的商品</b>，<b>最多选择 20 个</b>，超出拦截提示；重复添加同一商品自动去重；列表支持<b>上移 / 下移调整顺序、移除</b>，并展示<b>商品状态</b>列（添加时均为在售；后续商品下架的同步展示「已下架」）；<b>C 端只展示在售的商品，已下架的商品不展示</b>（配置仍保留，重新上架后自动恢复展示），页面顶部提供<b>横向滚动预览区</b>（即 C 端实际展示效果）；C 端按此顺序在店铺主页顶部<b>横向滚动展示</b>，变更保存后<b>同步生效</b>。'},
     {t:'轮播图（关联商品）',g:'规则',p:'图片<b>宽度固定 359，最小高度 180、最大高度 460</b>，<b>关联商品非必选</b>（仅上传图片也可保存；关联时须为本店在售商品，买家点击图片直达商品详情；未关联时点击不跳转）；<b>状态：展示 / 隐藏</b>（隐藏的图不进 C 端轮播，但不删除）；<b>排序：数值越大展示越靠前</b>，C 端店铺主页轮播位按排序值自动轮播；列表支持编辑 / 删除，保存后同步生效。'},
     {t:'横图（关联商品）',g:'规则',p:'图片<b>宽度固定 359，最小支持高度 40、最大支持高度 460</b>，<b>关联商品非必选</b>（仅上传图片也可保存；关联时须为本店在售商品，买家点击图片直达商品详情；未关联时点击不跳转）；<b>状态：展示 / 隐藏</b>；<b>排序：数值越大展示越靠前</b>；C 端店铺主页在轮播图下方按排序纵向排列横图（点击图片直达关联商品详情）；列表支持编辑 / 删除，保存后同步生效。'},
-    {t:'领券中心入口（单图位 · 展示自动驱动）',g:'规则',p:'C 端<b>领券中心顶部</b>的入口 banner，单图配置卡形态：<b>仅可上传 1 张</b>（无列表、无排序，重新上传即替换当前图片）；<b>已上传后支持删除</b>——「删除图片」按钮二次确认后清空图位（删除后 C 端店铺主页展示默认样式，可重新上传恢复）。<b>无手动「状态」开关，展示由门店后台自动驱动</b>：店铺存在<b>进行中的店铺满减券或商品立减券</b>时入口自动展示；<b>两类券均未开启 / 已全部结束则不渲染该入口</b>（券过期、领完自动结束、停用都会实时反映）。买家点击入口直达领券中心；关注券不驱动此入口（关注券走店铺页关注券入口）；后台保存后 C 端同步生效。'}
+    {t:'领券中心入口（单图位 · 展示自动驱动）',g:'规则',p:'C 端<b>领券中心顶部</b>的入口 banner，单图配置卡形态：<b>仅可上传 1 张</b>（无列表、无排序，重新上传即替换当前图片）；<b>已上传后支持删除</b>——「删除图片」按钮二次确认后清空图位（删除后 C 端店铺主页展示默认样式，可重新上传恢复）。<b>无手动「状态」开关，展示由门店后台自动驱动</b>：店铺存在<b>进行中的店铺满减券或商品立减券</b>时入口自动展示；<b>两类券均未开启 / 已全部结束则不渲染该入口</b>（券过期、停用实时反映；限量券领完不结束、入口保留，C 端领券中心内展示「已抢光」）。买家点击入口直达领券中心；关注券不驱动此入口（关注券走店铺页关注券入口）；后台保存后 C 端同步生效。'}
   ],
   addr:[
     {t:'退货地址',g:'交互',p:'支持<b>新增 / 编辑 / 删除 / 设为默认</b>：收件人、联系电话、所在地区、详细地址<b>均为必填</b>，为空保存拦截；表单含<b>「设为默认地址」开关</b>。<b>店铺始终存在一个默认地址</b>：首个新增地址自动设为默认；「设为默认」为单选转移（原默认自动取消）；<b>默认地址不可删除</b>（须先将其他地址设为默认），默认地址行仅展示「编辑」。'},
@@ -2390,14 +2396,14 @@ var NOTES={
   ],
   /* ===== 资金结算（商家侧）注释：依据《对账账单设计方案》v0.2 + 《PRD_帮入驻返佣与商家收益账单》v1.0 ===== */
   mbill:[
-    {t:'页面定位',g:'结构',p:'资金结算分组下的<b>商家侧结算账单列表（只读）</b>：账单由平台按月自动生成并审核，<b>审核、打款、回执归档均在总管理后台完成，商家端不提供审核或打款入口</b>；列包含<b>账单号（含版本）/ 账期 / 订单入账 / 平台佣金 / 售后冲减 / 帮入驻返佣 / 应结金额 / 状态 / 操作</b>（其他扣项在详情中查看）；数据按当前门店隔离（顶部门店切换器联动）。<b>资金结算一期仅覆盖实物电商商家</b>：本地生活门店暂不参与平台结算，列表展示空态。'},
+    {t:'页面定位',g:'结构',p:'资金结算分组下的<b>商家侧结算账单列表（只读）</b>：账单由平台按月自动生成并审核，<b>审核、打款、回执归档均在总管理后台完成，商家端不提供审核或打款入口</b>；列包含<b>账单号 / 账期 / 订单入账 / 平台佣金 / 售后冲减 / 帮入驻返佣 / 应结金额 / 状态 / 操作</b>（其他扣项在详情中查看）；数据按当前门店隔离（顶部门店切换器联动）。<b>资金结算一期仅覆盖实物电商商家</b>，未参与平台结算的门店列表展示空态。'},
     {t:'金额口径',g:'规则',p:'应结金额 = <b>订单入账 − 平台佣金 − 售后冲减 − 帮入驻返佣 − 其他扣项</b>；帮入驻返佣 = 订单入账 × 帮入驻比例（优品生活旗舰店为 8%），由平台从应结货款中<b>代扣代付</b>给推荐人，商家无需另行支付；未开通帮入驻合作的门店该列恒为「-」。'},
-    {t:'账单状态与商家可做什么',g:'交互',p:'状态机与平台侧一致：<b>待平台审核 → 待打款 → 待回执 → 已完成</b>；驳回重审走版本号（如 2026-09 账单 V1 驳回 → V2 重新生成，商家可在详情中看到重审说明）；被冻结的账单平台会线下沟通。<b>商家操作仅「查看明细 / 下载账单」，已完成账单可下载打款回执</b>；对金额有疑问请联系平台运营（一期不设商家端争议入口，由调整单机制兜底）。'},
+    {t:'账单状态与商家可做什么',g:'交互',p:'状态含<b>待平台审核 / 待打款 / 待回执 / 已完成 / 已冻结 / 已作废</b>：<b>待平台审核 → 待打款 → 待回执 → 已完成</b>依次流转；平台审核驳回后账单为「已作废」，由平台核对修正后按<b>新账单编号</b>重新生成并重新审核，原账单保留；付款结果待核实或触发大额拦截时为「已冻结」，平台核实后解除。<b>商家操作仅「查看明细 / 下载账单」，已完成账单可下载打款回执</b>；对金额有疑问请联系平台运营（一期不设商家端争议入口，由调整单机制兜底）。'},
     {t:'详情抽屉',g:'交互',p:'「查看明细」打开右侧抽屉：<b>金额结构汇总（含帮入驻返佣扣项与推荐人脱敏标识）→ 审核打款进度时间线 → 订单级明细</b>；订单明细中的佣金 / 返佣按订单入账比例拆分，为演示数据。'}
   ],
   mrab:[
     {t:'页面定位',g:'结构',p:'帮入驻返佣双视图：<b>Tab1「帮我入驻的推荐人」按当前门店展示</b>（被帮方视角——本店货款被代扣的返佣情况）；<b>Tab2「我推荐入驻的商家」为账号级视图</b>（推荐人视角——本账号帮其他商家入驻产生的返佣收益）。两个角色可同时存在：商家既可能被帮入驻、也可能自己帮别人入驻。'},
-    {t:'帮入驻关系（被帮方）',g:'规则',p:'推荐人、比例由平台在入驻时登记，<b>商家端只读、不可修改</b>；比例变更需走平台审核。未开通帮入驻的门店与<b>本地生活门店（一期不参与平台结算）</b>，Tab1 均展示空态。优品生活旗舰店 = 李** 8%（2026-10 起生效），扣项流水与「我的账单」逐笔对应（同一账单号）。'},
+    {t:'帮入驻关系（被帮方）',g:'规则',p:'推荐人、比例由平台在入驻时登记，<b>商家端只读、不可修改</b>；比例变更需走平台审核。未开通帮入驻的门店与未参与平台结算的门店，Tab1 均展示空态。优品生活旗舰店 = 李** 8%（2026-10 起生效），扣项流水与「我的账单」逐笔对应（同一账单号）。'},
     {t:'返佣收益（推荐人）',g:'规则',p:'被帮商家的账单<b>审核通过后</b>，平台按其货款账单中的代扣金额 1:1 生成推荐人的收益账单；收益计提与货款结算<b>同口径</b>（结算时点 + 售后冻结期），冻结期内退款会同步冲减，机制上避免「货款被追回、返佣已付出」的资损。收益账单由平台审核后线下打款至推荐人收款账户（在「结算账户」维护），<b>商家端只读</b>。'},
     {t:'防套利说明',g:'规划',p:'帮入驻关系要求推荐人与被帮商家无关联（同一实名 / 同一设备等关联单会被识别）；命中套利行为的返佣会被冻结与追回——风控能力为二期规划（PRD P1），一期演示数据未包含。'}
   ],
@@ -5442,9 +5448,13 @@ function cpnSave(){
   var sceneTxt={full:'商品详情页 · 店铺页领券中心',item:'商品详情页领券入口',follow:'店铺页关注券入口'}[CPN.type];
   /* 状态列：审核驳回重新提交→待审核（清驳回原因入口）；其余编辑沿用原状态列 */
   var stCell=resubmit?'<span class="pill orange js-status">待审核</span>'
-    :(CPN.editRow?CPN.editRow.cells[2].innerHTML:'<span class="pill orange js-status">待审核</span>');
+    :(CPN.editRow?CPN.editRow.cells[2].innerHTML.replace(/[<]span class="pill orange">已抢光<[/]span>/g,''):'<span class="pill orange js-status">待审核</span>');
   /* 已领取 / 已使用沿用真实数据，编辑不重置 */
   var usedTxt=(CPN.editRow&&CPN.editRow.cells[8])?CPN.editRow.cells[8].textContent:'0 / 0';
+  /* 已抢光小标：限量券已领取 ≥ 发放总量时展示（活动不结束、状态保持进行中）；编辑调高限量张数后小标自动消失 */
+  var gotNum=parseInt(usedTxt,10)||0;
+  var limNum=(CPN.total==='lim')?parseFloat(document.getElementById('cpnTotalAmt').value||0):0;
+  if((st==='ongoing'||st==='upcoming')&&limNum>0&&gotNum>=limNum)stCell+=' <span class="pill orange">已抢光</span>';
   /* 编辑沿用原操作列（保留待发布行的「发布」等按钮）；仅新建与驳回重提时按状态渲染 */
   var ops=(CPN.editRow&&!resubmit)?CPN.editRow.cells[10].innerHTML
     :(st==='ongoing')?'<a onclick="claimRecords(this)">领取记录</a><a class="danger" onclick="cpnInvalidate(this)">失效</a>'
@@ -6896,45 +6906,45 @@ function decoSave(){
 /* ===== 子账号管理：角色权限分管理后台权限 / APP 权限 ===== */
 /* 后台权限矩阵：按「页面列表 + 操作按钮」两级维护；页面含 Tab 时每个 Tab 拆为独立权限行（与页内 Tab 文案一致），
    店铺装修 4 Tab / 子账号管理 2 Tab / 帮入驻返佣 2 Tab 均已拆分，按钮归属所属 Tab 行 */
-/* 资金结算模块（我的账单 / 帮入驻返佣 / 结算账户）暂时隐藏：导航分组、数据大屏待办、后台权限矩阵行一并隐藏；
-   恢复时将 FIN_HIDDEN 置 false 即可，页面代码与权限配置全部保留 */
+/* 资金结算模块（我的账单 / 帮入驻返佣 / 结算账户）：导航分组、数据大屏待办、后台权限矩阵行随 FIN_HIDDEN 联动；
+   当前已隐藏（true）；恢复展示置 false 即可，页面代码与权限配置全部保留 */
 var FIN_HIDDEN=true;
 var FIN_PAGES=['mbill','mrab_r','mrab_p','msacc'];
-var ADM_MENUS=[['dash','数据大屏'],['product','商品列表'],['order','订单列表'],['freight','运费模板'],['export','导出记录'],['import','导入记录'],['aftersale','售后列表'],['addr','退货地址'],['coupon','优惠券'],['bargain','助力砍价'],['ad','广告活动'],['mkt','营销账户'],['storeinfo','店铺信息'],['deco_hot','店铺装修·热门商品'],['deco_bn','店铺装修·轮播图'],['deco_hr','店铺装修·横图'],['deco_cb','店铺装修·领券中心'],['sacc_sub','子账号管理·子账号列表'],['sacc_role','子账号管理·角色管理列表'],['mbill','我的账单'],['mrab_r','帮入驻返佣·帮我入驻的推荐人'],['mrab_p','帮入驻返佣·我推荐入驻的商家'],['msacc','结算账户']];
+var ADM_MENUS=[['dash','数据大屏'],['product','商品列表'],['order','订单列表'],['freight','运费模板'],['export','导出记录'],['import','导入记录'],['aftersale','售后列表'],['addr','退货地址'],['coupon','优惠券'],['bargain','助力砍价'],['ad','广告活动'],['mkt','营销账户'],['storeinfo','店铺信息'],['deco_hot','热卖商品'],['deco_bn','轮播图'],['deco_hr','横图'],['deco_cb','领券中心'],['sacc_sub','子账号列表'],['sacc_role','角色管理列表'],['mbill','我的账单'],['mrab_r','帮入驻返佣·帮我入驻的推荐人'],['mrab_p','帮入驻返佣·我推荐入驻的商家'],['msacc','结算账户']];
 var APP_MENUS=[['work','工作台'],['appProduct','商品管理'],['appOrder','订单管理'],['appAfs','售后管理'],['appMkt','营销管理'],['appMine','店铺信息']];
 /* 后台按钮级操作权限：页面 → 可控按钮清单 */
 var ADM_BTNS={
   'dash':['数据大屏'],
-  'product':['新增','编辑','详情','删除','门店库存','上架 / 下架','回收站列表','回收站恢复','回收站彻底删除'],
-  'order':['批量导出','批量导入发货','详情','发货（修改运单号）','备注'],
-  'aftersale':['详情','导出数据','售后流程操作','备注'],
-  'freight':['新增','编辑','删除','复制'],
-  'addr':['新增','编辑','删除'],
-  'export':['下载','重新导出'],
-  'import':['下载记录','导出错误信息'],
-  'coupon':['新增','编辑','删除','发布','失效','领取记录'],
-  'bargain':['新增','编辑','删除','发布','终止','数据'],
-  'ad':['新增','编辑','删除','投放','终止','数据'],
-  'mkt':['查看充值记录','查看扣除记录','充值'],
+  'product':['商品列表','新增','编辑','详情','删除','门店库存','上架 / 下架','回收站列表','回收站恢复','回收站彻底删除'],
+  'order':['订单列表','批量导出','批量导入发货','详情','发货（修改运单号）','备注'],
+  'aftersale':['售后列表','详情','导出数据','售后流程操作','备注'],
+  'freight':['运费模板列表','新增','编辑','删除','复制'],
+  'addr':['退货地址列表','新增','编辑','删除'],
+  'export':['导出记录列表','下载','重新导出'],
+  'import':['导入记录列表','下载记录','导出错误信息'],
+  'coupon':['优惠券列表','新增','编辑','删除','发布','失效','领取记录'],
+  'bargain':['助力砍价列表','新增','编辑','删除','发布','终止','数据'],
+  'ad':['广告活动列表','新增','编辑','删除','投放','终止','数据'],
+  'mkt':['充值记录列表','扣除记录列表','充值'],
   'storeinfo':['查看','修改店铺头像','修改店铺名称','修改营业状态'],
-  'deco_hot':['查看热门商品','添加热门商品','修改热门商品'],
-  'deco_bn':['查看轮播图','修改轮播图','删除轮播图'],
-  'deco_hr':['查看横图','修改横图','删除横图'],
+  'deco_hot':['查看热卖商品','添加热卖商品','修改热卖商品'],
+  'deco_bn':['查看轮播图','添加轮播图','修改轮播图','删除轮播图'],
+  'deco_hr':['查看横图','添加横图','修改横图','删除横图'],
   'deco_cb':['查看领券中心','修改领券中心'],
   'sacc_sub':['子账号列表','新增子账号','编辑子账号','删除子账号','解锁子账号'],
   'sacc_role':['角色管理列表','新增角色','编辑角色','删除角色','角色权限分配'],
-  'mbill':['下载账单','下载回执'],
-  'mrab_r':[],
-  'mrab_p':['下载账单','下载回执'],
+  'mbill':['我的账单列表','下载账单','下载回执'],
+  'mrab_r':['帮我入驻的推荐人列表'],
+  'mrab_p':['我推荐入驻的商家列表','下载账单','下载回执'],
   'msacc':['申请变更账户']
 };
 var ALL_ADMIN_BTNS=(function(){var a=[];for(var p in ADM_BTNS){if(FIN_HIDDEN&&FIN_PAGES.indexOf(p)>=0)continue;for(var i=0;i<ADM_BTNS[p].length;i++)a.push(p+'|'+ADM_BTNS[p][i]);}return a;})();
 var ALL_ADMIN_PAGES=ADM_MENUS.filter(function(m){return !(FIN_HIDDEN&&FIN_PAGES.indexOf(m[0])>=0);}).map(function(m){return m[0];});
 var ALL_APP_PAGES=APP_MENUS.map(function(m){return m[0];});
 var SACC_ROLES={
-  '订单处理':{desc:'负责订单发货与售后审核处理',st:true,admin:{pages:['order','aftersale'],btns:['order|发货（修改运单号）','order|批量导出','order|批量导入发货','order|备注','aftersale|售后流程操作','aftersale|详情','aftersale|备注']},app:['work','appOrder','appAfs']},
-  '商品运营':{desc:'负责商品发布与运费模板、退货地址维护',st:true,admin:{pages:['product','freight','addr'],btns:['product|新增','product|编辑','product|上架 / 下架','freight|新增','freight|编辑','freight|复制','addr|新增','addr|编辑']},app:['work','appProduct']},
-  '营销运营':{desc:'负责营销活动投放与营销账户充值',st:true,admin:{pages:['coupon','bargain','ad','mkt'],btns:['coupon|新增','coupon|编辑','coupon|发布','coupon|失效','coupon|领取记录','bargain|新增','bargain|编辑','bargain|发布','bargain|终止','bargain|数据','ad|新增','ad|编辑','ad|投放','ad|终止','ad|数据','mkt|充值','mkt|查看充值记录','mkt|查看扣除记录']},app:['work','appMkt']},
+  '订单处理':{desc:'负责订单发货与售后审核处理',st:true,admin:{pages:['order','aftersale'],btns:['order|订单列表','order|发货（修改运单号）','order|批量导出','order|批量导入发货','order|备注','aftersale|售后列表','aftersale|售后流程操作','aftersale|详情','aftersale|备注']},app:['work','appOrder','appAfs']},
+  '商品运营':{desc:'负责商品发布与运费模板、退货地址维护',st:true,admin:{pages:['product','freight','addr'],btns:['product|商品列表','product|新增','product|编辑','product|上架 / 下架','freight|运费模板列表','freight|新增','freight|编辑','freight|复制','addr|退货地址列表','addr|新增','addr|编辑']},app:['work','appProduct']},
+  '营销运营':{desc:'负责营销活动投放与营销账户充值',st:true,admin:{pages:['coupon','bargain','ad','mkt'],btns:['coupon|优惠券列表','coupon|新增','coupon|编辑','coupon|发布','coupon|失效','coupon|领取记录','bargain|助力砍价列表','bargain|新增','bargain|编辑','bargain|发布','bargain|终止','bargain|数据','ad|广告活动列表','ad|新增','ad|编辑','ad|投放','ad|终止','ad|数据','mkt|充值','mkt|充值记录列表','mkt|扣除记录列表']},app:['work','appMkt']},
   '全部权限':{desc:'拥有管理后台与 APP 全部权限',st:true,admin:{pages:ALL_ADMIN_PAGES,btns:ALL_ADMIN_BTNS},app:ALL_APP_PAGES}
 };
 var SACC=[
@@ -7072,7 +7082,7 @@ var ADM_GROUPS=[
   ['ops','经营管理',['dash','product','order','freight','export','import']],
   ['afs','售后管理',['aftersale','addr']],
   ['mkt','营销管理',['coupon','bargain','ad','mkt']],
-  ['shop','店铺管理',['storeinfo','deco_hot','deco_bn','deco_hr','deco_cb','sacc_sub','sacc_role']]
+  ['shop','店铺管理',['storeinfo',['deco','店铺装修',['deco_hot','deco_bn','deco_hr','deco_cb']],['sacc','子账号管理',['sacc_sub','sacc_role']]]]
 ];
 function permVisiblePage(k){
   if((k==='freight'||k==='export'||k==='import'||k==='addr')&&biz()!=='phy')return false;
@@ -7082,28 +7092,39 @@ function permVisiblePage(k){
 function permForm(r,side){
   PERM_ROLE=r;PERM_SIDE=side||'admin';
   var o=SACC_ROLES[r],perms=o.admin||{pages:[],btns:[]};
+  function pageHtml(k){
+    var nm=ADM_MENUS.filter(function(m){return m[0]===k;})[0][1],on=perms.pages.indexOf(k)>=0,btns=ADM_BTNS[k]||[];
+    var p='<div class="pt-page" data-page-wrap="'+k+'"><div class="pt-page-head"><span class="pt-exp" onclick="ptExpand(this,\'page\')">⌄</span><span class="pck'+(on?' on':'')+'" data-page="'+k+'" onclick="ptPageToggle(this)"><span class="box"></span>'+nm+'</span></div>';
+    if(btns.length){
+      p+='<div class="pt-page-body"><div class="pt-btns">';
+      for(var b=0;b<btns.length;b++){
+        var bk=k+'|'+btns[b],bon=perms.btns.indexOf(bk)>=0;
+        p+='<span class="chip'+(bon?' on':'')+'" data-bk="'+bk+'" onclick="ptBtn(this)">'+btns[b]+'</span> ';
+      }
+      p+='</div></div>';
+    }
+    return p+'</div>';
+  }
   var h='';
   if(PERM_SIDE==='admin'){
     for(var g=0;g<ADM_GROUPS.length;g++){
-      var gd=ADM_GROUPS[g],gid=gd[0],gnm=gd[1],keys=gd[2],visible=[];
-      for(var vi=0;vi<keys.length;vi++)if(permVisiblePage(keys[vi]))visible.push(keys[vi]);
-      if(!visible.length)continue;
-      var gOn=visible.every(function(k){return perms.pages.indexOf(k)>=0;}),gPartial=!gOn&&visible.some(function(k){return perms.pages.indexOf(k)>=0;});
-      h+='<div class="pt-group" data-group="'+gid+'"><div class="pt-group-head"><span class="pt-exp" onclick="ptExpand(this,\'group\')">⌄</span><span class="pck'+(gOn?' on':'')+(gPartial?' partial':'')+'" data-group="'+gid+'" onclick="ptGroupToggle(this,\''+gid+'\')"><span class="box"></span>'+gnm+'</span></div><div class="pt-group-body">';
-      for(var i=0;i<visible.length;i++){
-        var k=visible[i],nm=ADM_MENUS.filter(function(m){return m[0]===k;})[0][1],on=perms.pages.indexOf(k)>=0,btns=ADM_BTNS[k]||[];
-        h+='<div class="pt-page" data-page-wrap="'+k+'"><div class="pt-page-head"><span class="pt-exp" onclick="ptExpand(this,\'page\')">⌄</span><span class="pck'+(on?' on':'')+'" data-page="'+k+'" onclick="ptPageToggle(this,\''+gid+'\')"><span class="box"></span>'+nm+'</span></div>';
-        if(btns.length){
-          h+='<div class="pt-page-body"><div class="pt-btns">';
-          for(var b=0;b<btns.length;b++){
-            var bk=k+'|'+btns[b],bon=perms.btns.indexOf(bk)>=0;
-            h+='<span class="chip'+(bon?' on':'')+'" data-bk="'+bk+'" onclick="ptBtn(this)">'+btns[b]+'</span> ';
-          }
-          h+='</div></div>';
+      var gd=ADM_GROUPS[g],gid=gd[0],gnm=gd[1],items=gd[2],inner='';
+      for(var ii=0;ii<items.length;ii++){
+        var it=items[ii];
+        if(typeof it==='string'){
+          if(!permVisiblePage(it))continue;
+          inner+=pageHtml(it);
+        }else{
+          /* 二级分组（店铺装修 / 子账号管理）：下挂三级页面行，构成「一级菜单 → 二级菜单 → 三级页面 → 操作按钮」四级 */
+          var sKeys=it[2].filter(permVisiblePage);
+          if(!sKeys.length)continue;
+          inner+='<div class="pt-sub" data-sub="'+it[0]+'"><div class="pt-sub-head"><span class="pt-exp" onclick="ptExpand(this,\'sub\')">⌄</span><span class="pck" data-sub="'+it[0]+'" onclick="ptSubToggle(this)"><span class="box"></span>'+it[1]+'</span></div><div class="pt-sub-body">';
+          for(var si=0;si<sKeys.length;si++)inner+=pageHtml(sKeys[si]);
+          inner+='</div></div>';
         }
-        h+='</div>';
       }
-      h+='</div></div>';
+      if(!inner)continue;
+      h+='<div class="pt-group" data-group="'+gid+'"><div class="pt-group-head"><span class="pt-exp" onclick="ptExpand(this,\'group\')">⌄</span><span class="pck" data-group="'+gid+'" onclick="ptGroupToggle(this)"><span class="box"></span>'+gnm+'</span></div><div class="pt-group-body">'+inner+'</div></div>';
     }
   }else{
     h='<div class="pgrid" id="pgApp">'+pgridHTML(APP_MENUS,'app',o)+'</div>';
@@ -7111,37 +7132,64 @@ function permForm(r,side){
   h+='<div class="err" id="pmErr" style="display:none;margin-top:8px"></div>';
   document.getElementById('permTitle').textContent=(PERM_SIDE==='admin'?'后台权限：':'APP权限：')+r;
   document.getElementById('permBody').innerHTML=h;
+  if(PERM_SIDE==='admin')updPermStates();
   ovOpen('ov-perm');
 }
 function ptExpand(el,type){
-  var body=type==='group'?el.closest('.pt-group').querySelector('.pt-group-body'):el.closest('.pt-page').querySelector('.pt-page-body');
+  var body=type==='group'?el.closest('.pt-group').querySelector('.pt-group-body'):(type==='sub'?el.closest('.pt-sub').querySelector('.pt-sub-body'):el.closest('.pt-page').querySelector('.pt-page-body'));
   if(!body)return;
   body.classList.toggle('closed');el.classList.toggle('closed');
 }
-function ptGroupToggle(el,gid){
-  var group=el.closest('.pt-group'),items=group.querySelectorAll('.pt-page-head .pck');
-  var turn=!el.classList.contains('on');
-  el.classList.toggle('on',turn);el.classList.remove('partial');
-  for(var i=0;i<items.length;i++){items[i].classList.toggle('on',turn);if(!turn)items[i].classList.remove('partial');}
+/* 勾选态自下而上回算：三级页面 → 二级分组 → 一级菜单（全选 on / 部分 partial） */
+function updPermStates(){
+  var groups=document.querySelectorAll('#permBody .pt-group');
+  for(var g=0;g<groups.length;g++){
+    var grp=groups[g],subs=grp.querySelectorAll('.pt-sub');
+    for(var s=0;s<subs.length;s++){
+      var ps=subs[s].querySelectorAll('.pt-page-head .pck'),on=0;
+      for(var i=0;i<ps.length;i++)if(ps[i].classList.contains('on'))on++;
+      var sc=subs[s].querySelector('.pt-sub-head .pck');
+      sc.classList.toggle('on',ps.length>0&&on===ps.length);
+      sc.classList.toggle('partial',on>0&&on<ps.length);
+    }
+    var all=grp.querySelectorAll('.pt-page-head .pck'),gon=0;
+    for(var j=0;j<all.length;j++)if(all[j].classList.contains('on'))gon++;
+    var gc=grp.querySelector('.pt-group-head .pck');
+    gc.classList.toggle('on',all.length>0&&gon===all.length);
+    gc.classList.toggle('partial',gon>0&&gon<all.length);
+  }
+}
+function ptGroupToggle(el){
+  var group=el.closest('.pt-group'),turn=!el.classList.contains('on');
+  var sel=group.querySelectorAll('.pt-page-head .pck, .pt-sub-head .pck');
+  for(var i=0;i<sel.length;i++){sel[i].classList.toggle('on',turn);if(!turn)sel[i].classList.remove('partial');}
   var chips=group.querySelectorAll('.pt-btns .chip');
   for(var j=0;j<chips.length;j++)chips[j].classList.toggle('on',turn);
+  updPermStates();
 }
-function ptPageToggle(el,gid){
+function ptSubToggle(el){
+  var sub=el.closest('.pt-sub'),turn=!el.classList.contains('on');
+  var ps=sub.querySelectorAll('.pt-page-head .pck');
+  for(var i=0;i<ps.length;i++){ps[i].classList.toggle('on',turn);if(!turn)ps[i].classList.remove('partial');}
+  var chips=sub.querySelectorAll('.pt-btns .chip');
+  for(var j=0;j<chips.length;j++)chips[j].classList.toggle('on',turn);
+  updPermStates();
+}
+function ptPageToggle(el){
   var turn=!el.classList.contains('on');
   el.classList.toggle('on',turn);
-  var page=el.getAttribute('data-page'),wrap=el.closest('.pt-page'),chips=wrap.querySelectorAll('.pt-btns .chip');
+  var wrap=el.closest('.pt-page'),chips=wrap.querySelectorAll('.pt-btns .chip');
   for(var i=0;i<chips.length;i++)chips[i].classList.toggle('on',turn);
-  var group=el.closest('.pt-group'),items=group.querySelectorAll('.pt-page-head .pck'),g=group.querySelector('.pt-group-head .pck'),all=true,any=false;
-  for(var j=0;j<items.length;j++){if(items[j].classList.contains('on'))any=true;else all=false;}
-  g.classList.toggle('on',all);g.classList.toggle('partial',any&&!all);
+  updPermStates();
 }
 function ptBtn(el){
   el.classList.toggle('on');
   if(el.classList.contains('on')){
     var k=el.getAttribute('data-bk').split('|')[0];
-    var p=document.querySelector('.pck[data-page="'+k+'"]');
+    var p=document.querySelector('#permBody .pck[data-page="'+k+'"]');
     if(p)p.classList.add('on');
   }
+  updPermStates();
 }
 function permSave(){
   var pages=[],btns=[],app=[];
